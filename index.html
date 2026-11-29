@@ -151,7 +151,7 @@ nav.main a.hot{color:var(--brand);background:var(--brand-soft)}
 
 /* ---------- quick cards ---------- */
 .quick{padding:26px 0 6px}
-.quick-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.quick-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .qcard{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);padding:16px;text-align:left;box-shadow:var(--shadow-sm);transition:border-color .15s ease,transform .15s ease;width:100%}
 .qcard:hover{border-color:var(--brand);transform:translateY(-2px)}
 .qcard .qi{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:10px}
@@ -201,7 +201,7 @@ section.blk{padding:56px 0 8px}
 .seg button{border:0;background:transparent;border-radius:9px;padding:8px 15px;font-weight:700;font-size:.9rem;color:var(--ink2);min-height:38px}
 .seg button.on{background:var(--brand);color:#fff}
 .seg-label{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);align-self:center;margin-right:2px}
-.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.res-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .res-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);padding:20px;box-shadow:var(--shadow-sm)}
 .res-card .qi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
 .res-card h3{font-size:1.08rem;margin-bottom:5px}
@@ -210,7 +210,7 @@ section.blk{padding:56px 0 8px}
 .official{margin-top:22px;background:var(--navy);border-radius:var(--r-lg);padding:24px;color:var(--navy-ink)}
 .official h3{color:#fff;font-size:1.25rem;margin-bottom:4px}
 .official p{color:var(--navy-muted);font-size:.92rem;margin-bottom:16px}
-.off-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.off-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .off-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:15px;color:#fff;display:block}
 .off-card:hover{border-color:var(--gold)}
 .off-card b{display:block;font-size:.98rem;margin-bottom:3px}
@@ -219,7 +219,7 @@ section.blk{padding:56px 0 8px}
 .off-card .go{color:var(--gold);font-weight:800;font-size:.82rem;display:inline-block;margin-top:9px}
 
 /* workspace widgets */
-.ws-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ws-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .ws-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow-sm)}
 .ws-card h3{font-size:1.2rem;margin-bottom:4px}
 .ws-card>p{color:var(--ink2);font-size:.92rem;margin-bottom:16px}
@@ -236,7 +236,7 @@ section.blk{padding:56px 0 8px}
 .note{font-size:.82rem;color:var(--muted);margin-top:12px;font-weight:600}
 
 /* trending */
-.trend-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.trend-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .tcard{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);padding:20px;text-align:left;box-shadow:var(--shadow-sm);width:100%;position:relative;transition:border-color .15s ease,transform .15s ease}
 .tcard:hover{border-color:var(--brand);transform:translateY(-2px)}
 .tcard .qi{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:12px}
@@ -251,7 +251,7 @@ section.blk{padding:56px 0 8px}
 .catbar button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:9px 17px;font-weight:700;font-size:.9rem;min-height:40px}
 .catbar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 @media (prefers-color-scheme: dark){.catbar button.on{background:var(--brand);border-color:var(--brand)}}
-.tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .tool-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);padding:19px;text-align:left;box-shadow:var(--shadow-sm);width:100%;transition:border-color .15s ease,transform .15s ease}
 .tool-card:hover{border-color:var(--brand);transform:translateY(-2px)}
 .tool-card .qi{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:11px}
@@ -342,7 +342,7 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;font-size:.92rem;opacity:0;pointer-events:none;transition:.25s;z-index:200;box-shadow:var(--shadow);max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-#careerGrid{grid-template-columns:repeat(3,1fr)}
+#careerGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* Phase 2 */
 .p2-spot{display:grid;grid-template-columns:1.05fr .95fr;gap:0;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
 .p2-spot .p2-txt{padding:28px}
@@ -360,21 +360,21 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
 @media (max-width:860px){#careerGrid{grid-template-columns:1fr}}
 /* responsive */
 @media (max-width:1080px){
-  .quick-grid{grid-template-columns:repeat(3,1fr)}
-  .tool-grid{grid-template-columns:repeat(3,1fr)}
-  .trend-grid{grid-template-columns:repeat(2,1fr)}
-  .off-grid{grid-template-columns:repeat(2,1fr)}
-  .ft{grid-template-columns:1fr 1fr}
+  .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .trend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .off-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:1fr;padding-top:36px}
-  .res-grid{grid-template-columns:1fr 1fr}
+  .res-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .ws-grid{grid-template-columns:1fr}
   nav.main{order:3;width:100%}
 }
 @media (max-width:600px){
-  .quick-grid{grid-template-columns:1fr 1fr}
-  .tool-grid{grid-template-columns:1fr 1fr}
+  .quick-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .tool-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .res-grid{grid-template-columns:1fr}
   .searchpanel{padding:28px 18px}
   .stats{max-width:none}
@@ -2082,7 +2082,7 @@ TOOL_FN.calculator=function(el){
  let cur='0',prev=null,op=null,fresh=true;
  el.innerHTML=`
  <div class="mono" id="ccDisp" style="background:var(--navy);color:#fff;border-radius:14px;padding:20px;font-size:2rem;text-align:right;font-weight:600;overflow-wrap:anywhere">0</div>
- <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px" id="ccGrid"></div>`;
+ <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px" id="ccGrid"></div>`;
  const keys=['C','⌫','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','±','='];
  const draw=()=>{$('ccDisp').textContent=cur;};
  const calc=(a,b,o)=>{a=parseFloat(a);b=parseFloat(b);if(isNaN(a)||isNaN(b))return b;
@@ -2203,7 +2203,7 @@ TOOL_FN.hash=function(el){
 /* ---- DICE & COIN ---- */
 TOOL_FN.dice=function(el){
  el.innerHTML=`
- <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px">
   <div style="background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:20px;text-align:center">
    <div id="dcDice" style="font-size:3.4rem;line-height:1;color:var(--brand)">⚄</div>
    <p style="font-weight:800;font-size:1.4rem;margin:8px 0" id="dcDiceVal">—</p>
@@ -2592,7 +2592,7 @@ TOOL_FN.tts=function(el){
 /* ---- MARKDOWN EDITOR ---- */
 TOOL_FN.markdown=function(el){
  el.innerHTML=`
- <div class="ws-grid" style="grid-template-columns:1fr 1fr">
+ <div class="ws-grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
   <div>
    <label class="lbl">Markdown likho</label>
    <textarea class="ta mono" id="mdIn" style="min-height:240px;font-size:.9rem"># Mere Notes — DBMS Unit 3
@@ -2639,7 +2639,7 @@ Normal form jitna upar, redundancy utni kam.
 /* ---- TEXT DIFF ---- */
 TOOL_FN.diff=function(el){
  el.innerHTML=`
- <div class="ws-grid" style="grid-template-columns:1fr 1fr">
+ <div class="ws-grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
   <div><label class="lbl">Purana Text (A)</label><textarea class="ta" id="dfA" style="min-height:140px">Normalization redundancy khatam karta hai.
 ACID transaction ki guarantee hai.
 Index search ko fast karta hai.</textarea></div>
@@ -3197,7 +3197,7 @@ TOOL_FN.boxshadow=function(el){
 TOOL_FN.palette=function(el){
  el.innerHTML=`
  <p style="color:var(--ink2);font-size:.93rem">Har click par ek nayi 5-rangon ki palette — project, presentation ya poster ke liye. Kisi bhi rang par click karo, uska HEX copy ho jayega.</p>
- <div id="paRow" style="display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:14px"></div>
+ <div id="paRow" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:14px"></div>
  <div class="btnrow"><button class="btn btn-brand" onclick="paGen()">Nayi Palette Banao</button></div>`;
  const hslHex=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12;const a=s*Math.min(l,1-l);
   const f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));
