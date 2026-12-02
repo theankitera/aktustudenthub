@@ -649,14 +649,19 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
       </span>
     </a>
     <nav class="main" aria-label="Main">
-      <a href="#aktu-hub">Study</a>
+      <a href="#top">Home</a>
+      <a href="#courses">B.Tech</a>
+      <a href="#courses">B.Pharm</a>
+      <a href="#courses">MBA</a>
+      <a href="#courses">MCA</a>
+      <a href="#courses">BCA</a>
       <a href="#tools" class="hot">Tools</a>
-      <a href="#workspace">Calculators</a>
-      <a href="#career">Career</a>
-      <a href="#faq">FAQ</a>
+      <a href="#updates">News</a>
+      <button type="button" class="nav-other" id="otherBtn" aria-haspopup="true">Other</button>
     </nav>
     <div class="hd-actions">
-      <button class="iconbtn" onclick="focusSearch()" aria-label="Search kholo">
+      <button class="iconbtn" id="bookmarkBtn" aria-label="Saved bookmarks"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+      <button class="iconbtn" id="portalSearchBtn" aria-label="Search kholo">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       </button>
       <button class="btn btn-navy btn-sm" onclick="openTool('pomodoro')" aria-label="Focus Timer kholo">
@@ -775,6 +780,56 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
 <div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
 
 <!-- ======= UNIVERSAL SEARCH ======= -->
+
+<!-- ======= PORTAL: COURSES / RESOURCES / UPDATES ======= -->
+<section class="blk" id="courses"><div class="wrap">
+  <div class="sec-head"><span class="kick">Courses</span><h2>Apna course chuno, semester asaan banao</h2><p>Course, year aur branch ke hisaab se study map, syllabus guide, PYQ pattern aur Quantum plan — sab ek jagah.</p></div>
+  <div class="portal-grid">
+    <article class="portal-card pc-blue"><span class="pc-meta">4 Years · 8 Semesters · Branch-wise</span><h3>B.Tech</h3><p>CSE, IT, ECE, EE, ME, Civil aur baaki branches ke liye year-wise study raasta.</p><a href="#aktu-hub">B.Tech Hub kholo →</a></article>
+    <article class="portal-card pc-teal"><span class="pc-meta">4 Years · 8 Semesters</span><h3>B.Pharm</h3><p>Semester-wise subjects, syllabus samajh aur exam taiyaari ka saaf plan.</p><a href="#resources">Resources dekho →</a></article>
+    <article class="portal-card pc-violet"><span class="pc-meta">2 Years · 4 Semesters</span><h3>MBA</h3><p>Management subjects, presentation aur placement taiyaari ke tools ke saath.</p><a href="#career">Career taiyaari →</a></article>
+    <article class="portal-card pc-coral"><span class="pc-meta">2 Years · 4 Semesters</span><h3>MCA</h3><p>Programming, DBMS, OS aur project work ke liye study + dev tools.</p><a href="#tools">Tools kholo →</a></article>
+    <article class="portal-card pc-pink"><span class="pc-meta">3 Years · 6 Semesters</span><h3>BCA</h3><p>Computer applications ke core subjects aur coding practice ka raasta.</p><a href="#resources">Resources dekho →</a></article>
+    <article class="portal-card pc-amber"><span class="pc-meta">Jald aa raha hai</span><h3>More Courses</h3><p>M.Tech, M.Pharm, BBA, B.Arch, B.Des, BHMCT, BFAD, BFA, B.Voc aur integrated programmes.</p><a href="#updates">Updates dekho →</a></article>
+  </div>
+  <div class="portal-steps">
+    <div><b>1</b><h4>Course chuno</h4><p>B.Tech, B.Pharm, MBA, MCA ya BCA.</p></div>
+    <div><b>2</b><h4>Year / Branch chuno</h4><p>Apne semester ke subjects saaf dikhenge.</p></div>
+    <div><b>3</b><h4>Padho aur practice karo</h4><p>Notes plan, PYQ pattern aur tools se taiyaari.</p></div>
+  </div>
+</div></section>
+
+<section class="blk" id="resources"><div class="wrap">
+  <div class="sec-head"><span class="kick">Study Resources</span><h2>Notes, PYQ, Syllabus aur Quantum</h2><p>Har resource ka apna hub — pehle syllabus, phir notes plan, phir PYQ practice.</p></div>
+  <div class="portal-grid">
+    <article class="portal-card pc-teal"><span class="pc-meta">Subject-wise plan</span><h3>Study Notes</h3><p>Unit-wise padhai ka plan aur apne notes ko PDF banane ke tools.</p><a href="#aktu-hub">Notes plan kholo →</a><button type="button" class="save-btn" data-save="Study Notes">Save karo</button></article>
+    <article class="portal-card pc-violet"><span class="pc-meta">Paper pattern</span><h3>Previous Year Papers</h3><p>PYQ pattern samjho, important topics pehchano, mock test se practice karo.</p><a href="#aktu-hub">PYQ guide kholo →</a><button type="button" class="save-btn" data-save="Previous Year Papers">Save karo</button></article>
+    <article class="portal-card pc-blue"><span class="pc-meta">Official source</span><h3>Syllabus</h3><p>Official AKTU syllabus tak seedha raasta, bina bhatke.</p><a href="#official">Official links →</a><button type="button" class="save-btn" data-save="Syllabus">Save karo</button></article>
+    <article class="portal-card pc-coral"><span class="pc-meta">Exam focus</span><h3>Quantum Series</h3><p>Quantum-style taiyaari: important questions pehle, revision plan ke saath.</p><a href="#aktu-hub">Quantum plan →</a><button type="button" class="save-btn" data-save="Quantum Series">Save karo</button></article>
+  </div>
+  <p class="portal-note">Imaandaar baat: yahan kisi aur ke notes/PYQ PDF copy karke nahi rakhe gaye hain. Tum apne notes yahan ke PDF tools se taiyaar kar sakte ho, aur official material ke liye AKTU ke official links diye gaye hain.</p>
+</div></section>
+
+<section class="blk" id="updates"><div class="wrap">
+  <div class="sec-head"><span class="kick">News &amp; Updates</span><h2>Circulars, Jobs aur Latest Updates</h2><p>AKTU ki official jaankari tak seedha raasta — result, exam form, circulars aur career mauke.</p></div>
+  <div class="portal-grid">
+    <article class="portal-card pc-blue"><span class="pc-meta">Official</span><h3>AKTU Circulars &amp; News</h3><p>Notice, exam aur result se judi official jaankari ke liye AKTU website.</p><a href="https://aktu.ac.in" target="_blank" rel="noopener">aktu.ac.in kholo →</a></article>
+    <article class="portal-card pc-teal"><span class="pc-meta">Result</span><h3>AKTU Result / One View</h3><p>Result sirf official One View par check karo — password kahin aur mat daalo.</p><a href="#official">Official result link →</a></article>
+    <article class="portal-card pc-coral"><span class="pc-meta">Career</span><h3>Jobs &amp; Internships</h3><p>Resume, keyword match aur HR interview taiyaari ke saath mauke pakdo.</p><a href="#career">Career section →</a></article>
+    <article class="portal-card pc-violet"><span class="pc-meta">Blogs</span><h3>Study Blogs &amp; Guides</h3><p>Exam taiyaari, revision aur placement ke practical guides yahi hub mein.</p><a href="#faq">Guides padho →</a></article>
+  </div>
+</div></section>
+
+<section class="blk" id="about"><div class="wrap">
+  <div class="sec-head"><span class="kick">About</span><h2>AKTU Student Hub — Ankit Gupta ka banaya</h2><p>Ye hub AKTU students ki roz ki pareshaani kam karne ke liye banaya gaya hai: course-wise study raasta, 116 free tools, official links aur career taiyaari — bina login, bina fees. Ye independent project hai, AKTU ki official website nahi hai.</p></div>
+  <div class="portal-grid">
+    <article class="portal-card pc-blue"><h3>Contact</h3><p>Sujhaav ya galti mile to maker tak baat pahunchao.</p><a href="#faq">FAQ dekho →</a></article>
+    <article class="portal-card pc-teal"><h3>Community</h3><p>Students ke saath updates aur taiyaari share karo.</p><a href="#updates">Updates dekho →</a></article>
+    <article class="portal-card pc-amber" id="privacy"><h3>Privacy Policy</h3><p>Tumhara data browser mein hi rehta hai; tools ke liye kuch upload nahi hota.</p></article>
+    <article class="portal-card pc-pink" id="terms"><h3>Terms of Use</h3><p>Hub padhai ki madad ke liye hai; official kaam hamesha AKTU ki official site par karo.</p></article>
+  </div>
+</div></section>
+
 <section class="blk" id="search">
   <div class="wrap">
     <div class="searchpanel">
@@ -1098,7 +1153,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
       </div>
     </div>
     <div class="ft-bottom">
-      <span><b>AKTU Student Hub</b> — students ke liye, students ke saath.</span>
+      <span><b>AKTU Student Hub</b> — Made by <b>Ankit Gupta</b> · <a href="#about" style="color:#fbbf24">About</a> · <a href="#privacy" style="color:#fbbf24">Privacy</a> · <a href="#terms" style="color:#fbbf24">Terms</a></span>
       <span style="margin-left:auto">Saare tools free hain · Data browser mein hi rehta hai · Official kaam ke liye hamesha aktu.ac.in use karo</span>
     </div>
   </div>
@@ -5026,6 +5081,69 @@ section.blk .wrap{transition:opacity .55s ease,transform .55s ease}
   '<span class="eco-planet p1"></span><span class="eco-planet p2"></span>'+
   '<span class="eco-formula">a² + b² = c²</span><span class="eco-formula f2">E = mc²</span>';
   stage.insertBefore(layer,stage.firstChild);
+})();
+</script>
+
+<style id="portal-ng">
+.nav-other{background:none;border:0;font:inherit;color:var(--ink2);font-weight:700;font-size:.94rem;padding:9px 13px;border-radius:10px;min-height:40px;cursor:pointer}
+.nav-other:hover{background:var(--tools-soft);color:var(--tools)}
+.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.portal-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.portal-card::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--pc,#2563eb)}
+.portal-card h3{font-size:1.35rem;margin:8px 0}.portal-card p{color:var(--ink2);line-height:1.55}
+.portal-card a{font-weight:800;color:var(--pc,#2563eb);display:inline-block;margin-top:12px}
+.pc-meta{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pc,#2563eb)}
+.pc-blue{--pc:#2563eb}.pc-teal{--pc:#0f766e}.pc-violet{--pc:#6d28d9}.pc-coral{--pc:#ea580c}.pc-pink{--pc:#db2777}.pc-amber{--pc:#d97706}
+.portal-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.portal-steps div{background:var(--surface2);border-radius:18px;padding:18px}.portal-steps b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#6d28d9);color:#fff}
+.portal-note{margin-top:16px;color:var(--muted);background:var(--surface2);border-radius:14px;padding:14px 16px}
+.save-btn{margin-left:10px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer;color:var(--ink2)}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(340px,88vw);background:var(--surface);z-index:120;box-shadow:-20px 0 50px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s ease;padding:22px;overflow:auto}
+.drawer.open{transform:none}.drawer h3{margin:4px 0 14px}.drawer a{display:block;padding:11px 12px;border-radius:12px;font-weight:700;color:var(--ink)}
+.drawer a:hover{background:var(--tools-soft);color:var(--tools)}.drawer .close{float:right;border:0;background:var(--surface2);border-radius:50%;width:36px;height:36px;font-size:1.1rem;cursor:pointer}
+.scrim{position:fixed;inset:0;background:rgba(10,15,40,.45);z-index:110;opacity:0;pointer-events:none;transition:opacity .25s}.scrim.open{opacity:1;pointer-events:auto}
+.search-overlay{position:fixed;inset:0;z-index:130;background:rgba(10,16,52,.96);display:none;place-items:start center;padding:12vh 18px}
+.search-overlay.open{display:grid}.search-box{width:min(640px,100%);color:#fff}.search-box input{width:100%;padding:16px 20px;border-radius:999px;border:0;font-size:1.05rem}
+.search-results{margin-top:16px;display:grid;gap:8px}.search-results a{background:#fff;color:#111827;border-radius:14px;padding:12px 16px;font-weight:700}
+@media(max-width:860px){nav.main a,nav.main .nav-other{padding:7px 7px;font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
+</style>
+<div class="scrim" id="portalScrim"></div>
+<aside class="drawer" id="otherDrawer" aria-label="Other menu"><button class="close" data-close aria-label="Band karo">×</button><h3>Other</h3>
+<a href="#resources">Notes</a><a href="#resources">PYQs</a><a href="#resources">Syllabus</a><a href="#resources">Quantum Series</a>
+<a href="#workspace">Calculators</a><a href="#career">Career</a><a href="#updates">Blogs</a><a href="#updates">Jobs &amp; Internships</a>
+<a href="#official">AKTU Result</a><a href="#about">About — Ankit Gupta</a><a href="#about">Contact</a><a href="#faq">FAQ</a>
+<p style="color:var(--muted)">AKTU Student Hub · Made by Ankit Gupta</p></aside>
+<aside class="drawer" id="bookmarkDrawer" aria-label="Saved bookmarks"><button class="close" data-close aria-label="Band karo">×</button><h3>Saved</h3><div id="bookmarkList"><p style="color:var(--muted)">Abhi kuch save nahi hai. Resources mein “Save karo” dabao.</p></div></aside>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><h2>Notes, subjects, tools khojo</h2><input id="portalSearchInput" type="search" placeholder="Search karo… jaise CGPA, DBMS, PYQ" aria-label="Search"><div class="search-results" id="portalSearchResults"></div><p><button class="save-btn" data-close>Band karo</button></p></div></div>
+<script id="portal-ng-js">
+(function(){
+  var scrim=document.getElementById('portalScrim');
+  function closeAll(){document.querySelectorAll('.drawer.open,.search-overlay.open').forEach(function(e){e.classList.remove('open');});scrim.classList.remove('open');}
+  function open(id){closeAll();var e=document.getElementById(id);if(e){e.classList.add('open');scrim.classList.add('open');}}
+  var ob=document.getElementById('otherBtn');if(ob)ob.addEventListener('click',function(){open('otherDrawer');});
+  var bb=document.getElementById('bookmarkBtn');if(bb)bb.addEventListener('click',function(){renderBookmarks();open('bookmarkDrawer');});
+  var sb=document.getElementById('portalSearchBtn');if(sb)sb.addEventListener('click',function(){open('searchOverlay');var i=document.getElementById('portalSearchInput');if(i)i.focus();});
+  scrim.addEventListener('click',closeAll);
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeAll);});
+  document.querySelectorAll('#otherDrawer a').forEach(function(a){a.addEventListener('click',closeAll);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+  function saved(){try{return JSON.parse(localStorage.getItem('ash-bookmarks')||'[]');}catch(e){return[];}}
+  function renderBookmarks(){
+    var list=document.getElementById('bookmarkList'),items=saved();
+    if(!items.length){list.innerHTML='<p style="color:var(--muted)">Abhi kuch save nahi hai. Resources mein “Save karo” dabao.</p>';return;}
+    list.innerHTML=items.map(function(t,i){return '<p><b>'+t+'</b> <button class="save-btn" data-remove="'+i+'">Remove</button></p>';}).join('');
+    list.querySelectorAll('[data-remove]').forEach(function(b){b.addEventListener('click',function(){var a=saved();a.splice(+b.dataset.remove,1);localStorage.setItem('ash-bookmarks',JSON.stringify(a));renderBookmarks();});});
+  }
+  document.querySelectorAll('[data-save]').forEach(function(b){b.addEventListener('click',function(){var a=saved();if(a.indexOf(b.dataset.save)<0)a.push(b.dataset.save);localStorage.setItem('ash-bookmarks',JSON.stringify(a));b.textContent='Saved ✓';});});
+  var input=document.getElementById('portalSearchInput'),results=document.getElementById('portalSearchResults');
+  var index=[['B.Tech Courses','#courses'],['B.Pharm','#courses'],['MBA','#courses'],['MCA','#courses'],['BCA','#courses'],['Study Notes','#resources'],['PYQ Papers','#resources'],['Syllabus','#resources'],['Quantum Series','#resources'],['116 Tools','#tools'],['Calculators','#workspace'],['Career Jobs','#career'],['News Circulars','#updates'],['AKTU Result','#official'],['FAQ','#faq']];
+  if(input)input.addEventListener('input',function(){
+    var q=input.value.trim().toLowerCase();
+    var hits=q?index.filter(function(x){return x[0].toLowerCase().indexOf(q)>-1;}):index.slice(0,6);
+    results.innerHTML=hits.map(function(x){return '<a href="'+x[1]+'">'+x[0]+'</a>';}).join('')||'<p>Kuch nahi mila.</p>';
+    results.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeAll);});
+  });
 })();
 </script>
 </body>
