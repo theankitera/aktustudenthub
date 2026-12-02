@@ -4888,5 +4888,79 @@ if('serviceWorker' in navigator){
   document.addEventListener('visibilitychange',function(){if(document.hidden)pause();else play();});
 })();
 </script>
+<style id="section-nav">
+/* Top section navbar: right-side tabs, click par poora section neeche. */
+header.site{z-index:80}
+nav.main{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:min(58vw,620px);padding:2px}
+nav.main::-webkit-scrollbar{display:none}
+nav.main a{flex:none;transition:background .18s ease,color .18s ease,transform .18s ease}
+nav.main a.active{color:#fff!important;transform:translateY(-1px);box-shadow:0 10px 22px -14px rgba(30,41,82,.65)}
+nav.main a[href="#aktu-hub"].active{background:#0f766e}
+nav.main a[href="#tools"].active{background:#6d28d9}
+nav.main a[href="#workspace"].active{background:#2563eb}
+nav.main a[href="#career"].active{background:#ea580c}
+nav.main a[href="#faq"].active{background:#db2777}
+section.blk{scroll-margin-top:92px}
+section.blk .wrap{transition:opacity .55s ease,transform .55s ease}
+.js-reveal section.blk:not(.inview) .wrap{opacity:.18;transform:translateY(26px)}
+@media (max-width:860px){
+  nav.main{max-width:none;width:100%}
+  section.blk{scroll-margin-top:122px}
+}
+@media (prefers-reduced-motion:reduce){
+  nav.main a,section.blk .wrap{transition:none!important}
+  .js-reveal section.blk:not(.inview) .wrap{opacity:1;transform:none}
+}
+</style>
+<script id="section-nav-js">
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav.main a[href^="#"]'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  if(!links.length||!sections.length)return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setActive(id){
+    links.forEach(function(a){
+      var on=a.getAttribute('href')==='#'+id;
+      a.classList.toggle('active',on);
+      if(on){a.setAttribute('aria-current','true');a.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduced?'auto':'smooth'});}
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function goTo(section,push){
+    var header=document.querySelector('header.site');
+    var offset=(header?header.offsetHeight:76)+10;
+    var y=section.getBoundingClientRect().top+window.scrollY-offset;
+    window.scrollTo({top:Math.max(0,y),behavior:reduced?'auto':'smooth'});
+    setActive(section.id);
+    if(push&&history.pushState)history.pushState(null,'','#'+section.id);
+  }
+  document.querySelectorAll('a[href="#aktu-hub"],a[href="#tools"],a[href="#workspace"],a[href="#career"],a[href="#faq"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var section=document.querySelector(a.getAttribute('href'));
+      if(!section)return;
+      e.preventDefault();goTo(section,true);
+    });
+  });
+  if('IntersectionObserver' in window){
+    document.documentElement.classList.add('js-reveal');
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('inview');setActive(en.target.id);}
+      });
+    },{rootMargin:'-18% 0px -62% 0px',threshold:0});
+    sections.forEach(function(s){spy.observe(s);});
+    var reveal=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting)en.target.classList.add('inview');});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.04});
+    document.querySelectorAll('section.blk').forEach(function(s){reveal.observe(s);});
+  }else{
+    document.querySelectorAll('section.blk').forEach(function(s){s.classList.add('inview');});
+  }
+  if(location.hash){
+    var target=document.querySelector(location.hash);
+    if(target&&sections.indexOf(target)>-1)setTimeout(function(){goTo(target,false);},60);
+  }
+})();
+</script>
 </body>
 </html>
