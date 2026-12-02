@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="AKTU Student Hub — notes study maps, PYQ pattern guide, Quantum taiyaari plan, official AKTU links aur 110+ free student tools: AI Study Tutor, OCR, PDF Merger, Viva Question Bank, hackathon radar, placement guide, GST aur income tax calculator, subnet aur cron jaise dev-pro tools, calorie aur health tools. Zero login, sab kuch ek jagah." />
+<meta name="description" content="AKTU Student Hub — branch-wise study maps, official AKTU links aur 116 free student tools. CGPA, attendance, PDF, resume aur roz ke kaam, bina login." />
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#081226" />
+<meta name="theme-color" content="#f7f5ef" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -428,6 +428,131 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
   .hd-actions .btn{font-size:0;padding:9px 11px;gap:0}
 }
 </style>
+
+<style id="simple-ui">
+/* Simple original identity: warm paper, deep green, flat surfaces. */
+:root{--bg:#f7f5ef;--bg2:#efece2;--surface:#fffdf8;--surface2:#f1eee3;--ink:#17201b;--ink2:#46534b;--muted:#718078;--line:#ddd8c9;--brand:#176b4d;--brand-deep:#0f5139;--brand-soft:#e2efe7;--accent:#b7791f;--accent-soft:#f6ead2;--teal:#176b4d;--teal-soft:#e2efe7;--navy:#17352a;--navy2:#1f4636;--navy-ink:#eef5f0;--navy-muted:#b7c9bd;--gold:#b7791f;--shadow:none;--shadow-sm:none;--r-lg:20px;--r-md:16px;--r-sm:10px}
+@media (prefers-color-scheme:dark){:root{--bg:#111613;--bg2:#171d19;--surface:#1a211d;--surface2:#212a25;--ink:#eef3ee;--ink2:#c3cec5;--muted:#93a298;--line:#303b34;--brand:#5fc493;--brand-deep:#43a878;--brand-soft:#1d3328;--accent:#e0aa4e;--accent-soft:#382d18;--teal:#5fc493;--teal-soft:#1d3328;--navy:#16241d;--navy2:#1e3329;--navy-ink:#eef5f0;--navy-muted:#a9bcb0;--gold:#e0aa4e}}
+body{background:var(--bg);font-size:16.5px}
+h1,h2,h3,.disp,.logo-name,.stats b,.outbox b,.big-clock{font-family:"Manrope",system-ui,sans-serif;letter-spacing:-.025em}
+.wrap{max-width:1120px}
+.alertbar,.pillrow,.marquee,.hp-net{display:none!important}
+header.site{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px)}
+.logo-mark{background:var(--brand);border-radius:14px;box-shadow:none}
+.logo-mark svg{stroke:#fff!important}
+.logo-name em{color:var(--brand)}
+nav.main a.hot{background:var(--brand-soft);color:var(--brand-deep)}
+@media (prefers-color-scheme:dark){nav.main a.hot{color:var(--brand)}}
+.btn{border-radius:999px;box-shadow:none}
+.btn-brand{background:var(--brand)}.btn-navy{background:var(--ink);color:var(--bg)}.btn-gold{background:var(--accent);color:#fff}
+.hero{background:var(--bg)}
+.hero::before{display:none}
+.hero .wrap{grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:56px;padding:64px 20px 48px;align-items:start}
+.greet{box-shadow:none;border-width:1px;background:transparent}
+.hero h1{font-size:clamp(2.6rem,5.2vw,4.2rem);font-weight:800;margin:22px 0 16px}
+.hero h1 .bl{color:var(--brand)}.hero .sub{font-size:1.12rem;max-width:36rem}
+.hero-cta.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0 18px}
+.path-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--ink);min-height:132px}
+.path-card:hover{border-color:var(--brand)}
+.path-card b{display:block;font-size:1.15rem;margin-bottom:6px}
+.path-card span{display:block;color:var(--ink2);font-size:.9rem;line-height:1.45}
+.path-card em{display:block;font-style:normal;color:var(--brand);font-weight:800;font-size:.88rem;margin-top:14px}
+.trustrow{gap:8px 18px}
+.stats{border-width:1px;background:transparent;border-radius:16px}
+.stats div+div{border-left-width:1px}
+.hubpanel{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:none;padding:22px}
+.hubpanel::after,.searchpanel::after{display:none}
+.hp-top{color:var(--muted)}.hp-card{background:transparent;border:0;padding:14px 0 0}
+.hp-card .kick{color:var(--brand)}.hp-card h3{color:var(--ink);font-size:1.35rem}.hp-card p{color:var(--ink2)}
+.hp-mini input{background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
+.hp-mini label{color:var(--muted)}
+.hp-out div{background:var(--surface2);border:1px solid var(--line)}
+.hp-out span{color:var(--muted)}.hp-out b{color:var(--ink)}.hp-out b.grn{color:var(--brand)}.hp-out b.org{color:var(--accent)}
+.quick{padding:10px 0 0}
+.qcard,.tcard,.tool-card,.res-card,.ws-card{border-width:1px;box-shadow:none;background:var(--surface)}
+.qcard:hover,.tcard:hover,.tool-card:hover{transform:none;border-color:var(--brand)}
+.qi.c-blue,.qi.c-org,.qi.c-teal,.qi.c-navy,.qi.c-gold{background:var(--brand-soft)!important;color:var(--brand)!important}
+section.blk{padding:64px 0 4px}
+.sec-head{max-width:680px;margin-bottom:28px}
+.sec-head .kick{background:transparent;color:var(--brand);padding:0;border-radius:0;letter-spacing:.12em}
+.sec-head h2{font-size:clamp(1.8rem,3.2vw,2.45rem)}
+.searchpanel{background:var(--brand-soft);color:var(--ink);border:1px solid var(--line);border-radius:24px;box-shadow:none;padding:42px 34px}
+.searchpanel h2{color:var(--ink);text-align:left}
+.searchpanel .sp-sub{text-align:left;margin-left:0;color:var(--ink2)}
+.searchpanel .kick{margin-left:0!important;background:transparent!important;color:var(--brand)!important;padding:0!important}
+.searchbox{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px}
+.searchbox input{color:var(--ink)}.searchbox input::placeholder{color:var(--muted)}
+.searchbox:focus-within{border-color:var(--brand)}
+.sp-tags{justify-content:flex-start}
+.sp-tags button{border:1px solid var(--line);background:var(--surface);color:var(--ink2)}
+.sp-tags button:hover{border-color:var(--brand);color:var(--brand)}
+.sp-results{margin-left:0}
+.sr-item{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.sr-item small{color:var(--muted)}.sr-item .tag{color:var(--brand)}.sr-none{color:var(--muted)}
+.seg{border-width:1px}.seg button.on{background:var(--brand)}
+.official{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.official h3{color:var(--ink)}.official p{color:var(--ink2)}
+.off-card{background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
+.off-card:hover{border-color:var(--brand)}.off-card span{color:var(--muted)}.off-card .go{color:var(--brand)}
+.catbar button{border-width:1px;background:transparent}
+.catbar button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.badge{background:var(--accent-soft);color:var(--accent)}
+.p2-spot{border-width:1px;box-shadow:none;background:var(--surface)}
+.p2-demo{background:var(--surface2);color:var(--ink)}
+.p2-demo .dq{background:var(--brand);color:#fff}
+.p2-demo .da{background:var(--surface);border:1px solid var(--line);color:var(--ink2)}
+.p2-demo .da b{color:var(--brand)}
+.tipband{border-width:1px;border-left-width:1px;box-shadow:none;background:var(--brand-soft)}
+.faq details{border-width:1px;background:var(--surface)}
+footer.site{background:var(--surface2);color:var(--ink);border-top:1px solid var(--line);margin-top:72px}
+.ft h4,.ft .logo-name{color:var(--ink)!important}
+.ft a,.ft .fbrand p,.ft-bottom{color:var(--muted)}
+.ft a:hover{color:var(--brand)}
+.ft-bottom{border-top:1px solid var(--line)}.ft-bottom b{color:var(--ink)}
+.sheet{border:1px solid var(--line);box-shadow:none}
+:focus-visible{outline-color:var(--brand)}
+@media (max-width:860px){
+ html{scroll-padding-top:104px}
+ .hero .wrap{grid-template-columns:1fr;gap:26px;padding:34px 20px 36px}
+ .hero h1{font-size:clamp(2.25rem,10vw,3rem)}
+ .hero-cta.paths{grid-template-columns:1fr;gap:10px;margin:24px 0 16px}
+ .path-card{min-height:0;padding:16px 18px}
+ .path-card em{margin-top:8px}
+ .hubpanel{padding:18px}
+ section.blk{padding:48px 0 2px}
+ .searchpanel{padding:30px 20px;border-radius:20px}
+}
+@media (max-width:600px){
+ .wrap{padding:0 16px}
+ .hero .wrap{padding-left:16px;padding-right:16px}
+ .stats div{padding:10px 6px}.stats b{font-size:1.1rem}.stats span{font-size:.62rem}
+ .quick-grid,.tool-grid{gap:10px}
+ .qcard,.tool-card{padding:15px}
+ .searchbox{border-radius:18px}
+ .searchbox .btn{padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+
+<style id="eco-ui">
+.eco-stage{position:relative;height:318px;margin:6px 0 2px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 46%,var(--brand-soft),transparent 68%)}
+.eco-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.eco-fallback{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s ease}
+.eco-fallback svg{width:min(92%,390px);height:auto}
+.eco-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-weight:800;text-align:center;line-height:1.05;font-size:.95rem;pointer-events:none}
+.eco-stage.ready .eco-fallback{opacity:0}
+.eco-chip{position:absolute;z-index:2;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-weight:800;font-size:.84rem;padding:8px 14px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
+.eco-chip:hover{border-color:var(--brand);color:var(--brand)}
+.eco-study{left:7%;top:16%}.eco-tools{right:7%;top:12%}.eco-career{right:16%;bottom:9%}
+@media (max-width:860px){
+ .hero .wrap{display:grid}
+ .hero .wrap>div:first-child{display:contents}
+ .hero .greet{order:1;justify-self:start}.hero h1{order:2}.hero .sub{order:3}
+ .hero .hubpanel{order:4}.hero .hero-cta{order:5}.hero .trustrow{order:6}.hero .stats{order:7}
+ .eco-stage{height:262px}
+}
+@media (prefers-reduced-motion:reduce){.eco-fallback{transition:none}}
+</style>
 </head>
 <body>
 
@@ -451,13 +576,12 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
       </span>
       <span>
         <span class="logo-name">AKTU <em>Student Hub</em></span>
-        <span class="logo-tag" style="display:block">Padho · Practice · Placement</span>
+        <span class="logo-tag" style="display:block">Study · Tools · Career</span>
       </span>
     </a>
     <nav class="main" aria-label="Main">
-      <a href="#aktu-hub">AKTU Hub</a>
-      <a href="#tools" class="hot">110+ Tools</a>
-      <a href="#phase4">Phase 4 · Naya</a>
+      <a href="#aktu-hub">Study</a>
+      <a href="#tools" class="hot">Tools</a>
       <a href="#workspace">Calculators</a>
       <a href="#career">Career</a>
       <a href="#faq">FAQ</a>
@@ -506,18 +630,12 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
   <div class="wrap">
     <div>
       <span class="greet"><span class="dot"></span><span id="greetText">Namaste, Engineer</span>&nbsp;·&nbsp;<b>Zero Login</b></span>
-      <h1>AKTU ka har kaam,<br/><span class="bl">ek hi hub</span> par —<br/>notes se <span class="or">placement</span> tak.</h1>
-      <p class="sub">Branch-wise study maps, Quantum taiyaari plan, PYQ pattern guide, official syllabus aur result links — plus <b>110+ free browser tools</b>: CGPA calculator, attendance planner, Pomodoro, mock tests, PDF aur developer tools — <b>Phase 2</b> mein AI Study Tutor, OCR, Hackathon Radar aaya, <b>Phase 3</b> mein Finance tools (GST, Income Tax, FD, SIP ke saathi) aur Health tools (Calorie, Sleep Cycle), aur ab <b>Phase 4</b> mein PDF Merger, Viva Question Bank, Subnet–Cron jaise dev-pro tools, Salary–Budget planners aur Cover Letter jaise career tools. <b>Bina login, bina fees.</b></p>
-      <div class="hero-cta">
-        <a class="btn btn-brand" href="#aktu-hub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
-          AKTU Hub Kholo
-        </a>
-        <a class="btn btn-navy" href="#tools">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          Saare Tools Dekho
-        </a>
-        <button class="btn btn-ghost" onclick="openTool('sgpa')">SGPA Calculate Karo</button>
+      <h1>Padhai ke liye sab kuch,<br/><span class="bl">ek saaf jagah.</span></h1>
+      <p class="sub">Branch-wise study maps, official AKTU links aur <b>116 free tools</b> — CGPA, attendance, PDF, resume aur roz ke kaam ke liye. <b>Bina login, bina fees.</b></p>
+      <div class="hero-cta paths" aria-label="Teen main raaste">
+        <a class="path-card" href="#aktu-hub"><b>Study</b><span>Branch aur year ke hisaab se study map, official links</span><em>Shuru karo →</em></a>
+        <a class="path-card" href="#tools"><b>Tools</b><span>116 free tools — calculator, PDF, dev aur daily kaam</span><em>Tools dekho →</em></a>
+        <a class="path-card" href="#career"><b>Career</b><span>Resume, placement aur interview ki taiyaari</span><em>Taiyaari karo →</em></a>
       </div>
       <div class="trustrow">
         <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Zero Login</span>
@@ -526,32 +644,33 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
         <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>Phone par bhi perfect</span>
       </div>
       <div class="stats" role="list" aria-label="Hub ke numbers">
-        <div role="listitem"><b>110+</b><span>Free Tools</span></div>
+        <div role="listitem"><b>116</b><span>Free Tools</span></div>
         <div role="listitem"><b>6</b><span>Branches</span></div>
-        <div role="listitem"><b>8</b><span>Semesters</span></div>
+        <div role="listitem"><b>4</b><span>Years</span></div>
         <div role="listitem"><b>₹0</b><span>Hamesha Free</span></div>
       </div>
     </div>
 
     <div class="hubpanel" aria-label="Hub overview aur live CGPA converter">
-      <div class="hp-top"><span class="dot"></span> AKTU STUDENT HUB · SAARA ECOSYSTEM EK SCREEN PAR</div>
-      <div class="hp-net" aria-hidden="true">
-        <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 400 230" preserveAspectRatio="none">
-          <g stroke="rgba(140,175,255,.35)" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
-            <path d="M200 105 L84 48"/><path d="M200 105 L196 34"/><path d="M200 105 L318 52"/>
-            <path d="M200 105 L96 168"/><path d="M200 105 L306 172"/><path d="M200 105 L200 196"/>
-          </g>
-        </svg>
-        <div class="node" style="left:50%;top:50%;--nc:#f5a623"><div class="nicon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg></div><span>AKTU Hub</span></div>
-        <div class="node" style="left:21%;top:21%;--nc:#ff6b8a"><div class="nicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><span>Notes</span></div>
-        <div class="node" style="left:49%;top:13%;--nc:#2fceab"><div class="nicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div><span>PYQ Guide</span></div>
-        <div class="node" style="left:79%;top:23%;--nc:#ffb020"><div class="nicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><span>Focus Timer</span></div>
-        <div class="node" style="left:24%;top:73%;--nc:#4d8dff"><div class="nicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></div><span>CGPA Calc</span></div>
-        <div class="node" style="left:76%;top:75%;--nc:#b78bff"><div class="nicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.5 5l-3 14"/></svg></div><span>Dev Tools</span></div>
-        <div class="node" style="left:50%;top:85%;--nc:#39c2d7"><div class="nicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg></div><span>Career</span></div>
+      <div class="hp-top"><span class="dot"></span> STUDY · TOOLS · CAREER</div>
+      <div class="eco-stage" id="ecoStage">
+        <div class="eco-fallback" aria-hidden="true">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Study, Tools aur Career ecosystem">
+            <ellipse cx="200" cy="150" rx="150" ry="58" fill="none" stroke="#176b4d" stroke-opacity=".35" stroke-width="2"/>
+            <ellipse cx="200" cy="150" rx="112" ry="104" fill="none" stroke="#b7791f" stroke-opacity=".35" stroke-width="2" transform="rotate(-24 200 150)"/>
+            <ellipse cx="200" cy="150" rx="72" ry="128" fill="none" stroke="#5b8c72" stroke-opacity=".3" stroke-width="2" transform="rotate(28 200 150)"/>
+            <circle cx="200" cy="150" r="42" fill="#176b4d"/>
+            <circle cx="78" cy="118" r="17" fill="#2f8f67"/><circle cx="318" cy="104" r="15" fill="#b7791f"/><circle cx="258" cy="242" r="16" fill="#476b58"/>
+          </svg>
+          <span class="eco-center">AKTU<br/>Hub</span>
+        </div>
+        <span class="eco-center" aria-hidden="true">AKTU<br/>Hub</span>
+        <a class="eco-chip eco-study" href="#aktu-hub">Study</a>
+        <a class="eco-chip eco-tools" href="#tools">Tools</a>
+        <a class="eco-chip eco-career" href="#career">Career</a>
       </div>
       <div class="hp-card">
-        <span class="kick">Live · CGPA Converter</span>
+        <span class="kick">Quick tool</span>
         <h3>Apna CGPA daalo, percentage turant dekho</h3>
         <p>AKTU grading ke hisaab se — percentage aur 4.0 GPA scale dono.</p>
         <div class="hp-mini">
@@ -587,9 +706,9 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
 <section class="blk" id="search">
   <div class="wrap">
     <div class="searchpanel">
-      <span class="kick" style="display:table;margin:0 auto 14px;background:rgba(245,166,35,.16);color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:.14em;padding:6px 14px;border-radius:999px;text-transform:uppercase">Universal Search · Tools, Notes, Links — Sab Kuch</span>
-      <h2>Kuch bhi dhoondo, milliseconds mein milega</h2>
-      <p class="sp-sub">Tool ka naam, subject, ya kaam likho — jaise "DBMS notes", "CGPA", "QR", "resume" — result turant neeche aa jayega.</p>
+      <span class="kick" style="display:table;margin:0 auto 14px;background:rgba(245,166,35,.16);color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:.14em;padding:6px 14px;border-radius:999px;text-transform:uppercase">Search</span>
+      <h2>Kya chahiye?</h2>
+      <p class="sp-sub">Tool, subject ya kaam ka naam likho — jaise CGPA, DBMS, QR ya resume.</p>
       <div class="searchbox">
         <input id="uniSearch" type="search" placeholder="Type karo: 'CGPA', 'OS notes', 'JSON', 'attendance', 'resume'…" autocomplete="off" aria-label="Universal search"/>
         <button class="btn btn-gold" onclick="runSearch()" aria-label="Search">
@@ -615,8 +734,8 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
 <section class="blk" id="aktu-hub">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kick">University Academic Hub</span>
-      <h2>AKTU Engineering Zone — har semester, har branch</h2>
+      <span class="kick">Study</span>
+      <h2>Apni branch aur year chuno</h2>
       <p>Apni branch aur year chuno — core subjects ka study map, Quantum taiyaari plan, PYQ pattern guide, syllabus, viva questions aur lab files ka poora plan ek jagah. Official cheezon ke liye seedha AKTU ke portal par le jayenge.</p>
     </div>
     <div class="hub-controls">
@@ -647,8 +766,8 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
 <section class="blk" id="workspace">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kick">Interactive Workspace</span>
-      <h2>Live calculators — yahi try karo, bina kahin gaye</h2>
+      <span class="kick">Calculators</span>
+      <h2>CGPA aur attendance, yahi check karo</h2>
       <p>AKTU CGPA conversion aur 75% attendance ka hisaab, turant aur live. Aur gehra hisaab chahiye to full tools neeche directory mein hain.</p>
     </div>
     <div class="ws-grid">
@@ -688,8 +807,8 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
 <section class="blk" id="trending">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kick">Trending This Week</span>
-      <h2>Students sabse zyada ye use kar rahe hain</h2>
+      <span class="kick">Popular</span>
+      <h2>Sabse kaam ke tools</h2>
       <p>Exam season ke sabse kaam ke tools — ek click mein khul jayenge.</p>
     </div>
     <div class="trend-grid">
@@ -705,9 +824,9 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
 <section class="blk" id="tools">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kick">Tools Directory</span>
-      <h2>110+ free tools — sab browser mein, sab turant</h2>
-      <p>Har tool yahi khulta hai, kuch download ya install nahi karna. Tumhara data tumhare browser se bahar jata hi nahi. Phase 2 ke AI Tutor, OCR, BG Remover, Phase 3 ke Finance, Health, Developer aur Daily-Use tools, aur Phase 4 ke PDF Merger, Viva Bank, Subnet–Cron aur career tools — sab isi directory mein hain, category se filter kar lo.</p>
+      <span class="kick">Tools</span>
+      <h2>116 free tools</h2>
+      <p>Har tool browser mein khulta hai. Kuch download ya install nahi karna, aur data browser se bahar nahi jata.</p>
     </div>
     <div class="catbar" id="catBar" role="group" aria-label="Tool category"></div>
     <div class="tool-grid" id="toolGrid"></div>
@@ -718,8 +837,8 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
 <section class="blk" id="career">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kick">Career & Placement</span>
-      <h2>Placement ki taiyaari, yahi se shuru</h2>
+      <span class="kick">Career</span>
+      <h2>Placement ki taiyaari</h2>
       <p>Resume banana, ATS keywords match karna aur HR interview ke sawalon ki practice — teeno tools ready hain.</p>
     </div>
     <div class="trend-grid" id="careerGrid">
@@ -734,9 +853,9 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
 <section class="blk" id="phase2">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kick">Phase 2</span>
-      <h2>AI Tutor, OCR, Hackathon Radar — Phase 2 live hai</h2>
-      <p>Jo cheezein pehle round mein reh gayi thi, wo ab aa gayi hain — sab browser mein chalne wali, bina login. AI Tutor ek offline concept-tutor hai: taiyaar kiye gaye expert explanations se jawab deta hai, tumhara sawal kahin upload nahi hota.</p>
+      <span class="kick">Smart study</span>
+      <h2>Concept tutor, OCR aur hackathon guide</h2>
+      <p>Concept tutor ek offline study helper hai — taiyaar explanations se jawab deta hai, sawal kahin upload nahi hota.</p>
     </div>
     <div class="p2-spot">
       <div class="p2-txt">
@@ -768,9 +887,9 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
 <section class="blk" id="phase3">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kick">Phase 3</span>
-      <h2>Finance, Health, Dev aur Daily tools — Phase 3 live hai</h2>
-      <p>Ab hub sirf padhai ke liye nahi — paisa, sehat aur roz ke hisaab ke liye bhi. GST aur income tax ka hisaab, FD/RD/PPF ki planning, calorie aur sleep cycle, timestamp-morse jaise dev tools, aur bill split-fuel jaise roz ke kaam — 26 naye tools, sab browser mein.</p>
+      <span class="kick">Paisa aur sehat</span>
+      <h2>Paisa, sehat aur roz ke tools</h2>
+      <p>GST, income tax, savings, calorie aur roz ke hisaab ke simple tools.</p>
     </div>
     <div class="p2-spot">
       <div class="p2-txt">
@@ -802,9 +921,9 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
 <section class="blk" id="phase4">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kick">Phase 4 · Sabse Naya</span>
-      <h2>PDF, Viva, Dev-Pro aur Career tools — Phase 4 live hai</h2>
-      <p>Is round ke saath hub <b>110+ tools</b> par pahunch gaya hai. PDF files merge karna, lab viva ki taiyaari, subnet–cron jaise professional dev tools, pehli salary aur budget ka hisaab, aur placement ke liye cover letter — 34 naye tools, sab ke sab browser mein chalne wale.</p>
+      <span class="kick">PDF aur career</span>
+      <h2>PDF, viva aur career tools</h2>
+      <p>PDF merge, viva taiyaari, dev tools aur placement ke kaam — sab browser mein.</p>
     </div>
     <div class="p2-spot">
       <div class="p2-txt">
@@ -850,14 +969,14 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
 <section class="blk" id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kick">Aksar Poochhe Jaane Wale Sawal</span>
-      <h2>FAQ — seedha jawab, bina ghumaye</h2>
+      <span class="kick">FAQ</span>
+      <h2>Aksar poochhe jaane wale sawal</h2>
     </div>
     <div class="faq">
       <details><summary>Kya AKTU Student Hub AKTU ki official website hai?</summary><p>Nahi. Ye ek independent student-help hub hai. Official kaam — result, exam form, ERP login — ke liye hum tumhe seedha AKTU ke official portals (aktu.ac.in / erp.aktu.ac.in) par bhejte hain, aur wahi sahi jagah hai. Apna password sirf official site par hi daalo.</p></details>
       <details><summary>Result kaise check karun?</summary><p>Upar "Official AKTU Command Center" mein "One View Result" kholo. Sirf apna University Roll Number (admit card wala) aur date of birth chahiye — password nahi. Saare semesters ka consolidated result ek screen par dikh jata hai.</p></details>
       <details><summary>CGPA se percentage ka sahi formula kaunsa hai?</summary><p>AKTU students ke beech do formula chalte hain: Percentage = CGPA × 9.5, aur purana formula Percentage = (CGPA × 10) − 7.5. Hamara converter dono dikhata hai. Kisi form ya company ke liye wahi formula use karo jo us form mein maanga gaya ho.</p></details>
-      <details><summary>Kya tools ke liye login ya fees hai?</summary><p>Bilkul nahi. Saare 110+ tools bina login, bina fees chalte hain — aur tumhara data (resume text, images, PDF) tumhare browser mein hi process hota hai, kisi server par upload nahi hota.</p></details>
+      <details><summary>Kya tools ke liye login ya fees hai?</summary><p>Bilkul nahi. Saare 116 tools bina login, bina fees chalte hain — aur tumhara data (resume text, images, PDF) tumhare browser mein hi process hota hai, kisi server par upload nahi hota.</p></details>
       <details><summary>Income Tax aur GST calculator ka result kitna sahi hai?</summary><p>Income Tax tool FY 2026-27 ke <b>naye regime</b> ke slabs, ₹75,000 standard deduction, 87A rebate (taxable ₹12L tak tax ₹0) aur 4% cess par based ek majboot estimate deta hai — internship stipend, pehli salary ya family ke hisaab ke liye kaafi hai. Lekin ye CA ki salah nahi hai: asal tax tumhare deductions, HRA aur dusri income par nirbhar karta hai, isliye return bharne se pehle income tax ki official site ya CA se confirm karo. GST tool GST 2.0 ke naye rates (0%, 5%, 18%, 40% special; sona-chandi par 3% special) par sirf rate ka hisaab karta hai (add ya remove), filing ke liye nahi.</p></details>
       <details><summary>Health tools (Calorie, BMI, Sleep) ka result medical advice hai?</summary><p>Nahi. Ye standard formulas (jaise Mifflin-St Jeor) par based general estimates hain — roz ki planning ke liye theek hain, lekin kisi bimari, diet plan ya dawa ke liye doctor ki salah hi sahi hai.</p></details>
       <details><summary>AI Study Tutor kaise kaam karta hai? Kya ye asli AI hai?</summary><p>Tutor ek offline concept-tutor hai — DBMS, OS, CN aur DSA ke core topics ke taiyaar, expert explanations isi page mein rakhe hain, aur tumhara sawal unhi se match karke jawab deta hai (Hindi ya English mein). Ye koi online AI service nahi hai, isliye tumhara sawal kahin upload nahi hota aur bina net ke bhi explanations milte hain. Kisi topic ka jawab na mile to topic chips se chuno.</p></details>
@@ -865,7 +984,7 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
       <details><summary>Notes aur PYQ PDFs kaha milenge?</summary><p>AKTU Hub mein apni branch aur year chuno — har resource card tumhe sahi jagah le jayega: official syllabus AKTU website se, aur notes/PYQ ke liye subject-wise taiyaari ka plan aur tools yahi milenge. Agar tumhare paas apne notes ya PDFs hain, to unhe yaha ke tools (Image → PDF, Compressor) se turant taiyaar kar sakte ho.</p></details>
       <details><summary>Attendance 75% se kam ho jaye to kya hoga?</summary><p>AKTU ke niyamon ke hisaab se kam attendance par college tumhe exam se rok (detain) sakta hai. Isiliye hub ka Attendance / Bunk Planner pehle se bata deta hai ki kitni classes aur attend karni hain ya kitni bunk safe hai — risk lene se pehle hisaab kar lo.</p></details>
       <details><summary>PDF Merger mein meri files kaha upload hoti hain?</summary><p>Kahin nahi. Merge tumhare browser ke andar hi hota hai (pdf-lib library ke saath) — files kisi server par nahi jati, isliye marksheets aur personal documents ke liye bhi safe hai. Badi files mein phone thoda time le sakta hai; merged PDF download hote hi kaam khatam.</p></details>
-      <details><summary>Phase 4 ke naye tools kaun se hain?</summary><p>34 naye tools aaye hain: PDF Merger, Text → PDF, Image Converter, Rotate/Flip, Signature Pad, Viva Question Bank, Marks → CGPA Estimator, Revision Planner, Citation Formatter, Word Frequency Analyzer, Text Summarizer, Salary In-hand, Discount, Budget (50/30/20), Hostel Cost, Currency (apni rate se), Body Fat, Heart Rate Zones, 1RM, Cron Explainer, Subnet Calculator, chmod, SQL Formatter, Meta Tag Generator, Aspect Ratio, Keycode Finder, HTTP Status Guide, Weekday Finder, Countdown Timer, Best Deal Comparator, World Clock, Cover Letter, Offer Comparator aur Email Writer. Inke saath kul tools 110+ ho gaye hain.</p></details>
+      <details><summary>Kul kitne tools hain?</summary><p>Kul 116 tools hain — study, calculators, PDF, developer, finance, health, career aur roz ke kaam ke liye. Upar search se ya category filter se apna tool dhoondo.</p></details>
     </div>
   </div>
 </section>
@@ -877,9 +996,9 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
       <div class="fbrand">
         <a class="logo" href="#top" style="color:#fff">
           <span class="logo-mark" style="background:rgba(255,255,255,.08)" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span>
-          <span><span class="logo-name" style="color:#fff">AKTU <em style="color:#7db1ff">Student Hub</em></span><span class="logo-tag" style="display:block;color:#9db1d4">Padho · Practice · Placement</span></span>
+          <span><span class="logo-name" style="color:#fff">AKTU <em style="color:#7db1ff">Student Hub</em></span><span class="logo-tag" style="display:block;color:#9db1d4">Study · Tools · Career</span></span>
         </a>
-        <p>AKTU students ke liye bana ek free hub — study maps, PYQ pattern guide, Quantum plan, official links aur 110+ browser tools. Independent project; AKTU se officially affiliated nahi hai.</p>
+        <p>AKTU students ke liye bana ek free hub — study maps, PYQ pattern guide, Quantum plan, official links aur 116 browser tools. Independent project; AKTU se officially affiliated nahi hai.</p>
       </div>
       <div>
         <h4>AKTU Hub</h4>
@@ -940,7 +1059,8 @@ const LIBS={
  qr:['https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js','QRCode'],
  jspdf:['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','jspdf'],
  tesseract:['https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js','Tesseract'],
- pdflib:['https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js','PDFLib']
+ pdflib:['https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js','PDFLib'],
+ three:['https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js','THREE']
 };
 const _libP={};
 function loadLib(name){const[url,g]=LIBS[name];if(window[g])return Promise.resolve(true);if(_libP[name])return _libP[name];
@@ -1236,9 +1356,9 @@ const RES_INDEX=[
  {name:'One View Result (Official)',desc:'Roll number se AKTU result — erp.aktu.ac.in',tag:'Official',href:'https://erp.aktu.ac.in/WebPages/OneView/OneView.aspx',ext:true},
  {name:'AKTU ERP Login (Official)',desc:'Exam form, fees, admit card — erp.aktu.ac.in',tag:'Official',href:'https://erp.aktu.ac.in/login.aspx',ext:true},
  {name:'AKTU Official Website',desc:'Circulars, date sheet, notices — aktu.ac.in',tag:'Official',href:'https://aktu.ac.in',ext:true},
- {name:'Phase 2 — AI Tutor, OCR, Hackathon Radar',desc:'Naye smart tools: concept tutor, photo se text, hackathon aur jobs guide',tag:'Phase 2',href:'#phase2'},
- {name:'Phase 3 — Finance, Health, Dev, Daily Tools',desc:'GST, income tax, FD/RD/PPF, calorie, sleep cycle, timestamp, bill split — 26 naye tools',tag:'Phase 3',href:'#phase3'},
- {name:'Phase 4 — PDF, Viva, Dev-Pro, Career Tools',desc:'PDF merger, viva bank, subnet, cron, salary, budget, cover letter — 34 naye tools, kul 110+',tag:'Phase 4',href:'#phase4'}
+ {name:'Smart Study Tools',desc:'Concept tutor, photo se text, hackathon aur jobs guide',tag:'Study',href:'#phase2'},
+ {name:'Paisa, Sehat aur Daily Tools',desc:'GST, income tax, savings, calorie, sleep cycle, bill split',tag:'Tools',href:'#phase3'},
+ {name:'PDF, Viva aur Career Tools',desc:'PDF merger, viva bank, subnet, cron, salary, budget, cover letter',tag:'Tools',href:'#phase4'}
 ];
 function searchAll(q){
  q=q.trim().toLowerCase();if(!q)return[];
@@ -4481,6 +4601,101 @@ TOOL_FN.emailwriter=function(el){
 if('serviceWorker' in navigator){
  window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});
 }
+</script>
+<script>
+/* Three.js ecosystem — lazy, pausable, with a static fallback already in the HTML. */
+(function(){
+  var stage=document.getElementById('ecoStage');
+  if(!stage) return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced) return; /* static fallback stays, no motion, no download */
+  var started=false, visible=true, raf=0, renderer=null, scene=null, camera=null, group=null, rings=[], nodes=[], points=null;
+  var tx=0, ty=0, px=0, py=0, last=0;
+  function dark(){return window.matchMedia('(prefers-color-scheme: dark)').matches;}
+  function resize(){
+    if(!renderer) return;
+    var w=stage.clientWidth||320, h=stage.clientHeight||280;
+    var cap=window.innerWidth<700?1.5:1.75;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,cap));
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h; camera.updateProjectionMatrix();
+  }
+  function frame(t){
+    raf=0;
+    if(!visible||document.hidden) return;
+    var dt=Math.min(50,t-(last||t)); last=t;
+    var time=t*0.001;
+    group.rotation.y+=dt*0.00016;
+    group.rotation.x=Math.sin(time*0.35)*0.10;
+    rings.forEach(function(r,i){r.rotation.z+=dt*(0.00008+i*0.000035);r.rotation.x+=dt*0.00003*(i+1);});
+    nodes.forEach(function(n,i){
+      var a=time*n.userData.speed+n.userData.phase;
+      n.position.set(Math.cos(a)*n.userData.r,Math.sin(a)*n.userData.r*0.42,Math.sin(a)*0.55);
+      var sc=1+Math.sin(time*1.6+i*2.1)*0.08; n.scale.setScalar(sc);
+    });
+    if(points) points.rotation.y-=dt*0.000035;
+    px+=(tx-px)*0.045; py+=(ty-py)*0.045;
+    camera.position.x=px*0.55; camera.position.y=0.25-py*0.4; camera.lookAt(0,0,0);
+    renderer.render(scene,camera);
+    raf=requestAnimationFrame(frame);
+  }
+  function play(){ if(started&&visible&&!document.hidden&&!raf){last=0;raf=requestAnimationFrame(frame);} }
+  function pause(){ if(raf)cancelAnimationFrame(raf); raf=0; }
+  function init(){
+    if(started) return; started=true;
+    try{
+      var T=window.THREE; if(!T) return;
+      renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
+      renderer.setClearColor(0x000000,0);
+      stage.insertBefore(renderer.domElement,stage.querySelector('.eco-chip'));
+      scene=new T.Scene();
+      camera=new T.PerspectiveCamera(42,1,0.1,100); camera.position.set(0,0.25,7.4);
+      group=new T.Group(); scene.add(group);
+      var green=dark()?0x5fc493:0x176b4d, gold=dark()?0xe0aa4e:0xb7791f, sage=dark()?0x8fb8a2:0x5b8c72;
+      var core=new T.Mesh(new T.IcosahedronGeometry(0.78,2),new T.MeshStandardMaterial({color:green,roughness:0.32,metalness:0.08,flatShading:true}));
+      group.add(core);
+      var wire=new T.Mesh(new T.IcosahedronGeometry(1.02,1),new T.MeshBasicMaterial({color:green,wireframe:true,transparent:true,opacity:0.28}));
+      group.add(wire); rings.push(wire);
+      [[2.25,green,1.15,0.2],[1.78,gold,0.72,-0.55],[1.35,sage,1.95,0.85]].forEach(function(cfg){
+        var ring=new T.Mesh(new T.TorusGeometry(cfg[0],0.016,10,140),new T.MeshBasicMaterial({color:cfg[1],transparent:true,opacity:0.55}));
+        ring.rotation.x=cfg[2]; ring.rotation.y=cfg[3]; group.add(ring); rings.push(ring);
+      });
+      [[2.25,green,0.30,0.4],[1.78,gold,0.25,2.5],[1.35,sage,0.34,4.4]].forEach(function(cfg){
+        var node=new T.Mesh(new T.SphereGeometry(0.20,28,20),new T.MeshStandardMaterial({color:cfg[1],roughness:0.28,metalness:0.05}));
+        node.userData={r:cfg[0],speed:cfg[2],phase:cfg[3]}; group.add(node); nodes.push(node);
+        var halo=new T.Mesh(new T.SphereGeometry(0.30,20,14),new T.MeshBasicMaterial({color:cfg[1],transparent:true,opacity:0.14}));
+        node.add(halo);
+      });
+      var count=window.innerWidth<700?130:220, pos=new Float32Array(count*3);
+      for(var i=0;i<count;i++){var r=1.25+Math.random()*2.15,a=Math.random()*Math.PI*2;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=(Math.random()-0.5)*2.7;pos[i*3+2]=Math.sin(a)*r*0.55;}
+      var geo=new T.BufferGeometry(); geo.setAttribute('position',new T.BufferAttribute(pos,3));
+      points=new T.Points(geo,new T.PointsMaterial({color:green,size:0.035,transparent:true,opacity:0.55}));
+      group.add(points);
+      scene.add(new T.AmbientLight(0xffffff,1.15));
+      var light=new T.DirectionalLight(0xffffff,2.2); light.position.set(3,4,5); scene.add(light);
+      var warm=new T.PointLight(gold,10,9); warm.position.set(-3,-1.5,3); scene.add(warm);
+      resize(); renderer.render(scene,camera);
+      stage.classList.add('ready');
+      if('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
+      window.addEventListener('resize',resize,{passive:true});
+      stage.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-0.5)*2;ty=((e.clientY-r.top)/r.height-0.5)*2;},{passive:true});
+      stage.addEventListener('pointerleave',function(){tx=0;ty=0;},{passive:true});
+      play();
+    }catch(e){ /* fallback remains visible */ }
+  }
+  function load(){
+    if(typeof loadLib!=='function') return;
+    loadLib('three').then(function(ok){ if(ok) init(); });
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      visible=entries[0].isIntersecting;
+      if(visible){ if(!started){ if('requestIdleCallback' in window) requestIdleCallback(load,{timeout:900}); else setTimeout(load,250); } else play(); }
+      else pause();
+    },{threshold:0.12}).observe(stage);
+  }else{ load(); }
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) pause(); else play(); });
+})();
 </script>
 </body>
 </html>
