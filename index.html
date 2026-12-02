@@ -704,13 +704,14 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
   <div class="wrap">
     <div>
       <span class="greet"><span class="dot"></span><span id="greetText">Namaste, Engineer</span>&nbsp;·&nbsp;<b>Zero Login</b></span>
-      <h1>Padhai ke liye sab kuch,<br/><span class="bl">ek saaf jagah.</span></h1>
-      <p class="sub">Branch-wise study maps, official AKTU links aur <b>116 free tools</b> — CGPA, attendance, PDF, resume aur roz ke kaam ke liye. <b>Bina login, bina fees.</b></p>
-      <div class="hero-cta paths" aria-label="Teen main raaste">
-        <a class="path-card" href="#aktu-hub"><b>Study</b><span>Branch aur year ke hisaab se study map, official links</span><em>Shuru karo →</em></a>
-        <a class="path-card" href="#tools"><b>Tools</b><span>116 free tools — calculator, PDF, dev aur daily kaam</span><em>Tools dekho →</em></a>
-        <a class="path-card" href="#career"><b>Career</b><span>Resume, placement aur interview ki taiyaari</span><em>Taiyaari karo →</em></a>
-      </div>
+      <h1>AKTU Resources.<br/><span class="bl">Study Smarter.</span> <span style="color:#ea580c">Move Ahead.</span></h1>
+      <p class="sub">Notes plan, PYQ pattern, syllabus guide aur Quantum taiyaari — course aur year ke hisaab se. Saath mein <b>116 free tools</b>, bina login, bina fees.</p>
+      <form class="hero-search" onsubmit="event.preventDefault();document.getElementById('portalSearchBtn').click();var i=document.getElementById('portalSearchInput');i.value=this.q.value;i.dispatchEvent(new Event('input'));">
+        <input name="q" type="search" placeholder="Search notes, subjects, PYQs…" aria-label="Search notes, subjects, PYQs">
+        <button type="submit">Search</button>
+      </form>
+      <div class="hero-cta"><a class="btn btn-navy" href="#courses">Courses Dekho</a><a class="btn hero-outline" href="#updates">AKTU Circulars</a></div>
+      <p class="hero-disclaimer">Independent student hub hai — AKTU ki official website nahi. Made by Ankit Gupta.</p>
       <div class="trustrow">
         <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Zero Login</span>
         <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Super Fast</span>
@@ -727,25 +728,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
 
     <div class="hubpanel" aria-label="Hub overview aur live CGPA converter">
       <div class="hp-top"><span class="dot"></span> STUDY · TOOLS · CAREER</div>
-      <div class="eco-stage" id="ecoStage">
-        <div class="eco-fallback" aria-hidden="true">
-          <svg viewBox="0 0 400 300" role="img" aria-label="Study, Tools aur Career ecosystem">
-            <ellipse cx="200" cy="150" rx="150" ry="58" fill="none" stroke="#176b4d" stroke-opacity=".35" stroke-width="2"/>
-            <ellipse cx="200" cy="150" rx="112" ry="104" fill="none" stroke="#b7791f" stroke-opacity=".35" stroke-width="2" transform="rotate(-24 200 150)"/>
-            <ellipse cx="200" cy="150" rx="72" ry="128" fill="none" stroke="#5b8c72" stroke-opacity=".3" stroke-width="2" transform="rotate(28 200 150)"/>
-            <circle cx="200" cy="150" r="42" fill="#176b4d"/>
-            <circle cx="78" cy="118" r="17" fill="#2f8f67"/><circle cx="318" cy="104" r="15" fill="#b7791f"/><circle cx="258" cy="242" r="16" fill="#476b58"/>
-          </svg>
-          <span class="eco-center">AKTU<br/>Hub</span>
-        </div>
-        <span class="eco-center" aria-hidden="true">AKTU<br/>Hub</span>
-        <a class="eco-chip eco-study" data-eco="0" href="#aktu-hub">Study</a>
-        <a class="eco-chip eco-tools" data-eco="1" href="#tools">Tools</a>
-        <a class="eco-chip eco-career" data-eco="2" href="#career">Career</a>
-        <a class="eco-chip eco-learn" data-eco="3" href="#aktu-hub">Learn</a>
-        <a class="eco-chip eco-innovate" data-eco="4" href="#tools">Innovate</a>
-        <a class="eco-chip eco-grow" data-eco="5" href="#career">Grow</a>
-      </div>
+      <figure class="uni-figure"><img src="aktu-university.jpg" alt="AKTU university campus illustration" loading="eager"><figcaption><b>Built for AKTU students</b><span>Notes · PYQ · Syllabus · Tools</span></figcaption></figure>
       <div class="hp-card">
         <span class="kick">Quick tool</span>
         <h3>Apna CGPA daalo, percentage turant dekho</h3>
@@ -5109,6 +5092,19 @@ nav.main a.active,nav.main a:hover{color:var(--ink)!important;background:var(--t
 @media(max-width:1240px){.hd-actions .btn{display:none}nav.main a,nav.main .nav-other{padding:8px 8px;font-size:.86rem}}
 @media(max-width:860px){nav.main a,nav.main .nav-other{padding:7px 7px;font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
+
+.alertbar{display:block!important;background:#fff7e6;color:#7c4a03;border-bottom:1px solid #fde68a}
+.alertbar b{color:#92400e}.pillrow{display:none!important}
+.hero-search{display:flex;gap:0;background:#fff;border:2px solid #dbeafe;border-radius:999px;padding:5px;box-shadow:0 14px 34px rgba(37,99,235,.14);margin:22px 0 16px}
+.hero-search input{flex:1;border:0;outline:0;padding:12px 16px;font-size:1rem;background:transparent;min-width:0}
+.hero-search button{border:0;background:#111827;color:#fff;border-radius:999px;padding:12px 24px;font-weight:800;cursor:pointer}
+.hero-outline{border:2px solid #ea580c;color:#ea580c;background:#fff}
+.hero-disclaimer{color:var(--muted);font-size:.86rem;margin:10px 0}
+.uni-figure{margin:0;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(15,23,42,.22)}
+.uni-figure img{width:100%;height:340px;object-fit:cover;display:block}
+.uni-figure figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.94);border-radius:16px;padding:12px 16px;display:grid;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.uni-figure figcaption span{color:#475569;font-size:.86rem}
+@media(max-width:640px){.uni-figure img{height:240px}.hero-search button{padding:11px 16px}}
 </style>
 <div class="scrim" id="portalScrim"></div>
 <aside class="drawer" id="otherDrawer" aria-label="Other menu"><button class="close" data-close aria-label="Band karo">×</button><h3>Other</h3>
