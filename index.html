@@ -5084,7 +5084,7 @@ section.blk .wrap{transition:opacity .55s ease,transform .55s ease}
 .scrim{position:fixed;inset:0;background:rgba(10,15,40,.45);z-index:110;opacity:0;pointer-events:none;transition:opacity .25s}.scrim.open{opacity:1;pointer-events:auto}
 .search-overlay{position:fixed;inset:0;z-index:130;background:rgba(10,16,52,.96);display:none;place-items:start center;padding:12vh 18px}
 .search-overlay.open{display:grid}.search-box{width:min(640px,100%);color:#fff}.search-box input{width:100%;padding:16px 20px;border-radius:999px;border:0;font-size:1.05rem}
-.search-results{margin-top:16px;display:grid;gap:8px}.search-results a{background:#fff;color:#111827;border-radius:14px;padding:12px 16px;font-weight:700}
+.search-results{margin-top:16px;display:grid;gap:8px}.search-results a,.search-results button.sr-tool{background:#fff;color:#111827;border-radius:14px;padding:12px 16px;font-weight:700}.search-results button.sr-tool{border:0;text-align:left;cursor:pointer;font:inherit;width:100%}.search-results small{display:block;color:#5b6b82;font-weight:600;margin-top:2px}
 nav.main a.active,nav.main a:hover{color:var(--ink)!important;background:var(--tools-soft)!important}
 @media(max-width:1240px){.hd-actions .btn{display:none}nav.main a,nav.main .nav-other{padding:8px 8px;font-size:.86rem}}
 @media(max-width:860px){nav.main a,nav.main .nav-other{padding:7px 7px;font-size:.82rem}}
@@ -5188,7 +5188,7 @@ small,.pc-meta,.kick{font-weight:700}
 <a href="#official">AKTU Result</a><a href="#about">About — Ankit Gupta</a><a href="#about">Contact</a><a href="#faq">FAQ</a>
 <p style="color:var(--muted)">AKTU Student Hub · Made by Ankit Gupta</p></aside>
 <aside class="drawer" id="bookmarkDrawer" aria-label="Saved bookmarks"><button class="close" data-close aria-label="Band karo">×</button><h3>Saved</h3><div id="bookmarkList"><p style="color:var(--muted)">Abhi kuch save nahi hai. Resources mein “Save karo” dabao.</p></div></aside>
-<div class="search-overlay" id="searchOverlay"><div class="search-box"><h2>Notes, subjects, tools khojo</h2><input id="portalSearchInput" type="search" placeholder="Search karo… jaise CGPA, DBMS, PYQ" aria-label="Search"><div class="search-results" id="portalSearchResults"></div><p><button class="save-btn" data-close>Band karo</button></p></div></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><h2>Notes, subjects, tools khojo</h2><input id="portalSearchInput" type="search" placeholder="Search karo… jaise CGPA, DBMS, PYQ" aria-label="Search"><div class="search-results" id="portalSearchResults" aria-live="polite"></div><p><button class="save-btn" data-close>Band karo</button></p></div></div>
 <script id="portal-ng-js">
 (function(){
   var scrim=document.getElementById('portalScrim');
@@ -5211,12 +5211,29 @@ small,.pc-meta,.kick{font-weight:700}
   document.querySelectorAll('[data-save]').forEach(function(b){b.addEventListener('click',function(){var a=saved();if(a.indexOf(b.dataset.save)<0)a.push(b.dataset.save);localStorage.setItem('ash-bookmarks',JSON.stringify(a));b.textContent='Saved ✓';});});
   var input=document.getElementById('portalSearchInput'),results=document.getElementById('portalSearchResults');
   var index=[['B.Tech Courses','#courses'],['B.Pharm','#courses'],['MBA','#courses'],['MCA','#courses'],['BCA','#courses'],['Study Notes','#resources'],['PYQ Papers','#resources'],['Syllabus','#resources'],['Quantum Series','#resources'],['116 Tools','#tools'],['Calculators','#workspace'],['Career Jobs','#career'],['News Circulars','#updates'],['AKTU Result','#official'],['FAQ','#faq']];
-  if(input)input.addEventListener('input',function(){
+  function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function renderPortalSearch(){
     var q=input.value.trim().toLowerCase();
-    var hits=q?index.filter(function(x){return x[0].toLowerCase().indexOf(q)>-1;}):index.slice(0,6);
-    results.innerHTML=hits.map(function(x){return '<a href="'+x[1]+'">'+x[0]+'</a>';}).join('')||'<p>Kuch nahi mila.</p>';
+    var hits=[];
+    if(!q){
+      hits=index.slice(0,6).map(function(x){return {name:x[0],href:x[1]};});
+    }else{
+      /* Asli khoj: 116 tools + resources (searchAll), phir section shortcuts.
+         Pehle sirf 15 static naam the — "CGPA"/"DBMS" par kuch nahi milta tha. */
+      if(typeof searchAll==='function')searchAll(q).forEach(function(r){hits.push(r);});
+      index.forEach(function(x){if(x[0].toLowerCase().indexOf(q)>-1)hits.push({name:x[0],href:x[1]});});
+      var seen={};
+      hits=hits.filter(function(h){var k=(h.tool||h.href||'')+'|'+h.name;if(seen[k])return false;seen[k]=1;return true;}).slice(0,10);
+    }
+    results.innerHTML=hits.map(function(h){
+      var sub=h.desc?'<small>'+escHtml(h.desc)+'</small>':'';
+      if(h.tool)return '<button type="button" class="sr-tool" data-tool="'+escHtml(h.tool)+'">'+escHtml(h.name)+sub+'</button>';
+      return '<a href="'+escHtml(h.href)+'"'+(h.ext?' target="_blank" rel="noopener"':'')+'>'+escHtml(h.name)+sub+'</a>';
+    }).join('')||'<p>Kuch nahi mila — "CGPA", "DBMS", "PYQ" ya "resume" try karo.</p>';
     results.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeAll);});
-  });
+    results.querySelectorAll('[data-tool]').forEach(function(b){b.addEventListener('click',function(){closeAll();if(typeof openTool==='function')openTool(b.dataset.tool);});});
+  }
+  if(input){input.addEventListener('input',renderPortalSearch);renderPortalSearch();}
 })();
 </script>
 </body>
