@@ -4891,7 +4891,7 @@ if('serviceWorker' in navigator){
 <style id="section-nav">
 /* Top section navbar: right-side tabs, click par poora section neeche. */
 header.site{z-index:80}
-nav.main{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:min(58vw,620px);padding:2px}
+nav.main{flex-wrap:nowrap;overflow:visible;max-width:none;padding:2px}
 nav.main::-webkit-scrollbar{display:none}
 nav.main a{flex:none;transition:background .18s ease,color .18s ease,transform .18s ease}
 nav.main a.active{color:#fff!important;transform:translateY(-1px);box-shadow:0 10px 22px -14px rgba(30,41,82,.65)}
@@ -4904,7 +4904,8 @@ section.blk{scroll-margin-top:92px}
 section.blk .wrap{transition:opacity .55s ease,transform .55s ease}
 .js-reveal section.blk:not(.inview) .wrap{opacity:.18;transform:translateY(26px)}
 @media (max-width:860px){
-  nav.main{max-width:none;width:100%}
+  nav.main{max-width:none;width:100%;overflow:visible;justify-content:space-between;gap:2px}
+  nav.main a{padding:7px 8px;font-size:.86rem}
   section.blk{scroll-margin-top:122px}
 }
 @media (prefers-reduced-motion:reduce){
