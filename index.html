@@ -737,6 +737,9 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
         <a class="eco-chip eco-study" data-eco="0" href="#aktu-hub">Study</a>
         <a class="eco-chip eco-tools" data-eco="1" href="#tools">Tools</a>
         <a class="eco-chip eco-career" data-eco="2" href="#career">Career</a>
+        <a class="eco-chip eco-learn" data-eco="3" href="#aktu-hub">Learn</a>
+        <a class="eco-chip eco-innovate" data-eco="4" href="#tools">Innovate</a>
+        <a class="eco-chip eco-grow" data-eco="5" href="#career">Grow</a>
       </div>
       <div class="hp-card">
         <span class="kick">Quick tool</span>
@@ -4682,7 +4685,7 @@ if('serviceWorker' in navigator){
   var started=false,visible=true,raf=0,renderer=null,scene=null,camera=null,group=null,core=null,coreGlow=null,wire=null;
   var rings=[],nodes=[],trails=[],beams=[],satellites=[],particleLayers=[],bursts=[];
   var tx=0,ty=0,px=0,py=0,last=0,elapsed=0,speedFactor=1,active=-1,chipActive=-1,pointerIn=false,pointerX=-999,pointerY=-999;
-  var COLORS=[0x14b8a6,0x8b5cf6,0xf97316];
+  var COLORS=[0x14b8a6,0x8b5cf6,0xf97316,0x38bdf8,0xec4899,0xfacc15];
   function dark(){return window.matchMedia('(prefers-color-scheme: dark)').matches;}
   function resize(){
     if(!renderer)return;
@@ -4826,7 +4829,7 @@ if('serviceWorker' in navigator){
         arc.rotation.x=cfg[2];arc.rotation.y=cfg[3];arc.userData={spin:cfg[4],tilt:cfg[5],yaw:cfg[6],opacity:cfg[7]};
         group.add(arc);rings.push(arc);
       });
-      [[2.28,COLORS[0],.82,.35],[1.82,COLORS[1],1.02,2.45],[1.38,COLORS[2],1.24,4.35]].forEach(function(cfg,i){
+      [[2.34,COLORS[0],.78,.2],[2.02,COLORS[1],.94,1.25],[1.72,COLORS[2],1.1,2.3],[1.46,COLORS[3],1.26,3.35],[1.22,COLORS[4],1.42,4.4],[1.0,COLORS[5],1.58,5.45]].forEach(function(cfg,i){
         var node=new T.Mesh(new T.SphereGeometry(.215,32,22),new T.MeshStandardMaterial({color:cfg[1],emissive:cfg[1],emissiveIntensity:.28,roughness:.22,metalness:.05}));
         node.userData={r:cfg[0],speed:cfg[2],phase:cfg[3],scale:1,screenX:0,screenY:0};
         var halo=new T.Mesh(new T.SphereGeometry(.34,24,16),new T.MeshBasicMaterial({color:cfg[1],transparent:true,opacity:.18,depthWrite:false}));
@@ -4977,7 +4980,7 @@ section.blk .wrap{transition:opacity .55s ease,transform .55s ease}
 .eco-stage canvas{z-index:2}
 .eco-visual{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .eco-visual .star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 10px #7dd3fc;animation:ecoTwinkle 2.6s ease-in-out infinite}
-.eco-badge{position:absolute;top:12px;padding:6px 12px;border-radius:9px;color:#fff;font-weight:900;letter-spacing:.08em;font-size:.72rem;box-shadow:0 10px 24px -12px rgba(0,0,0,.7);animation:ecoFloat 4.5s ease-in-out infinite}
+.eco-badge{display:none;position:absolute;top:12px;padding:6px 12px;border-radius:9px;color:#fff;font-weight:900;letter-spacing:.08em;font-size:.72rem;box-shadow:0 10px 24px -12px rgba(0,0,0,.7);animation:ecoFloat 4.5s ease-in-out infinite}
 .eco-badge.learn{left:7%;background:linear-gradient(135deg,#0284c7,#2563eb)}
 .eco-badge.innovate{left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#7c3aed,#9333ea);animation-delay:-1.4s}
 .eco-badge.grow{right:7%;background:linear-gradient(135deg,#0891b2,#0d9488);animation-delay:-2.6s}
@@ -4997,6 +5000,8 @@ section.blk .wrap{transition:opacity .55s ease,transform .55s ease}
 @keyframes ecoBrain{0%,100%{transform:translateX(-50%) scale(1);filter:drop-shadow(0 0 8px rgba(56,189,248,.75))}50%{transform:translateX(-50%) scale(1.07);filter:drop-shadow(0 0 20px rgba(56,189,248,1))}}
 @keyframes ecoTwinkle{0%,100%{opacity:.25;scale:.7}50%{opacity:1;scale:1.35}}
 @keyframes ecoGround{0%,100%{opacity:.72;scale:1}50%{opacity:1;scale:1.05}}
+.eco-chip{font-size:.76rem;padding:6px 11px;min-height:32px}
+.eco-learn{color:#0284c7;border-color:#7dd3fc}.eco-innovate{color:#db2777;border-color:#f9a8d4}.eco-grow{color:#a16207;border-color:#fde047}
 @media (max-width:600px){.eco-badge{font-size:.62rem;padding:5px 8px}.eco-badge.learn{left:3%}.eco-badge.grow{right:3%}.eco-icon.brain{width:72px;top:17%}.eco-icon.rocket{width:34px}.eco-icon.bulb{width:34px}.eco-icon.book{width:46px}.eco-formula{display:none}}
 @media (prefers-reduced-motion:reduce){.eco-visual *{animation:none!important}}
 </style>
