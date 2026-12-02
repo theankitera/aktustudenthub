@@ -4923,17 +4923,25 @@ section.blk .wrap{transition:opacity .55s ease,transform .55s ease}
     links.forEach(function(a){
       var on=a.getAttribute('href')==='#'+id;
       a.classList.toggle('active',on);
-      if(on){a.setAttribute('aria-current','true');a.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduced?'auto':'smooth'});}
+      if(on){a.setAttribute('aria-current','true');}
       else a.removeAttribute('aria-current');
     });
   }
   function goTo(section,push){
+    section.classList.add('inview');
     var header=document.querySelector('header.site');
-    var offset=(header?header.offsetHeight:76)+10;
-    var y=section.getBoundingClientRect().top+window.scrollY-offset;
-    window.scrollTo({top:Math.max(0,y),behavior:reduced?'auto':'smooth'});
+    var head=section.querySelector('.sec-head')||section;
+    function targetY(){
+      var offset=(header?header.getBoundingClientRect().height:76)+8;
+      return Math.max(0,head.getBoundingClientRect().top+window.scrollY-offset);
+    }
+    window.scrollTo({top:targetY(),behavior:reduced?'auto':'smooth'});
     setActive(section.id);
     if(push&&history.pushState)history.pushState(null,'','#'+section.id);
+    setTimeout(function(){
+      var y=targetY();
+      if(Math.abs(window.scrollY-y)>4)window.scrollTo({top:y,behavior:'auto'});
+    },reduced?60:650);
   }
   document.querySelectorAll('a[href="#aktu-hub"],a[href="#tools"],a[href="#workspace"],a[href="#career"],a[href="#faq"]').forEach(function(a){
     a.addEventListener('click',function(e){
