@@ -732,7 +732,7 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
       <div class="p2-txt">
         <span class="qi c-gold" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:13px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12M6 9h12M6 4c6.5 0 8.5 1.6 8.5 4.5S12.5 13 9 13l7 7"/></svg></span>
         <h3>Income Tax Estimator — pehli salary ya stipend ka hisaab</h3>
-        <p>FY 2024-25 ke naye regime par based: ₹75,000 standard deduction, slab-wise tax, 87A rebate aur 4% cess — sab included. Saalana income daalo, tax aur mahine ki in-hand salary ka andaz turant dekho. Ye estimate hai, return bharne se pehle official site par confirm karo.</p>
+        <p>FY 2026-27 ke naye regime par based: ₹75,000 standard deduction, slab-wise tax, 87A rebate (taxable ₹12L tak tax ₹0) aur 4% cess — sab included. Saalana income daalo, tax aur mahine ki in-hand salary ka andaz turant dekho. Ye estimate hai, return bharne se pehle official site par confirm karo.</p>
         <div class="btnrow" style="margin-top:0">
           <button class="btn btn-brand" onclick="openTool('incometax')">Poora Tax Tool Kholo</button>
           <button class="btn btn-ghost" onclick="openTool('gst')">GST Calculator</button>
@@ -740,13 +740,13 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
       </div>
       <div class="p2-demo" aria-hidden="true">
         <div class="dq">Meri pehli salary ₹9,00,000 saalana hai — tax kitna lagega?</div>
-        <div class="da">Standard deduction ke baad taxable income <b>₹8,25,000</b>. Slab-wise tax: pehle ₹3L par 0%, ₹3–7L par 5% (₹20,000), ₹7–8.25L par 10% (₹12,500) = ₹32,500 + 4% cess = <b>₹33,800</b>. Matlab mahine ki andaz in-hand <b>₹72,183</b>. Poora slab breakdown tool mein milega →</div>
-        <div class="dq">Aur ₹7 lakh tak?</div>
-        <div class="da">Taxable income ₹7L tak ho to 87A rebate se tax <b>₹0</b> ho jata hai — naye regime ki sabse badi rahat yahi hai.</div>
+        <div class="da">Standard deduction ke baad taxable income <b>₹8,25,000</b>. Slab-wise tax ₹22,500 banta hai, lekin FY 2026-27 mein taxable income ₹12L tak 87A rebate milta hai — isliye kul tax <b>₹0</b>. Matlab mahine ki andaz in-hand poori <b>₹75,000</b>. Poora slab breakdown tool mein milega →</div>
+        <div class="dq">Aur ₹12 lakh tak?</div>
+        <div class="da">Taxable income ₹12L tak ho to 87A rebate se tax <b>₹0</b> ho jata hai — salary walo ke liye standard deduction ke baad ₹12.75L gross tak. Naye regime ki sabse badi rahat yahi hai.</div>
       </div>
     </div>
     <div class="trend-grid" style="margin-top:16px">
-      <button class="tcard" onclick="openTool('gst')"><span class="badge">Finance</span><span class="qi c-gold"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg></span><b>GST Calculator</b><p>Amount par GST jodo ya GST-included price se base price nikalo — 5%, 12%, 18%, 28% sab slabs.</p><span class="go">Hisaab Karo →</span></button>
+      <button class="tcard" onclick="openTool('gst')"><span class="badge">Finance</span><span class="qi c-gold"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg></span><b>GST Calculator</b><p>Amount par GST jodo ya GST-included price se base price nikalo — GST 2.0 ke naye slabs — 0%, 5%, 18% aur 40% special.</p><span class="go">Hisaab Karo →</span></button>
       <button class="tcard" onclick="openTool('calorie')"><span class="badge">Health</span><span class="qi c-teal"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg></span><b>Calorie &amp; TDEE</b><p>BMR aur roz ki calorie zarurat (Mifflin-St Jeor formula) — weight lose/gain ke targets ke saath.</p><span class="go">Calorie Nikalo →</span></button>
       <button class="tcard" onclick="openTool('timestamp')"><span class="badge">Dev</span><span class="qi c-blue"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><b>Timestamp Converter</b><p>Unix timestamp ↔ date-time, dono taraf — live current timestamp ke saath, seconds/milliseconds auto.</p><span class="go">Convert Karo →</span></button>
       <button class="tcard" onclick="openTool('billsplit')"><span class="badge">Daily</span><span class="qi c-org"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.7-3.2 3-5 6-5s5.3 1.8 6 5M16 5.5a3.5 3.5 0 0 1 0 5.5M17.5 15.3c1.9.6 3.1 2.1 3.5 4.7"/></svg></span><b>Bill Splitter</b><p>Canteen ya trip ka bill doston mein barabar banto — tip ke saath, per-person hisaab turant.</p><span class="go">Bill Banto →</span></button>
@@ -814,7 +814,7 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
       <details><summary>Result kaise check karun?</summary><p>Upar "Official AKTU Command Center" mein "One View Result" kholo. Sirf apna University Roll Number (admit card wala) aur date of birth chahiye — password nahi. Saare semesters ka consolidated result ek screen par dikh jata hai.</p></details>
       <details><summary>CGPA se percentage ka sahi formula kaunsa hai?</summary><p>AKTU students ke beech do formula chalte hain: Percentage = CGPA × 9.5, aur purana formula Percentage = (CGPA × 10) − 7.5. Hamara converter dono dikhata hai. Kisi form ya company ke liye wahi formula use karo jo us form mein maanga gaya ho.</p></details>
       <details><summary>Kya tools ke liye login ya fees hai?</summary><p>Bilkul nahi. Saare 110+ tools bina login, bina fees chalte hain — aur tumhara data (resume text, images, PDF) tumhare browser mein hi process hota hai, kisi server par upload nahi hota.</p></details>
-      <details><summary>Income Tax aur GST calculator ka result kitna sahi hai?</summary><p>Income Tax tool FY 2024-25 ke <b>naye regime</b> ke slabs, ₹75,000 standard deduction, 87A rebate aur 4% cess par based ek majboot estimate deta hai — internship stipend, pehli salary ya family ke hisaab ke liye kaafi hai. Lekin ye CA ki salah nahi hai: asal tax tumhare deductions, HRA aur dusri income par nirbhar karta hai, isliye return bharne se pehle income tax ki official site ya CA se confirm karo. GST tool sirf rate ka hisaab karta hai (add ya remove), filing ke liye nahi.</p></details>
+      <details><summary>Income Tax aur GST calculator ka result kitna sahi hai?</summary><p>Income Tax tool FY 2026-27 ke <b>naye regime</b> ke slabs, ₹75,000 standard deduction, 87A rebate (taxable ₹12L tak tax ₹0) aur 4% cess par based ek majboot estimate deta hai — internship stipend, pehli salary ya family ke hisaab ke liye kaafi hai. Lekin ye CA ki salah nahi hai: asal tax tumhare deductions, HRA aur dusri income par nirbhar karta hai, isliye return bharne se pehle income tax ki official site ya CA se confirm karo. GST tool GST 2.0 ke naye rates (0%, 5%, 18%, 40% special; sona-chandi par 3% special) par sirf rate ka hisaab karta hai (add ya remove), filing ke liye nahi.</p></details>
       <details><summary>Health tools (Calorie, BMI, Sleep) ka result medical advice hai?</summary><p>Nahi. Ye standard formulas (jaise Mifflin-St Jeor) par based general estimates hain — roz ki planning ke liye theek hain, lekin kisi bimari, diet plan ya dawa ke liye doctor ki salah hi sahi hai.</p></details>
       <details><summary>AI Study Tutor kaise kaam karta hai? Kya ye asli AI hai?</summary><p>Tutor ek offline concept-tutor hai — DBMS, OS, CN aur DSA ke core topics ke taiyaar, expert explanations isi page mein rakhe hain, aur tumhara sawal unhi se match karke jawab deta hai (Hindi ya English mein). Ye koi online AI service nahi hai, isliye tumhara sawal kahin upload nahi hota aur bina net ke bhi explanations milte hain. Kisi topic ka jawab na mile to topic chips se chuno.</p></details>
       <details><summary>OCR aur Background Remover mein meri photo kaha jati hai?</summary><p>Kahin nahi. OCR (Tesseract) aur BG Remover dono tumhare browser ke andar hi chalte hain — photo kisi server par upload nahi hoti. OCR saaf, seedhi photo par sabse accha kaam karta hai; BG Remover solid/halke background par best result deta hai.</p></details>
@@ -1010,8 +1010,8 @@ const TOOLS=[
  {id:'jsoncsv',name:'JSON ↔ CSV Converter',desc:'JSON array ko CSV aur CSV ko JSON mein badlo',cat:'dev',color:'c-teal',icon:P.braces,kw:'json csv converter array excel data'},
  {id:'pwdstrength',name:'Password Strength Checker',desc:'Password kitna strong hai — entropy aur crack-time estimate',cat:'dev',color:'c-org',icon:P.shield,kw:'password strength checker entropy secure crack'},
  {id:'randompicker',name:'Random Picker & Groups',desc:'Random naam chuno ya class ko random groups mein banto',cat:'study',color:'c-org',icon:P.shuffle,kw:'random picker groups naam chuno shuffle team maker'},
- {id:'gst',name:'GST Calculator',desc:'GST jodo ya GST-included price se base price nikalo — saare slabs',cat:'finance',color:'c-gold',icon:P.pct,kw:'gst tax calculator add remove inclusive exclusive 18% 28% bill'},
- {id:'incometax',name:'Income Tax Estimator',desc:'FY 2024-25 naya regime — slab-wise tax, rebate aur in-hand estimate',cat:'finance',color:'c-gold',icon:P.rupee,kw:'income tax salary slab new regime fy 2024-25 in hand stipend itr'},
+ {id:'gst',name:'GST Calculator',desc:'GST jodo ya GST-included price se base price nikalo — GST 2.0 slabs 0/5/18/40%',cat:'finance',color:'c-gold',icon:P.pct,kw:'gst tax calculator add remove inclusive exclusive 5% 18% 40% gst 2.0 bill'},
+ {id:'incometax',name:'Income Tax Estimator',desc:'FY 2026-27 naya regime — slab-wise tax, 87A rebate aur in-hand estimate',cat:'finance',color:'c-gold',icon:P.rupee,kw:'income tax salary slab new regime fy 2026-27 in hand stipend itr 87a rebate'},
  {id:'fd',name:'FD Calculator',desc:'Fixed deposit ki maturity value aur interest — compounding ke saath',cat:'finance',color:'c-teal',icon:P.piggy,kw:'fd fixed deposit bank maturity interest savings'},
  {id:'rd',name:'RD Calculator',desc:'Har mahine ki RD jama — maturity aur interest ka hisaab',cat:'finance',color:'c-teal',icon:P.cal,kw:'rd recurring deposit monthly savings bank maturity'},
  {id:'ppf',name:'PPF Calculator',desc:'Public Provident Fund — 15 saal ki planning, salana jama se',cat:'finance',color:'c-blue',icon:P.shield,kw:'ppf public provident fund long term savings tax free'},
@@ -2771,11 +2771,11 @@ TOOL_FN.gst=function(el){
  <select class="ti" id="gsMode"><option value="add">Amount par GST jodo (Exclusive)</option><option value="rem">GST-included price se GST nikalo (Inclusive)</option></select>
  <div class="frow" style="margin-top:12px">
   <div class="field"><label>Amount (₹)</label><input class="ti" id="gsAmt" type="number" min="0" value="10000"/></div>
-  <div class="field"><label>GST Rate</label><select class="ti" id="gsRate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></div>
+  <div class="field"><label>GST Rate</label><select class="ti" id="gsRate"><option value="0">0% (exempt / nil)</option><option value="3">3% (sona-chandi special)</option><option value="5">5% (roz-marra / merit)</option><option value="18" selected>18% (standard)</option><option value="40">40% (luxury / sin special)</option></select></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="gsCalc()">Hisaab Karo</button></div>
  <div class="result" id="gsOut"></div>
- <p class="note">CGST + SGST ka split tab lagta hai jab kharid ek hi state ke andar ho; dusre state mein IGST lagta hai — kul GST utna hi rehta hai.</p>`;
+ <p class="note">Rates GST 2.0 (22 Sep 2025 se) ke hain — purane 12% aur 28% slabs hat gaye. CGST + SGST ka split tab lagta hai jab kharid ek hi state ke andar ho; dusre state mein IGST lagta hai — kul GST utna hi rehta hai. Apni cheez ka sahi rate official GST portal par confirm karo.</p>`;
  window.gsCalc=function(){const amt=num($('gsAmt').value),r=num($('gsRate').value)||0;
   if(amt===null||amt<0){$('gsOut').innerHTML='Sahi amount daalo.';return;}
   if($('gsMode').value==='add'){const g=amt*r/100;
@@ -2787,13 +2787,13 @@ TOOL_FN.gst=function(el){
 };
 
 /* ---- INCOME TAX ---- */
-function taxFY2425(gross){
+function taxFY2627(gross){
  const taxable=Math.max(0,gross-75000);
- const slabs=[[300000,0],[700000,.05],[1000000,.10],[1200000,.15],[1500000,.20],[Infinity,.30]];
+ const slabs=[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]];
  let tax=0,prev=0;const rows=[];
  for(const[lim,rate] of slabs){if(taxable<=prev)break;const part=Math.min(taxable,lim)-prev;if(part>0){const t=part*rate;tax+=t;rows.push([prev,lim,rate,part,t]);}prev=lim;}
- if(taxable<=700000)tax=0; /* 87A rebate — slab tax 7L par ₹20,000 hai, rebate ₹25,000 tak */
- else tax=Math.min(tax,taxable-700000); /* marginal relief */
+ if(taxable<=1200000)tax=0; /* 87A rebate — slab tax 12L par ₹60,000 hai, rebate ₹60,000 tak */
+ else tax=Math.min(tax,taxable-1200000); /* marginal relief */
  const cess=tax*.04;const total=tax+cess;
  return{taxable,rows,tax,cess,total,inHand:Math.max(0,gross-total)};
 }
@@ -2803,10 +2803,10 @@ TOOL_FN.incometax=function(el){
  <input class="ti" id="itInc" type="number" min="0" value="900000"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="itCalc()">Tax Nikalo</button></div>
  <div class="result" id="itOut"></div>
- <p class="note">FY 2024-25, naya regime: standard deduction ₹75,000, 87A rebate (taxable ₹7L tak tax ₹0) aur marginal relief included. Surcharge (₹50L+ income) aur dusri deductions is estimate mein nahi hain — return bharne se pehle official portal ya CA se confirm karo.</p>`;
+ <p class="note">FY 2026-27, naya regime: standard deduction ₹75,000, 87A rebate (taxable ₹12L tak tax ₹0; salary par gross ₹12.75L tak) aur marginal relief included. Surcharge (₹50L+ income), special-rate income (capital gains) aur dusri deductions is estimate mein nahi hain — return bharne se pehle official portal ya CA se confirm karo.</p>`;
  window.itCalc=function(){const gross=num($('itInc').value);
   if(gross===null||gross<0){$('itOut').innerHTML='Sahi income daalo.';return;}
-  const r=taxFY2425(gross);
+  const r=taxFY2627(gross);
   const slabRows=r.rows.filter(x=>x[4]>0).map(x=>`<tr><td>${inr(x[0])} – ${x[1]===Infinity?'upar':inr(x[1])}</td><td>${x[2]*100}%</td><td>${inr(x[4])}</td></tr>`).join('');
   $('itOut').innerHTML=`Gross Income: <b>${inr(gross)}</b> − Standard Deduction ₹75,000<br/>Taxable Income: <b style="font-size:1.2rem">${inr(r.taxable)}</b>
   ${slabRows?`<table class="mini"><tr><th>Slab</th><th>Rate</th><th>Tax</th></tr>${slabRows}</table>`:'<br/><b style="color:var(--teal)">Koi slab tax nahi bana.</b>'}
