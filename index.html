@@ -10,10 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<!-- Bhaari tool libraries (QR / jsPDF / Tesseract OCR / pdf-lib) head mein NAHI hain:
+     ye sirf tab load hoti hain jab student woh tool kholta hai (loadLib helper).
+     Isse page tez khulta hai aur bina-tool wale visit par mobile data bachta hai. -->
 <style>
 :root{
   --bg:#eef2f8; --bg2:#e4ebf5; --surface:#ffffff; --surface2:#f4f7fc;
@@ -912,6 +911,20 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show')
 function copyText(txt,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast(msg||'Copy ho gaya ✓')).catch(()=>fallbackCopy(txt,msg));}else fallbackCopy(txt,msg);}
 function fallbackCopy(txt,msg){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg||'Copy ho gaya ✓');}catch(e){toast('Copy nahi hua — manually select karo');}ta.remove();}
 function download(name,content,type){const b=content instanceof Blob?content:new Blob([content],{type:type||'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);}
+/* Tool libraries on-demand load karo — ek baar load hone ke baad cache, fail ho to retry possible */
+const LIBS={
+ qr:['https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js','QRCode'],
+ jspdf:['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','jspdf'],
+ tesseract:['https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js','Tesseract'],
+ pdflib:['https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js','PDFLib']
+};
+const _libP={};
+function loadLib(name){const[url,g]=LIBS[name];if(window[g])return Promise.resolve(true);if(_libP[name])return _libP[name];
+ _libP[name]=new Promise(res=>{const sc=document.createElement('script');sc.src=url;
+  sc.onload=()=>res(!!window[g]);
+  sc.onerror=()=>{delete _libP[name];sc.remove();res(false);};
+  document.head.appendChild(sc);});
+ return _libP[name];}
 function beep(freq,dur){try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=beep._c||(beep._c=new Ctx());if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq||880;o.type='sine';g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+(dur||.35));o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+(dur||.35));}catch(e){}}
 const ic=(p,s)=>`<svg width="${s||21}" height="${s||21}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const P={
@@ -1884,9 +1897,10 @@ TOOL_FN.qr=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="qrGo()">QR Banao</button>
  <button class="btn btn-ghost" onclick="qrDl()">PNG Download Karo</button></div>
  <div id="qrBox" style="display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:22px;margin-top:16px;min-height:220px"></div>`;
- window.qrGo=function(){const v=$('qrIn').value.trim();if(!v){toast('Pehle link ya text daalo');return;}
-  const box=$('qrBox');box.innerHTML='';
-  if(typeof QRCode==='undefined'){box.innerHTML='<p style="color:#333;font-weight:600">QR library load nahi hui — net check karke dobara try karo.</p>';return;}
+ window.qrGo=async function(){const v=$('qrIn').value.trim();if(!v){toast('Pehle link ya text daalo');return;}
+  const box=$('qrBox');box.innerHTML='<p style="color:#333;font-weight:600">QR ban raha hai…</p>';
+  if(!(await loadLib('qr'))){box.innerHTML='<p style="color:#333;font-weight:600">QR library load nahi hui — net check karke dobara try karo.</p>';return;}
+  box.innerHTML='';
   new QRCode(box,{text:v,width:200,height:200,correctLevel:QRCode.CorrectLevel.M});};
  window.qrDl=function(){const c=$('qrBox').querySelector('canvas');if(!c){toast('Pehle QR banao');return;}
   const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='aktu-hub-qr.png';a.click();};
@@ -1906,7 +1920,8 @@ TOOL_FN.imgpdf=function(el){
  $('ipFiles').addEventListener('change',e=>{files=[...e.target.files];$('ipList').textContent=files.length?files.length+' photo(s) select hui: '+files.map(f=>f.name).join(', '):'';});
  window.ipGo=async function(){
   if(!files.length){toast('Pehle photos select karo');return;}
-  if(!window.jspdf){$('ipOut').innerHTML='PDF library load nahi hui — net check karke dobara try karo.';return;}
+  $('ipOut').innerHTML='PDF library load ho rahi hai…';
+  if(!(await loadLib('jspdf'))){$('ipOut').innerHTML='PDF library load nahi hui — net check karke dobara try karo.';return;}
   $('ipOut').innerHTML='PDF ban raha hai… thoda rukho.';
   try{
    const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
@@ -2365,8 +2380,9 @@ TOOL_FN.ocr=function(el){
  $('ocGo').onclick=async()=>{
   const f=$('ocFile').files[0];
   if(!f){toast('Pehle photo chuno');return;}
-  if(typeof Tesseract==='undefined'){$('ocStat').textContent='OCR library load nahi hui — net check karke page dobara kholo.';return;}
-  $('ocGo').disabled=true;$('ocStat').textContent='OCR shuru ho raha hai… pehli baar mein thoda time lag sakta hai.';
+  $('ocGo').disabled=true;$('ocStat').textContent='OCR library load ho rahi hai… pehli baar mein thoda time lag sakta hai.';
+  if(!(await loadLib('tesseract'))){$('ocStat').textContent='OCR library load nahi hui — net check karke dobara try karo.';$('ocGo').disabled=false;return;}
+  $('ocStat').textContent='OCR shuru ho raha hai…';
   try{
    const res=await Tesseract.recognize(f,$('ocLang').value,{logger:m=>{if(m.status==='recognizing text')$('ocStat').textContent='Text pehchana ja raha hai… '+Math.round(m.progress*100)+'%';}});
    $('ocOut').value=(res.data.text||'').trim();
@@ -4020,7 +4036,8 @@ TOOL_FN.pdfmerge=function(el){
  $('pmFile').addEventListener('change',()=>{files=[...$('pmFile').files];draw();});
  $('pmGo').onclick=async()=>{
   if(files.length<2){$('pmgStat').textContent='Kam se kam 2 PDF files chuno.';return;}
-  if(!window.PDFLib){$('pmgStat').textContent='PDF library load nahi hui — internet check karke tool dobara kholo.';return;}
+  $('pmgStat').textContent='PDF library load ho rahi hai…';
+  if(!(await loadLib('pdflib'))){$('pmgStat').textContent='PDF library load nahi hui — internet check karke dobara try karo.';return;}
   $('pmgStat').textContent='Merge ho raha hai… badi files mein thoda samay lagega.';
   try{
    const out=await PDFLib.PDFDocument.create();
@@ -4138,8 +4155,10 @@ TOOL_FN.textpdf=function(el){
  </div>
  <p style="color:var(--muted);font-weight:700" id="txStat"></p>
  <p class="note">Lamba text apne aap agli page par chala jayega. Hindi (Devanagari) text ke liye Image → PDF ya browser print behtar rehta hai, kyunki basic PDF fonts Devanagari ko sahi nahi dikha pate.</p>`;
- $('txGo').onclick=()=>{
-  if(!window.jspdf){$('txStat').textContent='PDF library load nahi hui — internet check karke dobara kholo.';return;}
+ $('txGo').onclick=async()=>{
+  $('txStat').textContent='PDF library load ho rahi hai…';
+  if(!(await loadLib('jspdf'))){$('txStat').textContent='PDF library load nahi hui — internet check karke dobara try karo.';return;}
+  $('txStat').textContent='';
   const{jsPDF}=window.jspdf;const doc=new jsPDF();
   const size=parseInt($('txSize').value)||13;
   const title=$('txTitle').value.trim()||'Document';
