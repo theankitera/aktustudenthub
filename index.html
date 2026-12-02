@@ -615,9 +615,9 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
 .eco-chip{box-shadow:0 10px 22px -14px rgba(30,41,82,.55);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;will-change:left,top,transform}
 .eco-study{color:#0f766e;border-color:#99f6e4}.eco-tools{color:#6d28d9;border-color:#ddd6fe}.eco-career{color:#ea580c;border-color:#fed7aa}
 .eco-chip.active{transform:translate(-50%,-150%) scale(1.12);box-shadow:0 16px 30px -16px rgba(30,41,82,.65)}
-.eco-stage.labels-live .eco-chip{right:auto;bottom:auto;width:max-content;transform:translate(-50%,-150%)}
+.eco-stage.labels-live .eco-chip{right:auto;bottom:auto;width:max-content;transform:none}
 .eco-center{z-index:1;text-shadow:0 2px 10px rgba(0,0,0,.28)}
-.eco-stage.labels-live .eco-chip.active{transform:translate(-50%,-150%) scale(1.12)}
+.eco-stage.labels-live .eco-chip.active{transform:scale(1.12)}
 @media (max-width:860px){section.blk{padding-top:52px}.eco-stage{height:292px}.tool-card{min-height:158px}}
 @media (max-width:600px){.tool-card{padding:16px;min-height:150px}.qcard{padding:15px}.searchpanel{padding:30px 20px}}
 @media (prefers-reduced-motion:reduce){.path-card,.qcard,.tcard,.tool-card,.eco-chip{transition:none!important}}
@@ -4737,8 +4737,9 @@ if('serviceWorker' in navigator){
       var x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h;
       node.userData.screenX=x;node.userData.screenY=y;
       var chip=chips[i];if(!chip)return;
-      var cx=Math.max(54,Math.min(w-54,x+(i===1?8:i===2?4:-4)));
-      var cy=Math.max(60,Math.min(h-24,y-(i===2?42:36)));
+      var side=x<w/2?-1:1;
+      var cx=Math.max(8,Math.min(w-92,x+side*24-(side<0?68:0)));
+      var cy=Math.max(10,Math.min(h-42,y-16));
       chip.style.left=cx+'px';chip.style.top=cy+'px';
     });
   }
@@ -4766,7 +4767,7 @@ if('serviceWorker' in navigator){
     });
     nodes.forEach(function(node,i){
       var u=node.userData,a=time*u.speed+u.phase;
-      node.position.set(Math.cos(a)*u.r,Math.sin(a)*u.r*.46+Math.sin(time*1.8+i)*.05,Math.sin(a)*.72);
+      node.position.set(Math.cos(a)*u.r,Math.sin(a)*u.r*.58+Math.sin(time*1.8+i)*.03,Math.sin(a)*.35);
       var boost=(i===active||i===chipActive)?1.48:1;
       u.scale+=((boost*(1+Math.sin(time*3+i*2)*.07))-u.scale)*.14;
       node.scale.setScalar(u.scale);
@@ -4829,7 +4830,7 @@ if('serviceWorker' in navigator){
         arc.rotation.x=cfg[2];arc.rotation.y=cfg[3];arc.userData={spin:cfg[4],tilt:cfg[5],yaw:cfg[6],opacity:cfg[7]};
         group.add(arc);rings.push(arc);
       });
-      [[2.34,COLORS[0],.92,0],[2.08,COLORS[1],.92,1.047],[1.84,COLORS[2],.92,2.094],[1.62,COLORS[3],.92,3.142],[1.42,COLORS[4],.92,4.189],[1.24,COLORS[5],.92,5.236]].forEach(function(cfg,i){
+      [[2.0,COLORS[0],.8,0],[2.0,COLORS[1],.8,1.047],[2.0,COLORS[2],.8,2.094],[2.0,COLORS[3],.8,3.142],[2.0,COLORS[4],.8,4.189],[2.0,COLORS[5],.8,5.236]].forEach(function(cfg,i){
         var node=new T.Mesh(new T.SphereGeometry(.215,32,22),new T.MeshStandardMaterial({color:cfg[1],emissive:cfg[1],emissiveIntensity:.28,roughness:.22,metalness:.05}));
         node.userData={r:cfg[0],speed:cfg[2],phase:cfg[3],scale:1,screenX:0,screenY:0};
         var halo=new T.Mesh(new T.SphereGeometry(.34,24,16),new T.MeshBasicMaterial({color:cfg[1],transparent:true,opacity:.18,depthWrite:false}));
