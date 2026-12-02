@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="AKTU Student Hub — notes study maps, PYQ pattern guide, Quantum taiyaari plan, official AKTU links aur 110+ free student tools: AI Study Tutor, OCR, PDF Merger, Viva Question Bank, hackathon radar, placement guide, GST aur income tax calculator, subnet aur cron jaise dev-pro tools, calorie aur health tools. Zero login, sab kuch ek jagah." />
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#081226" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="AKTU Hub" />
 <title>AKTU Student Hub — Notes, PYQ, Quantum & 110+ Free Tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -4445,6 +4452,11 @@ TOOL_FN.emailwriter=function(el){
  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
  bt.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 })();
+/* PWA: installable + offline fallback. Network-first service worker,
+   isliye online hone par hamesha latest page milta hai. */
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});
+}
 </script>
 </body>
 </html>
