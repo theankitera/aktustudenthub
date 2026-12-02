@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#f7f5ef" />
+<meta name="theme-color" content="#ffffff" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -553,6 +553,75 @@ footer.site{background:var(--surface2);color:var(--ink);border-top:1px solid var
 }
 @media (prefers-reduced-motion:reduce){.eco-fallback{transition:none}}
 </style>
+
+<style id="colorful-clean">
+/* Colourful + clean system: Study teal, Tools violet, Career coral. */
+:root{--bg:#fbfcff;--bg2:#f3f6ff;--surface:#ffffff;--surface2:#f5f7ff;--ink:#111827;--ink2:#475569;--muted:#64748b;--line:#e4e8f5;--brand:#6d28d9;--brand-deep:#5b21b6;--brand-soft:#ede9fe;--accent:#f97316;--accent-soft:#ffedd5;--teal:#0f766e;--teal-soft:#ccfbf1;--study:#0f766e;--study-soft:#e6fff8;--tools:#6d28d9;--tools-soft:#f1ebff;--career:#ea580c;--career-soft:#fff3e8;--navy:#172554;--navy2:#1e3a8a;--navy-ink:#eef2ff;--navy-muted:#b9c6f5;--gold:#d97706;--shadow:0 24px 55px -28px rgba(76,29,149,.35);--shadow-sm:0 10px 28px -18px rgba(30,41,82,.28)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--bg2:#10182e;--surface:#121b31;--surface2:#18233d;--ink:#f1f5ff;--ink2:#cbd5f5;--muted:#94a3c7;--line:#263355;--brand:#a78bfa;--brand-deep:#c4b5fd;--brand-soft:#2b1d55;--accent:#fb923c;--accent-soft:#3d2410;--teal:#2dd4bf;--teal-soft:#0b3330;--study:#2dd4bf;--study-soft:#0b2f2c;--tools:#a78bfa;--tools-soft:#2b1d55;--career:#fb923c;--career-soft:#3a2110;--navy:#0f1b3d;--navy2:#1e3a8a;--gold:#fbbf24;--shadow:0 24px 55px -28px rgba(0,0,0,.75);--shadow-sm:0 10px 28px -18px rgba(0,0,0,.65)}}
+body{background:var(--bg)}
+header.site{background:color-mix(in srgb,var(--surface) 90%,transparent);border-bottom:1px solid var(--line);box-shadow:0 8px 30px -24px rgba(30,41,82,.45)}
+.logo-mark{background:linear-gradient(135deg,#0f766e,#6d28d9 58%,#f97316);border-radius:14px;box-shadow:0 10px 22px -12px rgba(109,40,217,.75)}
+.logo-name em{color:var(--tools)}
+nav.main a{border-radius:999px}nav.main a:nth-child(1):hover{background:var(--study-soft);color:var(--study)}nav.main a:nth-child(2):hover,nav.main a.hot{background:var(--tools-soft);color:var(--tools)}nav.main a:nth-child(3):hover{background:#dbeafe;color:#2563eb}nav.main a:nth-child(4):hover{background:var(--career-soft);color:var(--career)}nav.main a:nth-child(5):hover{background:#fce7f3;color:#db2777}
+@media (prefers-color-scheme:dark){nav.main a:nth-child(3):hover{background:#172554;color:#93c5fd}nav.main a:nth-child(5):hover{background:#3b1030;color:#f9a8d4}}
+.btn-brand,.btn-navy{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;box-shadow:0 12px 24px -14px rgba(109,40,217,.8)}
+.btn-gold{background:linear-gradient(135deg,#f97316,#f59e0b);color:#fff}
+.hero{background:radial-gradient(560px 360px at 8% 0%,rgba(45,212,191,.20),transparent 65%),radial-gradient(620px 420px at 92% 8%,rgba(167,139,250,.24),transparent 65%),radial-gradient(460px 320px at 55% 105%,rgba(251,146,60,.16),transparent 65%),var(--bg)}
+.greet{background:var(--surface);border-color:var(--line);box-shadow:var(--shadow-sm)}.greet .dot{background:#14b8a6;box-shadow:0 0 0 5px rgba(20,184,166,.16)}.greet b{color:var(--study)}
+.hero h1 .bl{background:linear-gradient(92deg,#0f766e,#6d28d9 55%,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+.path-card{border:1px solid transparent;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease}
+.path-card:nth-child(1){background:var(--study-soft)}.path-card:nth-child(2){background:var(--tools-soft)}.path-card:nth-child(3){background:var(--career-soft)}
+.path-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.path-card:nth-child(1) b,.path-card:nth-child(1) em{color:var(--study)}.path-card:nth-child(2) b,.path-card:nth-child(2) em{color:var(--tools)}.path-card:nth-child(3) b,.path-card:nth-child(3) em{color:var(--career)}
+.stats{background:var(--surface);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.stats div:nth-child(1) b{color:var(--tools)}.stats div:nth-child(2) b{color:var(--study)}.stats div:nth-child(3) b{color:#2563eb}.stats div:nth-child(4) b{color:var(--career)}
+.hubpanel{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.hp-top{color:var(--tools)}.hp-card .kick{color:var(--career)}.hp-out div:nth-child(1){background:var(--study-soft)}.hp-out div:nth-child(2){background:var(--tools-soft)}.hp-out div:nth-child(3){background:var(--career-soft)}
+.qcard,.tcard,.tool-card,.res-card,.ws-card,.faq details{border:1px solid var(--line);box-shadow:var(--shadow-sm);border-radius:18px}
+.qcard:hover,.tcard:hover,.tool-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.qi.c-blue{background:#dbeafe!important;color:#2563eb!important}.qi.c-org{background:#ffedd5!important;color:#ea580c!important}.qi.c-teal{background:#ccfbf1!important;color:#0f766e!important}.qi.c-navy{background:#ede9fe!important;color:#6d28d9!important}.qi.c-gold{background:#fef3c7!important;color:#b45309!important}
+@media (prefers-color-scheme:dark){.qi.c-blue{background:#172554!important;color:#93c5fd!important}.qi.c-org{background:#3d2410!important;color:#fb923c!important}.qi.c-teal{background:#0b3330!important;color:#2dd4bf!important}.qi.c-navy{background:#2b1d55!important;color:#c4b5fd!important}.qi.c-gold{background:#3a2c10!important;color:#fbbf24!important}}
+section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999px;background:var(--tools-soft);color:var(--tools)}
+#aktu-hub .sec-head .kick{background:var(--study-soft);color:var(--study)}#workspace .sec-head .kick{background:#dbeafe;color:#2563eb}#trending .sec-head .kick{background:#fce7f3;color:#db2777}#career .sec-head .kick{background:var(--career-soft);color:var(--career)}#phase2 .sec-head .kick{background:var(--study-soft);color:var(--study)}#phase3 .sec-head .kick{background:#fef3c7;color:#b45309}#phase4 .sec-head .kick{background:var(--tools-soft);color:var(--tools)}#faq .sec-head .kick{background:#e0e7ff;color:#4f46e5}
+@media (prefers-color-scheme:dark){#workspace .sec-head .kick{background:#172554;color:#93c5fd}#trending .sec-head .kick{background:#3b1030;color:#f9a8d4}#phase3 .sec-head .kick{background:#3a2c10;color:#fbbf24}#faq .sec-head .kick{background:#1e1b4b;color:#a5b4fc}}
+.searchpanel{background:linear-gradient(135deg,#5b21b6,#2563eb 62%,#0891b2);color:#fff;border:0;box-shadow:var(--shadow)}
+.searchpanel h2{color:#fff}.searchpanel .sp-sub{color:#e0e7ff}.searchpanel .kick{background:rgba(255,255,255,.16)!important;color:#fff!important;padding:6px 12px!important}
+.searchbox{background:#fff;border:0;box-shadow:0 18px 35px -20px rgba(0,0,0,.55)}.searchbox input{color:#111827}.searchbox input::placeholder{color:#64748b}
+.sp-tags button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff}.sp-tags button:hover{background:#fff;color:#5b21b6;border-color:#fff}
+.sr-item{background:#fff;color:#111827;border:0}.sr-item small{color:#64748b}.sr-item .tag{color:#6d28d9}.sr-none{color:#e0e7ff}
+.seg{background:var(--surface2);border-color:var(--line)}.seg button.on{background:var(--study);color:#fff}
+.official{background:linear-gradient(135deg,var(--study-soft),var(--surface));border:1px solid var(--line)}
+.off-card{background:var(--surface);box-shadow:var(--shadow-sm)}.off-card:hover{border-color:var(--study)}.off-card .go{color:var(--study)}
+.ws-card:nth-child(1){background:linear-gradient(180deg,#eff6ff,var(--surface))}.ws-card:nth-child(2){background:linear-gradient(180deg,var(--study-soft),var(--surface))}
+@media (prefers-color-scheme:dark){.ws-card:nth-child(1){background:linear-gradient(180deg,#101f42,var(--surface))}}
+.outbox{background:var(--surface);border-color:var(--line)}
+.catbar{gap:9px}.catbar button{background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 16px -14px rgba(30,41,82,.5)}
+.catbar button[data-cat="study"].on{background:#0f766e;border-color:#0f766e;color:#fff}.catbar button[data-cat="calc"].on{background:#2563eb;border-color:#2563eb;color:#fff}.catbar button[data-cat="finance"].on{background:#059669;border-color:#059669;color:#fff}.catbar button[data-cat="health"].on{background:#db2777;border-color:#db2777;color:#fff}.catbar button[data-cat="dev"].on{background:#6d28d9;border-color:#6d28d9;color:#fff}.catbar button[data-cat="media"].on{background:#ea580c;border-color:#ea580c;color:#fff}.catbar button[data-cat="career"].on{background:#d97706;border-color:#d97706;color:#fff}.catbar button[data-cat="smart"].on{background:#0891b2;border-color:#0891b2;color:#fff}.catbar button[data-cat="daily"].on{background:#4f46e5;border-color:#4f46e5;color:#fff}.catbar button[data-cat="all"].on{background:#111827;border-color:#111827;color:#fff}
+.tool-grid{grid-auto-rows:1fr}.tool-card{display:flex;flex-direction:column;height:100%;min-height:168px;padding:20px}
+.tool-card .cat{margin-top:auto;padding-top:14px}
+.tool-card[data-cat="study"] .qi{background:#ccfbf1!important;color:#0f766e!important}.tool-card[data-cat="calc"] .qi{background:#dbeafe!important;color:#2563eb!important}.tool-card[data-cat="finance"] .qi{background:#d1fae5!important;color:#059669!important}.tool-card[data-cat="health"] .qi{background:#fce7f3!important;color:#db2777!important}.tool-card[data-cat="dev"] .qi{background:#ede9fe!important;color:#6d28d9!important}.tool-card[data-cat="media"] .qi{background:#ffedd5!important;color:#ea580c!important}.tool-card[data-cat="career"] .qi{background:#fef3c7!important;color:#b45309!important}.tool-card[data-cat="smart"] .qi{background:#cffafe!important;color:#0891b2!important}.tool-card[data-cat="daily"] .qi{background:#e0e7ff!important;color:#4f46e5!important}
+.tool-card[data-cat="study"] .cat{color:#0f766e}.tool-card[data-cat="calc"] .cat{color:#2563eb}.tool-card[data-cat="finance"] .cat{color:#059669}.tool-card[data-cat="health"] .cat{color:#db2777}.tool-card[data-cat="dev"] .cat{color:#6d28d9}.tool-card[data-cat="media"] .cat{color:#ea580c}.tool-card[data-cat="career"] .cat{color:#b45309}.tool-card[data-cat="smart"] .cat{color:#0891b2}.tool-card[data-cat="daily"] .cat{color:#4f46e5}
+@media (prefers-color-scheme:dark){.tool-card .qi{filter:saturate(1.15) brightness(1.25)}}
+#career .tcard{background:linear-gradient(180deg,var(--career-soft),var(--surface))}.tcard .go{color:var(--tools)}#career .tcard .go{color:var(--career)}
+.p2-spot{box-shadow:var(--shadow-sm)}.p2-demo{background:linear-gradient(160deg,var(--study-soft),var(--tools-soft))}.p2-demo .dq{background:var(--study)}.p2-demo .da b{color:var(--tools)}
+.tipband{background:linear-gradient(90deg,var(--study-soft),var(--tools-soft));border-color:var(--line)}.tipband .kick,.tipband .free{color:var(--study)}.tipband .free{background:#fff}
+@media (prefers-color-scheme:dark){.tipband .free{background:var(--surface)}}
+.faq summary::after{color:var(--tools)}footer.site{background:linear-gradient(135deg,#111827,#312e81 58%,#134e4a);color:#e5e7eb;border:0;margin-top:84px}
+.ft h4,.ft .logo-name{color:#fff!important}.ft a,.ft .fbrand p,.ft-bottom{color:#cbd5e1}.ft a:hover{color:#fbbf24}.ft-bottom{border-top-color:rgba(255,255,255,.16)}.ft-bottom b{color:#fff}
+.sheet{box-shadow:var(--shadow);border-top:5px solid var(--tools)}.result{background:var(--tools-soft);border-color:var(--line)}.result b{color:var(--tools)}
+.backtop{background:linear-gradient(135deg,#6d28d9,#2563eb)}
+.eco-stage{height:330px;background:radial-gradient(circle at 28% 30%,rgba(45,212,191,.24),transparent 42%),radial-gradient(circle at 76% 24%,rgba(167,139,250,.28),transparent 44%),radial-gradient(circle at 68% 82%,rgba(251,146,60,.24),transparent 42%),linear-gradient(160deg,#f8fbff,#f5f3ff);cursor:pointer;touch-action:pan-y}
+@media (prefers-color-scheme:dark){.eco-stage{background:radial-gradient(circle at 28% 30%,rgba(45,212,191,.20),transparent 42%),radial-gradient(circle at 76% 24%,rgba(167,139,250,.24),transparent 44%),radial-gradient(circle at 68% 82%,rgba(251,146,60,.18),transparent 42%),linear-gradient(160deg,#101a30,#171233)}}
+.eco-chip{box-shadow:0 10px 22px -14px rgba(30,41,82,.55);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;will-change:left,top,transform}
+.eco-study{color:#0f766e;border-color:#99f6e4}.eco-tools{color:#6d28d9;border-color:#ddd6fe}.eco-career{color:#ea580c;border-color:#fed7aa}
+.eco-chip.active{transform:translate(-50%,-150%) scale(1.12);box-shadow:0 16px 30px -16px rgba(30,41,82,.65)}
+.eco-stage.labels-live .eco-chip{right:auto;bottom:auto;width:max-content;transform:translate(-50%,-150%)}
+.eco-center{z-index:1;text-shadow:0 2px 10px rgba(0,0,0,.28)}
+.eco-stage.labels-live .eco-chip.active{transform:translate(-50%,-150%) scale(1.12)}
+@media (max-width:860px){section.blk{padding-top:52px}.eco-stage{height:292px}.tool-card{min-height:158px}}
+@media (max-width:600px){.tool-card{padding:16px;min-height:150px}.qcard{padding:15px}.searchpanel{padding:30px 20px}}
+@media (prefers-reduced-motion:reduce){.path-card,.qcard,.tcard,.tool-card,.eco-chip{transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -665,9 +734,9 @@ footer.site{background:var(--surface2);color:var(--ink);border-top:1px solid var
           <span class="eco-center">AKTU<br/>Hub</span>
         </div>
         <span class="eco-center" aria-hidden="true">AKTU<br/>Hub</span>
-        <a class="eco-chip eco-study" href="#aktu-hub">Study</a>
-        <a class="eco-chip eco-tools" href="#tools">Tools</a>
-        <a class="eco-chip eco-career" href="#career">Career</a>
+        <a class="eco-chip eco-study" data-eco="0" href="#aktu-hub">Study</a>
+        <a class="eco-chip eco-tools" data-eco="1" href="#tools">Tools</a>
+        <a class="eco-chip eco-career" data-eco="2" href="#career">Career</a>
       </div>
       <div class="hp-card">
         <span class="kick">Quick tool</span>
@@ -1337,13 +1406,13 @@ function setYear(i){curYear=i;renderHub();}
 
 let curCat='all';
 function renderCats(){
- $('catBar').innerHTML=CATS.map(([id,label])=>`<button class="${curCat===id?'on':''}" onclick="setCat('${id}')">${label}${id==='all'?' ('+TOOLS.length+')':''}</button>`).join('');
+ $('catBar').innerHTML=CATS.map(([id,label])=>`<button data-cat="${id}" class="${curCat===id?'on':''}" onclick="setCat('${id}')">${label}${id==='all'?' ('+TOOLS.length+')':''}</button>`).join('');
 }
 function setCat(id){curCat=id;renderCats();renderTools();}
 function renderTools(){
  const list=TOOLS.filter(t=>curCat==='all'||t.cat===curCat);
  $('toolGrid').innerHTML=list.map(t=>`
-  <button class="tool-card" onclick="openTool('${t.id}')">
+  <button class="tool-card" data-cat="${t.cat}" onclick="openTool('${t.id}')">
     <span class="qi ${t.color}">${ic(t.icon,22)}</span>
     <b>${t.name}</b><p>${t.desc}</p>
     <span class="cat">${CATS.find(c=>c[0]===t.cat)[1]}</span>
@@ -4603,98 +4672,220 @@ if('serviceWorker' in navigator){
 }
 </script>
 <script>
-/* Three.js ecosystem — lazy, pausable, with a static fallback already in the HTML. */
+/* Three.js ecosystem — lively motion, lazy, pausable, static fallback in HTML. */
 (function(){
   var stage=document.getElementById('ecoStage');
   if(!stage) return;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduced) return; /* static fallback stays, no motion, no download */
-  var started=false, visible=true, raf=0, renderer=null, scene=null, camera=null, group=null, rings=[], nodes=[], points=null;
-  var tx=0, ty=0, px=0, py=0, last=0;
+  if(reduced) return;
+  var chips=[].slice.call(stage.querySelectorAll('.eco-chip'));
+  var started=false,visible=true,raf=0,renderer=null,scene=null,camera=null,group=null,core=null,coreGlow=null,wire=null;
+  var rings=[],nodes=[],trails=[],beams=[],satellites=[],particleLayers=[],bursts=[];
+  var tx=0,ty=0,px=0,py=0,last=0,elapsed=0,speedFactor=1,active=-1,chipActive=-1,pointerIn=false,pointerX=-999,pointerY=-999;
+  var COLORS=[0x14b8a6,0x8b5cf6,0xf97316];
   function dark(){return window.matchMedia('(prefers-color-scheme: dark)').matches;}
   function resize(){
-    if(!renderer) return;
-    var w=stage.clientWidth||320, h=stage.clientHeight||280;
-    var cap=window.innerWidth<700?1.5:1.75;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,cap));
-    renderer.setSize(w,h,false);
-    camera.aspect=w/h; camera.updateProjectionMatrix();
+    if(!renderer)return;
+    var w=stage.clientWidth||320,h=stage.clientHeight||300;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<700?1.5:1.75));
+    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  }
+  function makeTrail(color){
+    var n=30,pos=new Float32Array(n*3),geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    var line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:color,transparent:true,opacity:.52}));
+    line.frustumCulled=false;group.add(line);
+    return {line:line,pos:pos,n:n,history:[]};
+  }
+  function makeBeam(color){
+    var pos=new Float32Array(6),geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    var line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:color,transparent:true,opacity:.28}));
+    line.frustumCulled=false;group.add(line);return {line:line,pos:pos};
+  }
+  function burst(x,y,color){
+    if(!scene)return;
+    var count=30,pos=new Float32Array(count*3),vel=[];
+    for(var i=0;i<count;i++){
+      pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=0.7;
+      var a=Math.random()*Math.PI*2,sp=.7+Math.random()*1.7;
+      vel.push([Math.cos(a)*sp,Math.sin(a)*sp,(Math.random()-.5)*1.2]);
+    }
+    var geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    var pts=new THREE.Points(geo,new THREE.PointsMaterial({color:color||0x8b5cf6,size:.075,transparent:true,opacity:1,depthWrite:false}));
+    pts.frustumCulled=false;scene.add(pts);bursts.push({pts:pts,pos:pos,vel:vel,life:0});
+  }
+  function updateBursts(dt){
+    for(var b=bursts.length-1;b>=0;b--){
+      var item=bursts[b];item.life+=dt;
+      for(var i=0;i<item.vel.length;i++){
+        item.pos[i*3]+=item.vel[i][0]*dt;item.pos[i*3+1]+=item.vel[i][1]*dt;item.pos[i*3+2]+=item.vel[i][2]*dt;
+        item.vel[i][1]-=dt*.55;
+      }
+      item.pts.geometry.attributes.position.needsUpdate=true;
+      item.pts.material.opacity=Math.max(0,1-item.life/.85);
+      if(item.life>.85){scene.remove(item.pts);item.pts.geometry.dispose();item.pts.material.dispose();bursts.splice(b,1);}
+    }
+  }
+  function projectLabels(){
+    var w=stage.clientWidth,h=stage.clientHeight,v=new THREE.Vector3();
+    nodes.forEach(function(node,i){
+      node.getWorldPosition(v);v.project(camera);
+      var x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h;
+      node.userData.screenX=x;node.userData.screenY=y;
+      var chip=chips[i];if(!chip)return;
+      var cx=Math.max(54,Math.min(w-54,x+(i===1?8:i===2?4:-4)));
+      var cy=Math.max(60,Math.min(h-24,y-(i===2?42:36)));
+      chip.style.left=cx+'px';chip.style.top=cy+'px';
+    });
   }
   function frame(t){
-    raf=0;
-    if(!visible||document.hidden) return;
-    var dt=Math.min(50,t-(last||t)); last=t;
-    var time=t*0.001;
-    group.rotation.y+=dt*0.00016;
-    group.rotation.x=Math.sin(time*0.35)*0.10;
-    rings.forEach(function(r,i){r.rotation.z+=dt*(0.00008+i*0.000035);r.rotation.x+=dt*0.00003*(i+1);});
-    nodes.forEach(function(n,i){
-      var a=time*n.userData.speed+n.userData.phase;
-      n.position.set(Math.cos(a)*n.userData.r,Math.sin(a)*n.userData.r*0.42,Math.sin(a)*0.55);
-      var sc=1+Math.sin(time*1.6+i*2.1)*0.08; n.scale.setScalar(sc);
+    raf=0;if(!visible||document.hidden)return;
+    var rawDt=Math.min(.05,Math.max(.001,(t-(last||t))/1000));last=t;
+    var targetSpeed=(active>=0||chipActive>=0)?.42:1;
+    speedFactor+=(targetSpeed-speedFactor)*.07;
+    elapsed+=rawDt*speedFactor;
+    var time=elapsed;
+    group.rotation.y=Math.sin(time*.42)*.34+px*.22;
+    group.rotation.x=Math.sin(time*.58)*.13-py*.16;
+    group.position.y=Math.sin(time*1.25)*.07;
+    var pulse=1+Math.sin(time*2.6)*.075;
+    core.scale.setScalar(pulse);core.rotation.y+=rawDt*.85;core.rotation.x+=rawDt*.32;
+    core.material.emissiveIntensity=.34+Math.sin(time*2.6)*.16;
+    coreGlow.scale.setScalar(1.18+Math.sin(time*2.6)*.14);
+    coreGlow.material.opacity=.16+Math.sin(time*2.6)*.055;
+    wire.rotation.y-=rawDt*.65;wire.rotation.z+=rawDt*.38;
+    rings.forEach(function(r,i){
+      r.rotation.z+=rawDt*r.userData.spin;
+      r.rotation.x+=rawDt*r.userData.tilt;
+      r.rotation.y+=rawDt*r.userData.yaw;
+      r.material.opacity=r.userData.opacity*(.82+Math.sin(time*1.7+i*1.8)*.18);
     });
-    if(points) points.rotation.y-=dt*0.000035;
-    px+=(tx-px)*0.045; py+=(ty-py)*0.045;
-    camera.position.x=px*0.55; camera.position.y=0.25-py*0.4; camera.lookAt(0,0,0);
+    nodes.forEach(function(node,i){
+      var u=node.userData,a=time*u.speed+u.phase;
+      node.position.set(Math.cos(a)*u.r,Math.sin(a)*u.r*.46+Math.sin(time*1.8+i)*.05,Math.sin(a)*.72);
+      var boost=(i===active||i===chipActive)?1.48:1;
+      u.scale+=((boost*(1+Math.sin(time*3+i*2)*.07))-u.scale)*.14;
+      node.scale.setScalar(u.scale);
+      node.rotation.y+=rawDt*1.6;node.rotation.x+=rawDt*.7;
+      u.halo.material.opacity=(i===active||i===chipActive)?.42:.18+Math.sin(time*2.4+i)*.05;
+      var trail=trails[i];trail.history.unshift(node.position.clone());
+      if(trail.history.length>trail.n)trail.history.pop();
+      for(var j=0;j<trail.n;j++){
+        var p=trail.history[Math.min(j,trail.history.length-1)]||node.position;
+        trail.pos[j*3]=p.x;trail.pos[j*3+1]=p.y;trail.pos[j*3+2]=p.z;
+      }
+      trail.line.geometry.attributes.position.needsUpdate=true;
+      var beam=beams[i];beam.pos[0]=0;beam.pos[1]=0;beam.pos[2]=0;
+      beam.pos[3]=node.position.x;beam.pos[4]=node.position.y;beam.pos[5]=node.position.z;
+      beam.line.geometry.attributes.position.needsUpdate=true;
+      beam.line.material.opacity=(i===active||i===chipActive)?.62:.22+Math.sin(time*2+i)*.07;
+    });
+    satellites.forEach(function(s,i){
+      var a=time*s.userData.speed+s.userData.phase;
+      s.position.set(Math.cos(a)*s.userData.r,Math.sin(a)*s.userData.r*.72,Math.sin(a)*.16);
+    });
+    particleLayers.forEach(function(layer,i){
+      layer.rotation.y+=rawDt*(i?-.34:.24);
+      layer.rotation.z+=rawDt*(i?.10:-.07);
+      layer.material.opacity=.48+Math.sin(time*2.2+i*2)*.20;
+      layer.material.size=(i?.052:.04)*(1+Math.sin(time*3+i)*.18);
+    });
+    px+=(tx-px)*.065;py+=(ty-py)*.065;
+    camera.position.x=px*.72;camera.position.y=.28-py*.52;camera.lookAt(0,0,0);
+    updateBursts(rawDt);
     renderer.render(scene,camera);
+    projectLabels();
+    var nearest=-1,best=78;
+    if(pointerIn){nodes.forEach(function(node,i){var d=Math.hypot(pointerX-node.userData.screenX,pointerY-node.userData.screenY);if(d<best){best=d;nearest=i;}});}
+    if(nearest!==active){active=nearest;chips.forEach(function(c,i){c.classList.toggle('active',i===active||i===chipActive);});}
     raf=requestAnimationFrame(frame);
   }
-  function play(){ if(started&&visible&&!document.hidden&&!raf){last=0;raf=requestAnimationFrame(frame);} }
-  function pause(){ if(raf)cancelAnimationFrame(raf); raf=0; }
+  function play(){if(started&&visible&&!document.hidden&&!raf){last=0;raf=requestAnimationFrame(frame);}}
+  function pause(){if(raf)cancelAnimationFrame(raf);raf=0;}
   function init(){
-    if(started) return; started=true;
+    if(started)return;started=true;
     try{
-      var T=window.THREE; if(!T) return;
+      var T=window.THREE;if(!T)return;
       renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
       renderer.setClearColor(0x000000,0);
-      stage.insertBefore(renderer.domElement,stage.querySelector('.eco-chip'));
-      scene=new T.Scene();
-      camera=new T.PerspectiveCamera(42,1,0.1,100); camera.position.set(0,0.25,7.4);
-      group=new T.Group(); scene.add(group);
-      var green=dark()?0x5fc493:0x176b4d, gold=dark()?0xe0aa4e:0xb7791f, sage=dark()?0x8fb8a2:0x5b8c72;
-      var core=new T.Mesh(new T.IcosahedronGeometry(0.78,2),new T.MeshStandardMaterial({color:green,roughness:0.32,metalness:0.08,flatShading:true}));
+      stage.insertBefore(renderer.domElement,chips[0]||null);
+      scene=new T.Scene();camera=new T.PerspectiveCamera(42,1,.1,100);camera.position.set(0,.28,7.35);
+      group=new T.Group();scene.add(group);
+      core=new T.Mesh(new T.IcosahedronGeometry(.76,3),new T.MeshStandardMaterial({color:dark()?0x159a7c:0x0f766e,emissive:0x0d9488,emissiveIntensity:.35,roughness:.24,metalness:.08,flatShading:true}));
       group.add(core);
-      var wire=new T.Mesh(new T.IcosahedronGeometry(1.02,1),new T.MeshBasicMaterial({color:green,wireframe:true,transparent:true,opacity:0.28}));
-      group.add(wire); rings.push(wire);
-      [[2.25,green,1.15,0.2],[1.78,gold,0.72,-0.55],[1.35,sage,1.95,0.85]].forEach(function(cfg){
-        var ring=new T.Mesh(new T.TorusGeometry(cfg[0],0.016,10,140),new T.MeshBasicMaterial({color:cfg[1],transparent:true,opacity:0.55}));
-        ring.rotation.x=cfg[2]; ring.rotation.y=cfg[3]; group.add(ring); rings.push(ring);
+      coreGlow=new T.Mesh(new T.SphereGeometry(.98,32,20),new T.MeshBasicMaterial({color:0x2dd4bf,transparent:true,opacity:.16,depthWrite:false}));
+      group.add(coreGlow);
+      wire=new T.Mesh(new T.IcosahedronGeometry(1.05,1),new T.MeshBasicMaterial({color:0x8b5cf6,wireframe:true,transparent:true,opacity:.34}));
+      group.add(wire);
+      [[2.28,COLORS[0],1.12,.18,.72,.20,-.34,.68],[1.82,COLORS[1],.68,-.52,-.92,-.28,.48,.62],[1.38,COLORS[2],1.92,.82,1.18,.34,-.62,.58]].forEach(function(cfg){
+        var faint=new T.Mesh(new T.TorusGeometry(cfg[0],.012,8,160),new T.MeshBasicMaterial({color:cfg[1],transparent:true,opacity:.24}));
+        faint.rotation.x=cfg[2];faint.rotation.y=cfg[3];faint.userData={spin:cfg[4]*.35,tilt:cfg[5]*.35,yaw:cfg[6]*.35,opacity:.24};
+        group.add(faint);rings.push(faint);
+        var arc=new T.Mesh(new T.TorusGeometry(cfg[0],.032,10,150,4.45),new T.MeshBasicMaterial({color:cfg[1],transparent:true,opacity:cfg[7]}));
+        arc.rotation.x=cfg[2];arc.rotation.y=cfg[3];arc.userData={spin:cfg[4],tilt:cfg[5],yaw:cfg[6],opacity:cfg[7]};
+        group.add(arc);rings.push(arc);
       });
-      [[2.25,green,0.30,0.4],[1.78,gold,0.25,2.5],[1.35,sage,0.34,4.4]].forEach(function(cfg){
-        var node=new T.Mesh(new T.SphereGeometry(0.20,28,20),new T.MeshStandardMaterial({color:cfg[1],roughness:0.28,metalness:0.05}));
-        node.userData={r:cfg[0],speed:cfg[2],phase:cfg[3]}; group.add(node); nodes.push(node);
-        var halo=new T.Mesh(new T.SphereGeometry(0.30,20,14),new T.MeshBasicMaterial({color:cfg[1],transparent:true,opacity:0.14}));
-        node.add(halo);
+      [[2.28,COLORS[0],.82,.35],[1.82,COLORS[1],1.02,2.45],[1.38,COLORS[2],1.24,4.35]].forEach(function(cfg,i){
+        var node=new T.Mesh(new T.SphereGeometry(.215,32,22),new T.MeshStandardMaterial({color:cfg[1],emissive:cfg[1],emissiveIntensity:.28,roughness:.22,metalness:.05}));
+        node.userData={r:cfg[0],speed:cfg[2],phase:cfg[3],scale:1,screenX:0,screenY:0};
+        var halo=new T.Mesh(new T.SphereGeometry(.34,24,16),new T.MeshBasicMaterial({color:cfg[1],transparent:true,opacity:.18,depthWrite:false}));
+        node.add(halo);node.userData.halo=halo;group.add(node);nodes.push(node);
+        trails.push(makeTrail(cfg[1]));beams.push(makeBeam(cfg[1]));
+        for(var k=0;k<2;k++){
+          var sat=new T.Mesh(new T.SphereGeometry(k?.045:.06,16,12),new T.MeshBasicMaterial({color:k?0xffffff:cfg[1]}));
+          sat.userData={r:.34+k*.13,speed:(k?-2.4:3.1),phase:i*1.7+k*2.4};node.add(sat);satellites.push(sat);
+        }
       });
-      var count=window.innerWidth<700?130:220, pos=new Float32Array(count*3);
-      for(var i=0;i<count;i++){var r=1.25+Math.random()*2.15,a=Math.random()*Math.PI*2;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=(Math.random()-0.5)*2.7;pos[i*3+2]=Math.sin(a)*r*0.55;}
-      var geo=new T.BufferGeometry(); geo.setAttribute('position',new T.BufferAttribute(pos,3));
-      points=new T.Points(geo,new T.PointsMaterial({color:green,size:0.035,transparent:true,opacity:0.55}));
-      group.add(points);
-      scene.add(new T.AmbientLight(0xffffff,1.15));
-      var light=new T.DirectionalLight(0xffffff,2.2); light.position.set(3,4,5); scene.add(light);
-      var warm=new T.PointLight(gold,10,9); warm.position.set(-3,-1.5,3); scene.add(warm);
-      resize(); renderer.render(scene,camera);
-      stage.classList.add('ready');
-      if('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
+      [0,1].forEach(function(layerIndex){
+        var count=window.innerWidth<700?(layerIndex?70:100):(layerIndex?110:170);
+        var pos=new Float32Array(count*3),col=new Float32Array(count*3),palette=[new T.Color(0x14b8a6),new T.Color(0x8b5cf6),new T.Color(0xf97316),new T.Color(0x38bdf8)];
+        for(var i=0;i<count;i++){
+          var r=1.2+Math.random()*2.25,a=Math.random()*Math.PI*2;
+          pos[i*3]=Math.cos(a)*r;pos[i*3+1]=(Math.random()-.5)*2.9;pos[i*3+2]=Math.sin(a)*r*.58;
+          var c=palette[i%palette.length];col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;
+        }
+        var geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('color',new T.BufferAttribute(col,3));
+        var pts=new T.Points(geo,new T.PointsMaterial({size:layerIndex?.052:.04,vertexColors:true,transparent:true,opacity:.55,depthWrite:false}));
+        group.add(pts);particleLayers.push(pts);
+      });
+      scene.add(new T.AmbientLight(0xffffff,1.25));
+      var light=new T.DirectionalLight(0xffffff,2.4);light.position.set(3,4,5);scene.add(light);
+      [[0x14b8a6,-3,1.6],[0x8b5cf6,3,2],[0xf97316,2,-2]].forEach(function(cfg){
+        var pl=new T.PointLight(cfg[0],11,10);pl.position.set(cfg[1],cfg[2],3);scene.add(pl);
+      });
+      resize();renderer.render(scene,camera);projectLabels();
+      stage.classList.add('ready');stage.classList.add('labels-live');
+      if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);
       window.addEventListener('resize',resize,{passive:true});
-      stage.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-0.5)*2;ty=((e.clientY-r.top)/r.height-0.5)*2;},{passive:true});
-      stage.addEventListener('pointerleave',function(){tx=0;ty=0;},{passive:true});
+      stage.addEventListener('pointermove',function(e){
+        var r=stage.getBoundingClientRect();pointerIn=true;pointerX=e.clientX-r.left;pointerY=e.clientY-r.top;
+        tx=(pointerX/r.width-.5)*2;ty=(pointerY/r.height-.5)*2;
+      },{passive:true});
+      stage.addEventListener('pointerleave',function(){pointerIn=false;tx=0;ty=0;active=-1;chips.forEach(function(c,i){c.classList.toggle('active',i===chipActive);});},{passive:true});
+      stage.addEventListener('pointerdown',function(e){
+        var r=stage.getBoundingClientRect(),x=((e.clientX-r.left)/r.width-.5)*5.4,y=-((e.clientY-r.top)/r.height-.5)*3.4;
+        var idx=e.target&&e.target.dataset?Number(e.target.dataset.eco):active;
+        burst(x,y,COLORS[isNaN(idx)||idx<0?1:idx]);
+      },{passive:true});
+      chips.forEach(function(chip,i){
+        function on(){chipActive=i;chip.classList.add('active');}
+        function off(){if(chipActive===i)chipActive=-1;chip.classList.toggle('active',i===active);}
+        chip.addEventListener('pointerenter',on);chip.addEventListener('pointerleave',off);
+        chip.addEventListener('focus',on);chip.addEventListener('blur',off);
+      });
       play();
-    }catch(e){ /* fallback remains visible */ }
+    }catch(e){/* static fallback remains visible */}
   }
-  function load(){
-    if(typeof loadLib!=='function') return;
-    loadLib('three').then(function(ok){ if(ok) init(); });
-  }
+  function load(){if(typeof loadLib==='function')loadLib('three').then(function(ok){if(ok)init();});}
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(entries){
       visible=entries[0].isIntersecting;
-      if(visible){ if(!started){ if('requestIdleCallback' in window) requestIdleCallback(load,{timeout:900}); else setTimeout(load,250); } else play(); }
+      if(visible){if(!started){if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:900});else setTimeout(load,250);}else play();}
       else pause();
-    },{threshold:0.12}).observe(stage);
-  }else{ load(); }
-  document.addEventListener('visibilitychange',function(){ if(document.hidden) pause(); else play(); });
+    },{threshold:.12}).observe(stage);
+  }else load();
+  document.addEventListener('visibilitychange',function(){if(document.hidden)pause();else play();});
 })();
 </script>
 </body>
