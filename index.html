@@ -645,7 +645,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
       <a href="#courses">MCA</a>
       <a href="#courses">BCA</a>
       <a href="#tools" class="hot">Tools</a>
-      <button type="button" class="nav-other" id="otherBtn" aria-haspopup="true">More ⌄</button>
+      <button type="button" class="nav-other" id="otherBtn" aria-haspopup="true">More <span class="nav-arrow" aria-hidden="true"></span></button>
     </nav>
     <div class="hd-actions">
       <button class="iconbtn" id="bookmarkBtn" aria-label="Saved bookmarks"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
@@ -5165,6 +5165,12 @@ nav.main{gap:26px}nav.main a,nav.main .nav-other{padding:10px 6px;font-size:.98r
 nav.main{margin-left:56px;margin-right:auto;gap:22px}
 @media(max-width:1100px){nav.main{margin-left:18px;gap:10px}}
 header.site{margin-top:0;border-radius:0}
+
+.hero-search{border-radius:18px}
+.hero-search button{border-radius:13px}
+.nav-arrow{display:inline-block;width:0;height:0;margin-left:5px;vertical-align:middle;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid currentColor}
+.hd-actions .iconbtn{color:#0f172a}
+.hd-actions .iconbtn svg{stroke-width:2.7}
 </style>
 <div class="scrim" id="portalScrim"></div>
 <aside class="drawer" id="otherDrawer" aria-label="More menu"><button class="close" data-close aria-label="Band karo">×</button><h3>More</h3><a href="#tools">Tools</a>
