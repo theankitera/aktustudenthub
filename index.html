@@ -4962,5 +4962,56 @@ section.blk .wrap{transition:opacity .55s ease,transform .55s ease}
   }
 })();
 </script>
+<style id="eco-visual">
+/* Learn / Innovate / Grow visual duniya — photo jaisi feeling, apna original scene. */
+.eco-stage{background:radial-gradient(420px 240px at 50% 88%,rgba(249,115,22,.55),transparent 62%),radial-gradient(360px 220px at 18% 12%,rgba(56,189,248,.42),transparent 60%),radial-gradient(380px 240px at 86% 18%,rgba(168,85,247,.48),transparent 62%),linear-gradient(165deg,#101a5c,#1e1b7a 48%,#3b1470);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -46px 70px -38px rgba(249,115,22,.75)}
+.eco-stage canvas{z-index:2}
+.eco-visual{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.eco-visual .star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 10px #7dd3fc;animation:ecoTwinkle 2.6s ease-in-out infinite}
+.eco-badge{position:absolute;top:12px;padding:6px 12px;border-radius:9px;color:#fff;font-weight:900;letter-spacing:.08em;font-size:.72rem;box-shadow:0 10px 24px -12px rgba(0,0,0,.7);animation:ecoFloat 4.5s ease-in-out infinite}
+.eco-badge.learn{left:7%;background:linear-gradient(135deg,#0284c7,#2563eb)}
+.eco-badge.innovate{left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#7c3aed,#9333ea);animation-delay:-1.4s}
+.eco-badge.grow{right:7%;background:linear-gradient(135deg,#0891b2,#0d9488);animation-delay:-2.6s}
+.eco-icon{position:absolute;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));animation:ecoFloat 5s ease-in-out infinite}
+.eco-icon.rocket{left:3%;top:17%;width:44px;transform:rotate(18deg)}
+.eco-icon.bulb{right:4%;top:15%;width:42px;animation-delay:-1s}
+.eco-icon.book{right:5%;bottom:13%;width:58px;animation-delay:-2s}
+.eco-icon.brain{left:50%;top:15%;width:92px;transform:translateX(-50%);opacity:.92;animation:ecoBrain 3.6s ease-in-out infinite}
+.eco-planet{position:absolute;border-radius:50%;box-shadow:inset -10px -8px 18px rgba(0,0,0,.28),0 0 24px rgba(251,146,60,.55);animation:ecoFloat 6s ease-in-out infinite}
+.eco-planet::after{content:"";position:absolute;left:-38%;right:-38%;top:50%;height:34%;border:3px solid rgba(125,211,252,.75);border-left-color:transparent;border-right-color:transparent;border-radius:50%;transform:rotate(-14deg)}
+.eco-planet.p1{left:8%;bottom:18%;width:46px;height:46px;background:radial-gradient(circle at 32% 28%,#fde68a,#f97316 62%,#c2410c)}
+.eco-planet.p2{right:13%;top:34%;width:34px;height:34px;background:radial-gradient(circle at 32% 28%,#bae6fd,#38bdf8 58%,#0369a1);animation-delay:-2.2s}
+.eco-formula{position:absolute;left:5%;top:42%;color:#bae6fd;font-weight:800;font-size:.82rem;text-shadow:0 0 14px rgba(56,189,248,.9);animation:ecoFloat 5.4s ease-in-out infinite}
+.eco-formula.f2{left:auto;right:6%;top:56%;color:#fde68a;animation-delay:-1.8s}
+.eco-ground{position:absolute;left:-12%;right:-12%;bottom:-58px;height:128px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(251,191,36,.72),rgba(249,115,22,.28) 46%,transparent 72%);animation:ecoGround 4.8s ease-in-out infinite}
+@keyframes ecoFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes ecoBrain{0%,100%{transform:translateX(-50%) scale(1);filter:drop-shadow(0 0 8px rgba(56,189,248,.75))}50%{transform:translateX(-50%) scale(1.07);filter:drop-shadow(0 0 20px rgba(56,189,248,1))}}
+@keyframes ecoTwinkle{0%,100%{opacity:.25;scale:.7}50%{opacity:1;scale:1.35}}
+@keyframes ecoGround{0%,100%{opacity:.72;scale:1}50%{opacity:1;scale:1.05}}
+@media (max-width:600px){.eco-badge{font-size:.62rem;padding:5px 8px}.eco-badge.learn{left:3%}.eco-badge.grow{right:3%}.eco-icon.brain{width:72px;top:17%}.eco-icon.rocket{width:34px}.eco-icon.bulb{width:34px}.eco-icon.book{width:46px}.eco-formula{display:none}}
+@media (prefers-reduced-motion:reduce){.eco-visual *{animation:none!important}}
+</style>
+<script id="eco-visual-js">
+(function(){
+  var stage=document.getElementById('ecoStage');
+  if(!stage||stage.querySelector('.eco-visual'))return;
+  var layer=document.createElement('div');
+  layer.className='eco-visual';layer.setAttribute('aria-hidden','true');
+  var stars='';
+  for(var i=0;i<34;i++){
+    stars+='<span class="star" style="left:'+((i*37)%96+2)+'%;top:'+((i*23)%78+4)+'%;animation-delay:-'+(i%9)*.31+'s"></span>';
+  }
+  layer.innerHTML=stars+
+  '<span class="eco-ground"></span>'+
+  '<span class="eco-badge learn">LEARN</span><span class="eco-badge innovate">INNOVATE</span><span class="eco-badge grow">GROW</span>'+
+  '<svg class="eco-icon brain" viewBox="0 0 100 80" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"><path d="M50 12c-5-7-20-7-25 2-9 1-14 10-10 18-6 7-3 18 5 21 2 9 14 13 22 7 3 2 5 2 8 0 8 6 20 2 22-7 8-3 11-14 5-21 4-8-1-17-10-18-5-9-20-9-25-2Z"/><path d="M50 12v50M34 25c6 5 2 11-4 13M66 25c-6 5-2 11 4 13M35 50c7-3 12 2 10 8M65 50c-7-3-12 2-10 8"/></svg>'+
+  '<svg class="eco-icon rocket" viewBox="0 0 64 64"><path d="M38 4c10 7 14 20 11 34L34 50c-8-2-14-8-16-16L30 19C32 12 35 7 38 4Z" fill="#f8fafc"/><circle cx="37" cy="24" r="6" fill="#38bdf8"/><path d="M20 34 8 44l13 2M42 46l-2 13 11-12" fill="#f97316"/><path d="M24 48c-3 5-3 9 0 13 4-3 7-7 8-12" fill="#fbbf24"/></svg>'+
+  '<svg class="eco-icon bulb" viewBox="0 0 64 64"><circle cx="32" cy="27" r="19" fill="#fbbf24"/><path d="M25 48h14M27 55h10" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/><path d="M25 34c3-8 11-8 14 0M32 17v10" stroke="#fff7ed" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'+
+  '<svg class="eco-icon book" viewBox="0 0 80 56"><path d="M8 10c11-5 22-4 32 3v36c-10-7-21-8-32-3Z" fill="#38bdf8"/><path d="M72 10c-11-5-22-4-32 3v36c10-7 21-8 32-3Z" fill="#f97316"/><path d="M40 13v36" stroke="#fff" stroke-width="3"/></svg>'+
+  '<span class="eco-planet p1"></span><span class="eco-planet p2"></span>'+
+  '<span class="eco-formula">a² + b² = c²</span><span class="eco-formula f2">E = mc²</span>';
+  stage.insertBefore(layer,stage.firstChild);
+})();
+</script>
 </body>
 </html>
