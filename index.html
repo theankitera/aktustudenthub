@@ -662,10 +662,9 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
 <!-- ======= ALERT BAR ======= -->
 <div class="alertbar" id="alertbar">
   <div class="wrap">
-    <span class="alert-copy"><b>AKTU Updates</b><small>Exams · Notices · Circulars</small></span>
+    <span class="alert-bell" aria-hidden="true">🔔</span><span class="alert-copy"><b>AKTU Updates</b><small>Exams · Notices · Circulars</small></span>
     <span class="abtn">
       <a class="btn btn-gold" href="https://erp.aktu.ac.in/WebPages/OneView/OneView.aspx" target="_blank" rel="noopener">View Circulars ↗</a>
-      <button class="btn" style="background:rgba(255,255,255,.12);color:#fff" onclick="document.getElementById('alertbar').style.display='none'" aria-label="Band karo">Baad Mein ×</button>
     </span>
   </div>
 </div>
@@ -5134,6 +5133,20 @@ footer.site{border-radius:24px;margin-top:18px;margin-bottom:18px}
 
 body{background:#f7fafc radial-gradient(circle,#c7d7ea 1.6px,transparent 1.7px);background-size:34px 34px}
 .hero,section.blk{background-color:rgba(248,250,252,.72);background-image:radial-gradient(circle,#c7d7ea 1.6px,transparent 1.7px);background-size:34px 34px}
+
+.wrap{max-width:1240px}
+.hero .wrap{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:48px;padding:56px 20px 56px;align-items:center}
+.hubpanel{background:transparent;box-shadow:none;padding:0;overflow:visible}
+.hubpanel::after{display:none}
+.uni-figure img{height:500px}
+.hero h1{font-size:clamp(2.8rem,4.9vw,4.55rem)}
+.trustrow,.hero-disclaimer{display:none!important}
+nav.main a.active,nav.main a:hover{background:transparent!important;color:#2563eb!important}
+.alert-bell{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#ffedd5}
+body,.hero,section.blk{background-size:30px 30px}
+body{background-image:radial-gradient(circle,#d3e0ef 1.3px,transparent 1.4px)}
+.hero,section.blk{background-image:radial-gradient(circle,#d3e0ef 1.3px,transparent 1.4px)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.uni-figure img{height:340px}}
 </style>
 <div class="scrim" id="portalScrim"></div>
 <aside class="drawer" id="otherDrawer" aria-label="Other menu"><button class="close" data-close aria-label="Band karo">×</button><h3>More</h3>
