@@ -4829,7 +4829,7 @@ if('serviceWorker' in navigator){
         arc.rotation.x=cfg[2];arc.rotation.y=cfg[3];arc.userData={spin:cfg[4],tilt:cfg[5],yaw:cfg[6],opacity:cfg[7]};
         group.add(arc);rings.push(arc);
       });
-      [[2.34,COLORS[0],.78,.2],[2.02,COLORS[1],.94,1.25],[1.72,COLORS[2],1.1,2.3],[1.46,COLORS[3],1.26,3.35],[1.22,COLORS[4],1.42,4.4],[1.0,COLORS[5],1.58,5.45]].forEach(function(cfg,i){
+      [[2.34,COLORS[0],.92,0],[2.08,COLORS[1],.92,1.047],[1.84,COLORS[2],.92,2.094],[1.62,COLORS[3],.92,3.142],[1.42,COLORS[4],.92,4.189],[1.24,COLORS[5],.92,5.236]].forEach(function(cfg,i){
         var node=new T.Mesh(new T.SphereGeometry(.215,32,22),new T.MeshStandardMaterial({color:cfg[1],emissive:cfg[1],emissiveIntensity:.28,roughness:.22,metalness:.05}));
         node.userData={r:cfg[0],speed:cfg[2],phase:cfg[3],scale:1,screenX:0,screenY:0};
         var halo=new T.Mesh(new T.SphereGeometry(.34,24,16),new T.MeshBasicMaterial({color:cfg[1],transparent:true,opacity:.18,depthWrite:false}));
