@@ -1497,6 +1497,33 @@ function focusSearch(){$('search').scrollIntoView({behavior:'smooth'});setTimeou
 
 /* ================= MODAL ================= */
 let lastFocus=null;
+/* Tool templates mein label dikhai deta hai par for= se juda nahi hota,
+   isliye screen reader input ka naam nahi bol pata tha. Tool khulte hi
+   har label ko uske turant baad wale input/textarea/select se jod do.
+   Beech mein button/doosra label aa jaye to ruk jao (galat jod na bane). */
+let toolFieldSeq=0;
+function labelToolFields(root){
+ if(!root)return;
+ const els=[...root.querySelectorAll('*')];
+ const labeled=new Set();
+ root.querySelectorAll('label[for]').forEach(l=>labeled.add(l.htmlFor));
+ els.forEach((el,i)=>{
+  if(el.tagName!=='LABEL'||el.htmlFor||el.querySelector('input,textarea,select'))return;
+  if(!el.textContent.trim())return;
+  for(let j=i+1;j<Math.min(els.length,i+5);j++){
+   const n=els[j];
+   if(n.tagName==='INPUT'||n.tagName==='TEXTAREA'||n.tagName==='SELECT'){
+    if(n.getAttribute('aria-label')||n.closest('label')||(n.id&&labeled.has(n.id)))return;
+    if(!n.id){do{n.id='tool-field-'+(++toolFieldSeq);}while(document.getElementById(n.id)!==n);}
+    el.htmlFor=n.id;labeled.add(n.id);return;
+   }
+   if(n.tagName!=='DIV'&&n.tagName!=='SPAN')return;
+  }
+ });
+}
+/* SGPA/flashcard jaise tools mein baad mein judne wali rows ke label bhi judo */
+new MutationObserver(()=>labelToolFields($('sheetBody')))
+ .observe($('sheetBody'),{childList:true,subtree:true});
 function openTool(id){
  const t=TOOLS.find(x=>x.id===id);if(!t)return;
  lastFocus=document.activeElement;
@@ -1504,6 +1531,7 @@ function openTool(id){
  $('sheetTitle').textContent=t.name;$('sheetSub').textContent=t.desc;
  $('sheetBody').innerHTML='';
  TOOL_FN[id]($('sheetBody'));
+ labelToolFields($('sheetBody'));
  $('overlay').classList.add('open');document.body.style.overflow='hidden';
  const f=$('sheetBody').querySelector('input,textarea,select,button');if(f)setTimeout(()=>f.focus(),60);
 }
