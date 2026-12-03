@@ -3956,12 +3956,13 @@ TOOL_FN.salary=function(el){
  <p class="note">CTC mein employer ka PF aur variable pay bhi shamil hota hai, isliye in-hand hamesha CTC ÷ 12 se kam aata hai. Apni offer letter ki salary structure se PF aur deduction ke asli numbers daalo — tabhi estimate sahi baithega.</p>`;
  window.slGo=function(){const ctc=num($('slCtc').value)||0,pf=num($('slPf').value)||0,pt=num($('slPt').value)||0,ot=num($('slOt').value)||0,tx=num($('slTx').value)||0;
   if(ctc<=0){$('salOut').innerHTML='Pehle CTC daalo.';return;}
+  if(pf<0||pt<0||ot<0||tx<0){$('salOut').innerHTML='Katauti negative nahi ho sakti — PF, tax aur dusri katauti 0 ya usse zyada daalo.';return;}
   const gross=ctc/12,ded=pf+pt+ot+tx/12,inh=gross-ded;
   $('salOut').innerHTML=`<table class="mini">
   <tr><td>Monthly Gross (CTC ÷ 12)</td><td><b>${inr(gross)}</b></td></tr>
   <tr><td>Kul Katauti / Mahina (PF + PT + dusri + tax)</td><td><b>− ${inr(ded)}</b></td></tr>
   <tr><td>Estimated In-Hand / Mahina</td><td><b style="font-size:1.2rem">${inr(inh)}</b></td></tr>
-  <tr><td>Estimated In-Hand / Saal</td><td><b>${inr(inh*12)}</b></td></tr></table>`;};
+  <tr><td>Estimated In-Hand / Saal</td><td><b>${inr(inh*12)}</b></td></tr></table>${inh<0?'<br/><b style="color:var(--danger)">Katauti gross se zyada hai — numbers dobara check karo, in-hand negative nahi hota.</b>':''}`;};
  slGo();
 };
 
@@ -3999,6 +4000,7 @@ TOOL_FN.budget=function(el){
  <p class="note">50/30/20 rule: income ka 50% zaruri cheezon (Needs — khana, rent, travel), 30% shauk (Wants — bahar khana, movies, shopping) aur 20% Savings mein. Student ke liye ye ek disha hai, pabandi nahi.</p>`;
  window.bgGo=function(){const inc=num($('bgInc').value)||0;
   if(inc<=0){$('bgOut').innerHTML='Income daalo.';return;}
+  if((num($('bgN').value)||0)<0||(num($('bgW').value)||0)<0||(num($('bgS').value)||0)<0){$('bgOut').innerHTML='Kharch aur savings negative nahi ho sakte — 0 ya usse zyada daalo.';return;}
   const rows=[['Needs (zaruri)',inc*.5,num($('bgN').value)||0,false],['Wants (shauk)',inc*.3,num($('bgW').value)||0,false],['Savings (bachat)',inc*.2,num($('bgS').value)||0,true]];
   const tr=rows.map(([nm,t,a,sav])=>{const d=a-t;let st;
    if(sav){st=d>=0?'<b style="color:var(--teal)">Target se '+inr(d)+' zyada — badhiya!</b>':'<b style="color:var(--danger)">Target se '+inr(-d)+' kam</b>';}
@@ -4022,7 +4024,9 @@ TOOL_FN.rentcost=function(el){
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="rcGo()">Kul Kharcha Nikalo</button></div>
  <div class="result" id="rcOut"></div>`;
- window.rcGo=function(){const m=(num($('rcR').value)||0)+(num($('rcF').value)||0)+(num($('rcT').value)||0)+(num($('rcO').value)||0);const mo=Math.max(1,Math.round(num($('rcM').value)||6));
+ window.rcGo=function(){const parts=[num($('rcR').value)||0,num($('rcF').value)||0,num($('rcT').value)||0,num($('rcO').value)||0];
+  if(parts.some(v=>v<0)){$('rcOut').innerHTML='Kharcha negative nahi ho sakta — har kharcha 0 ya usse zyada daalo.';return;}
+  const m=parts.reduce((a,v)=>a+v,0);const mo=Math.min(12,Math.max(1,Math.round(num($('rcM').value)||6)));
   if(m<=0){$('rcOut').innerHTML='Kam se kam ek kharcha daalo.';return;}
   $('rcOut').innerHTML=`<div class="outrow" style="margin-top:0">
    <div class="outbox"><span>Per Mahina</span><b class="bl">${inr(m)}</b></div>
@@ -4048,6 +4052,7 @@ TOOL_FN.currency=function(el){
  <p class="note">Rate roz badalti hai — apne bank, UPI app ya Google par dikh rahi aaj ki rate upar daalo, hisaab turant sahi ho jayega. Tool koi purani rate store nahi karta.</p>`;
  window.cuGo=function(){const rate=num($('cuRate').value)||0,amt=num($('cuAmt').value)||0,nm=esc($('cuName').value.trim()||'Foreign currency');
   if(rate<=0){$('cuOut').innerHTML='Sahi rate daalo (1 unit = kitne ₹).';return;}
+  if(amt<0){$('cuOut').innerHTML='Amount negative nahi ho sakta.';return;}
   if($('cuDir').value==='f2i'){$('cuOut').innerHTML=`<b>${amt.toLocaleString('en-IN')}</b> ${nm} = <b style="font-size:1.3rem">${inr(amt*rate)}</b><br/><span style="color:var(--muted)">Rate: 1 ${nm} = ₹${rate}</span>`;}
   else{$('cuOut').innerHTML=`<b>${inr(amt)}</b> = <b style="font-size:1.3rem">${(amt/rate).toLocaleString('en-IN',{maximumFractionDigits:2})}</b> ${nm}<br/><span style="color:var(--muted)">Rate: 1 ${nm} = ₹${rate}</span>`;}};
  cuGo();
@@ -4735,6 +4740,7 @@ TOOL_FN.offercompare=function(el){
  window.ofGo=function(){
   const na=esc($('ofNa').value.trim()||'Company A'),nb=esc($('ofNb').value.trim()||'Company B');
   const ca=num($('ofCa').value)||0,cb=num($('ofCb').value)||0,ba=num($('ofBa').value)||0,bb=num($('ofBb').value)||0,ia=num($('ofIa').value)||0,ib=num($('ofIb').value)||0;
+  if(ca<0||cb<0||ba<0||bb<0||ia<0||ib<0){$('ofOut').innerHTML='CTC, bonus aur in-hand negative nahi ho sakte — sahi numbers daalo.';return;}
   const fa=ca+ba,fb=cb+bb;
   const winY=fa===fb?'Barabar':(fa>fb?na:nb)+' — '+inr(Math.abs(fa-fb))+' zyada';
   const winM=ia===ib?'Barabar':(ia>ib?na:nb)+' — '+inr(Math.abs(ia-ib))+'/mahina zyada';
