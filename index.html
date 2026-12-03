@@ -1647,11 +1647,13 @@ TOOL_FN.sgpa=function(el){
   $('sgRows').appendChild(d);
  };
  window.sgCalc=function(){
-  let tp=0,tc=0;
-  document.querySelectorAll('#sgRows .frow').forEach(r=>{
-   const cr=num(r.querySelector('.sg-cr').value)||0,gr=num(r.querySelector('.sg-gr').value)||0;
+  let tp=0,tc=0,bad=0;
+  document.querySelectorAll('#sgRows .frow').forEach((r,i)=>{
+   const cr=num(r.querySelector('.sg-cr').value),gr=num(r.querySelector('.sg-gr').value);
+   if(cr===null||cr<=0||cr>10||gr===null||gr<0||gr>10){if(!bad)bad=i+1;return;}
    tp+=cr*gr;tc+=cr;
   });
+  if(bad){$('sgOut').innerHTML='Subject '+bad+' ke credits sahi daalo — 0 se zyada aur 10 tak (khaali ya negative credits se SGPA galat ho jayega).';return;}
   if(tc===0){$('sgOut').innerHTML='Pehle kam se kam ek subject add karo.';return;}
   const s=tp/tc;
   $('sgOut').innerHTML=`Tumhara SGPA: <b style="font-size:1.3rem">${s.toFixed(2)}</b> / 10 &nbsp;·&nbsp; Total credits: <b>${tc}</b><br/>Percentage (× 9.5): <b>${(s*9.5).toFixed(1)}%</b> · Percentage (×10 − 7.5): <b>${Math.max(0,s*10-7.5).toFixed(1)}%</b>`;
@@ -2930,8 +2932,8 @@ TOOL_FN.targetcgpa=function(el){
  <div class="result" id="tgOut"></div>
  <p class="note">Hisaab 8-semester B.Tech par hai aur maanta hai ki har semester ke credits lagbhag barabar hain — asal credits thode alag ho sakte hain, isliye ye ek majboot estimate hai.</p>`;
  $('tgGo').onclick=()=>{
-  const cur=num($('tgCur').value),done=Math.round(num($('tgDone').value)||0),goal=num($('tgGoal').value);
-  if(cur===null||goal===null||done<0||done>7){$('tgOut').innerHTML='Values sahi daalo — CGPA 0–10, semesters 0–7.';return;}
+  const cur=num($('tgCur').value),done=num($('tgDone').value),goal=num($('tgGoal').value);
+  if(cur===null||goal===null||done===null||cur<0||cur>10||goal<0||goal>10||!Number.isInteger(done)||done<0||done>7){$('tgOut').innerHTML='Values sahi daalo — CGPA 0–10, semesters 0–7 (poora number).';return;}
   const rem=8-done;
   const need=(goal*8-cur*done)/rem;
   if(need>10)$('tgOut').innerHTML=`Target <b>${goal}</b> ke liye baaki ${rem} semesters mein average <b>${need.toFixed(2)}</b> SGPA chahiye — ye 10 se upar hai, matlab ye target ab mathematically mumkin nahi. Ek kadam neeche ka target rakho (jaise ${(Math.floor(((10*rem+cur*done)/8)*10)/10).toFixed(1)}) aur use pakka karo.`;
