@@ -1457,15 +1457,13 @@ function wsConvert(){
  $('wsGpa').textContent=(v/9.5*4).toFixed(2);
 }
 function wsAttCalc(){
- const a=parseFloat($('wsAtt').value)||0,t=parseFloat($('wsTot').value)||0;
- if(t<=0){$('wsAttPct').textContent='—';return;}
+ const a=parseFloat($('wsAtt').value),t=parseFloat($('wsTot').value),st=$('wsAttStat');
+ if(isNaN(a)||isNaN(t)||a<0||t<=0||a>t||!Number.isInteger(a)||!Number.isInteger(t)){$('wsAttPct').textContent='—';st.textContent='Sahi number daalo';st.className='or';st.style.color='';return;}
  const p=a/t*100;
  $('wsAttPct').textContent=p.toFixed(1)+'%';
- const st=$('wsAttStat');
- if(p>=75){st.textContent='Safe Zone ✓';st.className='gr';}
- else if(p>=70){st.textContent='Risk Zone';st.className='or';}
+ if(p>=75){st.textContent='Safe Zone ✓';st.className='gr';st.style.color='';}
+ else if(p>=70){st.textContent='Risk Zone';st.className='or';st.style.color='';}
  else{st.textContent='Danger!';st.style.color='var(--danger)';st.className='';}
- if(p>=75){st.style.color='';}
 }
 function buildMarquee(){
  const items=['Zero Signup Required','AKTU Study Maps & Quantum Plan','PYQ Pattern Guide','CGPA Calculator','75% Attendance Planner','Placement Preparation','GST · Tax · Calorie Tools','100% Client-Side Tools','Bina Login · Bina Fees'];
@@ -1673,12 +1671,14 @@ TOOL_FN.attendance=function(el){
  <div class="result" id="atOut"></div>
  <p class="note">Formula: 75% ke liye zaruri classes = ceil((target × total − 100 × attended) / (100 − target)). Bunk tabhi safe hai jab uske baad bhi percentage target se upar rahe.</p>`;
  window.atCalc=function(){
-  const a=num($('atA').value)||0,t=num($('atT').value)||0,g=num($('atG').value)||75;
-  if(t<=0){$('atOut').innerHTML='Total classes sahi daalo.';return;}
+  const a=num($('atA').value),t=num($('atT').value),g=num($('atG').value);
+  if(a===null||t===null||g===null||a<0||t<=0||a>t||!Number.isInteger(a)||!Number.isInteger(t)||g<=0||g>100){$('atOut').innerHTML='Sahi number daalo — attend ki hui classes total se zyada nahi ho sakti, aur target 1 se 100 ke beech rakho.';return;}
   const p=a/t*100;let msg='';
-  if(p>=g){
+  if(g===100&&p<100){
+   msg=`Abhi ki attendance: <b>${p.toFixed(1)}%</b> — kuch classes miss ho chuki hain, isliye 100% ab wapas nahi ban sakta. Target thoda kam karke hisaab dekho.`;
+  }else if(p>=g){
    const bunk=Math.floor((100*a-g*t)/g);
-   msg=`Abhi ki attendance: <b>${p.toFixed(1)}%</b> — Safe zone mein ho ✓<br/>Tum <b>${bunk} class${bunk===1?'':'es'}</b> aur bunk kar sakte ho, phir bhi ${g}% se upar rahoge. (Uske baad har class attend karni hogi.)`;
+   msg=`Abhi ki attendance: <b>${p.toFixed(1)}%</b> — Safe zone mein ho ✓<br/>Tum <b>${bunk} class${bunk===1?'':'es'}</b> aur bunk kar sakte ho, phir bhi ${g}% par ya usse upar rahoge. (Uske baad har class attend karni hogi.)`;
   }else{
    const need=Math.ceil((g*t-100*a)/(100-g));
    msg=`Abhi ki attendance: <b>${p.toFixed(1)}%</b> — ${g}% se neeche ho!<br/>Agli <b>${need} classes lagatar</b> attend karo to ${g}% par pahunch jaoge. Ek bhi bunk = hisaab aur bigdega.`;
