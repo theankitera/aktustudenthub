@@ -1980,14 +1980,16 @@ TOOL_FN.age=function(el){
  <div class="result" id="agOut"></div>`;
  window.agCalc=function(){const v=$('agDob').value;if(!v){$('agOut').innerHTML='Pehle date of birth chuno.';return;}
   const dob=new Date(v+'T00:00:00'),now=new Date();
-  if(dob>now){$('agOut').innerHTML='DOB aaj se aage ki hai — sahi date chuno.';return;}
-  let y=now.getFullYear()-dob.getFullYear(),m=now.getMonth()-dob.getMonth(),d=now.getDate()-dob.getDate();
-  if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
-  if(m<0){y--;m+=12;}
-  const days=Math.floor((now-dob)/864e5);
-  let next=new Date(now.getFullYear(),dob.getMonth(),dob.getDate());if(next<now)next.setFullYear(now.getFullYear()+1);
-  const nd=Math.ceil((next-now)/864e5);
-  $('agOut').innerHTML=`Tumhari age: <b style="font-size:1.25rem">${y} saal, ${m} mahine, ${d} din</b><br/>Kul din jeeye: <b>${days.toLocaleString('en-IN')}</b> · Agla birthday: <b>${nd} din</b> baad 🎂`;};
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  if(dob>today){$('agOut').innerHTML='DOB aaj se aage ki hai — sahi date chuno.';return;}
+  const dayDiff=(a,b)=>Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/864e5);
+  const addMonths=(base,months)=>{const t=new Date(base.getFullYear(),base.getMonth()+months,1);const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(base.getDate(),last));return t;};
+  let y=today.getFullYear()-dob.getFullYear();if(addMonths(dob,y*12)>today)y--;
+  let m=0;while(m<11&&addMonths(dob,y*12+m+1)<=today)m++;
+  const d=dayDiff(today,addMonths(dob,y*12+m)),days=dayDiff(today,dob);
+  const birthdayToday=m===0&&d===0;
+  const nd=birthdayToday?0:dayDiff(addMonths(dob,(y+1)*12),today);
+  $('agOut').innerHTML=`Tumhari age: <b style="font-size:1.25rem">${y} saal, ${m} mahine, ${d} din</b><br/>Kul din jeeye: <b>${days.toLocaleString('en-IN')}</b> · Agla birthday: ${birthdayToday?'<b>aaj hai</b> 🎂':`<b>${nd} din</b> baad 🎂`}`;};
  agCalc();
 };
 
@@ -2012,10 +2014,14 @@ TOOL_FN.unit=function(el){
   if(c==='temp')names=['Celsius','Fahrenheit','Kelvin'];else names=Object.keys(U[c].units);
   $('unF').innerHTML=names.map(n=>`<option>${n}</option>`).join('');
   $('unT').innerHTML=names.map((n,i)=>`<option ${i===1?'selected':''}>${n}</option>`).join('');unCalc();};
- window.unCalc=function(){const c=$('unCat').value,v=num($('unV').value);if(v===null){$('unOut').innerHTML='Value daalo.';return;}
+ window.unCalc=function(){const c=$('unCat').value,v=num($('unV').value);if(v===null||!isFinite(v)){$('unOut').innerHTML='Sahi value daalo.';return;}
   const f=$('unF').value,t=$('unT').value;let r;
-  if(c==='temp'){let cel=f==='Celsius'?v:f==='Fahrenheit'?(v-32)*5/9:v-273.15;r=t==='Celsius'?cel:t==='Fahrenheit'?cel*9/5+32:cel+273.15;}
-  else r=v*U[c].units[f]/U[c].units[t];
+  if(c==='temp'){let cel=f==='Celsius'?v:f==='Fahrenheit'?(v-32)*5/9:v-273.15;
+   if(cel<-273.15-1e-9){$('unOut').innerHTML='Temperature absolute zero se neeche nahi ho sakta (-273.15°C / -459.67°F / 0K).';return;}
+   r=t==='Celsius'?cel:t==='Fahrenheit'?cel*9/5+32:cel+273.15;}
+  else{if(v<0){$('unOut').innerHTML=`${U[c].label} negative nahi ho sakta — 0 ya usse zyada value daalo.`;return;}
+   r=v*U[c].units[f]/U[c].units[t];}
+  if(!isFinite(r)){$('unOut').innerHTML='Value bahut badi hai — chhoti value daalo.';return;}
   $('unOut').innerHTML=`${v} ${f} = <b style="font-size:1.2rem">${+r.toFixed(6)}</b> ${t}`;};
  $('unCat').addEventListener('change',fill);fill();
 };
