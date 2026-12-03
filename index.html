@@ -73,6 +73,9 @@ button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit;font-size:1rem;color:var(--ink)}
 button,[role="button"],select,summary{min-height:2.25rem}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.skip-link{position:fixed;left:16px;top:-90px;z-index:3000;background:#0b4fd6;color:#fff;padding:12px 18px;border-radius:0 0 12px 12px;font-weight:800;box-shadow:0 12px 28px -12px rgba(8,25,66,.55);transition:top .18s ease}
+.skip-link:focus{top:0;color:#fff}
+@media (prefers-reduced-motion:reduce){.skip-link{transition:none}}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .mono{font-family:"IBM Plex Mono",monospace}
 
@@ -624,6 +627,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Main content par jao</a>
 
 <!-- ======= HEADER ======= -->
 <header class="site">
@@ -696,6 +700,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
   </div>
 </div>
 
+<main id="main-content" tabindex="-1">
 <!-- ======= HERO ======= -->
 <div class="hero" id="top">
   <div class="wrap">
@@ -1095,6 +1100,8 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ======= FOOTER ======= -->
 <footer class="site">
