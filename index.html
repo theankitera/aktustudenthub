@@ -3209,7 +3209,7 @@ TOOL_FN.fd=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="fdCalc()">Maturity Nikalo</button></div>
  <div class="result" id="fdOut"></div>`;
  window.fdCalc=function(){const P=num($('fdP').value),R=num($('fdR').value),Y=num($('fdY').value),n=+$('fdN').value;
-  if(!P||R===null||!Y){$('fdOut').innerHTML='Saari values sahi daalo.';return;}
+  if(P===null||R===null||Y===null||P<=0||R<0||Y<=0){$('fdOut').innerHTML='Jama rakam aur samay 0 se zyada, interest rate 0 ya usse zyada daalo.';return;}
   const A=P*Math.pow(1+R/(100*n),n*Y);
   $('fdOut').innerHTML=`Jama: <b>${inr(P)}</b><br/>Maturity Value: <b style="font-size:1.3rem">${inr(A)}</b><br/>Kul Interest: <b style="color:var(--teal)">${inr(A-P)}</b>`;
  };
@@ -3228,8 +3228,8 @@ TOOL_FN.rd=function(el){
  <div class="result" id="rdOut"></div>
  <p class="note">Bank RD mein interest har 3 mahine compound hota hai — hisaab usi standard formula se hai.</p>`;
  window.rdCalc=function(){const P=num($('rdP').value),R=num($('rdR').value),Y=num($('rdY').value);
-  if(!P||R===null||!Y){$('rdOut').innerHTML='Saari values sahi daalo.';return;}
-  const i=R/400,n=Y*4;const A=P*(Math.pow(1+i,n)-1)/(1-Math.pow(1+i,-1/3));const dep=P*12*Y;
+  if(P===null||R===null||Y===null||P<=0||R<0||Y<=0){$('rdOut').innerHTML='Mahine ki jama aur samay 0 se zyada, interest rate 0 ya usse zyada daalo.';return;}
+  const i=R/400,n=Y*4;const dep=P*12*Y;const A=i===0?dep:P*(Math.pow(1+i,n)-1)/(1-Math.pow(1+i,-1/3));
   $('rdOut').innerHTML=`Kul Jama: <b>${inr(dep)}</b><br/>Maturity Value: <b style="font-size:1.3rem">${inr(A)}</b><br/>Kul Interest: <b style="color:var(--teal)">${inr(A-dep)}</b>`;
  };
  rdCalc();
@@ -3247,7 +3247,7 @@ TOOL_FN.ppf=function(el){
  <div class="result" id="ppOut"></div>
  <p class="note">PPF ka rate sarkar har 3 mahine review karti hai (abhi 7.1% chala aa raha hai — badle to yaha rate badal do). Ek saal mein zyada se zyada ₹1.5 lakh jama hota hai, aur interest poori tarah tax-free hota hai. Hisaab maanta hai ki jama saal ki shuruaat mein hoti hai.</p>`;
  window.ppCalc=function(){const D=num($('ppD').value),R=num($('ppR').value),Y=Math.round(num($('ppY').value)||0);
-  if(D===null||R===null||Y<1){$('ppOut').innerHTML='Saari values sahi daalo.';return;}
+  if(D===null||R===null||D<=0||R<0||Y<1||Y>50){$('ppOut').innerHTML='Saalana jama 0 se zyada, interest rate 0 ya usse zyada aur samay 1–50 saal daalo.';return;}
   let bal=0;for(let y=0;y<Y;y++)bal=(bal+Math.min(D,150000))*(1+R/100);
   const dep=Math.min(D,150000)*Y;
   $('ppOut').innerHTML=`Kul Jama: <b>${inr(dep)}</b><br/>Maturity Value (${Y} saal): <b style="font-size:1.3rem">${inr(bal)}</b><br/>Kul Interest (tax-free): <b style="color:var(--teal)">${inr(bal-dep)}</b>`;
@@ -3268,7 +3268,7 @@ TOOL_FN.compound=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="ciCalc()">Compare Karo</button></div>
  <div class="result" id="ciOut"></div>`;
  window.ciCalc=function(){const P=num($('ciP').value),R=num($('ciR').value),Y=num($('ciY').value),n=+$('ciN').value;
-  if(!P||R===null||!Y){$('ciOut').innerHTML='Saari values sahi daalo.';return;}
+  if(P===null||R===null||Y===null||P<=0||R<0||Y<=0){$('ciOut').innerHTML='Rakam aur samay 0 se zyada, rate 0 ya usse zyada daalo.';return;}
   const A=P*Math.pow(1+R/(100*n),n*Y),si=P*R*Y/100;
   $('ciOut').innerHTML=`<table class="mini"><tr><th></th><th>Final Amount</th><th>Interest</th></tr>
   <tr><td><b>Compound</b></td><td><b>${inr(A)}</b></td><td>${inr(A-P)}</td></tr>
@@ -3968,6 +3968,7 @@ TOOL_FN.discount=function(el){
  <p class="note">Extra discount hamesha pehle discount ke baad bachi price par lagta hai — isliye 40% + 10% ka matlab 50% off nahi, 46% off hota hai. Sale ke jhoothe numbers yahi pakde jate hain.</p>`;
  window.dcGo=function(){const mrp=num($('dcMrp').value)||0,d1=num($('dcD1').value)||0,d2=num($('dcD2').value)||0,q=Math.max(1,Math.round(num($('dcQ').value)||1));
   if(mrp<=0){$('dcOut').innerHTML='MRP daalo.';return;}
+  if(d1<0||d1>100||d2<0||d2>100){$('dcOut').innerHTML='Discount 0% se 100% ke beech daalo.';return;}
   const after1=mrp*(1-d1/100),fin=after1*(1-d2/100),eff=(1-fin/mrp)*100;
   $('dcOut').innerHTML=`Pehle discount ke baad: <b>${inr(after1)}</b><br/>Final price (per piece): <b style="font-size:1.3rem">${inr(fin)}</b><br/>Kul dena hai (${q} piece): <b>${inr(fin*q)}</b><br/>Kul bachat: <b>${inr((mrp-fin)*q)}</b> · Asli kul discount: <b>${eff.toFixed(1)}%</b>`;};
  dcGo();
