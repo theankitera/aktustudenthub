@@ -3612,8 +3612,10 @@ TOOL_FN.billsplit=function(el){
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="blCalc()">Per Person Nikalo</button></div>
  <div class="result" id="blOut"></div>`;
- window.blCalc=function(){const t=num($('blT').value),tip=num($('blTip').value)||0,n=Math.max(1,Math.round(num($('blN').value)||1));
+ window.blCalc=function(){const t=num($('blT').value),tip=num($('blTip').value),n=num($('blN').value);
   if(t===null||t<0){$('blOut').innerHTML='Sahi bill amount daalo.';return;}
+  if(tip===null||tip<0||tip>100){$('blOut').innerHTML='Tip 0 se 100% ke beech daalo.';return;}
+  if(n===null||n<1||n%1!==0){$('blOut').innerHTML='Logon ki sankhya poori (1 ya zyada) daalo.';return;}
   const tipAmt=t*tip/100,total=t+tipAmt,per=total/n;
   $('blOut').innerHTML=`Bill: <b>${inr(t)}</b> + Tip (${tip}%): <b>${inr(tipAmt)}</b><br/>Kul Dena Hai: <b>${inr(total)}</b><br/>Har Ek Ko: <b style="font-size:1.35rem">${inr(per)}</b> (${n} logon mein)<br/><span style="color:var(--muted);font-size:.87rem">Per-person hissa bill ka ${inr(t/n)} + tip ka ${inr(tipAmt/n)} hai. UPI par bhejte time paise round karke bhejo — 2-4 rupaye ka hisaab dosti se bada nahi hota.</span>`;
  };
@@ -3633,7 +3635,7 @@ TOOL_FN.fuel=function(el){
  <div class="result" id="fuOut"></div>
  <p class="note">Fuel price har sheher mein alag hota hai — pump par jo rate hai wahi daalo. AC aur pahadi raaste par mileage 10–15% kam mankar chalo.</p>`;
  window.fuCalc=function(){const d=num($('fuD').value),m=num($('fuM').value),p=num($('fuP').value);
-  if(!d||!m||!p){$('fuOut').innerHTML='Saari values sahi daalo — mileage zero nahi ho sakta.';return;}
+  if(d===null||m===null||p===null||d<=0||m<=0||p<0){$('fuOut').innerHTML='Saari values sahi daalo — distance aur mileage zero se bade, price negative nahi.';return;}
   const dist=$('fuR').checked?d*2:d,litres=dist/m,cost=litres*p;
   $('fuOut').innerHTML=`Kul Distance: <b>${dist} km</b><br/>Fuel Lagega: <b>${litres.toFixed(2)} litre</b><br/>Kul Kharcha: <b style="font-size:1.35rem">${inr(cost)}</b><br/><span style="color:var(--muted);font-size:.87rem">Per km kharcha: ${inr(cost/dist)} — doston ke saath ja rahe ho to Bill Splitter se hissa banto.</span>`;
  };
@@ -3651,8 +3653,8 @@ TOOL_FN.electricity=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="elCalc()">Bill Estimate Karo</button></div>
  <div class="result" id="elOut"></div>
  <p class="note">Rate har state aur slab mein alag hota hai — apne pichhle bill par chhapa per-unit rate yaha daalo. Asal bill mein duty aur surcharge jud sakte hain, isliye ye estimate hai.</p>`;
- window.elCalc=function(){const u=num($('elU').value),r=num($('elR').value),f=num($('elF').value)||0;
-  if(u===null||r===null){$('elOut').innerHTML='Units aur rate sahi daalo.';return;}
+ window.elCalc=function(){const u=num($('elU').value),r=num($('elR').value),f=num($('elF').value);
+  if(u===null||r===null||f===null||u<0||r<0||f<0){$('elOut').innerHTML='Units, rate aur fixed charge sahi daalo — negative nahi ho sakte.';return;}
   const energy=u*r,total=energy+f;
   $('elOut').innerHTML=`Energy Charge (${u} units × ${inr(r)}): <b>${inr(energy)}</b><br/>Fixed Charge: <b>${inr(f)}</b><br/>Andaz Kul Bill: <b style="font-size:1.35rem">${inr(total)}</b><br/><span style="color:var(--muted);font-size:.87rem">Roz ka andaz kharcha: ${inr(total/30)} — AC (1.5 ton) 1 ghanta ≈ 1.2–1.5 unit khata hai; hostel/PG ka hisaab rakhne ke liye ye kaafi hai.</span>`;
  };
@@ -3673,12 +3675,12 @@ TOOL_FN.speed=function(el){
  <div class="result" id="spOut"></div>
  <p class="note">Formula ek hi hai: Speed = Distance ÷ Time. Physics ke numericals aur train ke sawalon mein yahi teen roop ghumte hain.</p>`;
  window.spCalc=function(){const d=num($('spD').value),s=num($('spS').value),t=num($('spT').value),m=$('spMode').value;
-  if(m==='speed'){if(!d||!t){$('spOut').innerHTML='Distance aur time sahi daalo (dono zero se bade).';return;}
+  if(m==='speed'){if(d===null||t===null||d<0||t<=0){$('spOut').innerHTML='Distance aur time sahi daalo (time zero se bada).';return;}
    const v=d/t;$('spOut').innerHTML=`Speed: <b style="font-size:1.3rem">${+v.toFixed(2)} km/h</b><br/><span style="color:var(--muted);font-size:.87rem">m/s mein: ${(v/3.6).toFixed(2)} m/s (km/h ko m/s karne ke liye 5/18 se guna karo).</span>`;}
-  else if(m==='dist'){if(!s||!t){$('spOut').innerHTML='Speed aur time sahi daalo.';return;}
+  else if(m==='dist'){if(s===null||t===null||s<0||t<0){$('spOut').innerHTML='Speed aur time sahi daalo — negative nahi ho sakte.';return;}
    $('spOut').innerHTML=`Distance: <b style="font-size:1.3rem">${+(s*t).toFixed(2)} km</b>`;}
-  else{if(!d||!s){$('spOut').innerHTML='Distance aur speed sahi daalo.';return;}
-   const hrs=d/s,h=Math.floor(hrs),mins=Math.round((hrs-h)*60);
+  else{if(d===null||s===null||d<0||s<=0){$('spOut').innerHTML='Distance aur speed sahi daalo (speed zero se badi).';return;}
+   const hrs=d/s,totMin=Math.round(hrs*60),h=Math.floor(totMin/60),mins=totMin%60;
    $('spOut').innerHTML=`Time: <b style="font-size:1.3rem">${+hrs.toFixed(2)} ghante</b> (lagbhag ${h} ghante ${mins} minute)`;}
  };
  spCalc();
