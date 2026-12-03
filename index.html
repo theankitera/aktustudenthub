@@ -1446,7 +1446,7 @@ function heroConvert(){
  const v=parseFloat($('hpCgpa').value);
  if(isNaN(v)||v<0||v>10){$('hpPct').textContent='—';$('hpGpa').textContent='—';$('hpDiv').textContent='—';return;}
  $('hpPct').textContent=(v*9.5).toFixed(1)+'%';
- $('hpGpa').textContent=(v/9.5*4).toFixed(2);
+ $('hpGpa').textContent=(v/10*4).toFixed(2);
  $('hpDiv').textContent=v>=7.5?'First (Hons.)':v>=6.5?'First':v>=5?'Second':'—';
 }
 function wsConvert(){
@@ -1454,7 +1454,7 @@ function wsConvert(){
  if(isNaN(v)||v<0||v>10){$('wsPct95').textContent='—';$('wsPctAlt').textContent='—';$('wsGpa').textContent='—';return;}
  $('wsPct95').textContent=(v*9.5).toFixed(1)+'%';
  $('wsPctAlt').textContent=Math.max(0,v*10-7.5).toFixed(1)+'%';
- $('wsGpa').textContent=(v/9.5*4).toFixed(2);
+ $('wsGpa').textContent=(v/10*4).toFixed(2);
 }
 function wsAttCalc(){
  const a=parseFloat($('wsAtt').value),t=parseFloat($('wsTot').value),st=$('wsAttStat');
@@ -1619,7 +1619,7 @@ TOOL_FN.cgpa=function(el){
    <tr><th>Method</th><th>Result</th></tr>
    <tr><td>Percentage (CGPA × 9.5)</td><td><b>${(v*9.5).toFixed(2)}%</b></td></tr>
    <tr><td>Percentage (CGPA × 10 − 7.5)</td><td><b>${Math.max(0,v*10-7.5).toFixed(2)}%</b></td></tr>
-   <tr><td>4.0 US GPA (approx)</td><td><b>${(v/9.5*4).toFixed(2)} / 4.0</b></td></tr>
+   <tr><td>4.0 US GPA (approx)</td><td><b>${(v/10*4).toFixed(2)} / 4.0</b></td></tr>
    <tr><td>Division</td><td><b>${div}</b></td></tr></table>`;
  };
  cgCalc();
