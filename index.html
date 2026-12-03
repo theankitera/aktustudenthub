@@ -3303,7 +3303,7 @@ TOOL_FN.calorie=function(el){
  <div class="result" id="clOut"></div>
  <p class="note">Formula: Mifflin-St Jeor — aaj ka sabse bharosemand estimate. Ye general jaankari hai, medical ya diet prescription nahi.</p>`;
  window.clCalc=function(){const w=num($('clW').value),h=num($('clH').value),a=num($('clA').value);
-  if(!w||!h||!a){$('clOut').innerHTML='Saari values sahi daalo.';return;}
+  if(w===null||h===null||a===null||w<=0||h<100||h>250||a<5||a>120){$('clOut').innerHTML='Saari values sahi daalo — weight zero se zyada, height 100–250 cm, umar 5–120 saal.';return;}
   let bmr=10*w+6.25*h-5*a+($('clG').value==='m'?5:-161);
   const tdee=bmr*(+$('clAct').value);
   $('clOut').innerHTML=`BMR (bina activity ke jalne wali): <b>${Math.round(bmr)} kcal/din</b><br/>TDEE (roz ki asal zarurat): <b style="font-size:1.3rem">${Math.round(tdee)} kcal/din</b>
@@ -3326,9 +3326,10 @@ TOOL_FN.water=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="waCalc()">Paani Nikalo</button></div>
  <div class="result" id="waOut"></div>
  <p class="note">Aam niyam: har kg weight par lagbhag 35 ml paani, exercise par extra. Garmi aur zyada pasina ho to aur badha lo — peshab ka rang halka peela rehna chahiye, yahi sabse aasan signal hai.</p>`;
- window.waCalc=function(){const w=num($('waW').value),e=num($('waE').value)||0;
-  if(!w){$('waOut').innerHTML='Weight sahi daalo.';return;}
-  const ml=w*35+e*12;
+ window.waCalc=function(){const w=num($('waW').value),e=num($('waE').value);
+  if(w===null||w<=0||(e!==null&&(e<0||e>1440))){$('waOut').innerHTML='Weight zero se zyada aur exercise 0–1440 minute daalo.';return;}
+  const ex=e||0;
+  const ml=w*35+ex*12;
   $('waOut').innerHTML=`Roz ka target: <b style="font-size:1.35rem">${(ml/1000).toFixed(2)} litre</b> (${Math.round(ml)} ml)<br/>Lagbhag <b>${Math.round(ml/250)} glass</b> (250 ml wale) ya <b>${(ml/1000).toFixed(1)} bottle</b> (1 litre wali).<br/><span style="color:var(--muted);font-size:.87rem">Ek saath gut-gut mat piyo — din bhar ghut-ghut karke poora karo. Hostel ki bottle par nishan laga lo, hisaab aasan rahega.</span>`;
  };
  waCalc();
@@ -3390,8 +3391,8 @@ TOOL_FN.steps=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="stCalc()">Convert Karo</button></div>
  <div class="result" id="stOut"></div>
  <p class="note">Kadam ki lambai aam taur par height ka ~41% hoti hai (170 cm height ≈ 70–76 cm). Calories ka hisaab chalne ki aam dar par based estimate hai.</p>`;
- window.stCalc=function(){const n=num($('stN').value),stride=num($('stStride').value)||74,w=num($('stW').value)||65;
-  if(n===null||n<0){$('stOut').innerHTML='Sahi steps daalo.';return;}
+ window.stCalc=function(){const n=num($('stN').value),stride=num($('stStride').value),w=num($('stW').value);
+  if(n===null||n<0||stride===null||stride<=0||w===null||w<=0){$('stOut').innerHTML='Sahi steps, kadam ki lambai aur weight daalo — teeno zero se zyada (steps zero chalega).';return;}
   const km=n*stride/100000,cal=km*w*.75;
   $('stOut').innerHTML=`Distance: <b style="font-size:1.3rem">${km.toFixed(2)} km</b><br/>Calories burn (andaz): <b>${Math.round(cal)} kcal</b><br/><span style="color:var(--muted);font-size:.87rem">${n>=10000?'10,000 steps ka mashhoor target paar — badhaai! Roz yahi raftaar = dil aur wazan dono khush.':n>=7000?'Acchi raftaar hai — 10,000 tak pahunchne ke liye aur '+(10000-n).toLocaleString('en-IN')+' steps, matlab lagbhag '+((10000-n)*stride/100000).toFixed(1)+' km aur.':'Shuruaat ke liye theek hai — roz 500 steps badhane ka target rakho, ek mahine mein bada farak dikhega.'}</span>`;
  };
@@ -4082,6 +4083,7 @@ TOOL_FN.heartrate=function(el){
  window.hrGo=function(){const age=num($('hrAge').value)||0,rest=num($('hrRest').value);
   if(age<5||age>100){$('hrOut').innerHTML='Sahi umar daalo.';return;}
   const mx=Math.round(208-0.7*age);
+  if(rest!==null&&(rest<30||rest>120||rest>=mx)){$('hrOut').innerHTML='Resting HR sahi daalo (30–120 bpm, max HR se kam) ya khali chhodo.';return;}
   const zones=[[50,60,'Zone 1 · Recovery','Halki walk, warm-up'],[60,70,'Zone 2 · Fat Burn','Lambe samay tak aaram se — baat kar sakte ho'],[70,80,'Zone 3 · Aerobic','Stamina badhta hai, saans tez'],[80,90,'Zone 4 · Hard','Fast running — baat karna mushkil'],[90,100,'Zone 5 · Peak','Sirf chhote bursts ke liye']];
   const rows=zones.map(([a,b,nm,d])=>{let lo,hi;
    if(rest){lo=Math.round((mx-rest)*a/100+rest);hi=Math.round((mx-rest)*b/100+rest);}
