@@ -625,6 +625,23 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
 @media (max-width:600px){.tool-card{padding:16px;min-height:150px}.qcard{padding:15px}.searchpanel{padding:30px 20px}}
 @media (prefers-reduced-motion:reduce){.path-card,.qcard,.tcard,.tool-card,.eco-chip{transition:none!important}}
 </style>
+<style id="print">
+/* Print: study map / official links saaf kagaz par — nav, search, overlay aur
+   bhaari rang print nahi hote, bahari link ka pura URL saath chhapta hai. */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff!important;color:#000!important}
+  header.site,footer.site,.skip-link,.backtop,.overlay,.drawer,.search-overlay,.scrim,.hero-search,.searchpanel,.eco-stage{display:none!important}
+  *{box-shadow:none!important;text-shadow:none!important}
+  .wrap{max-width:none;padding:0}
+  section.blk{padding:18px 0}
+  a{color:#000!important;text-decoration:underline}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.78em;word-break:break-all}
+  img{max-width:100%!important}
+  h1,h2,h3{break-after:avoid}
+  .tool-card,.qcard,.tcard,.path-card{break-inside:avoid}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Main content par jao</a>
