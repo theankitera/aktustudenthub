@@ -1925,8 +1925,8 @@ TOOL_FN.emi=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="emCalc()">EMI Nikalo</button></div>
  <div class="result" id="emOut"></div>`;
  window.emCalc=function(){const P=num($('emP').value),R=num($('emR').value),Y=num($('emY').value);
-  if(!P||R===null||!Y){$('emOut').innerHTML='Saari values sahi daalo.';return;}
-  const r=R/1200,n=Math.round(Y*12);let emi;
+  if(P===null||R===null||Y===null||P<=0||R<0||Y<=0){$('emOut').innerHTML='Loan amount aur time 0 se zyada, interest rate 0 ya usse zyada daalo.';return;}
+  const r=R/1200,n=Math.max(1,Math.round(Y*12));let emi;
   if(r===0)emi=P/n;else{const f=Math.pow(1+r,n);emi=P*r*f/(f-1);}
   const total=emi*n;
   $('emOut').innerHTML=`Monthly EMI: <b style="font-size:1.25rem">${inr(emi)}</b><br/>Total Interest: <b>${inr(total-P)}</b> · Total Payment: <b>${inr(total)}</b> · Kul kistein: <b>${n}</b>`;};
@@ -1945,8 +1945,8 @@ TOOL_FN.sip=function(el){
  <div class="result" id="siOut"></div>
  <p class="note">Ye sirf ek estimate hai — market returns fix nahi hote. Investment ka faisla soch-samajh kar lo.</p>`;
  window.siCalc=function(){const P=num($('siP').value),R=num($('siR').value),Y=num($('siY').value);
-  if(!P||R===null||!Y){$('siOut').innerHTML='Saari values sahi daalo.';return;}
-  const i=R/1200,n=Math.round(Y*12);const fv=P*((Math.pow(1+i,n)-1)/i)*(1+i);const inv=P*n;
+  if(P===null||R===null||Y===null||P<=0||R<0||Y<=0){$('siOut').innerHTML='Monthly SIP aur time 0 se zyada, expected return 0 ya usse zyada daalo.';return;}
+  const i=R/1200,n=Math.max(1,Math.round(Y*12));const inv=P*n;const fv=i===0?inv:P*((Math.pow(1+i,n)-1)/i)*(1+i);
   $('siOut').innerHTML=`Total Invested: <b>${inr(inv)}</b><br/>Estimated Value: <b style="font-size:1.25rem">${inr(fv)}</b><br/>Wealth Gain: <b style="color:var(--teal)">${inr(fv-inv)}</b>`;};
  siCalc();
 };
@@ -1961,7 +1961,7 @@ TOOL_FN.bmi=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="bmCalc()">BMI Nikalo</button></div>
  <div class="result" id="bmOut"></div>`;
  window.bmCalc=function(){const w=num($('bmW').value),h=num($('bmH').value);
-  if(!w||!h){$('bmOut').innerHTML='Weight aur height sahi daalo.';return;}
+  if(w===null||h===null||w<=0||h<=0){$('bmOut').innerHTML='Weight aur height dono 0 se zyada daalo.';return;}
   const bmi=w/Math.pow(h/100,2);
   const cat=bmi<18.5?'Underweight':bmi<25?'Normal (Healthy)':bmi<30?'Overweight':'Obese';
   const col=bmi>=18.5&&bmi<25?'var(--teal)':'var(--accent)';
