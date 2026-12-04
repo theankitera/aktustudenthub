@@ -2419,7 +2419,7 @@ TOOL_FN.notepad=function(el){
 
 /* ---- EXAM COUNTDOWN ---- */
 TOOL_FN.examcount=function(el){
- const d=new Date(Date.now()+30*864e5);const iso=d.toISOString().slice(0,10);
+ const d=new Date();d.setDate(d.getDate()+30);const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  el.innerHTML=`
  <label class="lbl">Exam ki date chuno</label>
  <input class="ti" id="ecDate" type="date" value="${iso}"/>
@@ -2435,7 +2435,7 @@ TOOL_FN.examcount=function(el){
   if(diff<=0){$('ecD').textContent='0';$('ecH').textContent='0';$('ecM').textContent='0';$('ecS').textContent='0';$('ecNote').textContent='Ye date nikal chuki hai ya aaj hi exam hai — All the best!';return;}
   const days=Math.floor(diff/864e5);
   $('ecD').textContent=days;$('ecH').textContent=Math.floor(diff%864e5/36e5);$('ecM').textContent=Math.floor(diff%36e5/6e4);$('ecS').textContent=Math.floor(diff%6e4/1e3);
-  $('ecNote').textContent=days>20?'Aaram se plan banao — roz 2 unit ka target kaafi hai.':days>7?'Revision mode on karo — PYQ pattern aur Quantum pehle.':days>0?'Final lap! Sirf important topics, flashcards aur mock test.':'Kal exam hai — halka revision, poori neend. All the best!';
+  $('ecNote').textContent=days>20?'Aaram se plan banao — roz 2 unit ka target kaafi hai.':days>7?'Revision mode on karo — PYQ pattern aur Quantum pehle.':days>0?'Final lap! Sirf important topics, flashcards aur mock test.':'Exam 24 ghante se kam mein hai — halka revision, poori neend. All the best!';
  };
  $('ecDate').addEventListener('change',upd);upd();
  window._pmInt=window._pmInt;const iv=setInterval(()=>{if(!document.body.contains($('ecDate'))){clearInterval(iv);return;}upd();},1000);
@@ -2460,7 +2460,7 @@ TOOL_FN.gradechart=function(el){
   <b>Formulas:</b><br/>
   SGPA = Σ (Credit × Grade Point) ÷ Σ Credits<br/>
   Percentage = CGPA × 9.5 &nbsp;·&nbsp; ya &nbsp;(CGPA × 10) − 7.5<br/>
-  4.0 GPA ≈ CGPA ÷ 9.5 × 4<br/><br/>
+  4.0 GPA ≈ CGPA ÷ 10 × 4 &nbsp;(CGPA 10 = 4.0)<br/><br/>
   <b>Division:</b> 7.5+ First with Honours · 6.5+ First · 5.0+ Second
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="openTool('sgpa')">Apna SGPA Nikalo</button><button class="btn btn-ghost" onclick="openTool('cgpa')">CGPA Convert Karo</button></div>`;
@@ -2474,18 +2474,20 @@ TOOL_FN.calculator=function(el){
  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px" id="ccGrid"></div>`;
  const keys=['C','⌫','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','±','='];
  const draw=()=>{$('ccDisp').textContent=cur;};
- const calc=(a,b,o)=>{a=parseFloat(a);b=parseFloat(b);if(isNaN(a)||isNaN(b))return b;
-  if(o==='+')return a+b;if(o==='−')return a-b;if(o==='×')return a*b;if(o==='÷')return b===0?'Error':a/b;return b;};
+ const calc=(a,b,o)=>{a=parseFloat(a);b=parseFloat(b);if(isNaN(a)||isNaN(b))return null;
+  let r;if(o==='+')r=a+b;else if(o==='−')r=a-b;else if(o==='×')r=a*b;else if(o==='÷')r=b===0?null:a/b;else r=b;
+  return r===null||!isFinite(r)?null:r;};
+ const fmtR=r=>r===null?'Error':String(+r.toFixed(10));
  $('ccGrid').innerHTML=keys.map(k=>`<button class="btn ${k==='='?'btn-brand':'btn-ghost'}" style="justify-content:center;font-size:1.1rem;padding:12px 0" data-k="${k}">${k}</button>`).join('');
  $('ccGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
   if(/[0-9]/.test(k)){if(fresh||cur==='0'&&k!=='.'){cur=k;fresh=false;}else if(cur.replace('-','').replace('.','').length<14)cur+=k;}
   else if(k==='.'){if(fresh){cur='0.';fresh=false;}else if(!cur.includes('.'))cur+='.';}
   else if(k==='C'){cur='0';prev=null;op=null;fresh=true;}
-  else if(k==='⌫'){cur=cur.length>1?cur.slice(0,-1):'0';}
-  else if(k==='±'){cur=cur.startsWith('-')?cur.slice(1):'-'+cur;}
-  else if(k==='%'){cur=String(parseFloat(cur)/100);}
-  else if(k==='='){if(prev!==null&&op){const r=calc(prev,cur,op);cur=String(+(+r).toFixed(10));prev=null;op=null;fresh=true;}}
-  else{if(prev!==null&&op&&!fresh){cur=String(+calc(prev,cur,op).toFixed(10));}prev=cur;op=k;fresh=true;}
+  else if(k==='⌫'){cur=cur==='Error'||cur.length<=1||(cur.length===2&&cur[0]==='-')?'0':cur.slice(0,-1);}
+  else if(k==='±'){if(cur!=='Error'&&parseFloat(cur)!==0)cur=cur.startsWith('-')?cur.slice(1):'-'+cur;}
+  else if(k==='%'){if(cur!=='Error')cur=fmtR(parseFloat(cur)/100);}
+  else if(k==='='){if(prev!==null&&op){cur=fmtR(calc(prev,cur,op));prev=null;op=null;fresh=true;}}
+  else{if(cur==='Error'){prev=null;op=null;fresh=true;}else{if(prev!==null&&op&&!fresh){cur=fmtR(calc(prev,cur,op));}if(cur==='Error'){prev=null;op=null;}else{prev=cur;op=k;}fresh=true;}}
   draw();});
  draw();
 };
@@ -2501,7 +2503,8 @@ TOOL_FN.numwords=function(el){
  const tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
  const two=n=>n<20?ones[n]:tens[Math.floor(n/10)]+(n%10?' '+ones[n%10]:'');
  const three=n=>{const h=Math.floor(n/100),r=n%100;return(h?ones[h]+' Hundred'+(r?' ':''):'')+(r?two(r):'');};
- window.nwGo=function(){let n=Math.floor(Math.abs(num($('nwIn').value)||0));
+ window.nwGo=function(){let n=num($('nwIn').value);
+  if(n===null||n<0||n>999999999||!Number.isInteger(n)){$('nwOut').innerHTML='0 se 99,99,99,999 ke beech ki poori sankhya daalo — negative, decimal ya isse badi value nahi chalegi.';return;}
   if(n===0){$('nwOut').innerHTML='<b>Zero</b>';return;}
   const parts=[];const cr=Math.floor(n/1e7);n%=1e7;const lk=Math.floor(n/1e5);n%=1e5;const th=Math.floor(n/1e3);n%=1e3;
   if(cr)parts.push(two(cr)+' Crore');if(lk)parts.push(two(lk)+' Lakh');if(th)parts.push(two(th)+' Thousand');if(n)parts.push(three(n));
@@ -3848,11 +3851,13 @@ DSA</textarea>
  const fmtT=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');};
  window.rvGo=function(){
   const subs=$('rvSubs').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  const hrs=num($('rvHrs').value)||0;const st=($('rvStart').value||'09:00').split(':');
-  if(!subs.length||hrs<=0){$('rvOut').innerHTML='<div class="result">Kam se kam ek subject aur samay daalo.</div>';return;}
-  let cur=(+st[0])*60+(+st[1]||0);
+  const hrs=num($('rvHrs').value);const stv=$('rvStart').value;
+  if(!subs.length||hrs===null||hrs<=0||hrs>16||!stv){$('rvOut').innerHTML='<div class="result">Kam se kam ek subject, shuru ka time aur 1–16 ghante ke beech samay daalo.</div>';return;}
+  const st=stv.split(':');let cur=(+st[0])*60+(+st[1]||0);
   const totalMin=Math.round(hrs*60);
-  const per=Math.max(15,Math.floor(totalMin/subs.length/5)*5);
+  const breakMin=10*(subs.length-1);
+  const per=Math.floor((totalMin-breakMin)/subs.length/5)*5;
+  if(per<10){$('rvOut').innerHTML='<div class="result">Itne samay mein '+subs.length+' subjects nahi samayenge — har subject ko kam se kam 10 minute aur beech mein break chahiye. Subjects kam karo ya ghante badhao.</div>';return;}
   const tips=['Pehle PYQ ke repeat sawal','Formula aur definitions likhkar','Ek purana paper time par','Galtiyon ki list dubara dekho','Viva one-liners bolkar revise karo','Diagrams bana kar samjho'];
   let rows='',used=0;
   subs.forEach((s,i)=>{rows+=`<tr><td class="mono">${fmtT(cur)} – ${fmtT(cur+per)}</td><td><b>${esc(s)}</b></td><td>${tips[i%tips.length]}</td></tr>`;cur+=per;used+=per;
