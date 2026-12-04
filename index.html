@@ -2633,7 +2633,9 @@ TOOL_FN.lorem=function(el){
  <label class="lbl">Output</label>
  <textarea class="ta" id="loOut" style="min-height:170px" readonly></textarea>`;
  const S=['Lorem ipsum dolor sit amet, consectetur adipiscing elit.','Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.','Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.','Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.','Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.','Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.','Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.','Quis autem vel eum iure reprehenderit qui in ea voluptate velit.'];
- window.loGo=function(){const n=Math.min(10,Math.max(1,+$('loN').value||1));const paras=[];
+ window.loGo=function(){const raw=$('loN').value.trim();const n=+raw;
+  if(!raw||!Number.isInteger(n)||n<1||n>10){toast('Paragraphs 1 se 10 ke beech poori sankhya likho');return;}
+  const paras=[];
   for(let p=0;p<n;p++){const c=4+Math.floor(Math.random()*3);const s=[];for(let i=0;i<c;i++)s.push(S[Math.floor(Math.random()*S.length)]);paras.push(s.join(' '));}
   $('loOut').value=paras.join('\n\n');};
  loGo();
@@ -3158,10 +3160,13 @@ Kavya</textarea>
   $('rpOut').innerHTML=`Random chuna gaya: <b style="font-size:1.5rem">${esc(pick)}</b> 🎉`;};
  $('rpShuffle').onclick=()=>{const n=names();if(!n.length){toast('Pehle naam likho');return;}
   $('rpOut').innerHTML='<b>Shuffled order:</b><br/>'+shuffled(n).map((x,i)=>(i+1)+'. '+esc(x)).join('<br/>');};
- $('rpGroups').onclick=()=>{const n=names();const size=Math.max(2,+$('rpSize').value||3);
+ $('rpGroups').onclick=()=>{const n=names();const raw=$('rpSize').value.trim();const size=+raw;
   if(n.length<2){toast('Groups ke liye kam se kam 2 naam chahiye');return;}
+  if(!raw||!Number.isInteger(size)||size<2||size>20){toast('Group size 2 se 20 ke beech poori sankhya likho');return;}
+  if(size>n.length){toast('Group size kul naamon ('+n.length+') se zyada hai');return;}
   const s=shuffled(n);const groups=[];
-  for(let i=0;i<s.length;i+=size)groups.push(s.slice(i,i+size));
+  const ng=Math.ceil(n.length/size),base=Math.floor(n.length/ng),rem=n.length%ng;let at=0;
+  for(let g=0;g<ng;g++){const take=base+(g<rem?1:0);groups.push(s.slice(at,at+take));at+=take;}
   $('rpOut').innerHTML=groups.map((g,i)=>`<b>Group ${i+1}:</b> ${g.map(esc).join(', ')}`).join('<br/>');};
 };
 </script>
