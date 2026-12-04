@@ -1693,7 +1693,7 @@ TOOL_FN.attendance=function(el){
 
 /* ---- POMODORO ---- */
 TOOL_FN.pomodoro=function(el){
- let mode=25*60,total=25*60,left=mode,run=false,sessions=0;
+ let mode=25*60,total=25*60,left=mode,run=false,sessions=0,endAt=0;
  el.innerHTML=`
  <div class="modechips">
    <button class="on" data-m="25">Focus · 25 min</button>
@@ -1711,17 +1711,17 @@ TOOL_FN.pomodoro=function(el){
  <p class="note">Time khatam hone par halki si beep bajegi. Tab switch karna ya phone uthana = session waste — bas timer par bharosa rakho.</p>`;
  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
  const draw=()=>{$('pmClock').textContent=fmt(left);};
- const stop=()=>{run=false;if(window._pmInt){clearInterval(window._pmInt);window._pmInt=null;}$('pmBtn').textContent='Start Karo';};
+ const stop=()=>{if(run&&endAt)left=Math.max(0,Math.round((endAt-Date.now())/1000));run=false;if(window._pmInt){clearInterval(window._pmInt);window._pmInt=null;}$('pmBtn').textContent='Start Karo';};
  el.querySelectorAll('.modechips button').forEach(b=>b.onclick=()=>{el.querySelectorAll('.modechips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');stop();total=left=(+b.dataset.m)*60;draw();});
  $('pmBtn').onclick=()=>{
-  if(run){stop();return;}
-  run=true;$('pmBtn').textContent='Pause';
-  window._pmInt=setInterval(()=>{left--;draw();
+  if(run){stop();draw();return;}
+  run=true;$('pmBtn').textContent='Pause';endAt=Date.now()+left*1000;
+  window._pmInt=setInterval(()=>{left=Math.max(0,Math.round((endAt-Date.now())/1000));draw();
    if(left<=0){stop();beep(880,.4);setTimeout(()=>beep(1174,.5),420);sessions++;$('pmStat').textContent='Sessions complete: '+sessions;toast('Time up! Session complete 🎉');left=total;draw();}
-  },1000);
+  },250);
  };
  $('pmReset').onclick=()=>{stop();left=total;draw();};
- $('pmSet').onclick=()=>{const v=num($('pmCustom').value);if(v&&v>0){stop();total=left=Math.round(v*60);el.querySelectorAll('.modechips button').forEach(x=>x.classList.remove('on'));draw();}};
+ $('pmSet').onclick=()=>{const v=num($('pmCustom').value);if(v===null||!Number.isInteger(v)||v<1||v>180){toast('Custom minutes 1–180 ke beech poori sankhya daalo');return;}stop();total=left=v*60;el.querySelectorAll('.modechips button').forEach(x=>x.classList.remove('on'));draw();};
  draw();
 };
 
@@ -4624,19 +4624,23 @@ TOOL_FN.countdown=function(el){
  let remain=600,endAt=0,running=false;
  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
  const draw=()=>{$('cdDisp').textContent=fmt(Math.max(0,remain));};
- const setFromInputs=()=>{remain=Math.max(0,(parseInt($('cdMin').value)||0)*60+(parseInt($('cdSec').value)||0));draw();};
+ const readInputs=()=>{const m=num($('cdMin').value),s=num($('cdSec').value);
+  if(m===null||s===null||!Number.isInteger(m)||!Number.isInteger(s)||m<0||m>999||s<0||s>59)return null;
+  return m*60+s;};
+ const setFromInputs=()=>{const v=readInputs();remain=v===null?0:v;draw();return v;};
  const stop=()=>{if(window._cdInt){clearInterval(window._cdInt);window._cdInt=null;}running=false;$('cdBtn').textContent='Start Karo';};
  $('cdBtn').onclick=()=>{
   if(running){remain=Math.max(0,Math.round((endAt-Date.now())/1000));stop();draw();return;}
-  if(remain<=0)setFromInputs();
-  if(remain<=0){toast('Pehle minutes/seconds set karo');return;}
+  if(remain<=0){const v=setFromInputs();
+   if(v===null){toast('Minutes 0–999 aur seconds 0–59 ke beech poori sankhya daalo');return;}
+   if(v<=0){toast('Pehle minutes/seconds set karo');return;}}
   endAt=Date.now()+remain*1000;running=true;$('cdBtn').textContent='Pause';
   window._cdInt=setInterval(()=>{
    remain=Math.max(0,Math.round((endAt-Date.now())/1000));draw();
-   if(remain<=0){stop();beep(880,.5);setTimeout(()=>beep(880,.5),600);toast('Time khatam! ⏰');$('cdDisp').textContent='00:00';setFromInputs();}
+   if(remain<=0){stop();beep(880,.5);setTimeout(()=>beep(880,.5),600);toast('Time khatam! ⏰');$('cdDisp').textContent='00:00';}
   },250);
  };
- $('cdReset').onclick=()=>{stop();setFromInputs();};
+ $('cdReset').onclick=()=>{stop();if(setFromInputs()===null)toast('Minutes 0–999 aur seconds 0–59 ke beech poori sankhya daalo');};
  $('cdMin').addEventListener('input',()=>{if(!running)setFromInputs();});
  $('cdSec').addEventListener('input',()=>{if(!running)setFromInputs();});
  draw();
