@@ -2041,10 +2041,13 @@ TOOL_FN.percent=function(el){
  window.pcCalc=function(){const a=num($('pcA').value),b=num($('pcB').value),m=$('pcMode').value;
   if(a===null||b===null){$('pcOut').innerHTML='Dono values daalo.';return;}
   if(m==='of')$('pcOut').innerHTML=`${a}% of ${b} = <b style="font-size:1.25rem">${+(a/100*b).toFixed(4)}</b>`;
-  else if(m==='is'){if(b===0){$('pcOut').innerHTML='Y zero nahi ho sakta.';return;}$('pcOut').innerHTML=`${a}, ${b} ka <b style="font-size:1.25rem">${+(a/b*100).toFixed(2)}%</b> hai`;}
+  else if(m==='is'){if(b===0){$('pcOut').innerHTML='Kul value (Y) zero nahi ho sakti.';return;}$('pcOut').innerHTML=`${a}, ${b} ka <b style="font-size:1.25rem">${+(a/b*100).toFixed(2)}%</b> hai`;}
   else{if(a===0){$('pcOut').innerHTML='Purani value zero nahi ho sakti.';return;}const ch=(b-a)/a*100;$('pcOut').innerHTML=`Badlav: <b style="font-size:1.25rem">${ch>=0?'+':''}${ch.toFixed(2)}%</b> (${ch>=0?'increase':'decrease'})`;}
  };
- pcCalc();
+ const pcLabels={of:['X (%)','Y (kul value)'],is:['X (hissa)','Y (kul value)'],chg:['Purani value','Nayi value']};
+ const pcSync=()=>{const l=pcLabels[$('pcMode').value];$('pcL1').textContent=l[0];$('pcL2').textContent=l[1];pcCalc();};
+ $('pcMode').addEventListener('change',pcSync);
+ pcSync();
 };
 
 /* ---- JSON ---- */
@@ -2148,14 +2151,19 @@ TOOL_FN.password=function(el){
  <button class="btn btn-ghost" onclick="copyText(document.getElementById('pwOut').value,'Password copy ho gaya ✓')">Copy Karo</button></div>
  <label class="lbl">Tumhara password</label>
  <input class="ti mono" id="pwOut" readonly style="font-size:1.05rem"/>
- <p class="note">Password tumhare browser mein hi banta hai — kahin save ya send nahi hota. Har site ke liye alag password rakho.</p>`;
+ <p class="note">Password tumhare browser mein hi banta hai — kahin save ya send nahi hota. Har chune hue type (ABC / abc / 123 / #$&) se kam se kam ek character pakka aayega. Har site ke liye alag password rakho.</p>`;
  const upd=()=>{$('pwLenVal').textContent=$('pwLen').value;};
  $('pwLen').addEventListener('input',upd);
  window.pwGo=function(){
-  let set='';if($('pwUp').checked)set+='ABCDEFGHJKLMNPQRSTUVWXYZ';if($('pwLo').checked)set+='abcdefghijkmnpqrstuvwxyz';if($('pwNum').checked)set+='23456789';if($('pwSym').checked)set+='!@#$%^&*()-_=+[]{}';
-  if(!set){toast('Kam se kam ek option chuno');return;}
-  const len=+$('pwLen').value;const arr=new Uint32Array(len);crypto.getRandomValues(arr);
-  $('pwOut').value=[...arr].map(n=>set[n%set.length]).join('');
+  const sets=[];if($('pwUp').checked)sets.push('ABCDEFGHJKLMNPQRSTUVWXYZ');if($('pwLo').checked)sets.push('abcdefghijkmnpqrstuvwxyz');if($('pwNum').checked)sets.push('23456789');if($('pwSym').checked)sets.push('!@#$%^&*()-_=+[]{}');
+  if(!sets.length){toast('Kam se kam ek option chuno');return;}
+  const len=+$('pwLen').value;const all=sets.join('');
+  const randInt=n=>{const lim=Math.floor(4294967296/n)*n;const a=new Uint32Array(1);do{crypto.getRandomValues(a);}while(a[0]>=lim);return a[0]%n;};
+  const pick=s=>s[randInt(s.length)];
+  const chars=sets.map(pick);
+  while(chars.length<len)chars.push(pick(all));
+  for(let i=chars.length-1;i>0;i--){const j=randInt(i+1);const t=chars[i];chars[i]=chars[j];chars[j]=t;}
+  $('pwOut').value=chars.join('');
  };
  pwGo();
 };
