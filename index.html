@@ -1575,6 +1575,7 @@ new MutationObserver(()=>labelToolFields($('sheetBody')))
  .observe($('sheetBody'),{childList:true,subtree:true});
 function openTool(id){
  const t=TOOLS.find(x=>x.id===id);if(!t)return;
+ stopAllTimers();
  lastFocus=document.activeElement;
  $('sheetIcon').className='qi '+t.color;$('sheetIcon').innerHTML=ic(t.icon,22);
  $('sheetTitle').textContent=t.name;$('sheetSub').textContent=t.desc;
@@ -1828,7 +1829,7 @@ TOOL_FN.typing=function(el){
   'A database is an organized collection of structured information stored electronically in a computer system and controlled by a database management system.'
  ];
  const target=texts[Math.floor(Math.random()*texts.length)];
- let started=false,startT=0,timer=null;
+ let started=false,startT=0,endAt=0,timer=null,done=false;
  el.innerHTML=`
  <p style="background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:15px;font-size:1.05rem;line-height:1.7" id="tpText">${esc(target)}</p>
  <label class="lbl">Yaha type karo — pehla character dabate hi timer shuru</label>
@@ -1839,19 +1840,24 @@ TOOL_FN.typing=function(el){
    <div class="outbox"><span>Accuracy</span><b class="gr" id="tpAcc">100%</b></div>
  </div>
  <div class="btnrow"><button class="btn btn-ghost" onclick="openTool('typing')">Naya Text / Restart</button></div>`;
- const finish=()=>{if(timer)clearInterval(timer);window._tpInt=null;const typed=$('tpIn').value;$('tpIn').disabled=true;
-  let ok=0;for(let i=0;i<Math.min(typed.length,target.length);i++)if(typed[i]===target[i])ok++;
-  const mins=(Date.now()-startT)/60000,wpm=Math.round((ok/5)/mins),acc=typed.length?Math.round(ok/typed.length*100):100;
+ const score=()=>{const typed=$('tpIn').value;let ok=0;for(let i=0;i<Math.min(typed.length,target.length);i++)if(typed[i]===target[i])ok++;return{typed,ok};};
+ const finish=()=>{if(done)return;done=true;if(timer)clearInterval(timer);timer=null;window._tpInt=null;
+  const{typed,ok}=score();$('tpIn').disabled=true;
+  $('tpTime').textContent=endAt?Math.max(0,Math.ceil((endAt-Date.now())/1000)):60;
+  const secs=Math.max(1,(Date.now()-startT)/1000),wpm=Math.round((ok/5)/(secs/60)),acc=typed.length?Math.round(ok/typed.length*100):100;
   $('tpWpm').textContent=wpm;$('tpAcc').textContent=acc+'%';
   toast('Test complete — '+wpm+' WPM, '+acc+'% accuracy');};
+ const noPaste=e=>{e.preventDefault();toast('Paste nahi chalega — khud type karo, tabhi asli WPM milega');};
+ $('tpIn').addEventListener('paste',noPaste);
+ $('tpIn').addEventListener('drop',noPaste);
  $('tpIn').addEventListener('input',()=>{
   const typed=$('tpIn').value;
-  if(!started&&typed.length){started=true;startT=Date.now();let left=60;$('tpTime').textContent=left;
-   timer=setInterval(()=>{left--;$('tpTime').textContent=Math.max(0,left);
-    const t=$('tpIn').value;let ok=0;for(let i=0;i<Math.min(t.length,target.length);i++)if(t[i]===target[i])ok++;
-    const mins=(Date.now()-startT)/60000;if(mins>0)$('tpWpm').textContent=Math.round((ok/5)/mins);
+  if(!started&&typed.length){started=true;startT=Date.now();endAt=startT+60000;$('tpTime').textContent=60;
+   timer=setInterval(()=>{const leftMs=endAt-Date.now();$('tpTime').textContent=Math.max(0,Math.ceil(leftMs/1000));
+    const{typed:t,ok}=score();const secs=Math.max(1,(Date.now()-startT)/1000);
+    $('tpWpm').textContent=Math.round((ok/5)/(secs/60));
     $('tpAcc').textContent=(t.length?Math.round(ok/t.length*100):100)+'%';
-    if(left<=0)finish();},1000);window._tpInt=timer;}
+    if(leftMs<=0)finish();},250);window._tpInt=timer;}
   if(typed.length>=target.length&&started)finish();
  });
 };
@@ -1896,7 +1902,7 @@ TOOL_FN.todo=function(el){
 
 /* ---- STOPWATCH ---- */
 TOOL_FN.stopwatch=function(el){
- let t0=0,elapsed=0,run=false,lapN=0;
+ let t0=0,elapsed=0,run=false,lapN=0,lastLap=0;
  el.innerHTML=`
  <div class="big-clock" id="swClock">00:00.0</div>
  <div class="btnrow" style="justify-content:center">
@@ -1909,9 +1915,10 @@ TOOL_FN.stopwatch=function(el){
  const tick=()=>{$('swClock').textContent=fmt(elapsed+(run?Date.now()-t0:0));};
  $('swBtn').onclick=()=>{if(run){elapsed+=Date.now()-t0;run=false;clearInterval(window._swInt);window._swInt=null;$('swBtn').textContent='Start';}
   else{t0=Date.now();run=true;window._swInt=setInterval(tick,47);$('swBtn').textContent='Pause';}};
- $('swLap').onclick=()=>{if(!run&&elapsed===0)return;lapN++;const cur=elapsed+(run?Date.now()-t0:0);
-  const d=document.createElement('div');d.className='result';d.style.display='block';d.innerHTML='Lap '+lapN+': <b>'+fmt(cur)+'</b>';$('swLaps').prepend(d);};
- $('swReset').onclick=()=>{run=false;elapsed=0;lapN=0;clearInterval(window._swInt);window._swInt=null;$('swBtn').textContent='Start';$('swLaps').innerHTML='';tick();};
+ $('swLap').onclick=()=>{if(!run){if(elapsed>0)toast('Lap ke liye stopwatch chal raha hona chahiye');return;}
+  lapN++;const cur=elapsed+(Date.now()-t0);const split=cur-lastLap;lastLap=cur;
+  const d=document.createElement('div');d.className='result';d.style.display='block';d.innerHTML='Lap '+lapN+': <b>'+fmt(cur)+'</b> <span style="color:var(--muted)">(+'+fmt(split)+')</span>';$('swLaps').prepend(d);};
+ $('swReset').onclick=()=>{run=false;elapsed=0;lapN=0;lastLap=0;clearInterval(window._swInt);window._swInt=null;$('swBtn').textContent='Start';$('swLaps').innerHTML='';tick();};
  tick();
 };
 </script>
