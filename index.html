@@ -2177,7 +2177,7 @@ TOOL_FN.uuid=function(el){
  <button class="btn btn-ghost" onclick="copyText(document.getElementById('uuOut').value,'UUIDs copy ho gaye ✓')">Copy Karo</button></div>
  <label class="lbl">Output</label>
  <textarea class="ta mono" id="uuOut" readonly style="font-size:.88rem"></textarea>`;
- window.uuGo=function(){const n=Math.min(50,Math.max(1,+$('uuN').value||1));const out=[];
+ window.uuGo=function(){const n=num($('uuN').value);if(n===null||!Number.isInteger(n)||n<1||n>50){toast('UUID ki sankhya 1–50 ke beech poori sankhya daalo');return;}const out=[];
   for(let i=0;i<n;i++)out.push(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&0x3|0x8)).toString(16);}));
   $('uuOut').value=out.join('\n');};
  uuGo();
