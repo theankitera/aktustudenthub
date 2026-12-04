@@ -2510,7 +2510,7 @@ TOOL_FN.numwords=function(el){
 
 /* ---- DATE DIFFERENCE ---- */
 TOOL_FN.datediff=function(el){
- const today=new Date().toISOString().slice(0,10);
+ const _n=new Date();const today=_n.getFullYear()+'-'+String(_n.getMonth()+1).padStart(2,'0')+'-'+String(_n.getDate()).padStart(2,'0');
  el.innerHTML=`
  <div class="frow">
   <div class="field"><label>Pehli Date</label><input class="ti" id="ddA" type="date" value="2026-01-01"/></div>
@@ -2522,9 +2522,10 @@ TOOL_FN.datediff=function(el){
   const d1=new Date(a+'T00:00:00'),d2=new Date(b+'T00:00:00');
   const days=Math.round(Math.abs(d2-d1)/864e5);
   let from=d1<d2?d1:d2,to=d1<d2?d2:d1;
-  let y=to.getFullYear()-from.getFullYear(),m=to.getMonth()-from.getMonth(),dd=to.getDate()-from.getDate();
-  if(dd<0){m--;dd+=new Date(to.getFullYear(),to.getMonth(),0).getDate();}
-  if(m<0){y--;m+=12;}
+  let tm=(to.getFullYear()-from.getFullYear())*12+(to.getMonth()-from.getMonth());
+  const anniv=k=>{const y0=from.getFullYear(),m0=from.getMonth()+k;const last=new Date(y0,m0+1,0).getDate();return new Date(y0,m0,Math.min(from.getDate(),last));};
+  if(anniv(tm)>to)tm--;
+  const dd=Math.round((to-anniv(tm))/864e5),y=Math.floor(tm/12),m=tm%12;
   $('ddOut').innerHTML=`Difference: <b style="font-size:1.2rem">${y} saal, ${m} mahine, ${dd} din</b><br/>Kul din: <b>${days.toLocaleString('en-IN')}</b> · Kul hafte: <b>${(days/7).toFixed(1)}</b> · Kul ghante: <b>${(days*24).toLocaleString('en-IN')}</b>`;};
  ddGo();
 };
@@ -3701,13 +3702,14 @@ TOOL_FN.randnum=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="rnGo()">Numbers Banao</button></div>
  <div class="result" id="rnOut"></div>
  <p class="note">Numbers browser ke crypto-random generator se bante hain — lucky draw, roll-number chunna ya practice set ke sawal chunne ke liye sahi.</p>`;
- window.rnGo=function(){let lo=Math.floor(num($('rnMin').value)||0),hi=Math.floor(num($('rnMax').value)||0);
+ window.rnGo=function(){let lo=num($('rnMin').value),hi=num($('rnMax').value);const n=num($('rnN').value);
+  if(lo===null||hi===null||n===null||!Number.isInteger(lo)||!Number.isInteger(hi)||!Number.isInteger(n)||n<1||n>100){$('rnOut').innerHTML='Min, Max aur Kitne Numbers — teeno poori sankhya mein daalo (numbers 1–100).';return;}
   if(hi<lo)[lo,hi]=[hi,lo];
-  let n=Math.min(100,Math.max(1,Math.round(num($('rnN').value)||1)));
   const uniq=$('rnU').checked,range=hi-lo+1;
-  if(uniq&&n>range){toast('Range mein sirf '+range+' unique numbers hain');n=range;}
+  if(range>4294967296){$('rnOut').innerHTML='Range bahut bada hai — Min aur Max ka antar 4 arab se kam rakho.';return;}
+  if(uniq&&n>range){$('rnOut').innerHTML='Range mein sirf '+range+' unique numbers hain — Kitne Numbers '+range+' ya usse kam rakho, ya unique band karo.';return;}
   const out=new Set();
-  const draw=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return lo+(a[0]%range);};
+  const draw=()=>{const a=new Uint32Array(1);const lim=Math.floor(4294967296/range)*range;do{crypto.getRandomValues(a);}while(a[0]>=lim);return lo+(a[0]%range);};
   if(uniq){while(out.size<n)out.add(draw());}
   else{for(let i=0;i<n;i++)out.add(0);const arr=[];for(let i=0;i<n;i++)arr.push(draw());$('rnOut').innerHTML='<b style="font-size:1.25rem">'+arr.join(', ')+'</b>';return;}
   $('rnOut').innerHTML='<b style="font-size:1.25rem">'+[...out].join(', ')+'</b><br/><span style="color:var(--muted);font-size:.87rem">Range: '+lo+' – '+hi+' · '+n+' numbers</span>';
