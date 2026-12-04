@@ -682,6 +682,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
 <!-- ======= HEADER ======= -->
 <header class="site">
   <div class="wrap hd">
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="logo" href="#top" aria-label="AKTU Student Hub — home">
       <span class="logo-mark" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>
@@ -5347,12 +5348,53 @@ small,.pc-meta,.kick{font-weight:700}
   .hero-search button{padding:11px 14px}
   .tool-grid,.quick-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Notes Gallery jaisa mobile navbar: phone par poori nav row nahi,
+   sirf hamburger + logo + icons ek hi line mein; links drawer mein. */
+.menu-btn{display:none}
+.drawer.left{left:0;right:auto;transform:translateX(-105%);box-shadow:20px 0 50px rgba(0,0,0,.25)}
+.drawer.left.open{transform:none}
+.drawer .drawer-sep{border:0;border-top:1px solid var(--line);margin:12px 0}
+.drawer .drawer-link-btn{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 12px;border-radius:12px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.drawer .drawer-link-btn:hover{background:var(--tools-soft);color:var(--tools)}
+@media(max-width:1023px){
+  .menu-btn{display:grid;place-items:center;width:40px;height:40px;border:0;background:transparent;color:#0f172a;flex:none;padding:0;cursor:pointer}
+  nav.main{display:none!important}
+  .hd{flex-wrap:nowrap;padding:10px 16px;gap:8px}
+  .logo-tag{display:none!important}
+  .hd-actions{margin-left:auto;flex:none}
+}
+@media(max-width:640px){
+  .menu-btn{width:38px;height:38px}
+  .logo-mark{width:36px;height:36px}
+  .logo-name{font-size:1rem}
+  .iconbtn{width:38px;height:38px}
+}
+@media(max-width:400px){
+  .menu-btn{width:36px;height:36px}
+  .logo{gap:7px}
+  .logo-mark{width:32px;height:32px;border-radius:10px}
+  .logo-name{font-size:.9rem}
+  .iconbtn{width:36px;height:36px}
+}
+@media(max-width:340px){
+  #bookmarkBtn{display:none}
+}
 </style>
 <div class="scrim" id="portalScrim"></div>
 <aside class="drawer" id="otherDrawer" aria-label="More menu"><button class="close" data-close aria-label="Band karo">×</button><h3>More</h3><a href="#tools">Tools</a>
 <a href="#resources">Notes</a><a href="#resources">PYQs</a><a href="#resources">Syllabus</a><a href="#resources">Quantum Series</a>
 <a href="#workspace">Calculators</a><a href="#career">Career</a><a href="#updates">Blogs</a><a href="#updates">Jobs &amp; Internships</a>
 <a href="#official">AKTU Result</a><a href="#about">About — Ankit Gupta</a><a href="#about">Contact</a><a href="#faq">FAQ</a>
+<p style="color:var(--muted)">AKTU Student Hub · Made by Ankit Gupta</p></aside>
+<aside class="drawer left" id="mobileDrawer" aria-label="Menu"><button class="close" data-close aria-label="Band karo">×</button><h3>Menu</h3><a href="#top">Home</a>
+<a href="#courses">B.Tech</a><a href="#courses">B.Pharm</a><a href="#courses">MBA</a><a href="#courses">MCA</a><a href="#courses">BCA</a>
+<a href="#tools">Tools</a>
+<hr class="drawer-sep">
+<a href="#resources">Notes</a><a href="#resources">PYQs</a><a href="#resources">Syllabus</a><a href="#resources">Quantum Series</a>
+<a href="#workspace">Calculators</a><a href="#career">Career</a><a href="#updates">Blogs</a><a href="#updates">Jobs &amp; Internships</a>
+<a href="#official">AKTU Result</a><a href="#about">About — Ankit Gupta</a><a href="#about">Contact</a><a href="#faq">FAQ</a>
+<button type="button" class="drawer-link-btn" id="drawerBookmarkBtn">Saved bookmarks</button>
 <p style="color:var(--muted)">AKTU Student Hub · Made by Ankit Gupta</p></aside>
 <aside class="drawer" id="bookmarkDrawer" aria-label="Saved bookmarks"><button class="close" data-close aria-label="Band karo">×</button><h3>Saved</h3><div id="bookmarkList"><p style="color:var(--muted)">Abhi kuch save nahi hai. Resources mein “Save karo” dabao.</p></div></aside>
 <div class="search-overlay" id="searchOverlay"><div class="search-box"><h2>Notes, subjects, tools khojo</h2><input id="portalSearchInput" type="search" placeholder="Search karo… jaise CGPA, DBMS, PYQ" aria-label="Search"><div class="search-results" id="portalSearchResults" aria-live="polite"></div><p><button class="save-btn" data-close>Band karo</button></p></div></div>
@@ -5362,11 +5404,13 @@ small,.pc-meta,.kick{font-weight:700}
   function closeAll(){document.querySelectorAll('.drawer.open,.search-overlay.open').forEach(function(e){e.classList.remove('open');});scrim.classList.remove('open');}
   function open(id){closeAll();var e=document.getElementById(id);if(e){e.classList.add('open');scrim.classList.add('open');}}
   var ob=document.getElementById('otherBtn');if(ob)ob.addEventListener('click',function(){open('otherDrawer');});
+  var mb=document.getElementById('menuBtn');if(mb)mb.addEventListener('click',function(){open('mobileDrawer');});
+  var dbb=document.getElementById('drawerBookmarkBtn');if(dbb)dbb.addEventListener('click',function(){renderBookmarks();open('bookmarkDrawer');});
   var bb=document.getElementById('bookmarkBtn');if(bb)bb.addEventListener('click',function(){renderBookmarks();open('bookmarkDrawer');});
   var sb=document.getElementById('portalSearchBtn');if(sb)sb.addEventListener('click',function(){open('searchOverlay');var i=document.getElementById('portalSearchInput');if(i)i.focus();});
   scrim.addEventListener('click',closeAll);
   document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeAll);});
-  document.querySelectorAll('#otherDrawer a').forEach(function(a){a.addEventListener('click',closeAll);});
+  document.querySelectorAll('#otherDrawer a,#mobileDrawer a').forEach(function(a){a.addEventListener('click',closeAll);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
   function saved(){try{return JSON.parse(localStorage.getItem('ash-bookmarks')||'[]');}catch(e){return[];}}
   function renderBookmarks(){
