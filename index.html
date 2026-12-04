@@ -5291,6 +5291,62 @@ nav.main a,nav.main .nav-other{font-weight:650!important}
 p,li{font-weight:500}
 small,.pc-meta,.kick{font-weight:700}
 .logo-name{font-weight:850}
+
+/* Mobile responsive fix: desktop-first overrides ke baad bhi phone par
+   hero/nav screen se bahar na jayein. Grid ka 1fr min-content se phail
+   raha tha, isliye minmax(0,1fr) + min-width:0 zaroori hai. */
+@media(max-width:900px){
+  html,body{overflow-x:clip}
+  .wrap{width:100%;max-width:100%}
+  .hd{gap:8px}
+  nav.main{order:3;width:100%;max-width:100%;margin-left:0;margin-right:0;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;gap:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav.main::-webkit-scrollbar{display:none}
+  nav.main a,nav.main .nav-other{flex:none;padding:8px 9px;font-size:.88rem}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding:30px 20px 34px}
+  .hero .wrap>*{min-width:0;max-width:100%}
+  .hero .greet{order:1}
+  .hero h1{order:2;font-size:clamp(2.05rem,10vw,3rem)}
+  .hero .sub{order:3;max-width:100%}
+  .hero-search{order:4;width:100%;max-width:100%}
+  .hero-search input{min-width:0;width:100%}
+  .hero-cta{order:5}
+  .hero-disclaimer{order:6}
+  .hero .hubpanel{order:7;width:100%;max-width:100%}
+  .uni-figure,.uni-figure img{max-width:100%}
+  .portal-grid,.portal-steps{grid-template-columns:minmax(0,1fr)}
+  .alertbar .wrap{flex-wrap:nowrap}
+  .alert-copy{min-width:0}
+  .alertbar .abtn{margin-left:auto;flex:none}
+}
+@media(max-width:640px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .hero .wrap{padding:26px 16px 30px}
+  .logo-name{font-size:1.05rem;white-space:nowrap}
+  .logo-mark{width:38px;height:38px}
+  .hd-actions{gap:6px;margin-left:auto}
+  .iconbtn{width:40px;height:40px}
+  .alertbar .btn{padding:7px 10px;font-size:.8rem;white-space:nowrap}
+  .alert-copy small{font-size:.74rem}
+  .hero-cta{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .hero-cta .btn{justify-content:center;width:100%}
+  .uni-figure img{height:250px}
+  .uni-figure figcaption{left:12px;right:12px;bottom:12px;padding:12px 14px}
+  .uni-figure figcaption b{font-size:1.05rem}
+  .tool-grid,.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet{max-width:100%}
+}
+@media(max-width:380px){
+  .logo{gap:7px}
+  .logo-mark{width:34px;height:34px;border-radius:10px}
+  .logo-name{font-size:.92rem}
+  .hd-actions{gap:5px}
+  .iconbtn{width:36px;height:36px}
+  .alert-bell{display:none}
+  .alert-copy small{font-size:.68rem;white-space:nowrap}
+  .alertbar .btn{padding:6px 8px;font-size:.74rem}
+  .hero-search button{padding:11px 14px}
+  .tool-grid,.quick-grid{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 <div class="scrim" id="portalScrim"></div>
 <aside class="drawer" id="otherDrawer" aria-label="More menu"><button class="close" data-close aria-label="Band karo">×</button><h3>More</h3><a href="#tools">Tools</a>
