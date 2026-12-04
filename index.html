@@ -2565,8 +2565,9 @@ TOOL_FN.numconv=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="nbGo()">Convert Karo</button></div>
  <div class="result" id="nbOut"></div>`;
  window.nbGo=function(){const base=+$('nbBase').value;const raw=$('nbIn').value.trim();
-  const n=parseInt(raw,base);
-  if(isNaN(n)||n<0){$('nbOut').innerHTML='Is base mein ye value valid nahi hai — digits check karo.';return;}
+  const pat={2:/^[01]+$/,8:/^[0-7]+$/,10:/^\d+$/,16:/^[0-9a-fA-F]+$/}[base];
+  if(!pat.test(raw)){$('nbOut').innerHTML='Is base mein ye value valid nahi hai — sirf is base ke digits daalo (jaise Binary mein sirf 0–1, aadhi value nahi chalegi).';return;}
+  const n=BigInt(base===10?raw:(base===2?'0b':base===8?'0o':'0x')+raw);
   $('nbOut').innerHTML=`<table class="mini">
    <tr><td>Decimal</td><td><b class="mono">${n.toString(10)}</b></td></tr>
    <tr><td>Binary</td><td><b class="mono">${n.toString(2)}</b></td></tr>
@@ -3450,13 +3451,14 @@ TOOL_FN.timestamp=function(el){
  const tick=()=>{const n=$('tsNow');if(!n){clearInterval(window._tpInt);window._tpInt=null;return;}
   const s=Math.floor(Date.now()/1000);n.textContent=s;$('tsNowDate').textContent=new Date().toLocaleString('en-IN');};
  tick();window._tpInt=setInterval(tick,1000);
- window.tsToDate=function(){const raw=$('tsIn').value.trim();const v=Number(raw);
-  if(!raw||isNaN(v)){$('tsOut1').innerHTML='Sahi timestamp daalo — sirf number.';return;}
-  const ms=raw.replace('-','').length>=13?v:v*1000;const d=new Date(ms);
+ window.tsToDate=function(){const raw=$('tsIn').value.trim();
+  if(!/^-?\d+$/.test(raw)){$('tsOut1').innerHTML='Sahi timestamp daalo — sirf poori sankhya (decimal ya 1e12 jaisi value nahi chalegi).';return;}
+  const v=Number(raw);const isMs=raw.replace('-','').length>=13;
+  const ms=isMs?v:v*1000;const d=new Date(ms);
   if(isNaN(d.getTime())){$('tsOut1').innerHTML='Ye timestamp valid date nahi bana.';return;}
-  $('tsOut1').innerHTML=`Local: <b>${d.toLocaleString('en-IN')}</b><br/>UTC: <b>${d.toUTCString()}</b><br/><span style="color:var(--muted);font-size:.85rem">${raw.replace('-','').length>=13?'Input milliseconds mein mana gaya.':'Input seconds mein mana gaya.'}</span>`;};
+  $('tsOut1').innerHTML=`Local: <b>${d.toLocaleString('en-IN')}</b><br/>UTC: <b>${d.toUTCString()}</b><br/><span style="color:var(--muted);font-size:.85rem">${isMs?'Input milliseconds mein mana gaya.':'Input seconds mein mana gaya.'}</span>`;};
  window.tsToTs=function(){const v=$('tsDate').value;if(!v){$('tsOut2').innerHTML='Pehle date-time chuno.';return;}
-  const d=new Date(v);$('tsOut2').innerHTML=`Seconds: <b class="mono">${Math.floor(d.getTime()/1000)}</b><br/>Milliseconds: <b class="mono">${d.getTime()}</b>
+  const d=new Date(v);if(isNaN(d.getTime())){$('tsOut2').innerHTML='Sahi date-time chuno.';return;}$('tsOut2').innerHTML=`Seconds: <b class="mono">${Math.floor(d.getTime()/1000)}</b><br/>Milliseconds: <b class="mono">${d.getTime()}</b>
   <div class="btnrow"><button class="btn btn-ghost btn-sm" onclick="copyText('${Math.floor(d.getTime()/1000)}','Seconds copy ho gaye ✓')">Seconds Copy Karo</button></div>`;};
 };
 
@@ -4192,9 +4194,10 @@ TOOL_FN.subnet=function(el){
  <p class="note">CN (Computer Networks) ke sabse zyada poochhe jaane wale hisaabon mein se ek — viva aur exam dono ke liye.</p>`;
  const toStr=n=>[(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
  window.snGo=function(){
-  const ip=($('snIp').value||'').trim(),cidr=Math.round(num($('snC').value));
-  const oct=ip.split('.').map(x=>+x);
-  if(oct.length!==4||oct.some(x=>isNaN(x)||x<0||x>255)||isNaN(cidr)||cidr<0||cidr>32){$('snOut').innerHTML='Sahi IP (jaise 192.168.1.10) aur CIDR (0–32) daalo.';return;}
+  const ip=($('snIp').value||'').trim(),cidr=num($('snC').value);
+  const parts=ip.split('.');
+  const oct=parts.map(x=>/^\d{1,3}$/.test(x)?+x:NaN);
+  if(oct.length!==4||oct.some(x=>isNaN(x)||x>255)||cidr===null||!Number.isInteger(cidr)||cidr<0||cidr>32){$('snOut').innerHTML='Sahi IP (jaise 192.168.1.10 — har hissa 0–255) aur CIDR poori sankhya mein 0–32 daalo.';return;}
   const ipN=((oct[0]<<24)|(oct[1]<<16)|(oct[2]<<8)|oct[3])>>>0;
   const mask=cidr===0?0:(0xFFFFFFFF<<(32-cidr))>>>0;
   const net=(ipN&mask)>>>0,bcast=(net|(~mask>>>0))>>>0;
@@ -4571,7 +4574,7 @@ TOOL_FN.signature=function(el){
 
 /* ---- WEEKDAY & DATE FACTS ---- */
 TOOL_FN.weekday=function(el){
- const today=new Date().toISOString().slice(0,10);
+ const _n=new Date();const today=_n.getFullYear()+'-'+String(_n.getMonth()+1).padStart(2,'0')+'-'+String(_n.getDate()).padStart(2,'0');
  el.innerHTML=`
  <label class="lbl">Date Chuno</label>
  <input class="ti" id="wdDate" type="date" value="${today}"/>
@@ -4582,8 +4585,8 @@ TOOL_FN.weekday=function(el){
  window.wdGo=function(){
   const v=$('wdDate').value;if(!v){$('wdOut').innerHTML='Date chuno.';return;}
   const d=new Date(v+'T00:00:00');
-  const start=new Date(d.getFullYear(),0,0);
-  const doy=Math.floor((d-start)/864e5);
+  if(isNaN(d.getTime())){$('wdOut').innerHTML='Sahi date chuno.';return;}
+  const doy=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5);
   const leap=(d.getFullYear()%4===0&&d.getFullYear()%100!==0)||d.getFullYear()%400===0;
   const total=leap?366:365;
   const ud=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
