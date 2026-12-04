@@ -3381,7 +3381,10 @@ TOOL_FN.period=function(el){
  const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
  $('pdLast').value=new Date(Date.now()-20*864e5).toISOString().slice(0,10);
  window.pdCalc=function(){const v=$('pdLast').value;if(!v){$('pdOut').innerHTML='Pehle date chuno.';return;}
-  const last=new Date(v+'T00:00:00'),cyc=Math.min(40,Math.max(21,+$('pdCycle').value||28)),len=Math.min(10,Math.max(2,+$('pdLen').value||5));
+  const last=new Date(v+'T00:00:00'),cyc=num($('pdCycle').value),len=num($('pdLen').value);
+  const today=new Date();today.setHours(0,0,0,0);
+  if(isNaN(last.getTime())||last>today){$('pdOut').innerHTML='Pichli period ki date aaj ya usse pehle ki honi chahiye — future ki date nahi chalegi.';return;}
+  if(cyc===null||!Number.isInteger(cyc)||cyc<21||cyc>40||len===null||!Number.isInteger(len)||len<2||len>10){$('pdOut').innerHTML='Cycle ki lambai 21–40 din aur period 2–10 din ke beech poori sankhya mein daalo.';return;}
   const next=addD(last,cyc),next2=addD(next,cyc),ov=addD(next,-14),f1=addD(ov,-5),f2=addD(ov,1);
   $('pdOut').innerHTML=`Agli period (estimate): <b style="font-size:1.2rem">${dstr(next)}</b> se ${dstr(addD(next,len-1))}<br/>Uske baad wali: <b>${dstr(next2)}</b><br/>Ovulation ka andaz: <b>${dstr(ov)}</b><br/>Fertile window: <b>${dstr(f1)} – ${dstr(f2)}</b><br/><span style="color:var(--muted);font-size:.87rem">Exam ya trip ke aas-paas date aa rahi ho to pehle se taiyaari rakhna aasan hoga — isiliye ye planner hai, medical salah nahi.</span>`;
  };
@@ -4072,12 +4075,13 @@ TOOL_FN.bodyfat=function(el){
  <div class="result" id="bfOut"></div>
  <p class="note">Ye US Navy tape-measure method ka estimate hai — asli body fat scan (DEXA) se 3–4% ka antar ho sakta hai. Sehat ke faisle ke liye doctor ki salah lo.</p>`;
  $('bfG').onchange=()=>{$('bfHipWrap').style.display=$('bfG').value==='f'?'':'none';};
- window.bfGo=function(){const g=$('bfG').value,H=num($('bfH').value)||0,W=num($('bfW').value)||0,N=num($('bfN').value)||0,Hp=num($('bfHip').value)||0;
+ window.bfGo=function(){const g=$('bfG').value,H=num($('bfH').value),W=num($('bfW').value),N=num($('bfN').value),Hp=num($('bfHip').value);
   const L=Math.log10;
-  if(H<=0||W<=N){$('bfOut').innerHTML='Height sahi daalo aur dhyaan do — kamar ka naap gardan se zyada hona chahiye.';return;}
+  if(H===null||H<100||H>250||W===null||W<30||W>300||N===null||N<20||N>80||W<=N){$('bfOut').innerHTML='Naap sahi daalo — height 100–250 cm, kamar 30–300 cm (gardan se zyada), gardan 20–80 cm.';return;}
+  if(g==='f'&&(Hp===null||Hp<40||Hp>300)){$('bfOut').innerHTML='Female ke liye hip ka naap 40–300 cm ke beech sahi daalo.';return;}
   let bf;
   if(g==='m'){bf=495/(1.0324-0.19077*L(W-N)+0.15456*L(H))-450;}
-  else{if(W+Hp<=N){$('bfOut').innerHTML='Female ke liye hip ka naap bhi sahi daalo.';return;}bf=495/(1.29579-0.35004*L(W+Hp-N)+0.22100*L(H))-450;}
+  else{bf=495/(1.29579-0.35004*L(W+Hp-N)+0.22100*L(H))-450;}
   if(!(bf>0&&bf<70)){$('bfOut').innerHTML='Naap dobara check karo — result ajeeb aa raha hai.';return;}
   const cats=g==='m'?[[5,'Essential fat'],[13,'Athlete'],[17,'Fitness'],[24,'Average'],[1e9,'Obese — dhyaan do']]:[[13,'Essential fat'],[20,'Athlete'],[24,'Fitness'],[31,'Average'],[1e9,'Obese — dhyaan do']];
   const cat=cats.find(c=>bf<=c[0])[1];
@@ -4118,8 +4122,8 @@ TOOL_FN.onerm=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="rm1Go()">1RM Nikalo</button></div>
  <div class="result" id="rm1Out"></div>
  <p class="note">Epley aur Brzycki — dono mashhoor formulas ka average diya gaya hai. Ye andaz hai; asal 1RM try karte samay hamesha spotter saath rakho aur form pehle, weight baad mein.</p>`;
- window.rm1Go=function(){const w=num($('rm1W').value)||0,r=Math.round(num($('rm1R').value)||0);
-  if(w<=0||r<1||r>12){$('rm1Out').innerHTML='Weight aur reps (1–12) sahi daalo.';return;}
+ window.rm1Go=function(){const w=num($('rm1W').value),r=num($('rm1R').value);
+  if(w===null||w<=0||w>1000||r===null||!Number.isInteger(r)||r<1||r>12){$('rm1Out').innerHTML='Weight (0 se zyada) aur reps poori sankhya mein 1–12 ke beech sahi daalo.';return;}
   const epley=r===1?w:w*(1+r/30),brz=w*36/(37-r),avg=(epley+brz)/2;
   const pcts=[[95,'~2 reps'],[90,'~4 reps'],[85,'~6 reps'],[80,'~8 reps'],[75,'~10 reps'],[70,'~12 reps'],[65,'~15 reps'],[60,'~20 reps']];
   const rows=pcts.map(([p,d])=>`<tr><td>${p}%</td><td><b>${(avg*p/100).toFixed(1)} kg</b></td><td>${d}</td></tr>`).join('');
@@ -4305,12 +4309,13 @@ TOOL_FN.aspect=function(el){
  $('arPresets').querySelectorAll('button').forEach(b=>b.onclick=()=>{const r=(+b.dataset.w)/(+b.dataset.h);$('arW').value=1920;$('arH').value=Math.round(1920/r);calc();});
  const gcd=(a,b)=>b?gcd(b,a%b):a;
  function calc(){
-  const w=num($('arW').value)||0,h=num($('arH').value)||0;
-  if(w<=0||h<=0){$('arOut').innerHTML='Width aur height daalo.';$('arOut2').innerHTML='';return;}
-  const g=gcd(Math.round(w),Math.round(h));
-  $('arOut').innerHTML=`Aspect Ratio: <b style="font-size:1.35rem">${Math.round(w)/g} : ${Math.round(h)/g}</b> <span style="color:var(--muted)">(decimal: ${(w/h).toFixed(3)})</span>`;
+  const w=num($('arW').value),h=num($('arH').value);
+  if(w===null||h===null||!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1){$('arOut').innerHTML='Width aur height poori sankhya mein 1 ya usse zyada daalo.';$('arOut2').innerHTML='';return;}
+  const g=gcd(w,h);
+  $('arOut').innerHTML=`Aspect Ratio: <b style="font-size:1.35rem">${w/g} : ${h/g}</b> <span style="color:var(--muted)">(decimal: ${(w/h).toFixed(3)})</span>`;
   const tw=num($('arTW').value),th=num($('arTH').value);
-  if(tw){$('arOut2').innerHTML=`Width <b>${tw}</b> rakhne par Height = <b style="font-size:1.2rem">${Math.round(tw*h/w)}</b>`;}
+  if((tw!==null&&(!Number.isInteger(tw)||tw<1))||(tw===null&&th!==null&&(!Number.isInteger(th)||th<1))){$('arOut2').innerHTML='Nayi width/height poori sankhya mein 1 ya usse zyada daalo.';}
+  else if(tw){$('arOut2').innerHTML=`Width <b>${tw}</b> rakhne par Height = <b style="font-size:1.2rem">${Math.round(tw*h/w)}</b>`;}
   else if(th){$('arOut2').innerHTML=`Height <b>${th}</b> rakhne par Width = <b style="font-size:1.2rem">${Math.round(th*w/h)}</b>`;}
   else $('arOut2').innerHTML='';
  }
