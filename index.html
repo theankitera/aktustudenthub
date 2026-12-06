@@ -839,12 +839,19 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
 <section class="blk" id="resources"><div class="wrap">
   <div class="sec-head"><span class="kick">Study Resources</span><h2>Notes, PYQ, Syllabus aur Quantum</h2><p>Har resource ka apna hub — pehle syllabus, phir notes plan, phir PYQ practice.</p></div>
   <div class="portal-grid">
-    <article class="portal-card pc-teal"><span class="pc-meta">Subject-wise plan</span><h3>Study Notes</h3><p>Unit-wise padhai ka plan aur apne notes ko PDF banane ke tools.</p><a href="#aktu-hub">Notes plan kholo →</a><button type="button" class="save-btn" data-save="Study Notes">Save karo</button></article>
+    <article class="portal-card pc-teal"><span class="pc-meta">Open / official notes</span><h3>Study Notes</h3><p>DBMS ke open-licence notes ke seedhe source links, saath mein unit-wise padhai ka plan.</p><a href="#open-notes">DBMS notes kholo →</a><button type="button" class="save-btn" data-save="Study Notes">Save karo</button></article>
     <article class="portal-card pc-violet"><span class="pc-meta">Paper pattern</span><h3>Previous Year Papers</h3><p>PYQ pattern samjho, important topics pehchano, mock test se practice karo.</p><a href="#aktu-hub">PYQ guide kholo →</a><button type="button" class="save-btn" data-save="Previous Year Papers">Save karo</button></article>
     <article class="portal-card pc-blue"><span class="pc-meta">Official source</span><h3>Syllabus</h3><p>Official AKTU syllabus tak seedha raasta, bina bhatke.</p><a href="#official">Official links →</a><button type="button" class="save-btn" data-save="Syllabus">Save karo</button></article>
     <article class="portal-card pc-coral"><span class="pc-meta">Exam focus</span><h3>Quantum Series</h3><p>Quantum-style taiyaari: important questions pehle, revision plan ke saath.</p><a href="#aktu-hub">Quantum plan →</a><button type="button" class="save-btn" data-save="Quantum Series">Save karo</button></article>
   </div>
-  <p class="portal-note">Imaandaar baat: yahan kisi aur ke notes/PYQ PDF copy karke nahi rakhe gaye hain. Tum apne notes yahan ke PDF tools se taiyaar kar sakte ho, aur official material ke liye AKTU ke official links diye gaye hain.</p>
+  <div id="open-notes" style="margin-top:22px">
+    <div class="sec-head"><span class="kick">Open Notes</span><h2>DBMS Notes — Official Sources</h2><p>Ye notes apni site par copy nahi kiye gaye hain; link seedha asal source par khulta hai.</p></div>
+    <div class="portal-grid">
+      <article class="portal-card pc-teal"><span class="pc-meta">NPTEL · IIT Madras</span><h3>Introduction to Database Systems</h3><p>Prof. Sreenivasa Kumar ka official NPTEL course — ER model, relational model, SQL, indexes, normal forms aur transactions.</p><p><small>Source: NPTEL, IIT Madras · Licence: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></small></p><a href="https://nptel.ac.in/courses/106106220" target="_blank" rel="noopener">NPTEL par notes/course kholo →</a></article>
+      <article class="portal-card pc-blue"><span class="pc-meta">MIT OpenCourseWare</span><h3>Database Systems Lecture Notes</h3><p>Relational model, schema design, indexing, query optimization, transactions aur recovery ke lecture notes (PDF).</p><p><small>Source: MIT OpenCourseWare, Database Systems (Fall 2010) · Licence: <a href="https://ocw.mit.edu/pages/privacy-and-terms-of-use/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></small></p><a href="https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/pages/lecture-notes/" target="_blank" rel="noopener">MIT par lecture notes kholo →</a></article>
+    </div>
+  </div>
+  <p class="portal-note">Imaandaar baat: yahan kisi aur ke notes/PYQ PDF copy karke nahi rakhe gaye hain. Upar wale DBMS links open-licence official sources ke hain aur seedha unhi ki site par khulte hain, source aur licence ke saath.</p>
 </div></section>
 
 <section class="blk" id="updates"><div class="wrap">
@@ -1145,7 +1152,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
       <details><summary>Health tools (Calorie, BMI, Sleep) ka result medical advice hai?</summary><p>Nahi. Ye standard formulas (jaise Mifflin-St Jeor) par based general estimates hain — roz ki planning ke liye theek hain, lekin kisi bimari, diet plan ya dawa ke liye doctor ki salah hi sahi hai.</p></details>
       <details><summary>AI Study Tutor kaise kaam karta hai? Kya ye asli AI hai?</summary><p>Tutor ek offline concept-tutor hai — DBMS, OS, CN aur DSA ke core topics ke taiyaar, expert explanations isi page mein rakhe hain, aur tumhara sawal unhi se match karke jawab deta hai (Hindi ya English mein). Ye koi online AI service nahi hai, isliye tumhara sawal kahin upload nahi hota aur bina net ke bhi explanations milte hain. Kisi topic ka jawab na mile to topic chips se chuno.</p></details>
       <details><summary>OCR aur Background Remover mein meri photo kaha jati hai?</summary><p>Kahin nahi. OCR (Tesseract) aur BG Remover dono tumhare browser ke andar hi chalte hain — photo kisi server par upload nahi hoti. OCR saaf, seedhi photo par sabse accha kaam karta hai; BG Remover solid/halke background par best result deta hai.</p></details>
-      <details><summary>Notes aur PYQ PDFs kaha milenge?</summary><p>AKTU Hub mein apni branch aur year chuno — har resource card tumhe sahi jagah le jayega: official syllabus AKTU website se, aur notes/PYQ ke liye subject-wise taiyaari ka plan aur tools yahi milenge. Agar tumhare paas apne notes ya PDFs hain, to unhe yaha ke tools (Image → PDF, Compressor) se turant taiyaar kar sakte ho.</p></details>
+      <details><summary>Notes aur PYQ PDFs kaha milenge?</summary><p>Study Resources mein DBMS ke open-licence official notes ke seedhe links diye gaye hain (NPTEL aur MIT OpenCourseWare). Official syllabus AKTU website se milega, aur PYQ ke liye subject-wise taiyaari ka plan aur tools yahi milenge. Agar tumhare paas apne notes ya PDFs hain, to unhe yaha ke tools (Image → PDF, Compressor) se turant taiyaar kar sakte ho.</p></details>
       <details><summary>Attendance 75% se kam ho jaye to kya hoga?</summary><p>AKTU ke niyamon ke hisaab se kam attendance par college tumhe exam se rok (detain) sakta hai. Isiliye hub ka Attendance / Bunk Planner pehle se bata deta hai ki kitni classes aur attend karni hain ya kitni bunk safe hai — risk lene se pehle hisaab kar lo.</p></details>
       <details><summary>PDF Merger mein meri files kaha upload hoti hain?</summary><p>Kahin nahi. Merge tumhare browser ke andar hi hota hai (pdf-lib library ke saath) — files kisi server par nahi jati, isliye marksheets aur personal documents ke liye bhi safe hai. Badi files mein phone thoda time le sakta hai; merged PDF download hote hi kaam khatam.</p></details>
       <details><summary>Kul kitne tools hain?</summary><p>Kul 116 tools hain — study, calculators, PDF, developer, finance, health, career aur roz ke kaam ke liye. Upar search se ya category filter se apna tool dhoondo.</p></details>
@@ -1217,8 +1224,8 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);}
-function copyText(txt,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast(msg||'Copy ho gaya ✓')).catch(()=>fallbackCopy(txt,msg));}else fallbackCopy(txt,msg);}
-function fallbackCopy(txt,msg){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg||'Copy ho gaya ✓');}catch(e){toast('Copy nahi hua — manually select karo');}ta.remove();}
+function copyText(txt,msg){if(txt==null||!String(txt).trim()){toast('Copy karne ko kuch nahi hai — pehle output banao');return;}txt=String(txt);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast(msg||'Copy ho gaya ✓')).catch(()=>fallbackCopy(txt,msg));}else fallbackCopy(txt,msg);}
+function fallbackCopy(txt,msg){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{if(document.execCommand('copy'))toast(msg||'Copy ho gaya ✓');else toast('Copy nahi hua — manually select karo');}catch(e){toast('Copy nahi hua — manually select karo');}ta.remove();}
 function download(name,content,type){const b=content instanceof Blob?content:new Blob([content],{type:type||'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);}
 /* Tool libraries on-demand load karo — ek baar load hone ke baad cache, fail ho to retry possible */
 const LIBS={
@@ -1605,6 +1612,7 @@ $('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeTool()
 const TOOL_FN={};
 const num=v=>{const n=parseFloat(v);return isNaN(n)?null:n;};
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const inrP=n=>{const paise=Math.round(n*100);return '₹'+(paise/100).toLocaleString('en-IN',{minimumFractionDigits:paise%100?2:0,maximumFractionDigits:2});};
 const fmtNum=(r,dec=6)=>{if(r===0)return '0';const a=Math.abs(r);
  if(a<Math.pow(10,-(dec-2))){let s=r.toPrecision(4);
   if(s.includes('e')){const e=parseInt(s.split('e')[1],10);s=Number(s).toFixed(Math.min(20,Math.max(0,-e+4)));}
@@ -1626,9 +1634,9 @@ TOOL_FN.cgpa=function(el){
   const div=v>=7.5?'First Division with Honours':v>=6.5?'First Division':v>=5?'Second Division':'—';
   $('cgOut').innerHTML=`<table class="mini">
    <tr><th>Method</th><th>Result</th></tr>
-   <tr><td>Percentage (CGPA × 9.5)</td><td><b>${(v*9.5).toFixed(2)}%</b></td></tr>
-   <tr><td>Percentage (CGPA × 10 − 7.5)</td><td><b>${Math.max(0,v*10-7.5).toFixed(2)}%</b></td></tr>
-   <tr><td>4.0 US GPA (approx)</td><td><b>${(v/10*4).toFixed(2)} / 4.0</b></td></tr>
+   <tr><td>Percentage (CGPA × 9.5)</td><td><b>${fmtNum(v*9.5,2)}%</b></td></tr>
+   <tr><td>Percentage (CGPA × 10 − 7.5)</td><td><b>${fmtNum(Math.max(0,v*10-7.5),2)}%</b></td></tr>
+   <tr><td>4.0 US GPA (approx)</td><td><b>${fmtNum(v/10*4,2)} / 4.0</b></td></tr>
    <tr><td>Division</td><td><b>${div}</b></td></tr></table>`;
  };
  cgCalc();
@@ -1647,10 +1655,11 @@ TOOL_FN.sgpa=function(el){
  <div class="result" id="sgOut"></div>`;
  const grades=[['O — Outstanding',10],['E — Excellent',9],['A — Very Good',8],['B — Good',7],['C — Average',6],['D — Below Average',5],['F — Fail',0]];
  window.sgAdd=function(){
+  if(document.querySelectorAll('#sgRows .frow').length>=30){toast('Ek semester mein 30 se zyada subject nahi hote');return;}
   rows++;
   const d=document.createElement('div');d.className='frow';d.style.marginTop='10px';d.id='sgRow'+rows;
   d.innerHTML=`<div class="field" style="flex:2"><label>Subject ${rows}</label><input class="ti" placeholder="Subject ka naam (optional)"/></div>
-   <div class="field"><label>Credits</label><input class="ti sg-cr" type="number" min="0" max="10" value="4"/></div>
+   <div class="field"><label>Credits</label><input class="ti sg-cr" type="number" min="0" max="10" step="0.5" value="4"/></div>
    <div class="field"><label>Grade</label><select class="ti sg-gr">${grades.map(g=>`<option value="${g[1]}" ${g[1]===8?'selected':''}>${g[0]}</option>`).join('')}</select></div>
    <button class="delbtn" onclick="document.getElementById('sgRow${rows}').remove()" aria-label="Subject hatao">×</button>`;
   $('sgRows').appendChild(d);
@@ -1659,13 +1668,13 @@ TOOL_FN.sgpa=function(el){
   let tp=0,tc=0,bad=0;
   document.querySelectorAll('#sgRows .frow').forEach((r,i)=>{
    const cr=num(r.querySelector('.sg-cr').value),gr=num(r.querySelector('.sg-gr').value);
-   if(cr===null||cr<=0||cr>10||gr===null||gr<0||gr>10){if(!bad)bad=i+1;return;}
+   if(cr===null||cr<=0||cr>10||Math.abs(cr*2-Math.round(cr*2))>1e-9||gr===null||gr<0||gr>10){if(!bad)bad=i+1;return;}
    tp+=cr*gr;tc+=cr;
   });
-  if(bad){$('sgOut').innerHTML='Subject '+bad+' ke credits sahi daalo — 0 se zyada aur 10 tak (khaali ya negative credits se SGPA galat ho jayega).';return;}
+  if(bad){$('sgOut').innerHTML='Subject '+bad+' ke credits sahi daalo — 0 se zyada, 10 tak, aur 0.5 ke step mein (jaise 3, 3.5, 4).';return;}
   if(tc===0){$('sgOut').innerHTML='Pehle kam se kam ek subject add karo.';return;}
   const s=tp/tc;
-  $('sgOut').innerHTML=`Tumhara SGPA: <b style="font-size:1.3rem">${s.toFixed(2)}</b> / 10 &nbsp;·&nbsp; Total credits: <b>${tc}</b><br/>Percentage (× 9.5): <b>${(s*9.5).toFixed(1)}%</b> · Percentage (×10 − 7.5): <b>${Math.max(0,s*10-7.5).toFixed(1)}%</b>`;
+  $('sgOut').innerHTML=`Tumhara SGPA: <b style="font-size:1.3rem">${s.toFixed(2)}</b> / 10 &nbsp;·&nbsp; Total credits: <b>${fmtNum(tc,2)}</b><br/>Percentage (× 9.5): <b>${fmtNum(s*9.5,2)}%</b> · Percentage (×10 − 7.5): <b>${fmtNum(Math.max(0,s*10-7.5),2)}%</b>`;
  };
  for(let i=0;i<5;i++)sgAdd();
 };
@@ -1683,16 +1692,17 @@ TOOL_FN.attendance=function(el){
  <p class="note">Formula: 75% ke liye zaruri classes = ceil((target × total − 100 × attended) / (100 − target)). Bunk tabhi safe hai jab uske baad bhi percentage target se upar rahe.</p>`;
  window.atCalc=function(){
   const a=num($('atA').value),t=num($('atT').value),g=num($('atG').value);
-  if(a===null||t===null||g===null||a<0||t<=0||a>t||!Number.isInteger(a)||!Number.isInteger(t)||g<=0||g>100){$('atOut').innerHTML='Sahi number daalo — attend ki hui classes total se zyada nahi ho sakti, aur target 1 se 100 ke beech rakho.';return;}
-  const p=a/t*100;let msg='';
+  if(a===null||t===null||g===null||a<0||t<=0||a>t||t>1000000000||!Number.isInteger(a)||!Number.isInteger(t)||g<=0||g>100){$('atOut').innerHTML='Sahi number daalo — attend ki hui classes total se zyada nahi ho sakti, aur target 1 se 100 ke beech rakho.';return;}
+  const p=a/t*100;let dec=2;while(dec<6&&(p<g)!==(parseFloat(p.toFixed(dec))<g))dec++;
+  const pTxt=fmtNum(p,dec),gTxt=fmtNum(g,2);let msg='';
   if(g===100&&p<100){
-   msg=`Abhi ki attendance: <b>${p.toFixed(1)}%</b> — kuch classes miss ho chuki hain, isliye 100% ab wapas nahi ban sakta. Target thoda kam karke hisaab dekho.`;
+   msg=`Abhi ki attendance: <b>${pTxt}%</b> — kuch classes miss ho chuki hain, isliye 100% ab wapas nahi ban sakta. Target thoda kam karke hisaab dekho.`;
   }else if(p>=g){
    const bunk=Math.floor((100*a-g*t)/g);
-   msg=`Abhi ki attendance: <b>${p.toFixed(1)}%</b> — Safe zone mein ho ✓<br/>Tum <b>${bunk} class${bunk===1?'':'es'}</b> aur bunk kar sakte ho, phir bhi ${g}% par ya usse upar rahoge. (Uske baad har class attend karni hogi.)`;
+   msg=`Abhi ki attendance: <b>${pTxt}%</b> — Safe zone mein ho ✓<br/>Tum <b>${bunk} class${bunk===1?'':'es'}</b> aur bunk kar sakte ho, phir bhi ${gTxt}% par ya usse upar rahoge. (Uske baad har class attend karni hogi.)`;
   }else{
    const need=Math.ceil((g*t-100*a)/(100-g));
-   msg=`Abhi ki attendance: <b>${p.toFixed(1)}%</b> — ${g}% se neeche ho!<br/>Agli <b>${need} classes lagatar</b> attend karo to ${g}% par pahunch jaoge. Ek bhi bunk = hisaab aur bigdega.`;
+   msg=`Abhi ki attendance: <b>${pTxt}%</b> — ${gTxt}% se neeche ho!<br/>Agli <b>${need} classes lagatar</b> attend karo to ${gTxt}% par pahunch jaoge. Ek bhi bunk = hisaab aur bigdega.`;
   }
   $('atOut').innerHTML=msg;
  };
@@ -2006,11 +2016,11 @@ TOOL_FN.bmi=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="bmCalc()">BMI Nikalo</button></div>
  <div class="result" id="bmOut"></div>`;
  window.bmCalc=function(){const w=num($('bmW').value),h=num($('bmH').value);
-  if(w===null||h===null||w<=0||h<=0){$('bmOut').innerHTML='Weight aur height dono 0 se zyada daalo.';return;}
+  if(w===null||h===null||w<2||w>500||h<50||h>250){$('bmOut').innerHTML='Weight 2–500 kg aur height 50–250 cm ke beech sahi daalo.';return;}
   const bmi=w/Math.pow(h/100,2);
   const cat=bmi<18.5?'Underweight':bmi<25?'Normal (Healthy)':bmi<30?'Overweight':'Obese';
   const col=bmi>=18.5&&bmi<25?'var(--teal)':'var(--accent)';
-  $('bmOut').innerHTML=`Tumhara BMI: <b style="font-size:1.35rem">${bmi.toFixed(1)}</b> — Category: <b style="color:${col}">${cat}</b><br/><span style="color:var(--muted);font-size:.88rem">Healthy range: 18.5 – 24.9. BMI ek general indicator hai, medical advice nahi.</span>`;};
+  $('bmOut').innerHTML=`Tumhara BMI: <b style="font-size:1.35rem">${fmtNum(bmi,2)}</b> — Category: <b style="color:${col}">${cat}</b><br/><span style="color:var(--muted);font-size:.88rem">Healthy range: 18.5 – 24.9. BMI ek general indicator hai, medical advice nahi.</span>`;};
  bmCalc();
 };
 
@@ -2402,33 +2412,71 @@ TOOL_FN.qr=function(el){
 /* ---- IMAGE TO PDF ---- */
 TOOL_FN.imgpdf=function(el){
  el.innerHTML=`
- <p style="color:var(--ink2);font-size:.93rem">Assignment ki photos select karo — order waisa hi rahega jaisa select karogi. Sab kuch browser mein banta hai, photo kahin upload nahi hoti.</p>
+ <p style="color:var(--ink2);font-size:.93rem">Assignment ki photos select karo — order waisa hi rahega jaisa list mein dikhega. Sab kuch browser mein banta hai, photo kahin upload nahi hoti.</p>
  <label class="lbl">Photos chuno (multiple)</label>
  <input class="ti" id="ipFiles" type="file" accept="image/*" multiple/>
- <div id="ipList" style="margin-top:10px;font-weight:600;color:var(--ink2)"></div>
- <div class="btnrow"><button class="btn btn-brand" onclick="ipGo()">PDF Banao & Download Karo</button></div>
- <div class="result" id="ipOut"></div>`;
- let files=[];
- $('ipFiles').addEventListener('change',e=>{files=[...e.target.files];$('ipList').textContent=files.length?files.length+' photo(s) select hui: '+files.map(f=>f.name).join(', '):'';});
+ <div id="ipList" style="margin-top:10px"></div>
+ <div class="btnrow"><button class="btn btn-brand" id="ipGo" onclick="ipGo()">PDF Banao & Download Karo</button></div>
+ <div class="result" id="ipOut" aria-live="polite"></div>
+ <p class="note">JPG, PNG aur WebP best chalte hain. Ek baar mein zyada se zyada 50 photos aur kul 100 MB rakho — phone par badi file se browser slow ho sakta hai. Aur photos chunne par woh list mein jud jayengi; galat photo × se hata sakte ho.</p>`;
+ let files=[],running=false;
+ const fmtSize=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+ const draw=()=>{
+  $('ipList').innerHTML=files.length?files.map((f,i)=>`<div class="taskitem"><span style="flex:1;font-weight:600">${i+1}. ${esc(f.name)} <span style="color:var(--muted)">(${fmtSize(f.size)})</span></span>
+   <button class="delbtn" data-mv="-1" data-i="${i}" ${i===0?'disabled':''} style="color:var(--brand)" aria-label="${esc(f.name)} upar karo">↑</button>
+   <button class="delbtn" data-mv="1" data-i="${i}" ${i===files.length-1?'disabled':''} style="color:var(--brand)" aria-label="${esc(f.name)} neeche karo">↓</button>
+   <button class="delbtn" data-del="${i}" aria-label="${esc(f.name)} hatao">×</button></div>`).join('')
+  :'<p style="color:var(--muted);font-weight:700">Abhi koi photo nahi chuni.</p>';
+  $('ipList').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{if(running)return;const i=+b.dataset.i,j=i+(+b.dataset.mv);if(j<0||j>=files.length)return;[files[i],files[j]]=[files[j],files[i]];draw();});
+  $('ipList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(running)return;files.splice(+b.dataset.del,1);draw();});
+ };
+ $('ipFiles').addEventListener('change',e=>{if(!running){files.push(...e.target.files);draw();$('ipOut').innerHTML='';}e.target.value='';});
+ const loadImage=file=>new Promise((resolve,reject)=>{
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{URL.revokeObjectURL(url);if(img.naturalWidth&&img.naturalHeight)resolve(img);else reject(new Error(file.name+' photo padhi nahi gayi'));};
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error(file.name+' photo khul nahi payi — file kharab ho sakti hai ya browser is format ko support nahi karta. JPG/PNG/WebP try karo'));};
+  img.src=url;
+ });
+ const readDataUrl=file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error(file.name+' photo padhi nahi gayi'));r.readAsDataURL(file);});
  window.ipGo=async function(){
+  if(running)return;
+  const out=$('ipOut'),btn=$('ipGo');
+  const say=html=>{if(out.isConnected)out.innerHTML=html;};
   if(!files.length){toast('Pehle photos select karo');return;}
-  $('ipOut').innerHTML='PDF library load ho rahi hai…';
-  if(!(await loadLib('jspdf'))){$('ipOut').innerHTML='PDF library load nahi hui — net check karke dobara try karo.';return;}
-  $('ipOut').innerHTML='PDF ban raha hai… thoda rukho.';
+  if(files.length>50){say('Ek baar mein zyada se zyada <b>50 photos</b> rakho — kuch photos hata kar dobara try karo.');return;}
+  const total=files.reduce((a,f)=>a+f.size,0);
+  if(total>100*1024*1024){say('Photos kul <b>'+fmtSize(total)+'</b> hain — 100 MB se zyada par phone browser atak sakta hai. Kuch photos kam karke do hisso mein PDF banao.');return;}
+  running=true;btn.disabled=true;
   try{
-   const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+   say('PDF library load ho rahi hai…');
+   if(!(await loadLib('jspdf'))){say('PDF library load nahi hui — net check karke dobara try karo.');return;}
+   const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
    for(let i=0;i<files.length;i++){
-    const url=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(files[i]);});
-    const img=new Image();await new Promise(res=>{img.onload=res;img.src=url;});
-    const pw=210,ph=297,margin=10;const iw=pw-margin*2;const ih=img.height/img.width*iw;
-    const fh=ih>ph-margin*2?(ph-margin*2):ih;const fw=ih>ph-margin*2?iw*(ph-margin*2)/ih:iw;
+    const file=files[i];
+    say('PDF ban raha hai… photo <b>'+(i+1)+'/'+files.length+'</b> ('+esc(file.name)+')');
+    const img=await loadImage(file);
+    let data,format;
+    if((file.type==='image/jpeg'||file.type==='image/png')&&Math.max(img.naturalWidth,img.naturalHeight)<=3000){
+     data=await readDataUrl(file);format=file.type==='image/png'?'PNG':'JPEG';
+    }else{
+     const scale=Math.min(1,2480/Math.max(img.naturalWidth,img.naturalHeight));
+     const c=document.createElement('canvas');
+     c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+     const ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+     try{data=c.toDataURL('image/jpeg',0.92);}catch(e){throw new Error(file.name+' photo PDF mein nahi dali ja saki — JPG/PNG/WebP try karo');}
+     format='JPEG';
+    }
+    const pw=210,ph=297,margin=10,iw=pw-margin*2,ih=img.naturalHeight/img.naturalWidth*iw;
+    const fh=ih>ph-margin*2?(ph-margin*2):ih,fw=ih>ph-margin*2?iw*(ph-margin*2)/ih:iw;
     if(i>0)doc.addPage();
-    doc.addImage(url,url.startsWith('data:image/png')?'PNG':'JPEG',(pw-fw)/2,margin,fw,fh);
+    doc.addImage(data,format,(pw-fw)/2,margin,fw,fh);
    }
    doc.save('assignment.pdf');
-   $('ipOut').innerHTML='✓ PDF download ho gaya — <b>'+files.length+' pages</b>.';
-  }catch(e){$('ipOut').innerHTML='PDF nahi bana: '+esc(e.message);}
+   say('✓ PDF download ho gaya — <b>'+files.length+' pages</b>.');
+  }catch(e){say('PDF nahi bana: '+esc(e&&e.message?e.message:'kuch gadbad hui, dobara try karo'));}
+  finally{running=false;if(btn.isConnected)btn.disabled=false;}
  };
+ draw();
 };
 
 /* ---- IMAGE COMPRESSOR ---- */
@@ -2501,24 +2549,30 @@ TOOL_FN.resume=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="rsGo()">Resume Preview Dekho</button></div>
  <div id="rsPrev"></div>`;
  window.rsGo=function(){
-  const g=id=>esc($(id).value.trim());
+  const raw=id=>$(id).value.trim();
+  const g=id=>esc(raw(id));
+  if(!raw('rsName')){toast('Pehle apna naam likho — bina naam ke resume nahi banega');window._rsHtml='';return false;}
+  if(raw('rsEmail')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw('rsEmail'))){toast('Email sahi likho, jaise name@gmail.com');return false;}
+  if(raw('rsPhone')&&!/^[+()\-\s\d]{7,18}$/.test(raw('rsPhone'))){toast('Phone number sahi likho — sirf ank, +, space ya -');return false;}
   const skills=g('rsSkills').split(',').map(s=>s.trim()).filter(Boolean);
   const projs=g('rsProj').split('\n').map(s=>s.trim()).filter(Boolean);
-  const html=`<div style="background:#fff;color:#111;border:1.5px solid var(--line);border-radius:14px;padding:26px;margin-top:16px;font-family:Georgia,serif">
-   <h2 style="font-family:Georgia,serif;font-size:1.6rem;margin-bottom:2px;color:#0a1730">${g('rsName')||'Tumhara Naam'}</h2>
+  const sum=g('rsSum').split('\n').map(s=>s.trim()).filter(Boolean).join('<br/>');
+  const card=`<div style="background:#fff;color:#111;border:1.5px solid var(--line);border-radius:14px;padding:26px;margin-top:16px;font-family:Georgia,serif">
+   <h2 style="font-family:Georgia,serif;font-size:1.6rem;margin-bottom:2px;color:#0a1730">${g('rsName')}</h2>
    <p style="color:#0b4fd6;font-weight:700">${g('rsRole')||'Fresher'}</p>
    <p style="font-size:.88rem;color:#444">${[g('rsEmail'),g('rsPhone'),g('rsCity')].filter(Boolean).join(' · ')}</p>
    <hr style="border:0;border-top:2px solid #0b4fd6;margin:14px 0"/>
-   ${g('rsSum')?`<h4 style="color:#0a1730;margin:12px 0 4px">SUMMARY</h4><p style="font-size:.93rem">${g('rsSum')}</p>`:''}
-   <h4 style="color:#0a1730;margin:14px 0 4px">EDUCATION</h4><p style="font-size:.93rem">${g('rsEdu')||'—'}</p>
-   <h4 style="color:#0a1730;margin:14px 0 4px">SKILLS</h4><p style="font-size:.93rem">${skills.join(' · ')||'—'}</p>
+   ${sum?`<h4 style="color:#0a1730;margin:12px 0 4px">SUMMARY</h4><p style="font-size:.93rem">${sum}</p>`:''}
+   ${g('rsEdu')?`<h4 style="color:#0a1730;margin:14px 0 4px">EDUCATION</h4><p style="font-size:.93rem">${g('rsEdu')}</p>`:''}
+   ${skills.length?`<h4 style="color:#0a1730;margin:14px 0 4px">SKILLS</h4><p style="font-size:.93rem">${skills.join(' · ')}</p>`:''}
    ${projs.length?`<h4 style="color:#0a1730;margin:14px 0 4px">PROJECTS</h4>`+projs.map(p=>`<p style="font-size:.93rem;margin:3px 0">• ${p}</p>`).join(''):''}
-  </div>
-  <div class="btnrow"><button class="btn btn-brand" onclick="rsDl()">Resume File Download Karo</button></div>`;
-  $('rsPrev').innerHTML=html;window._rsHtml=html;};
- window.rsDl=function(){if(!window._rsHtml){toast('Pehle preview banao');return;}
-  const full='<!doctype html><html><head><meta charset="utf-8"><title>Resume</title></head><body style="margin:0;padding:20px;background:#fff">'+window._rsHtml.replace(/var\(--line\)/g,'#ccc')+'</body></html>';
-  download('resume.html',full,'text/html');toast('Resume download ho gaya — browser mein kholkar print/PDF kar sakte ho');};
+  </div>`;
+  $('rsPrev').innerHTML=card+'<div class="btnrow"><button class="btn btn-brand" onclick="rsDl()">Resume File Download Karo</button></div>';
+  window._rsHtml=card;window._rsName=raw('rsName');return true;};
+ window.rsDl=function(){if(!rsGo())return;
+  const slug=(window._rsName||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  const full='<!doctype html><html><head><meta charset="utf-8"><title>Resume — '+esc(window._rsName)+'</title></head><body style="margin:0;padding:20px;background:#fff">'+window._rsHtml.replace(/var\(--line\)/g,'#ccc')+'</body></html>';
+  download((slug?'resume-'+slug:'resume')+'.html',full,'text/html');toast('Resume download ho gaya — browser mein kholkar print/PDF kar sakte ho');};
 };
 
 /* ---- KEYWORD MATCH ---- */
@@ -3980,8 +4034,11 @@ TOOL_FN.billsplit=function(el){
   if(t===null||t<0){$('blOut').innerHTML='Sahi bill amount daalo.';return;}
   if(tip===null||tip<0||tip>100){$('blOut').innerHTML='Tip 0 se 100% ke beech daalo.';return;}
   if(n===null||n<1||n%1!==0){$('blOut').innerHTML='Logon ki sankhya poori (1 ya zyada) daalo.';return;}
-  const tipAmt=t*tip/100,total=t+tipAmt,per=total/n;
-  $('blOut').innerHTML=`Bill: <b>${inr(t)}</b> + Tip (${tip}%): <b>${inr(tipAmt)}</b><br/>Kul Dena Hai: <b>${inr(total)}</b><br/>Har Ek Ko: <b style="font-size:1.35rem">${inr(per)}</b> (${n} logon mein)<br/><span style="color:var(--muted);font-size:.87rem">Per-person hissa bill ka ${inr(t/n)} + tip ka ${inr(tipAmt/n)} hai. UPI par bhejte time paise round karke bhejo — 2-4 rupaye ka hisaab dosti se bada nahi hota.</span>`;
+  const tipAmt=t*tip/100,total=t+tipAmt;
+  if(!isFinite(total)){$('blOut').innerHTML='Bill bahut bada hai — chhoti value daalo.';return;}
+  const totalPaise=Math.round(total*100),base=Math.floor(totalPaise/n),rem=totalPaise-base*n;
+  const splitLine=rem?`<b>${rem} log ${inrP((base+1)/100)}</b> aur <b>${n-rem} log ${inrP(base/100)}</b> dein — kul jod bilkul ${inrP(totalPaise/100)} hoga.`:`Har ek ko <b style="font-size:1.35rem">${inrP(base/100)}</b> (${n} logon mein)`;
+  $('blOut').innerHTML=`Bill: <b>${inrP(t)}</b> + Tip (${tip}%): <b>${inrP(tipAmt)}</b><br/>Kul Dena Hai: <b>${inrP(total)}</b><br/>${splitLine}<br/><span style="color:var(--muted);font-size:.87rem">Hissa paise tak baanta gaya hai taaki sabke hisse jodkar kul bill ke barabar hon — round karne se 1-2 rupaye kam-zyada nahi honge.</span>`;
  };
  blCalc();
 };
@@ -4001,7 +4058,8 @@ TOOL_FN.fuel=function(el){
  window.fuCalc=function(){const d=num($('fuD').value),m=num($('fuM').value),p=num($('fuP').value);
   if(d===null||m===null||p===null||d<=0||m<=0||p<0){$('fuOut').innerHTML='Saari values sahi daalo — distance aur mileage zero se bade, price negative nahi.';return;}
   const dist=$('fuR').checked?d*2:d,litres=dist/m,cost=litres*p;
-  $('fuOut').innerHTML=`Kul Distance: <b>${dist} km</b><br/>Fuel Lagega: <b>${litres.toFixed(2)} litre</b><br/>Kul Kharcha: <b style="font-size:1.35rem">${inr(cost)}</b><br/><span style="color:var(--muted);font-size:.87rem">Per km kharcha: ${inr(cost/dist)} — doston ke saath ja rahe ho to Bill Splitter se hissa banto.</span>`;
+  if(!isFinite(cost)||!isFinite(litres)){$('fuOut').innerHTML='Values bahut badi hain — chhoti values daalo.';return;}
+  $('fuOut').innerHTML=`Kul Distance: <b>${fmtNum(dist,2)} km</b><br/>Fuel Lagega: <b>${fmtNum(litres,3)} litre</b><br/>Kul Kharcha: <b style="font-size:1.35rem">${inrP(cost)}</b><br/><span style="color:var(--muted);font-size:.87rem">Per km kharcha: ${inrP(cost/dist)} — doston ke saath ja rahe ho to Bill Splitter se hissa banto.</span>`;
  };
  fuCalc();
 };
@@ -4020,7 +4078,8 @@ TOOL_FN.electricity=function(el){
  window.elCalc=function(){const u=num($('elU').value),r=num($('elR').value),f=num($('elF').value);
   if(u===null||r===null||f===null||u<0||r<0||f<0){$('elOut').innerHTML='Units, rate aur fixed charge sahi daalo — negative nahi ho sakte.';return;}
   const energy=u*r,total=energy+f;
-  $('elOut').innerHTML=`Energy Charge (${u} units × ${inr(r)}): <b>${inr(energy)}</b><br/>Fixed Charge: <b>${inr(f)}</b><br/>Andaz Kul Bill: <b style="font-size:1.35rem">${inr(total)}</b><br/><span style="color:var(--muted);font-size:.87rem">Roz ka andaz kharcha: ${inr(total/30)} — AC (1.5 ton) 1 ghanta ≈ 1.2–1.5 unit khata hai; hostel/PG ka hisaab rakhne ke liye ye kaafi hai.</span>`;
+  if(!isFinite(total)){$('elOut').innerHTML='Values bahut badi hain — chhoti values daalo.';return;}
+  $('elOut').innerHTML=`Energy Charge (${fmtNum(u,2)} units × ${inrP(r)}): <b>${inrP(energy)}</b><br/>Fixed Charge: <b>${inrP(f)}</b><br/>Andaz Kul Bill: <b style="font-size:1.35rem">${inrP(total)}</b><br/><span style="color:var(--muted);font-size:.87rem">Roz ka andaz kharcha: ${inrP(total/30)} — AC (1.5 ton) 1 ghanta ≈ 1.2–1.5 unit khata hai; hostel/PG ka hisaab rakhne ke liye ye kaafi hai.</span>`;
  };
  elCalc();
 };
@@ -4040,12 +4099,16 @@ TOOL_FN.speed=function(el){
  <p class="note">Formula ek hi hai: Speed = Distance ÷ Time. Physics ke numericals aur train ke sawalon mein yahi teen roop ghumte hain.</p>`;
  window.spCalc=function(){const d=num($('spD').value),s=num($('spS').value),t=num($('spT').value),m=$('spMode').value;
   if(m==='speed'){if(d===null||t===null||d<0||t<=0){$('spOut').innerHTML='Distance aur time sahi daalo (time zero se bada).';return;}
-   const v=d/t;$('spOut').innerHTML=`Speed: <b style="font-size:1.3rem">${+v.toFixed(2)} km/h</b><br/><span style="color:var(--muted);font-size:.87rem">m/s mein: ${(v/3.6).toFixed(2)} m/s (km/h ko m/s karne ke liye 5/18 se guna karo).</span>`;}
+   const v=d/t;if(!isFinite(v)){$('spOut').innerHTML='Values bahut badi/chhoti hain — sahi values daalo.';return;}
+   $('spOut').innerHTML=`Speed: <b style="font-size:1.3rem">${fmtNum(v,4)} km/h</b><br/><span style="color:var(--muted);font-size:.87rem">m/s mein: ${fmtNum(v/3.6,4)} m/s (km/h ko m/s karne ke liye 5/18 se guna karo).</span>`;}
   else if(m==='dist'){if(s===null||t===null||s<0||t<0){$('spOut').innerHTML='Speed aur time sahi daalo — negative nahi ho sakte.';return;}
-   $('spOut').innerHTML=`Distance: <b style="font-size:1.3rem">${+(s*t).toFixed(2)} km</b>`;}
+   if(!isFinite(s*t)){$('spOut').innerHTML='Values bahut badi hain — chhoti values daalo.';return;}
+   $('spOut').innerHTML=`Distance: <b style="font-size:1.3rem">${fmtNum(s*t,4)} km</b> (${fmtNum(s*t*1000,2)} metre)`;}
   else{if(d===null||s===null||d<0||s<=0){$('spOut').innerHTML='Distance aur speed sahi daalo (speed zero se badi).';return;}
-   const hrs=d/s,totMin=Math.round(hrs*60),h=Math.floor(totMin/60),mins=totMin%60;
-   $('spOut').innerHTML=`Time: <b style="font-size:1.3rem">${+hrs.toFixed(2)} ghante</b> (lagbhag ${h} ghante ${mins} minute)`;}
+   const hrs=d/s;if(!isFinite(hrs)){$('spOut').innerHTML='Values bahut badi/chhoti hain — sahi values daalo.';return;}
+   const totSec=Math.round(hrs*3600),h=Math.floor(totSec/3600),mins=Math.floor(totSec%3600/60),secs=totSec%60;
+   const human=totSec<60?secs+' second':h?h+' ghante '+mins+' minute':mins+' minute'+(secs?' '+secs+' second':'');
+   $('spOut').innerHTML=`Time: <b style="font-size:1.3rem">${fmtNum(hrs,4)} ghante</b> (lagbhag ${human})`;}
  };
  spCalc();
 };
@@ -4184,7 +4247,7 @@ TOOL_FN.markscgpa=function(el){
   if(ob===null||mx===null||mx<=0||ob<0||ob>mx){$('mcOut').innerHTML='Sahi numbers daalo — obtained marks max se zyada nahi ho sakte.';return;}
   const pct=ob/mx*100;const cg=Math.min(10,pct/9.5);
   const div=cg>=7.5?'First Division with Honours':cg>=6.5?'First Division':cg>=5?'Second Division':'Second se neeche — agle sem mein cover karo';
-  $('mcOut').innerHTML=`Percentage: <b style="font-size:1.3rem">${pct.toFixed(2)}%</b><br/>Estimated CGPA: <b style="font-size:1.3rem">${cg.toFixed(2)}</b> / 10<br/>Division (andaz): <b>${div}</b>`;};
+  $('mcOut').innerHTML=`Percentage: <b style="font-size:1.3rem">${fmtNum(pct,2)}%</b><br/>Estimated CGPA: <b style="font-size:1.3rem">${cg>0&&cg<0.01?'0.01 se kam':fmtNum(cg,2)}</b> / 10<br/>Division (andaz): <b>${div}</b>`;};
  mcGo();
 };
 
@@ -4345,12 +4408,13 @@ TOOL_FN.salary=function(el){
  window.slGo=function(){const ctc=num($('slCtc').value)||0,pf=num($('slPf').value)||0,pt=num($('slPt').value)||0,ot=num($('slOt').value)||0,tx=num($('slTx').value)||0;
   if(ctc<=0){$('salOut').innerHTML='Pehle CTC daalo.';return;}
   if(pf<0||pt<0||ot<0||tx<0){$('salOut').innerHTML='Katauti negative nahi ho sakti — PF, tax aur dusri katauti 0 ya usse zyada daalo.';return;}
-  const gross=ctc/12,ded=pf+pt+ot+tx/12,inh=gross-ded;
+  const gross=Math.round(ctc/12*100)/100,ded=Math.round((pf+pt+ot+tx/12)*100)/100,inh=Math.round((gross-ded)*100)/100;
+  if(!isFinite(gross)||!isFinite(ded)||!isFinite(inh)){$('salOut').innerHTML='Numbers bahut bade hain — sahi CTC aur katauti daalo.';return;}
   $('salOut').innerHTML=`<table class="mini">
-  <tr><td>Monthly Gross (CTC ÷ 12)</td><td><b>${inr(gross)}</b></td></tr>
-  <tr><td>Kul Katauti / Mahina (PF + PT + dusri + tax)</td><td><b>− ${inr(ded)}</b></td></tr>
-  <tr><td>Estimated In-Hand / Mahina</td><td><b style="font-size:1.2rem">${inr(inh)}</b></td></tr>
-  <tr><td>Estimated In-Hand / Saal</td><td><b>${inr(inh*12)}</b></td></tr></table>${inh<0?'<br/><b style="color:var(--danger)">Katauti gross se zyada hai — numbers dobara check karo, in-hand negative nahi hota.</b>':''}`;};
+  <tr><td>Monthly Gross (CTC ÷ 12)</td><td><b>${inrP(gross)}</b></td></tr>
+  <tr><td>Kul Katauti / Mahina (PF + PT + dusri + tax)</td><td><b>− ${inrP(ded)}</b></td></tr>
+  <tr><td>Estimated In-Hand / Mahina</td><td><b style="font-size:1.2rem">${inrP(inh)}</b></td></tr>
+  <tr><td>Estimated In-Hand / Saal</td><td><b>${inrP(inh*12)}</b></td></tr></table>${inh<0?'<br/><b style="color:var(--danger)">Katauti gross se zyada hai — numbers dobara check karo, in-hand negative nahi hota.</b>':''}`;};
  slGo();
 };
 
@@ -4369,8 +4433,9 @@ TOOL_FN.discount=function(el){
  window.dcGo=function(){const mrp=num($('dcMrp').value)||0,d1=num($('dcD1').value)||0,d2=num($('dcD2').value)||0,q=Math.max(1,Math.round(num($('dcQ').value)||1));
   if(mrp<=0){$('dcOut').innerHTML='MRP daalo.';return;}
   if(d1<0||d1>100||d2<0||d2>100){$('dcOut').innerHTML='Discount 0% se 100% ke beech daalo.';return;}
-  const after1=mrp*(1-d1/100),fin=after1*(1-d2/100),eff=(1-fin/mrp)*100;
-  $('dcOut').innerHTML=`Pehle discount ke baad: <b>${inr(after1)}</b><br/>Final price (per piece): <b style="font-size:1.3rem">${inr(fin)}</b><br/>Kul dena hai (${q} piece): <b>${inr(fin*q)}</b><br/>Kul bachat: <b>${inr((mrp-fin)*q)}</b> · Asli kul discount: <b>${eff.toFixed(1)}%</b>`;};
+  const after1=Math.round(mrp*(1-d1/100)*100)/100,fin=Math.round(after1*(1-d2/100)*100)/100,eff=(1-fin/mrp)*100;
+  if(!isFinite(fin*q)){$('dcOut').innerHTML='Numbers bahut bade hain — sahi price aur quantity daalo.';return;}
+  $('dcOut').innerHTML=`Pehle discount ke baad: <b>${inrP(after1)}</b><br/>Final price (per piece): <b style="font-size:1.3rem">${inrP(fin)}</b><br/>Kul dena hai (${q} piece): <b>${inrP(fin*q)}</b><br/>Kul bachat: <b>${inrP((mrp-fin)*q)}</b> · Asli kul discount: <b>${eff.toFixed(1)}%</b>`;};
  dcGo();
 };
 
@@ -4391,10 +4456,12 @@ TOOL_FN.budget=function(el){
   if((num($('bgN').value)||0)<0||(num($('bgW').value)||0)<0||(num($('bgS').value)||0)<0){$('bgOut').innerHTML='Kharch aur savings negative nahi ho sakte — 0 ya usse zyada daalo.';return;}
   const rows=[['Needs (zaruri)',inc*.5,num($('bgN').value)||0,false],['Wants (shauk)',inc*.3,num($('bgW').value)||0,false],['Savings (bachat)',inc*.2,num($('bgS').value)||0,true]];
   const tr=rows.map(([nm,t,a,sav])=>{const d=a-t;let st;
-   if(sav){st=d>=0?'<b style="color:var(--teal)">Target se '+inr(d)+' zyada — badhiya!</b>':'<b style="color:var(--danger)">Target se '+inr(-d)+' kam</b>';}
-   else{st=d<=0?'<b style="color:var(--teal)">Limit ke andar ('+inr(-d)+' bache)</b>':'<b style="color:var(--danger)">Limit se '+inr(d)+' zyada</b>';}
-   return `<tr><td>${nm}</td><td>${inr(t)}</td><td>${inr(a)}</td><td>${st}</td></tr>`;}).join('');
-  $('bgOut').innerHTML=`<table class="mini"><tr><th>Category</th><th>Target</th><th>Tumhara</th><th>Status</th></tr>${tr}</table>`;};
+   if(sav){st=d>=0?'<b style="color:var(--teal)">Target se '+inrP(d)+' zyada — badhiya!</b>':'<b style="color:var(--danger)">Target se '+inrP(-d)+' kam</b>';}
+   else{st=d<=0?'<b style="color:var(--teal)">Limit ke andar ('+inrP(-d)+' bache)</b>':'<b style="color:var(--danger)">Limit se '+inrP(d)+' zyada</b>';}
+   return `<tr><td>${nm}</td><td>${inrP(t)}</td><td>${inrP(a)}</td><td>${st}</td></tr>`;}).join('');
+  const kul=rows.reduce((x,r)=>x+r[2],0),bacha=Math.round((inc-kul)*100)/100;
+  if(!isFinite(kul)){$('bgOut').innerHTML='Numbers bahut bade hain — sahi income aur kharch daalo.';return;}
+  $('bgOut').innerHTML=`<table class="mini"><tr><th>Category</th><th>Target</th><th>Tumhara</th><th>Status</th></tr>${tr}</table><br/>Kul kharch + savings: <b>${inrP(kul)}</b> · ${bacha>=0?'Income se <b style="color:var(--teal)">'+inrP(bacha)+' bacha</b> — savings mein daal sakte ho.':'Income se <b style="color:var(--danger)">'+inrP(-bacha)+' zyada</b> kharch ho raha hai — kuch kam karna padega.'}`;};
  bgGo();
 };
 
@@ -4416,11 +4483,12 @@ TOOL_FN.rentcost=function(el){
   if(parts.some(v=>v<0)){$('rcOut').innerHTML='Kharcha negative nahi ho sakta — har kharcha 0 ya usse zyada daalo.';return;}
   const m=parts.reduce((a,v)=>a+v,0);const mo=Math.min(12,Math.max(1,Math.round(num($('rcM').value)||6)));
   if(m<=0){$('rcOut').innerHTML='Kam se kam ek kharcha daalo.';return;}
+  if(!isFinite(m*12)){$('rcOut').innerHTML='Numbers bahut bade hain — sahi kharcha daalo.';return;}
   $('rcOut').innerHTML=`<div class="outrow" style="margin-top:0">
-   <div class="outbox"><span>Per Mahina</span><b class="bl">${inr(m)}</b></div>
-   <div class="outbox"><span>Per Din (andaz)</span><b class="or">${inr(m/30)}</b></div>
-   <div class="outbox"><span>Semester (${mo} mahine)</span><b class="gr">${inr(m*mo)}</b></div>
-   <div class="outbox"><span>Poora Saal</span><b>${inr(m*12)}</b></div></div>`;};
+   <div class="outbox"><span>Per Mahina</span><b class="bl">${inrP(m)}</b></div>
+   <div class="outbox"><span>Per Din (andaz)</span><b class="or">${inrP(m/30)}</b></div>
+   <div class="outbox"><span>Semester (${mo} mahine)</span><b class="gr">${inrP(m*mo)}</b></div>
+   <div class="outbox"><span>Poora Saal</span><b>${inrP(m*12)}</b></div></div>`;};
  rcGo();
 };
 
@@ -4441,8 +4509,9 @@ TOOL_FN.currency=function(el){
  window.cuGo=function(){const rate=num($('cuRate').value)||0,amt=num($('cuAmt').value)||0,nm=esc($('cuName').value.trim()||'Foreign currency');
   if(rate<=0){$('cuOut').innerHTML='Sahi rate daalo (1 unit = kitne ₹).';return;}
   if(amt<0){$('cuOut').innerHTML='Amount negative nahi ho sakta.';return;}
-  if($('cuDir').value==='f2i'){$('cuOut').innerHTML=`<b>${amt.toLocaleString('en-IN')}</b> ${nm} = <b style="font-size:1.3rem">${inr(amt*rate)}</b><br/><span style="color:var(--muted)">Rate: 1 ${nm} = ₹${rate}</span>`;}
-  else{$('cuOut').innerHTML=`<b>${inr(amt)}</b> = <b style="font-size:1.3rem">${(amt/rate).toLocaleString('en-IN',{maximumFractionDigits:2})}</b> ${nm}<br/><span style="color:var(--muted)">Rate: 1 ${nm} = ₹${rate}</span>`;}};
+  if(!isFinite(amt*rate)||!isFinite(amt/rate)){$('cuOut').innerHTML='Numbers bahut bade hain — sahi amount aur rate daalo.';return;}
+  if($('cuDir').value==='f2i'){$('cuOut').innerHTML=`<b>${amt.toLocaleString('en-IN')}</b> ${nm} = <b style="font-size:1.3rem">${inrP(amt*rate)}</b><br/><span style="color:var(--muted)">Rate: 1 ${nm} = ₹${rate}</span>`;}
+  else{const r=amt/rate;$('cuOut').innerHTML=`<b>${inrP(amt)}</b> = <b style="font-size:1.3rem">${r.toLocaleString('en-IN',{maximumFractionDigits:(r>0&&r<0.01)?4:2})}</b> ${nm}<br/><span style="color:var(--muted)">Rate: 1 ${nm} = ₹${rate}</span>`;}};
  cuGo();
 };
 
@@ -4819,41 +4888,56 @@ TOOL_FN.httpcodes=function(el){
 
 /* ---- PDF MERGER ---- */
 TOOL_FN.pdfmerge=function(el){
- let files=[];
+ let files=[],running=false;
  el.innerHTML=`
  <label class="lbl">PDF Files Chuno (2 ya zyada)</label>
  <input class="ti" id="pmFile" type="file" accept="application/pdf,.pdf" multiple/>
  <div id="pmList" style="margin-top:12px"></div>
  <div class="btnrow"><button class="btn btn-brand" id="pmGo">Saari PDFs Merge Karo</button></div>
- <p style="color:var(--muted);font-weight:700" id="pmgStat"></p>
- <p class="note">Files tumhare browser ke andar hi merge hoti hain — koi upload nahi, koi watermark nahi. Upar-neeche buttons se pages ka order badal sakte ho. Password-protected PDF merge nahi hogi.</p>`;
+ <p style="color:var(--muted);font-weight:700" id="pmgStat" aria-live="polite"></p>
+ <p class="note">Files tumhare browser ke andar hi merge hoti hain — koi upload nahi, koi watermark nahi. Upar-neeche buttons se order badal sakte ho, aur aur files chunne par woh list mein jud jayengi. Password-protected PDF merge nahi hogi. Ek baar mein zyada se zyada 50 files aur kul 100 MB rakho.</p>`;
+ const fmtSize=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
  const draw=()=>{
-  $('pmList').innerHTML=files.length?files.map((f,i)=>`<div class="taskitem"><span style="flex:1;font-weight:600">${i+1}. ${esc(f.name)} <span style="color:var(--muted)">(${(f.size/1024).toFixed(0)} KB)</span></span>
-   <button class="delbtn" data-mv="-1" data-i="${i}" style="color:var(--brand)" aria-label="Upar karo">↑</button>
-   <button class="delbtn" data-mv="1" data-i="${i}" style="color:var(--brand)" aria-label="Neeche karo">↓</button>
-   <button class="delbtn" data-del="${i}" aria-label="Hatao">×</button></div>`).join('')
+  $('pmList').innerHTML=files.length?files.map((f,i)=>`<div class="taskitem"><span style="flex:1;font-weight:600">${i+1}. ${esc(f.name)} <span style="color:var(--muted)">(${fmtSize(f.size)})</span></span>
+   <button class="delbtn" data-mv="-1" data-i="${i}" ${i===0?'disabled':''} style="color:var(--brand)" aria-label="${esc(f.name)} upar karo">↑</button>
+   <button class="delbtn" data-mv="1" data-i="${i}" ${i===files.length-1?'disabled':''} style="color:var(--brand)" aria-label="${esc(f.name)} neeche karo">↓</button>
+   <button class="delbtn" data-del="${i}" aria-label="${esc(f.name)} hatao">×</button></div>`).join('')
   :'<p style="color:var(--muted);font-weight:700">Abhi koi file nahi chuni.</p>';
-  $('pmList').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+(+b.dataset.mv);if(j<0||j>=files.length)return;[files[i],files[j]]=[files[j],files[i]];draw();});
-  $('pmList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{files.splice(+b.dataset.del,1);draw();});
+  $('pmList').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{if(running)return;const i=+b.dataset.i,j=i+(+b.dataset.mv);if(j<0||j>=files.length)return;[files[i],files[j]]=[files[j],files[i]];draw();});
+  $('pmList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(running)return;files.splice(+b.dataset.del,1);draw();});
  };
- $('pmFile').addEventListener('change',()=>{files=[...$('pmFile').files];draw();});
+ $('pmFile').addEventListener('change',()=>{if(!running){files.push(...$('pmFile').files);draw();$('pmgStat').textContent='';}$('pmFile').value='';});
  $('pmGo').onclick=async()=>{
-  if(files.length<2){$('pmgStat').textContent='Kam se kam 2 PDF files chuno.';return;}
-  $('pmgStat').textContent='PDF library load ho rahi hai…';
-  if(!(await loadLib('pdflib'))){$('pmgStat').textContent='PDF library load nahi hui — internet check karke dobara try karo.';return;}
-  $('pmgStat').textContent='Merge ho raha hai… badi files mein thoda samay lagega.';
+  if(running)return;
+  const stat=$('pmgStat'),btn=$('pmGo');
+  const say=t=>{if(stat.isConnected)stat.textContent=t;};
+  if(files.length<2){say('Kam se kam 2 PDF files chuno.');return;}
+  if(files.length>50){say('Ek baar mein zyada se zyada 50 PDF files rakho — kuch files hata kar dobara try karo.');return;}
+  const total=files.reduce((a,f)=>a+f.size,0);
+  if(total>100*1024*1024){say('Files kul '+fmtSize(total)+' hain — 100 MB se zyada par phone browser atak sakta hai. Do hisso mein merge karo.');return;}
+  running=true;btn.disabled=true;
   try{
+   say('PDF library load ho rahi hai…');
+   if(!(await loadLib('pdflib'))){say('PDF library load nahi hui — internet check karke dobara try karo.');return;}
    const out=await PDFLib.PDFDocument.create();
-   for(const f of files){
-    const buf=await f.arrayBuffer();
-    const doc=await PDFLib.PDFDocument.load(buf,{ignoreEncryption:true});
+   for(let i=0;i<files.length;i++){
+    const f=files[i];
+    say('Merge ho raha hai… file '+(i+1)+'/'+files.length+' ('+f.name+')');
+    let doc;
+    try{
+     const buf=await f.arrayBuffer(),head=new TextDecoder('latin1').decode(new Uint8Array(buf.slice(0,1024)));
+     if(!head.includes('%PDF-'))throw new Error('not-pdf');
+     doc=await PDFLib.PDFDocument.load(buf);
+    }catch(e){throw new Error(f.name+' merge nahi hui — ye asli PDF nahi hai, file kharab hai, ya password-protected hai. Is file ko hata kar ya sahi PDF chun kar dobara try karo.');}
+    if(!doc.getPageCount())throw new Error(f.name+' mein ek bhi page nahi mila — is file ko hata kar dobara try karo.');
     const pages=await out.copyPages(doc,doc.getPageIndices());
-    pages.forEach(p=>out.addPage(p));
+    pages.forEach(pg=>out.addPage(pg));
    }
    const bytes=await out.save();
    download('merged.pdf',new Blob([bytes],{type:'application/pdf'}));
-   $('pmgStat').textContent='Ho gaya ✓ Merged PDF download ho gayi ('+out.getPageCount()+' pages).';
-  }catch(err){$('pmgStat').textContent='Merge nahi hua — koi file kharab ya password-protected ho sakti hai. File ka naam list mein check karo.';}
+   say('Ho gaya ✓ Merged PDF download ho gayi ('+out.getPageCount()+' pages).');
+  }catch(err){say(err&&err.message?err.message:'Merge nahi hua — dobara try karo.');}
+  finally{running=false;if(btn.isConnected)btn.disabled=false;}
  };
  draw();
 };
@@ -4990,23 +5074,39 @@ TOOL_FN.textpdf=function(el){
   <div class="field"><label>Font Size</label><select class="ti" id="txSize"><option value="11">Chhota (11)</option><option value="13" selected>Medium (13)</option><option value="15">Bada (15)</option></select></div>
   <button class="btn btn-brand" id="txGo">PDF Banao & Download Karo</button>
  </div>
- <p style="color:var(--muted);font-weight:700" id="txStat"></p>
- <p class="note">Lamba text apne aap agli page par chala jayega. Hindi (Devanagari) text ke liye Image → PDF ya browser print behtar rehta hai, kyunki basic PDF fonts Devanagari ko sahi nahi dikha pate.</p>`;
+ <p style="color:var(--muted);font-weight:700" id="txStat" aria-live="polite"></p>
+ <p class="note">Lamba text apne aap agli page par chala jayega. Hindi (Devanagari) text ke liye Image → PDF ya browser print behtar rehta hai, kyunki basic PDF fonts Devanagari ko sahi nahi dikha pate — aisa text mile to ye tool kharab PDF banane ki jagah pehle hi rok dega.</p>`;
+ let running=false;
  $('txGo').onclick=async()=>{
-  $('txStat').textContent='PDF library load ho rahi hai…';
-  if(!(await loadLib('jspdf'))){$('txStat').textContent='PDF library load nahi hui — internet check karke dobara try karo.';return;}
-  $('txStat').textContent='';
-  const{jsPDF}=window.jspdf;const doc=new jsPDF();
-  const size=parseInt($('txSize').value)||13;
-  const title=$('txTitle').value.trim()||'Document';
-  doc.setFont('helvetica','bold');doc.setFontSize(size+5);
-  doc.text(doc.splitTextToSize(title,180),15,20);
-  doc.setFont('helvetica','normal');doc.setFontSize(size);
-  const lines=doc.splitTextToSize($('txBody').value,180);
-  let y=32;const lh=size*0.62;
-  lines.forEach(ln=>{if(y>282){doc.addPage();y=20;}doc.text(ln,15,y);y+=lh;});
-  doc.save(title.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'.pdf');
-  $('txStat').textContent='Ho gaya ✓ PDF download ho gayi ('+doc.getNumberOfPages()+' pages).';
+  if(running)return;
+  const stat=$('txStat'),btn=$('txGo');
+  const say=t=>{if(stat.isConnected)stat.textContent=t;};
+  const rawTitle=$('txTitle').value.trim(),rawBody=$('txBody').value;
+  if(!rawBody.trim()){say('Pehle notes/text likho — khaali PDF nahi banegi.');return;}
+  const hadRupee=(rawTitle+rawBody).includes('₹');
+  const clean=t=>t.replace(/₹/g,'Rs. ').replace(/\t/g,'    ');
+  const title=clean(rawTitle)||'Document',body=clean(rawBody);
+  const bad=[...(title+'\n'+body)].find(ch=>{const c=ch.codePointAt(0);return c>255&&!'—–‘’“”•…'.includes(ch);});
+  if(bad){say('Is text mein Devanagari/emoji jaisa akshar hai jo basic PDF font sahi nahi dikhayega. Text ko Hinglish (Roman) mein likho, ya Image → PDF / browser print use karo.');return;}
+  running=true;btn.disabled=true;
+  try{
+   say('PDF library load ho rahi hai…');
+   if(!(await loadLib('jspdf'))){say('PDF library load nahi hui — internet check karke dobara try karo.');return;}
+   const{jsPDF}=window.jspdf,doc=new jsPDF();
+   const size=parseInt($('txSize').value)||13;
+   const wrap=text=>text.split('\n').flatMap(p=>p.trim()?doc.splitTextToSize(p,180):['']);
+   let y=20;
+   doc.setFont('helvetica','bold');doc.setFontSize(size+5);
+   wrap(title).forEach(ln=>{if(y>282){doc.addPage();y=20;}doc.text(ln,15,y);y+=(size+5)*0.62;});
+   y+=6;
+   doc.setFont('helvetica','normal');doc.setFontSize(size);
+   const lh=size*0.62;
+   wrap(body).forEach(ln=>{if(y>282){doc.addPage();y=20;}if(ln)doc.text(ln,15,y);y+=lh;});
+   const slug=title.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase();
+   doc.save((slug||'document')+'.pdf');
+   say('Ho gaya ✓ PDF download ho gayi ('+doc.getNumberOfPages()+' pages).'+(hadRupee?' ₹ ko PDF mein "Rs." likha gaya hai, kyunki basic PDF font mein ₹ nahi hota.':''));
+  }catch(e){say('PDF nahi bani — dobara try karo.');}
+  finally{running=false;if(btn.isConnected)btn.disabled=false;}
  };
 };
 
@@ -5925,7 +6025,7 @@ small,.pc-meta,.kick{font-weight:700}
   }
   document.querySelectorAll('[data-save]').forEach(function(b){b.addEventListener('click',function(){var a=saved();if(a.indexOf(b.dataset.save)<0)a.push(b.dataset.save);localStorage.setItem('ash-bookmarks',JSON.stringify(a));b.textContent='Saved ✓';});});
   var input=document.getElementById('portalSearchInput'),results=document.getElementById('portalSearchResults');
-  var index=[['B.Tech Courses','#courses'],['B.Pharm','#courses'],['MBA','#courses'],['MCA','#courses'],['BCA','#courses'],['Study Notes','#resources'],['PYQ Papers','#resources'],['Syllabus','#resources'],['Quantum Series','#resources'],['116 Tools','#tools'],['Calculators','#workspace'],['Career Jobs','#career'],['News Circulars','#updates'],['AKTU Result','#official'],['FAQ','#faq']];
+  var index=[['B.Tech Courses','#courses'],['B.Pharm','#courses'],['MBA','#courses'],['MCA','#courses'],['BCA','#courses'],['Study Notes','#resources'],['DBMS Notes NPTEL','#open-notes'],['DBMS Lecture Notes MIT','#open-notes'],['PYQ Papers','#resources'],['Syllabus','#resources'],['Quantum Series','#resources'],['116 Tools','#tools'],['Calculators','#workspace'],['Career Jobs','#career'],['News Circulars','#updates'],['AKTU Result','#official'],['FAQ','#faq']];
   function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function renderPortalSearch(){
     var q=input.value.trim().toLowerCase();
