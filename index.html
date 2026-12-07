@@ -1459,15 +1459,17 @@ const TIPS=[
 
 /* ================= CORE UI ================= */
 function heroConvert(){
- const v=parseFloat($('hpCgpa').value);
- if(isNaN(v)||v<0||v>10){$('hpPct').textContent='—';$('hpGpa').textContent='—';$('hpDiv').textContent='—';return;}
+ const raw=parseFloat($('hpCgpa').value);
+ if(isNaN(raw)||raw<0||raw>10){$('hpPct').textContent='—';$('hpGpa').textContent='—';$('hpDiv').textContent='—';return;}
+ const v=Math.round(raw*100)/100; /* CGPA 2 decimal tak — division aur % usi se, taaki 7.496 par 7.50 wala Honours miss na ho */
  $('hpPct').textContent=(v*9.5).toFixed(1)+'%';
  $('hpGpa').textContent=(v/10*4).toFixed(2);
  $('hpDiv').textContent=v>=7.5?'First (Hons.)':v>=6.5?'First':v>=5?'Second':'—';
 }
 function wsConvert(){
- const v=parseFloat($('wsCgpa').value);
- if(isNaN(v)||v<0||v>10){$('wsPct95').textContent='—';$('wsPctAlt').textContent='—';$('wsGpa').textContent='—';return;}
+ const raw=parseFloat($('wsCgpa').value);
+ if(isNaN(raw)||raw<0||raw>10){$('wsPct95').textContent='—';$('wsPctAlt').textContent='—';$('wsGpa').textContent='—';return;}
+ const v=Math.round(raw*100)/100;
  $('wsPct95').textContent=(v*9.5).toFixed(1)+'%';
  $('wsPctAlt').textContent=Math.max(0,v*10-7.5).toFixed(1)+'%';
  $('wsGpa').textContent=(v/10*4).toFixed(2);
@@ -1476,7 +1478,8 @@ function wsAttCalc(){
  const a=parseFloat($('wsAtt').value),t=parseFloat($('wsTot').value),st=$('wsAttStat');
  if(isNaN(a)||isNaN(t)||a<0||t<=0||a>t||!Number.isInteger(a)||!Number.isInteger(t)){$('wsAttPct').textContent='—';st.textContent='Sahi number daalo';st.className='or';st.style.color='';return;}
  const p=a/t*100;
- $('wsAttPct').textContent=p.toFixed(1)+'%';
+ let dec=1;while(dec<6&&((p>=75)!==(parseFloat(p.toFixed(dec))>=75)||(p>=70)!==(parseFloat(p.toFixed(dec))>=70)))dec++;
+ $('wsAttPct').textContent=p.toFixed(dec)+'%'; /* 74.96% par '75.0%' + Risk Zone wala mismatch nahi */
  if(p>=75){st.textContent='Safe Zone ✓';st.className='gr';st.style.color='';}
  else if(p>=70){st.textContent='Risk Zone';st.className='or';st.style.color='';}
  else{st.textContent='Danger!';st.style.color='var(--danger)';st.className='';}
@@ -1665,15 +1668,16 @@ TOOL_FN.cgpa=function(el){
  <div class="result" id="cgOut"></div>
  <p class="note">AKTU grading: O=10, E=9, A=8, B=7, C=6, D=5, F=0. Percentage ke dono chalan wale formula diye gaye hain — form mein jo maanga ho wahi use karo.</p>`;
  window.cgCalc=function(){
-  const v=num($('cgIn').value);
-  if(v===null||v<0||v>10){$('cgOut').innerHTML='Sahi CGPA daalo — 0 se 10 ke beech.';return;}
+  const raw=num($('cgIn').value);
+  if(raw===null||raw<0||raw>10){$('cgOut').innerHTML='Sahi CGPA daalo — 0 se 10 ke beech.';return;}
+  const v=Math.round(raw*100)/100; /* result par CGPA 2 decimal mein aata hai — division/% usi rounded CGPA se */
   const div=v>=7.5?'First Division with Honours':v>=6.5?'First Division':v>=5?'Second Division':'—';
   $('cgOut').innerHTML=`<table class="mini">
    <tr><th>Method</th><th>Result</th></tr>
    <tr><td>Percentage (CGPA × 9.5)</td><td><b>${fmtNum(v*9.5,2)}%</b></td></tr>
    <tr><td>Percentage (CGPA × 10 − 7.5)</td><td><b>${fmtNum(Math.max(0,v*10-7.5),2)}%</b></td></tr>
    <tr><td>4.0 US GPA (approx)</td><td><b>${fmtNum(v/10*4,2)} / 4.0</b></td></tr>
-   <tr><td>Division</td><td><b>${div}</b></td></tr></table>`;
+   <tr><td>Division</td><td><b>${div}</b></td></tr></table>${v!==raw?'<br/><span style="color:var(--muted);font-size:.87rem">CGPA ko 2 decimal ('+v.toFixed(2)+') tak round karke hisaab hai — result par CGPA itne hi decimal mein aata hai.</span>':''}`;
  };
  cgCalc();
 };
@@ -1709,7 +1713,7 @@ TOOL_FN.sgpa=function(el){
   });
   if(bad){$('sgOut').innerHTML='Subject '+bad+' ke credits sahi daalo — 0 se zyada, 10 tak, aur 0.5 ke step mein (jaise 3, 3.5, 4).';return;}
   if(tc===0){$('sgOut').innerHTML='Pehle kam se kam ek subject add karo.';return;}
-  const s=tp/tc;
+  const s=Math.round(tp/tc*100)/100; /* dikhne wala SGPA hi percentage ka aadhar — 7.50 dikhkar 71.21% wala mismatch nahi */
   $('sgOut').innerHTML=`Tumhara SGPA: <b style="font-size:1.3rem">${s.toFixed(2)}</b> / 10 &nbsp;·&nbsp; Total credits: <b>${fmtNum(tc,2)}</b><br/>Percentage (× 9.5): <b>${fmtNum(s*9.5,2)}%</b> · Percentage (×10 − 7.5): <b>${fmtNum(Math.max(0,s*10-7.5),2)}%</b>`;
  };
  for(let i=0;i<5;i++)sgAdd();
@@ -2056,7 +2060,7 @@ TOOL_FN.bmi=function(el){
  <div class="result" id="bmOut"></div>`;
  window.bmCalc=function(){const w=num($('bmW').value),h=num($('bmH').value);
   if(w===null||h===null||w<2||w>500||h<50||h>250){$('bmOut').innerHTML='Weight 2–500 kg aur height 50–250 cm ke beech sahi daalo.';return;}
-  const bmi=w/Math.pow(h/100,2);
+  const bmi=+(w/Math.pow(h/100,2)).toFixed(2);
   const cat=bmi<18.5?'Underweight':bmi<25?'Normal (Healthy)':bmi<30?'Overweight':'Obese';
   const col=bmi>=18.5&&bmi<25?'var(--teal)':'var(--accent)';
   $('bmOut').innerHTML=`Tumhara BMI: <b style="font-size:1.35rem">${fmtNum(bmi,2)}</b> — Category: <b style="color:${col}">${cat}</b><br/><span style="color:var(--muted);font-size:.88rem">Healthy range: 18.5 – 24.9. BMI ek general indicator hai, medical advice nahi.</span>`;};
@@ -2073,8 +2077,11 @@ TOOL_FN.age=function(el){
  window.agCalc=function(){const v=$('agDob').value;if(!v){$('agOut').innerHTML='Pehle date of birth chuno.';return;}
   const dob=new Date(v+'T00:00:00'),now=new Date();
   const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  if(isNaN(dob.getTime())){$('agOut').innerHTML='Sahi date of birth chuno.';return;}
   if(dob>today){$('agOut').innerHTML='DOB aaj se aage ki hai — sahi date chuno.';return;}
-  const dayDiff=(a,b)=>Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/864e5);
+  if(dob.getFullYear()<today.getFullYear()-150){$('agOut').innerHTML='DOB 150 saal se zyada purani hai — saal dobara check karo, galti se purana saal to nahi daal diya?';return;}
+  const utcDay=x=>{const t=new Date(Date.UTC(2000,x.getMonth(),x.getDate()));t.setUTCFullYear(x.getFullYear());return t.getTime();};
+  const dayDiff=(a,b)=>Math.round((utcDay(a)-utcDay(b))/864e5);
   const addMonths=(base,months)=>{const t=new Date(base.getFullYear(),base.getMonth()+months,1);const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(base.getDate(),last));return t;};
   let y=today.getFullYear()-dob.getFullYear();if(addMonths(dob,y*12)>today)y--;
   let m=0;while(m<11&&addMonths(dob,y*12+m+1)<=today)m++;
@@ -2739,11 +2746,11 @@ TOOL_FN.gradechart=function(el){
 
 /* ---- CALCULATOR ---- */
 TOOL_FN.calculator=function(el){
- let cur='0',prev=null,op=null,fresh=true;
+ let cur='0',prev=null,op=null,fresh=true,lastOp=null,lastB=null;
  el.innerHTML=`
  <div class="mono" id="ccDisp" aria-live="polite" style="background:var(--navy);color:#fff;border-radius:14px;padding:20px;font-size:2rem;text-align:right;font-weight:600;overflow-wrap:anywhere">0</div>
  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px" id="ccGrid"></div>
- <p class="note">Keyboard se bhi chalta hai — number, + − * / , Enter (=), Backspace aur % keys use karo.</p>`;
+ <p class="note">Keyboard se bhi chalta hai — number, + − * / , Enter (=), Backspace aur % keys use karo. Percent hisaab ke hisaab se chalta hai: 200 + 10 % = 220, aur = dobara dabane par aakhri hisaab dohrata hai.</p>`;
  const keys=['C','⌫','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','±','='];
  const draw=()=>{$('ccDisp').textContent=cur;};
  const calc=(a,b,o)=>{a=parseFloat(a);b=parseFloat(b);if(isNaN(a)||isNaN(b))return null;
@@ -2754,13 +2761,14 @@ TOOL_FN.calculator=function(el){
  const ccLbl={'C':'Sab saaf karo','⌫':'Pichhla ank hatao','%':'Percent','÷':'Divide','×':'Multiply','−':'Minus','+':'Plus','±':'Plus minus badlo','=':'Barabar'};
  $('ccGrid').innerHTML=keys.map(k=>`<button class="btn ${k==='='?'btn-brand':'btn-ghost'}" style="justify-content:center;font-size:1.1rem;padding:12px 0" data-k="${k}" aria-label="${ccLbl[k]||k}">${k}</button>`).join('');
  const press=k=>{
-  if(/[0-9]/.test(k)){if(fresh||cur==='0'&&k!=='.'){cur=k;fresh=false;}else if(cur.replace('-','').replace('.','').length<14)cur+=k;}
-  else if(k==='.'){if(fresh){cur='0.';fresh=false;}else if(!cur.includes('.'))cur+='.';}
-  else if(k==='C'){cur='0';prev=null;op=null;fresh=true;}
-  else if(k==='⌫'){cur=cur==='Error'||cur.length<=1||(cur.length===2&&cur[0]==='-')?'0':cur.slice(0,-1);fresh=false;}
+  if(/[0-9]/.test(k)){if(fresh&&prev===null){lastOp=null;lastB=null;}if(fresh||cur==='0'&&k!=='.'){cur=k;fresh=false;}else if(cur.replace('-','').replace('.','').length<14)cur+=k;}
+  else if(k==='.'){if(fresh&&prev===null){lastOp=null;lastB=null;}if(fresh){cur='0.';fresh=false;}else if(!cur.includes('.'))cur+='.';}
+  else if(k==='C'){cur='0';prev=null;op=null;lastOp=null;lastB=null;fresh=true;}
+  else if(k==='⌫'){if(cur==='Error'){cur='0';fresh=true;}else if(!fresh){cur=cur.length<=1||(cur.length===2&&cur[0]==='-')?'0':cur.slice(0,-1);}}
   else if(k==='±'){if(cur!=='Error'&&parseFloat(cur)!==0)cur=cur.startsWith('-')?cur.slice(1):'-'+cur;}
-  else if(k==='%'){if(cur!=='Error'){cur=fmtR(parseFloat(cur)/100);fresh=true;}}
-  else if(k==='='){if(prev!==null&&op){cur=fmtR(calc(prev,cur,op));prev=null;op=null;fresh=true;}}
+  else if(k==='%'){if(cur!=='Error'){cur=fmtR(prev!==null&&(op==='+'||op==='−')&&!fresh?parseFloat(prev)*parseFloat(cur)/100:parseFloat(cur)/100);fresh=true;}}
+  else if(k==='='){if(prev!==null&&op){lastOp=op;lastB=cur;cur=fmtR(calc(prev,cur,op));prev=null;op=null;fresh=true;}
+   else if(lastOp&&cur!=='Error'){cur=fmtR(calc(cur,lastB,lastOp));fresh=true;}}
   else{if(cur==='Error'){prev=null;op=null;fresh=true;}else{if(prev!==null&&op&&!fresh){cur=fmtR(calc(prev,cur,op));}if(cur==='Error'){prev=null;op=null;}else{prev=cur;op=k;}fresh=true;}}
   draw();};
  $('ccGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>press(b.dataset.k));
@@ -2809,10 +2817,11 @@ TOOL_FN.datediff=function(el){
  <div class="result" id="ddOut"></div>`;
  window.ddGo=function(){const a=$('ddA').value,b=$('ddB').value;if(!a||!b){$('ddOut').innerHTML='Dono dates chuno.';return;}
   const d1=new Date(a+'T00:00:00'),d2=new Date(b+'T00:00:00');
+  if(isNaN(d1.getTime())||isNaN(d2.getTime())){$('ddOut').innerHTML='Dono sahi dates chuno.';return;}
   const days=Math.round(Math.abs(d2-d1)/864e5);
   let from=d1<d2?d1:d2,to=d1<d2?d2:d1;
   let tm=(to.getFullYear()-from.getFullYear())*12+(to.getMonth()-from.getMonth());
-  const anniv=k=>{const y0=from.getFullYear(),m0=from.getMonth()+k;const last=new Date(y0,m0+1,0).getDate();return new Date(y0,m0,Math.min(from.getDate(),last));};
+  const anniv=k=>{const y0=from.getFullYear(),m0=from.getMonth()+k;const ty=y0+Math.floor(m0/12),tmo=((m0%12)+12)%12;const leap=(ty%4===0&&ty%100!==0)||ty%400===0;const last=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31][tmo];const t=new Date(2000,0,1);t.setFullYear(ty,tmo,Math.min(from.getDate(),last));t.setHours(0,0,0,0);return t;};
   if(anniv(tm)>to)tm--;
   const dd=Math.round((to-anniv(tm))/864e5),y=Math.floor(tm/12),m=tm%12;
   $('ddOut').innerHTML=`Difference: <b style="font-size:1.2rem">${y} saal, ${m} mahine, ${dd} din</b><br/>Kul din: <b>${days.toLocaleString('en-IN')}</b> · Kul hafte: <b>${(days/7).toFixed(1)}</b> · Kul ghante: <b>${(days*24).toLocaleString('en-IN')}</b>`;};
@@ -4538,12 +4547,13 @@ TOOL_FN.discount=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="dcGo()">Final Price Nikalo</button></div>
  <div class="result" id="dcOut"></div>
  <p class="note">Extra discount hamesha pehle discount ke baad bachi price par lagta hai — isliye 40% + 10% ka matlab 50% off nahi, 46% off hota hai. Sale ke jhoothe numbers yahi pakde jate hain.</p>`;
- window.dcGo=function(){const mrp=num($('dcMrp').value)||0,d1=num($('dcD1').value)||0,d2=num($('dcD2').value)||0,q=Math.max(1,Math.round(num($('dcQ').value)||1));
-  if(mrp<=0){$('dcOut').innerHTML='MRP daalo.';return;}
-  if(d1<0||d1>100||d2<0||d2>100){$('dcOut').innerHTML='Discount 0% se 100% ke beech daalo.';return;}
+ window.dcGo=function(){const mrp=num($('dcMrp').value),d1=num($('dcD1').value),d2=num($('dcD2').value),q=num($('dcQ').value);
+  if(mrp===null||mrp<=0){$('dcOut').innerHTML='MRP daalo.';return;}
+  if(d1===null||d2===null||d1<0||d1>100||d2<0||d2>100){$('dcOut').innerHTML='Discount 0% se 100% ke beech daalo — extra discount na ho to 0 likho.';return;}
+  if(q===null||q<1||q%1!==0){$('dcOut').innerHTML='Quantity poori sankhya (1 ya zyada) daalo.';return;}
   const after1=Math.round(mrp*(1-d1/100)*100)/100,fin=Math.round(after1*(1-d2/100)*100)/100,eff=(1-fin/mrp)*100;
   if(!isFinite(fin*q)){$('dcOut').innerHTML='Numbers bahut bade hain — sahi price aur quantity daalo.';return;}
-  $('dcOut').innerHTML=`Pehle discount ke baad: <b>${inrP(after1)}</b><br/>Final price (per piece): <b style="font-size:1.3rem">${inrP(fin)}</b><br/>Kul dena hai (${q} piece): <b>${inrP(fin*q)}</b><br/>Kul bachat: <b>${inrP((mrp-fin)*q)}</b> · Asli kul discount: <b>${eff.toFixed(1)}%</b>`;};
+  $('dcOut').innerHTML=`Pehle discount ke baad: <b>${inrP(after1)}</b><br/>Final price (per piece): <b style="font-size:1.3rem">${inrP(fin)}</b><br/>Kul dena hai (${q} piece): <b>${inrP(fin*q)}</b><br/>Kul bachat: <b>${inrP((mrp-fin)*q)}</b> · Asli kul discount: <b>${fmtNum(eff,4)}%</b>`;};
  dcGo();
 };
 
@@ -4562,12 +4572,14 @@ TOOL_FN.budget=function(el){
  window.bgGo=function(){const inc=num($('bgInc').value)||0;
   if(inc<=0){$('bgOut').innerHTML='Income daalo.';return;}
   if((num($('bgN').value)||0)<0||(num($('bgW').value)||0)<0||(num($('bgS').value)||0)<0){$('bgOut').innerHTML='Kharch aur savings negative nahi ho sakte — 0 ya usse zyada daalo.';return;}
-  const rows=[['Needs (zaruri)',inc*.5,num($('bgN').value)||0,false],['Wants (shauk)',inc*.3,num($('bgW').value)||0,false],['Savings (bachat)',inc*.2,num($('bgS').value)||0,true]];
-  const tr=rows.map(([nm,t,a,sav])=>{const d=a-t;let st;
-   if(sav){st=d>=0?'<b style="color:var(--teal)">Target se '+inrP(d)+' zyada — badhiya!</b>':'<b style="color:var(--danger)">Target se '+inrP(-d)+' kam</b>';}
-   else{st=d<=0?'<b style="color:var(--teal)">Limit ke andar ('+inrP(-d)+' bache)</b>':'<b style="color:var(--danger)">Limit se '+inrP(d)+' zyada</b>';}
+  const incP=Math.round(inc*100)/100,needsT=Math.round(incP*.5*100)/100,wantsT=Math.round(incP*.3*100)/100,savT=Math.round((incP-needsT-wantsT)*100)/100;
+  const rows=[['Needs (zaruri)',needsT,Math.round((num($('bgN').value)||0)*100)/100,false],['Wants (shauk)',wantsT,Math.round((num($('bgW').value)||0)*100)/100,false],['Savings (bachat)',savT,Math.round((num($('bgS').value)||0)*100)/100,true]];
+  const tr=rows.map(([nm,t,a,sav])=>{const d=(Math.round((a-t)*100)/100)||0;let st;
+   if(d===0){st='<b style="color:var(--teal)">'+(sav?'Target bilkul pura — badhiya!':'Limit par bilkul barabar')+'</b>';}
+   else if(sav){st=d>0?'<b style="color:var(--teal)">Target se '+inrP(d)+' zyada — badhiya!</b>':'<b style="color:var(--danger)">Target se '+inrP(-d)+' kam</b>';}
+   else{st=d<0?'<b style="color:var(--teal)">Limit ke andar ('+inrP(-d)+' bache)</b>':'<b style="color:var(--danger)">Limit se '+inrP(d)+' zyada</b>';}
    return `<tr><td>${nm}</td><td>${inrP(t)}</td><td>${inrP(a)}</td><td>${st}</td></tr>`;}).join('');
-  const kul=rows.reduce((x,r)=>x+r[2],0),bacha=Math.round((inc-kul)*100)/100;
+  const kul=Math.round(rows.reduce((x,r)=>x+r[2],0)*100)/100,bacha=Math.round((incP-kul)*100)/100;
   if(!isFinite(kul)){$('bgOut').innerHTML='Numbers bahut bade hain — sahi income aur kharch daalo.';return;}
   $('bgOut').innerHTML=`<table class="mini"><tr><th>Category</th><th>Target</th><th>Tumhara</th><th>Status</th></tr>${tr}</table><br/>Kul kharch + savings: <b>${inrP(kul)}</b> · ${bacha>=0?'Income se <b style="color:var(--teal)">'+inrP(bacha)+' bacha</b> — savings mein daal sakte ho.':'Income se <b style="color:var(--danger)">'+inrP(-bacha)+' zyada</b> kharch ho raha hai — kuch kam karna padega.'}`;};
  bgGo();
@@ -4589,7 +4601,9 @@ TOOL_FN.rentcost=function(el){
  <div class="result" id="rcOut"></div>`;
  window.rcGo=function(){const parts=[num($('rcR').value)||0,num($('rcF').value)||0,num($('rcT').value)||0,num($('rcO').value)||0];
   if(parts.some(v=>v<0)){$('rcOut').innerHTML='Kharcha negative nahi ho sakta — har kharcha 0 ya usse zyada daalo.';return;}
-  const m=parts.reduce((a,v)=>a+v,0);const mo=Math.min(12,Math.max(1,Math.round(num($('rcM').value)||6)));
+  const mo=num($('rcM').value);
+  if(mo===null||mo<1||mo>12||mo%1!==0){$('rcOut').innerHTML='Semester ke mahine poori sankhya mein 1 se 12 ke beech daalo.';return;}
+  const m=Math.round(parts.reduce((a,v)=>a+v,0)*100)/100;
   if(m<=0){$('rcOut').innerHTML='Kam se kam ek kharcha daalo.';return;}
   if(!isFinite(m*12)){$('rcOut').innerHTML='Numbers bahut bade hain — sahi kharcha daalo.';return;}
   $('rcOut').innerHTML=`<div class="outrow" style="margin-top:0">
@@ -5262,16 +5276,17 @@ TOOL_FN.weekday=function(el){
   const v=$('wdDate').value;if(!v){$('wdOut').innerHTML='Date chuno.';return;}
   const d=new Date(v+'T00:00:00');
   if(isNaN(d.getTime())){$('wdOut').innerHTML='Sahi date chuno.';return;}
-  const doy=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5);
+  const utcD=(y,m,dd)=>{const t=new Date(Date.UTC(2000,m,dd));t.setUTCFullYear(y);return t;};
+  const doy=Math.round((utcD(d.getFullYear(),d.getMonth(),d.getDate())-utcD(d.getFullYear()-1,11,31))/864e5);
   const leap=(d.getFullYear()%4===0&&d.getFullYear()%100!==0)||d.getFullYear()%400===0;
   const total=leap?366:365;
-  const ud=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+  const ud=utcD(d.getFullYear(),d.getMonth(),d.getDate());
   const dayNum=(ud.getUTCDay()+6)%7;ud.setUTCDate(ud.getUTCDate()-dayNum+3);
-  const firstThu=new Date(Date.UTC(ud.getUTCFullYear(),0,4));
+  const firstThu=utcD(ud.getUTCFullYear(),0,4);
   const fd=(firstThu.getUTCDay()+6)%7;firstThu.setUTCDate(firstThu.getUTCDate()-fd+3);
   const week=1+Math.round((ud-firstThu)/(7*864e5));
   const zod=(ZOD.find(z=>d.getMonth()+1<z[0]||(d.getMonth()+1===z[0]&&d.getDate()<=z[1]))||ZOD[12])[2];
-  const diff=Math.round((d-new Date(new Date().toDateString()))/864e5);
+  const _t=new Date();const diff=Math.round((utcD(d.getFullYear(),d.getMonth(),d.getDate())-utcD(_t.getFullYear(),_t.getMonth(),_t.getDate()))/864e5);
   const rel=diff===0?'Ye aaj ki date hai':diff>0?'Aaj se '+diff+' din baad':'Aaj se '+Math.abs(diff)+' din pehle';
   $('wdOut').innerHTML=`Din: <b style="font-size:1.35rem">${d.toLocaleDateString('en-IN',{weekday:'long'})} (${HIN[d.getDay()]})</b><br/>
   Saal ka <b>${doy}</b>va din · Saal mein <b>${total-doy}</b> din bache · Week number: <b>${week}</b><br/>

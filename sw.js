@@ -3,13 +3,15 @@
    latest page when online; the cache is only an offline fallback.
    Cross-origin requests (fonts, lazy tool libraries, official AKTU links)
    are never intercepted. Bump CACHE_VERSION when the shell changes. */
-const CACHE_VERSION = 'aktu-hub-v2';
+const CACHE_VERSION = 'aktu-hub-v3';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION)
-      .then((cache) => cache.addAll(SHELL))
+      // Ek shell file fail ho to baaki phir bhi cache hon — addAll ek
+      // failure par poora offline shell rok deta tha.
+      .then((cache) => Promise.allSettled(SHELL.map((path) => cache.add(path))))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );
@@ -38,7 +40,13 @@ self.addEventListener('fetch', (event) => {
         return res;
       })
       .catch(() =>
-        caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('/index.html'))
+        caches.match(req, { ignoreSearch: true }).then((hit) => {
+          if (hit) return hit;
+          // Sirf page navigation par index.html fallback do; photo/file
+          // ki jagah HTML dene se tooti hui file jaisa vyavhaar hota hai.
+          if (req.mode === 'navigate') return caches.match('/index.html');
+          return new Response('', { status: 504, statusText: 'Offline' });
+        })
       )
   );
 });
