@@ -2165,9 +2165,10 @@ TOOL_FN.json=function(el){
  <label class="lbl">Output</label>
  <textarea class="ta" id="jsOut" style="min-height:140px" readonly placeholder="Result yaha aayega…"></textarea>
  <div class="result" id="jsMsg"></div>`;
- window.jsCopy=function(){const v=$('jsOut').value;
-  if(!v.trim()){toast('Pehle JSON format karo — copy karne ko kuch nahi hai');return;}
-  copyText(v,'JSON copy ho gaya ✓');};
+ let jsLastSp=null,jsLastIn=null;
+ window.jsCopy=function(){if(jsLastSp===null){toast('Pehle JSON format karo — copy karne ko kuch nahi hai');return;}
+  if($('jsIn').value!==jsLastIn){jsFmt(jsLastSp);if($('jsIn').value!==jsLastIn)return;}
+  copyText($('jsOut').value,'JSON copy ho gaya ✓');};
  window.jsFmt=function(sp){const raw=$('jsIn').value.trim();
   if(!raw){$('jsMsg').innerHTML='Pehle JSON paste karo.';return;}
   let obj;
@@ -2176,7 +2177,7 @@ TOOL_FN.json=function(el){
    if(m){const pos=+m[1],before=raw.slice(0,pos);
     loc=' (line '+before.split('\n').length+', column '+(pos-before.lastIndexOf('\n'))+')';}
    $('jsMsg').innerHTML='<span style="color:var(--danger)">✗ Invalid JSON'+loc+':</span> '+esc(e.message)+' — purana output barkarar hai.';return;}
-  $('jsOut').value=sp?JSON.stringify(obj,null,sp):JSON.stringify(obj);
+  $('jsOut').value=sp?JSON.stringify(obj,null,sp):JSON.stringify(obj);jsLastSp=sp;jsLastIn=$('jsIn').value;
   const kind=Array.isArray(obj)?'Array — '+obj.length+' items':obj===null?'null value':
    typeof obj==='object'?'Object — '+Object.keys(obj).length+' top-level keys':
    typeof obj==='string'?'String value':typeof obj==='number'?'Number value':'Boolean value';
@@ -2212,10 +2213,11 @@ TOOL_FN.base64=function(el){
  <div class="btnrow">
   <button class="btn btn-brand" onclick="b6Go(true)">Encode Karo →</button>
   <button class="btn btn-ghost" onclick="b6Go(false)">← Decode Karo</button>
-  <button class="btn btn-ghost" onclick="copyText(document.getElementById('b6Out').value,'Copy ho gaya ✓')">Output Copy Karo</button>
+  <button class="btn btn-ghost" onclick="b6Copy()">Output Copy Karo</button>
  </div>
  <label class="lbl">Output</label>
  <textarea class="ta" id="b6Out" readonly placeholder="Result yaha aayega…"></textarea>`;
+ let b6LastEnc=null,b6LastIn=null;
  window.b6Go=function(enc){const v=$('b6In').value;
   if(!v.trim()){toast(enc?'Pehle text likho':'Pehle Base64 likho');return;}
   try{
@@ -2228,8 +2230,12 @@ TOOL_FN.base64=function(el){
     const bin=atob(s);const bytes=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
     $('b6Out').value=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}
+   b6LastEnc=enc;b6LastIn=v;
   }catch(e){toast('Galat input — '+(enc?'encode nahi hua':'ye valid Base64 nahi hai'));}
  };
+ window.b6Copy=function(){if(b6LastEnc===null){toast('Pehle Encode ya Decode karo — copy karne ko kuch nahi hai');return;}
+  if($('b6In').value!==b6LastIn){b6Go(b6LastEnc);if($('b6In').value!==b6LastIn)return;}
+  copyText($('b6Out').value,'Copy ho gaya ✓');};
 };
 
 /* ---- URL ---- */
@@ -2240,16 +2246,20 @@ TOOL_FN.urltool=function(el){
  <div class="btnrow">
   <button class="btn btn-brand" onclick="urGo(true)">Encode Karo →</button>
   <button class="btn btn-ghost" onclick="urGo(false)">← Decode Karo</button>
-  <button class="btn btn-ghost" onclick="copyText(document.getElementById('urOut').value,'Copy ho gaya ✓')">Output Copy Karo</button>
+  <button class="btn btn-ghost" onclick="urCopy()">Output Copy Karo</button>
  </div>
  <label class="lbl">Output</label>
  <textarea class="ta" id="urOut" readonly placeholder="Result yaha aayega…"></textarea>
  <p class="note">Ye URL ka ek hissa (component) encode karta hai — : / ? &amp; jaise nishan bhi encode honge, poora link waise ka waisa nahi rahega. Decode mein + ko space mana jata hai (query-string wala niyam).</p>`;
+ let urLastEnc=null,urLastIn=null;
  window.urGo=function(enc){const v=$('urIn').value;
   if(!v){toast('Pehle text ya encoded hissa likho');return;}
-  try{$('urOut').value=enc?encodeURIComponent(v):decodeURIComponent(v.replace(/\+/g,' '));}
+  try{$('urOut').value=enc?encodeURIComponent(v):decodeURIComponent(v.replace(/\+/g,' '));urLastEnc=enc;urLastIn=v;}
   catch(e){toast(enc?'Encode nahi hua — input mein kharab character hai':'Decode nahi hua — % ke baad sahi code chahiye');}
  };
+ window.urCopy=function(){if(urLastEnc===null){toast('Pehle Encode ya Decode karo — copy karne ko kuch nahi hai');return;}
+  if($('urIn').value!==urLastIn){urGo(urLastEnc);if($('urIn').value!==urLastIn)return;}
+  copyText($('urOut').value,'Copy ho gaya ✓');};
 };
 
 /* ---- CASE ---- */
@@ -2268,7 +2278,8 @@ TOOL_FN.casetool=function(el){
  </div>
  <label class="lbl">Output</label>
  <textarea class="ta" id="csOut" readonly placeholder="Result yaha aayega…"></textarea>
- <div class="btnrow"><button class="btn btn-ghost" onclick="copyText(document.getElementById('csOut').value,'Copy ho gaya ✓')">Output Copy Karo</button></div>`;
+ <div class="btnrow"><button class="btn btn-ghost" onclick="csCopy()">Output Copy Karo</button></div>`;
+ let csLastMode=null,csLastIn=null;
  window.csGo=function(m){const t=$('csIn').value;
   if(!t.trim()){toast('Pehle text likho');return;}
   const splitWords=x=>x.replace(/([\p{Ll}\p{N}])(\p{Lu})/gu,'$1 $2').replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu,'$1 $2').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
@@ -2282,7 +2293,10 @@ TOOL_FN.casetool=function(el){
   else if(m==='snake')r=splitWords(t).map(w=>w.toLowerCase()).join('_');
   else if(m==='kebab')r=splitWords(t).map(w=>w.toLowerCase()).join('-');
   if((m==='camel'||m==='snake'||m==='kebab')&&!r){toast('Text mein akshar ya ank chahiye');return;}
-  $('csOut').value=r;}
+  $('csOut').value=r;csLastMode=m;csLastIn=t;};
+ window.csCopy=function(){if(csLastMode===null){toast('Pehle koi case chuno — copy karne ko kuch nahi hai');return;}
+  if($('csIn').value!==csLastIn){csGo(csLastMode);if($('csIn').value!==csLastIn)return;}
+  copyText($('csOut').value,'Copy ho gaya ✓');};
 };
 
 /* ---- PASSWORD ---- */
@@ -2297,23 +2311,29 @@ TOOL_FN.password=function(el){
   <label class="chk"><input type="checkbox" id="pwSym" checked/> #$&</label>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="pwGo()">Naya Password Banao</button>
- <button class="btn btn-ghost" onclick="copyText(document.getElementById('pwOut').value,'Password copy ho gaya ✓')">Copy Karo</button></div>
+ <button class="btn btn-ghost" onclick="pwCopy()">Copy Karo</button></div>
  <label class="lbl">Tumhara password</label>
  <input class="ti mono" id="pwOut" readonly style="font-size:1.05rem"/>
  <p class="note">Password tumhare browser mein hi banta hai — kahin save ya send nahi hota. Har chune hue type (ABC / abc / 123 / #$&) se kam se kam ek character pakka aayega. Har site ke liye alag password rakho.</p>`;
  const upd=()=>{$('pwLenVal').textContent=$('pwLen').value;};
  $('pwLen').addEventListener('input',upd);
+ let pwLast=null;
+ const pwSettings=()=>[$('pwLen').value,$('pwUp').checked,$('pwLo').checked,$('pwNum').checked,$('pwSym').checked].join('|');
  window.pwGo=function(){
   const sets=[];if($('pwUp').checked)sets.push('ABCDEFGHJKLMNPQRSTUVWXYZ');if($('pwLo').checked)sets.push('abcdefghijkmnpqrstuvwxyz');if($('pwNum').checked)sets.push('23456789');if($('pwSym').checked)sets.push('!@#$%^&*()-_=+[]{}');
-  if(!sets.length){toast('Kam se kam ek option chuno');return;}
+  if(!sets.length){toast('Kam se kam ek option chuno');return false;}
+  if(!(window.crypto&&crypto.getRandomValues)){toast('Is browser mein secure random uplabdh nahi hai — password nahi ban sakta');return false;}
   const len=+$('pwLen').value;const all=sets.join('');
   const randInt=n=>{const lim=Math.floor(4294967296/n)*n;const a=new Uint32Array(1);do{crypto.getRandomValues(a);}while(a[0]>=lim);return a[0]%n;};
   const pick=s=>s[randInt(s.length)];
   const chars=sets.map(pick);
   while(chars.length<len)chars.push(pick(all));
   for(let i=chars.length-1;i>0;i--){const j=randInt(i+1);const t=chars[i];chars[i]=chars[j];chars[j]=t;}
-  $('pwOut').value=chars.join('');
+  $('pwOut').value=chars.join('');pwLast=pwSettings();return true;
  };
+ /* Copy hamesha current length/options ka password deta hai — settings badal kar purana password copy nahi hoga; settings wahi hon to dikh raha password hi copy hoga. */
+ window.pwCopy=function(){if(pwSettings()!==pwLast&&!pwGo())return;
+  copyText($('pwOut').value,'Password copy ho gaya ✓');};
  pwGo();
 };
 
@@ -2323,16 +2343,20 @@ TOOL_FN.uuid=function(el){
  <label class="lbl">Kitne UUID chahiye?</label>
  <input class="ti" id="uuN" type="number" min="1" max="50" value="5"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="uuGo()">Generate Karo</button>
- <button class="btn btn-ghost" onclick="copyText(document.getElementById('uuOut').value,'UUIDs copy ho gaye ✓')">Copy Karo</button></div>
+ <button class="btn btn-ghost" onclick="uuCopy()">Copy Karo</button></div>
  <label class="lbl">Output</label>
  <textarea class="ta mono" id="uuOut" readonly style="font-size:.88rem"></textarea>`;
- window.uuGo=function(){const n=num($('uuN').value);if(n===null||!Number.isInteger(n)||n<1||n>50){toast('UUID ki sankhya 1–50 ke beech poori sankhya daalo');return;}const out=[];
-  if(!(window.crypto&&(crypto.randomUUID||crypto.getRandomValues))){toast('Is browser mein secure random uplabdh nahi hai — UUID nahi ban sakta');return;}
+ let uuLast=null;
+ window.uuGo=function(){const n=num($('uuN').value);if(n===null||!Number.isInteger(n)||n<1||n>50){toast('UUID ki sankhya 1–50 ke beech poori sankhya daalo');return false;}const out=[];
+  if(!(window.crypto&&(crypto.randomUUID||crypto.getRandomValues))){toast('Is browser mein secure random uplabdh nahi hai — UUID nahi ban sakta');return false;}
   for(let i=0;i<n;i++){if(crypto.randomUUID){out.push(crypto.randomUUID());continue;}
    const b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=(b[6]&0x0f)|0x40;b[8]=(b[8]&0x3f)|0x80;
    const hx=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
    out.push(hx.slice(0,8)+'-'+hx.slice(8,12)+'-'+hx.slice(12,16)+'-'+hx.slice(16,20)+'-'+hx.slice(20));}
-  $('uuOut').value=out.join('\n');};
+  $('uuOut').value=out.join('\n');uuLast=n;return true;};
+ /* Copy hamesha current sankhya ke UUID deta hai — sankhya badal kar purani list copy nahi hogi; sankhya wahi ho to dikh rahi list hi copy hogi. */
+ window.uuCopy=function(){if(num($('uuN').value)!==uuLast&&!uuGo())return;
+  copyText($('uuOut').value,'UUIDs copy ho gaye ✓');};
  uuGo();
 };
 
@@ -2369,12 +2393,24 @@ TOOL_FN.color=function(el){
   const hslTxt=(a<1?'hsla':'hsl')+'('+hue+', '+Math.round(s*100)+'%, '+Math.round(l*100)+'%'+alphaTxt+')';
   $('clOut').innerHTML=`HEX: <b>${hexTxt}</b> · RGB: <b>${rgbTxt}</b> · HSL: <b>${hslTxt}</b><br/>
   <span class="mono" style="font-size:.85rem">CSS: background: ${hexTxt}; &nbsp;|&nbsp; ${rgbTxt}</span>
-  <div class="btnrow"><button class="btn btn-ghost btn-sm" onclick="copyText('${hexTxt}','HEX copy ho gaya ✓')">HEX Copy Karo</button>
-  <button class="btn btn-ghost btn-sm" onclick="copyText('${rgbTxt}','RGB copy ho gaya ✓')">RGB Copy Karo</button></div>`;
-  return c;
+  <div class="btnrow"><button class="btn btn-ghost btn-sm" onclick="colCopy('hex')">HEX Copy Karo</button>
+  <button class="btn btn-ghost btn-sm" onclick="colCopy('rgb')">RGB Copy Karo</button></div>`;
+  return {...c,hexTxt,rgbTxt};
  };
- $('clPick').addEventListener('input',e=>{$('clHex').value=e.target.value.toUpperCase();render(e.target.value);});
- $('clHex').addEventListener('input',e=>{const c=render(e.target.value);if(c)$('clPick').value='#'+c.hex.toLowerCase();});
+ /* Copy hamesha current HEX se fresh banta hai — galat HEX likhne par
+    purane result ke button purana rang copy nahi karenge. Kuch browsers
+    mein color picker par sirf 'change' aata hai, 'input' nahi, isliye
+    dono listener lage hain. */
+ window.colCopy=function(which){const c=render($('clHex').value);
+  if(!c){toast('HEX sahi karo — purana rang copy nahi kiya gaya');return;}
+  $('clPick').value='#'+c.hex.toLowerCase();
+  copyText(which==='rgb'?c.rgbTxt:c.hexTxt,(which==='rgb'?'RGB':'HEX')+' copy ho gaya ✓');};
+ const pickSync=e=>{$('clHex').value=e.target.value.toUpperCase();render(e.target.value);};
+ const hexSync=e=>{const c=render(e.target.value);if(c)$('clPick').value='#'+c.hex.toLowerCase();};
+ $('clPick').addEventListener('input',pickSync);
+ $('clPick').addEventListener('change',pickSync);
+ $('clHex').addEventListener('input',hexSync);
+ $('clHex').addEventListener('change',hexSync);
  render('#0B4FD6');
 };
 
@@ -2444,13 +2480,17 @@ TOOL_FN.qr=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="qrGo()">QR Banao</button>
  <button class="btn btn-ghost" onclick="qrDl()">PNG Download Karo</button></div>
  <div id="qrBox" style="display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:22px;margin-top:16px;min-height:220px"></div>`;
- window.qrGo=async function(){const v=$('qrIn').value.trim();if(!v){toast('Pehle link ya text daalo');return;}
+ let qrLast=null;
+ window.qrGo=async function(){const v=$('qrIn').value.trim();if(!v){toast('Pehle link ya text daalo');return false;}
   const box=$('qrBox');box.innerHTML='<p style="color:#333;font-weight:600">QR ban raha hai…</p>';
-  if(!(await loadLib('qr'))){box.innerHTML='<p style="color:#333;font-weight:600">QR library load nahi hui — net check karke dobara try karo.</p>';return;}
+  if(!(await loadLib('qr'))){box.innerHTML='<p style="color:#333;font-weight:600">QR library load nahi hui — net check karke dobara try karo.</p>';qrLast=null;return false;}
   box.innerHTML='';
-  try{new QRCode(box,{text:v,width:200,height:200,correctLevel:QRCode.CorrectLevel.M});}
-  catch(e){box.innerHTML='<p style="color:#333;font-weight:600">Text bahut lamba hai — QR mein itna nahi sama sakta. Chhota link ya chhota text daalo, phir dobara try karo.</p>';}};
- window.qrDl=function(){const c=$('qrBox').querySelector('canvas');if(!c){toast('Pehle QR banao');return;}
+  try{new QRCode(box,{text:v,width:200,height:200,correctLevel:QRCode.CorrectLevel.M});qrLast=v;return true;}
+  catch(e){box.innerHTML='<p style="color:#333;font-weight:600">Text bahut lamba hai — QR mein itna nahi sama sakta. Chhota link ya chhota text daalo, phir dobara try karo.</p>';qrLast=null;return false;}};
+ /* Download hamesha current link/text ka QR deta hai — text badal kar purana QR PNG nahi jayega. */
+ window.qrDl=async function(){const v=$('qrIn').value.trim();if(!v){toast('Pehle link ya text daalo — purana QR download nahi kiya gaya');return;}
+  if(v!==qrLast||!$('qrBox').querySelector('canvas')){if(!(await qrGo()))return;}
+  const c=$('qrBox').querySelector('canvas');if(!c){toast('Pehle QR banao');return;}
   const pad=40,scale=4,out=document.createElement('canvas');
   out.width=(c.width+pad*2)*scale;out.height=(c.height+pad*2)*scale;
   const g=out.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,out.width,out.height);
@@ -2633,11 +2673,15 @@ TOOL_FN.keyword=function(el){
  <label class="lbl">Apna Resume text paste karo</label>
  <textarea class="ta" id="kwRs" style="min-height:110px" placeholder="Apne resume ka text yaha paste karo…"></textarea>
  <div class="btnrow"><button class="btn btn-brand" onclick="kwGo()">Match Check Karo</button></div>
- <div class="result" id="kwOut"></div>`;
- const STOP=new Set('the and for with you your are will have has our their this that from can all any per job work team role skills experience year years required requirements including etc ability strong good excellent knowledge using use used develop development build join help support day new one two who what when where how into over more most other about should would into across within plus must nice want looking candidate responsibilities qualifications preferred bachelor degree relevant field proven track record environment fast paced dynamic opportunity grow growth company business solutions products services customers clients stakeholders cross functional collaborate collaboration drive deliver ensure support maintain create design implement test code software systems applications tools technologies platform platforms data technical engineering engineer developers team members projects project quality best practices standards processes documentation requirements specifications agile scrum'.split(' '));
+ <div class="result" id="kwOut"></div>
+ <p class="note">Ek hi skill ke alag naam ek maane jate hain — JS = JavaScript, React.js = React, Node.js = NodeJS, ML = Machine Learning, DSA = Data Structures. Isliye resume mein skill kisi bhi aam naam se likhi ho, match pakda jayega.</p>`;
+ const STOP=new Set('the and for with you your are will have has our their this that from can all any per job work team role skills experience year years required requirements including etc ability strong good excellent knowledge using use used develop development build join help support day new one two who what when where how into over more most other about should would into across within plus must nice want looking candidate responsibilities qualifications preferred bachelor degree relevant field proven track record environment fast paced dynamic opportunity grow growth company business solutions products services customers clients stakeholders cross functional collaborate collaboration drive deliver ensure support maintain create design implement test code software systems applications tools technologies platform platforms data technical engineering engineer engineers developer developers team members projects project quality best practices standards processes documentation requirements specifications agile scrum'.split(' '));
  const SHORT=new Set('c r go ai ml ui ux qa hr js ts c# f#'.split(' '));
  window.kwGo=function(){
-  const tok=t=>t.toLowerCase().replace(/[^a-z0-9+#. ]/g,' ').split(/\s+/).map(w=>w.replace(/^\.+|\.+$/g,'')).filter(w=>(w.length>2||SHORT.has(w))&&!STOP.has(w)&&!/^\d+$/.test(w));
+  /* ek hi skill ke alag naam (JS/JavaScript, React.js/React, ML/Machine Learning) ek token banein, warna resume mein hote hue bhi missing dikhta tha */
+  const ALIAS={js:'javascript',ts:'typescript','node.js':'nodejs','react.js':'react',reactjs:'react','vue.js':'vue',vuejs:'vue','next.js':'nextjs','nuxt.js':'nuxtjs','nest.js':'nestjs','express.js':'express',expressjs:'express','angular.js':'angularjs',cpp:'c++',csharp:'c#',dotnet:'.net',aspnet:'asp.net',postgres:'postgresql',mongo:'mongodb',html5:'html',css3:'css',python3:'python',golang:'go',k8s:'kubernetes',ml:'machine learning',machinelearning:'machine learning',deeplearning:'deep learning',operatingsystem:'operating system',computernetwork:'computer network',datascience:'data science',webdevelopment:'web development',softwaredevelopment:'software development',versioncontrol:'version control',unittesting:'unit testing',problemsolving:'problem solving',fullstack:'full stack',cicd:'ci/cd',restful:'rest',apis:'api',databases:'database',frameworks:'framework',libraries:'library',languages:'language',servers:'server'};
+  const PHRASE=[[/\bmachine[\s-]+learning\b/g,' machinelearning '],[/\bdeep[\s-]+learning\b/g,' deeplearning '],[/\bartificial[\s-]+intelligence\b/g,' ai '],[/\bnatural[\s-]+language[\s-]+processing\b/g,' nlp '],[/\bdata[\s-]+structures?(?:\s+and\s+algorithms?)?\b/g,' dsa '],[/\bobject[\s-]+oriented(?:[\s-]+programming)?\b/g,' oop '],[/\boperating[\s-]+systems?\b/g,' operatingsystem '],[/\bcomputer[\s-]+networks?\b/g,' computernetwork '],[/\bdata[\s-]+science\b/g,' datascience '],[/\bweb[\s-]+development\b/g,' webdevelopment '],[/\bsoftware[\s-]+development\b/g,' softwaredevelopment '],[/\bfull[\s-]+stack\b/g,' fullstack '],[/\bfront[\s-]*end\b/g,' frontend '],[/\bback[\s-]*end\b/g,' backend '],[/\bversion[\s-]+control\b/g,' versioncontrol '],[/\bunit[\s-]+testing\b/g,' unittesting '],[/\bproblem[\s-]+solving\b/g,' problemsolving '],[/\bci\s*\/\s*cd\b/g,' cicd '],[/\basp\.net\b/g,' aspnet '],[/\.net\b/g,' dotnet ']];
+  const tok=t=>{let s=t.toLowerCase();PHRASE.forEach(([re,r])=>s=s.replace(re,r));return s.replace(/[^a-z0-9+#. ]/g,' ').split(/\s+/).map(w=>w.replace(/^\.+|\.+$/g,'')).map(w=>ALIAS[w]||w).filter(w=>(w.length>2||SHORT.has(w))&&!STOP.has(w)&&!/^\d+$/.test(w));};
   if(!$('kwJd').value.trim()){$('kwOut').innerHTML='Pehle JD paste karo.';return;}
   const jd=new Map();tok($('kwJd').value).forEach(w=>jd.set(w,(jd.get(w)||0)+1));
   if(!jd.size){$('kwOut').innerHTML='JD mein koi keyword nahi mila — poora job description paste karo.';return;}
@@ -2843,7 +2887,10 @@ TOOL_FN.linetools=function(el){
  <label class="lbl">Output</label>
  <textarea class="ta" id="ltOut" style="min-height:130px" readonly placeholder="Result yaha aayega…"></textarea>
  <div class="btnrow"><button class="btn btn-ghost" onclick="ltCopy()">Output Copy Karo</button></div>`;
- window.ltCopy=function(){const v=$('ltOut').value;if(!v){toast('Output khaali hai — pehle upar koi action chalao');return;}copyText(v,'Copy ho gaya ✓');};
+ let ltLastMode=null,ltLastIn=null;
+ window.ltCopy=function(){if(ltLastMode===null){toast('Output khaali hai — pehle upar koi action chalao');return;}
+  if($('ltIn').value!==ltLastIn){ltGo(ltLastMode);if($('ltIn').value!==ltLastIn)return;}
+  copyText($('ltOut').value,'Copy ho gaya ✓');};
  window.ltGo=function(m){const raw=$('ltIn').value.replace(/\r\n?/g,'\n');
   if(!raw.trim()){toast('Pehle kuch lines likho ya paste karo');return;}
   let lines=raw.split('\n');if(lines.length>1&&lines[lines.length-1]==='')lines.pop();
@@ -2853,7 +2900,7 @@ TOOL_FN.linetools=function(el){
   else if(m==='uniq'){const seen=new Set();lines=lines.filter(l=>{const k=l.trim();if(seen.has(k))return false;seen.add(k);return true;});}
   else if(m==='rev')lines.reverse();
   else if(m==='trim')lines=lines.map(l=>l.trim()).filter(Boolean);
-  $('ltOut').value=lines.join('\n');toast('Ho gaya — '+lines.length+' lines');};
+  $('ltOut').value=lines.join('\n');ltLastMode=m;ltLastIn=$('ltIn').value;toast('Ho gaya — '+lines.length+' lines');};
 };
 
 /* ---- NUMBER BASE CONVERTER ---- */
@@ -2887,12 +2934,15 @@ TOOL_FN.hash=function(el){
  <label class="lbl">SHA-256 Hash</label>
  <textarea class="ta mono" id="hsOut" readonly style="font-size:.85rem;min-height:80px"></textarea>
  <p class="note">Hash browser ke andar hi banta hai (Web Crypto) — text kahin jata nahi. Ek akshar badalne se poora hash badal jata hai.</p>`;
- window.hsCopy=function(){const v=$('hsOut').value;if(!v){toast('Pehle hash banao — copy karne ke liye kuch nahi hai');return;}copyText(v,'Hash copy ho gaya ✓');};
+ let hsLastIn=null;
+ window.hsCopy=async function(){if(hsLastIn===null){toast('Pehle hash banao — copy karne ke liye kuch nahi hai');return;}
+  if($('hsIn').value!==hsLastIn){await hsGo();if($('hsIn').value!==hsLastIn)return;}
+  copyText($('hsOut').value,'Hash copy ho gaya ✓');};
  window.hsGo=async function(){const txt=$('hsIn').value;
   if(!txt){toast('Pehle text daalo — khaali text ka hash nahi banaya');return;}
   if(!window.crypto||!crypto.subtle){toast('Is browser mein Web Crypto uplabdh nahi — hash nahi ban paya');return;}
   try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));
-   $('hsOut').value=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+   $('hsOut').value=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');hsLastIn=txt;}
   catch(e){toast('Hash nahi ban paya — dobara koshish karo');}};
  hsGo();
 };
@@ -2924,15 +2974,19 @@ TOOL_FN.lorem=function(el){
  <label class="lbl">Kitne paragraphs?</label>
  <input class="ti" id="loN" type="number" min="1" max="10" value="3"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="loGo()">Generate Karo</button>
- <button class="btn btn-ghost" onclick="copyText(document.getElementById('loOut').value,'Dummy text copy ho gaya ✓')">Copy Karo</button></div>
+ <button class="btn btn-ghost" onclick="loCopy()">Copy Karo</button></div>
  <label class="lbl">Output</label>
  <textarea class="ta" id="loOut" style="min-height:170px" readonly></textarea>`;
  const S=['Lorem ipsum dolor sit amet, consectetur adipiscing elit.','Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.','Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.','Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.','Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.','Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.','Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.','Quis autem vel eum iure reprehenderit qui in ea voluptate velit.'];
+ let loLast=null;
  window.loGo=function(){const raw=$('loN').value.trim();const n=+raw;
-  if(!raw||!Number.isInteger(n)||n<1||n>10){toast('Paragraphs 1 se 10 ke beech poori sankhya likho');return;}
+  if(!raw||!Number.isInteger(n)||n<1||n>10){toast('Paragraphs 1 se 10 ke beech poori sankhya likho');return false;}
   const paras=[];
   for(let p=0;p<n;p++){const c=4+Math.floor(Math.random()*3);const s=[];for(let i=0;i<c;i++)s.push(S[Math.floor(Math.random()*S.length)]);paras.push(s.join(' '));}
-  $('loOut').value=paras.join('\n\n');};
+  $('loOut').value=paras.join('\n\n');loLast=n;return true;};
+ /* Copy hamesha current paragraphs ka text deta hai — sankhya badal kar purana text copy nahi hoga; sankhya wahi ho to dikh raha text hi copy hoga. */
+ window.loCopy=function(){const raw=$('loN').value.trim();if((!raw||+raw!==loLast)&&!loGo())return;
+  copyText($('loOut').value,'Dummy text copy ho gaya ✓');};
  loGo();
 };
 </script>
@@ -3052,29 +3106,50 @@ TOOL_FN.ocr=function(el){
  <label class="lbl">Nikla hua text</label>
  <textarea class="ta" id="ocOut" style="min-height:160px" placeholder="Text yaha aayega…"></textarea>
  <div class="btnrow">
-  <button class="btn btn-ghost" onclick="copyText(document.getElementById('ocOut').value,'Text copy ho gaya ✓')">Copy Karo</button>
+  <button class="btn btn-ghost" id="ocCopy">Copy Karo</button>
   <button class="btn btn-ghost" id="ocDl">.txt Download Karo</button>
  </div>`;
  const ocGo=$('ocGo'),ocStat=$('ocStat'),ocOut=$('ocOut');
  const ocAlive=()=>document.body.contains(ocOut);
- $('ocDl').onclick=()=>{if(!ocOut.value.trim()){toast('Pehle text nikalo — khaali file download nahi hogi');return;}download('ocr-text.txt',ocOut.value);};
+ /* Photo/bhasha badalne ke baad neeche wala text purani photo ka hota
+    hai — use nayi photo ka samajhkar Copy/Download na ho jaye, isliye
+    stale mark karke rok do. Chal rahe OCR ke beech badlaav ho to
+    purani photo ka result bhi phenk do (ocSeq). */
+ let ocSeq=0,ocStale=false,ocRunning=false;
+ const ocStaleMsg='Photo ya bhasha badal gayi hai — neeche purana text hai. Naya text ke liye "Text Nikalo" dobara dabao; tab tak Copy/Download roka hai.';
+ const ocMarkStale=()=>{
+  ocSeq++;
+  if(ocRunning){ocStat.textContent='Photo ya bhasha badal gayi hai — chal raha OCR radd kar diya. "Text Nikalo" dobara dabao.';}
+  else if(ocOut.value.trim()){ocStale=true;ocStat.textContent=ocStaleMsg;}
+ };
+ $('ocFile').addEventListener('change',ocMarkStale);
+ $('ocLang').addEventListener('change',ocMarkStale);
+ /* Text haath se badla to wo ab user ka apna text hai — rok hata do. */
+ ocOut.addEventListener('input',()=>{if(ocStale){ocStale=false;ocStat.textContent='Text tumne haath se badla hai — ab Copy/Download chalega.';}});
+ $('ocCopy').onclick=()=>{if(ocStale){toast('Ye purani photo ka text hai — pehle "Text Nikalo" dobara dabao');return;}copyText(ocOut.value,'Text copy ho gaya ✓');};
+ $('ocDl').onclick=()=>{if(ocStale){toast('Ye purani photo ka text hai — pehle "Text Nikalo" dobara dabao');return;}if(!ocOut.value.trim()){toast('Pehle text nikalo — khaali file download nahi hogi');return;}download('ocr-text.txt',ocOut.value);};
  ocGo.onclick=async()=>{
   const f=$('ocFile').files[0];
   if(!f){toast('Pehle photo chuno');return;}
   if(f.type&&!f.type.startsWith('image/')){ocStat.textContent='Ye photo wali file nahi lagti — JPG/PNG photo chuno.';return;}
+  const lang=$('ocLang').value,mySeq=++ocSeq;
+  ocStale=false;ocRunning=true;
   /* Nayi photo par purana text hata do, warna fail hone par purana
      text hi download/copy ho jata tha. */
   ocOut.value='';
   ocGo.disabled=true;ocStat.textContent='OCR library load ho rahi hai… pehli baar mein thoda time lag sakta hai.';
-  if(!(await loadLib('tesseract'))){if(ocAlive()){ocStat.textContent='OCR library load nahi hui — net check karke dobara try karo.';ocGo.disabled=false;}return;}
-  if(!ocAlive())return;
+  if(!(await loadLib('tesseract'))){ocRunning=false;if(ocAlive()&&mySeq===ocSeq){ocStat.textContent='OCR library load nahi hui — net check karke dobara try karo.';}if(ocAlive())ocGo.disabled=false;return;}
+  if(!ocAlive()){ocRunning=false;return;}
+  if(mySeq!==ocSeq){ocRunning=false;ocGo.disabled=false;return;}
   ocStat.textContent='OCR shuru ho raha hai…';
   try{
-   const res=await Tesseract.recognize(f,$('ocLang').value,{logger:m=>{if(m.status==='recognizing text'&&ocAlive())ocStat.textContent='Text pehchana ja raha hai… '+Math.round(m.progress*100)+'%';}});
-   if(!ocAlive())return;
+   const res=await Tesseract.recognize(f,lang,{logger:m=>{if(m.status==='recognizing text'&&ocAlive()&&mySeq===ocSeq)ocStat.textContent='Text pehchana ja raha hai… '+Math.round(m.progress*100)+'%';}});
+   if(!ocAlive()){ocRunning=false;return;}
+   if(mySeq!==ocSeq){ocRunning=false;ocGo.disabled=false;return;}
    ocOut.value=(res.data.text||'').trim();
    ocStat.textContent=ocOut.value?'Ho gaya ✓ Confidence lagbhag '+Math.round(res.data.confidence||0)+'% — galtiyaan haath se theek kar lo.':'Koi text nahi mila — saaf, seedhi aur roshni wali photo try karo.';
-  }catch(e){if(ocAlive())ocStat.textContent='OCR fail ho gaya — photo saaf JPG/PNG hai ya nahi check karke dobara try karo.';}
+  }catch(e){if(ocAlive()&&mySeq===ocSeq)ocStat.textContent='OCR fail ho gaya — photo saaf JPG/PNG hai ya nahi check karke dobara try karo.';}
+  ocRunning=false;
   if(ocAlive())ocGo.disabled=false;
  };
 };
@@ -3090,28 +3165,33 @@ TOOL_FN.bgremove=function(el){
  <div class="btnrow"><button class="btn btn-brand" id="bgGo">Background Hatao</button>
  <button class="btn btn-ghost" id="bgDl">Transparent PNG Download Karo</button></div>
  <div id="bgPrev" class="checker" style="margin-top:16px;min-height:180px;display:grid;place-items:center;padding:12px"><span style="color:#5a6b87;font-weight:700">Preview yaha aayega</span></div>`;
- let canvas=null;
+ let canvas=null,bgSeq=0,bgLoading=false;
  const bgPrev=$('bgPrev');
  const bgReset=msg=>{canvas=null;bgPrev.innerHTML='<span style="color:#5a6b87;font-weight:700">'+msg+'</span>';};
- /* Nayi photo ya tolerance badalne par purana result download na ho */
- $('bgFile').addEventListener('change',()=>bgReset('Preview yaha aayega'));
- $('bgTol').addEventListener('input',()=>{$('bgTolVal').textContent=$('bgTol').value;
-  if(canvas)bgReset('Tolerance badal gaya — dobara Background Hatao dabao');});
+ /* Nayi photo ya tolerance badalne par purana result download na ho;
+    photo load hote waqt badlaav ho to purani photo ka onload result
+    canvas mein na aaye (sequence guard). */
+ $('bgFile').addEventListener('change',()=>{bgSeq++;bgLoading=false;bgReset('Preview yaha aayega');});
+ $('bgTol').addEventListener('input',()=>{$('bgTolVal').textContent=$('bgTol').value;bgSeq++;
+  if(canvas||bgLoading)bgReset('Tolerance badal gaya — dobara Background Hatao dabao');bgLoading=false;});
  $('bgGo').onclick=()=>{
   const f=$('bgFile').files[0];if(!f){toast('Pehle photo chuno');return;}
-  if(f.type&&!f.type.startsWith('image/')){bgReset('Ye photo wali file nahi lagti — JPG/PNG photo chuno');return;}
-  canvas=null;
+  if(f.type&&!f.type.startsWith('image/')){bgSeq++;bgReset('Ye photo wali file nahi lagti — JPG/PNG photo chuno');return;}
+  canvas=null;bgLoading=true;
+  const mySeq=++bgSeq,tolAtClick=+$('bgTol').value;
   const img=new Image();const url=URL.createObjectURL(f);
-  img.onerror=()=>{URL.revokeObjectURL(url);canvas=null;
+  img.onerror=()=>{URL.revokeObjectURL(url);if(mySeq!==bgSeq)return;bgLoading=false;canvas=null;
    if(document.body.contains(bgPrev))bgReset('Photo khul nahi payi — kharab ya unsupported format ho sakta hai, JPG/PNG try karo');};
   img.onload=()=>{
+   if(mySeq!==bgSeq){URL.revokeObjectURL(url);return;}
+   bgLoading=false;
    const maxSide=1100,sc=Math.min(1,maxSide/Math.max(img.width,img.height));
    canvas=document.createElement('canvas');canvas.width=Math.round(img.width*sc);canvas.height=Math.round(img.height*sc);
    const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);
    const W=canvas.width,H=canvas.height;const data=ctx.getImageData(0,0,W,H);const px=data.data;
    const corners=[[0,0],[W-1,0],[0,H-1],[W-1,H-1]];let br=0,bgc=0,bb=0;
    corners.forEach(([x,y])=>{const i=(y*W+x)*4;br+=px[i];bgc+=px[i+1];bb+=px[i+2];});
-   br/=4;bgc/=4;bb/=4;const tol=+$('bgTol').value;const tol2=tol*tol*3;
+   br/=4;bgc/=4;bb/=4;const tol=tolAtClick;const tol2=tol*tol*3;
    for(let i=0;i<px.length;i+=4){const dr=px[i]-br,dg=px[i+1]-bgc,db=px[i+2]-bb;const d2=dr*dr+dg*dg+db*db;
     if(d2<tol2)px[i+3]=0;else if(d2<tol2*2.2)px[i+3]=Math.round(255*(d2-tol2)/(tol2*1.2));}
    ctx.putImageData(data,0,0);URL.revokeObjectURL(url);
@@ -3256,14 +3336,14 @@ Computer Networks
 DAA</textarea>
  <div class="btnrow"><button class="btn btn-brand" id="plGo">Plan Banao →</button></div>
  <div id="plOut"></div>`;
- $('plGo').onclick=()=>{
+ window.plGo=function(){
   const daysRaw=$('plDays').value.trim(),hrsRaw=$('plHrs').value.trim();
   const days=+daysRaw,hrs=+hrsRaw;
-  if(!daysRaw||!Number.isInteger(days)||days<1||days>60){toast('Din 1 se 60 ke beech poora number daalo');return;}
-  if(!hrsRaw||!(hrs>=0.5&&hrs<=14)){toast('Roz ke ghante 0.5 se 14 ke beech daalo');return;}
+  if(!daysRaw||!Number.isInteger(days)||days<1||days>60){toast('Din 1 se 60 ke beech poora number daalo');return false;}
+  if(!hrsRaw||!(hrs>=0.5&&hrs<=14)){toast('Roz ke ghante 0.5 se 14 ke beech daalo');return false;}
   const seen=new Set(),subs=[];
   $('plSubs').value.split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>{const k=s.toLowerCase();if(!seen.has(k)){seen.add(k);subs.push(s);}});
-  if(!subs.length){toast('Kam se kam ek subject likho');return;}
+  if(!subs.length){toast('Kam se kam ek subject likho');return false;}
   const sessions=Math.max(1,Math.ceil(hrs/1.5));
   const per=+(hrs/sessions).toFixed(2);
   const lines=['Study Plan — '+days+' din, roz '+hrs+' ghante ('+sessions+' session, har session ~'+per+' ghante)'];let rows='';
@@ -3285,10 +3365,13 @@ DAA</textarea>
   if(missed.length)lines.push('Note: itne samay mein ye subjects plan mein nahi aa paye — '+missed.join(', ')+'. Din ya ghante badhao.');
   $('plOut').innerHTML=`<table class="mini"><tr><th>Din</th><th>Plan (har session ~${per} ghante)</th><th>Kul</th></tr>${rows}</table>
   <p class="note">${days>3?'Aakhri 2 din revision ke liye rakhe gaye hain. ':''}${missed.length?'⚠️ Itne samay mein ye subjects plan mein nahi aa paye: <b>'+esc(missed.join(', '))+'</b> — din ya ghante badhao. ':''}Har session ke beech 10 minute ka break — Pomodoro timer hub par ready hai.</p>
-  <div class="btnrow"><button class="btn btn-brand" onclick="download('study-plan.txt',window._plTxt)">Plan .txt Download Karo</button>
+  <div class="btnrow"><button class="btn btn-brand" onclick="plDl()">Plan .txt Download Karo</button>
   <button class="btn btn-ghost" onclick="openTool('pomodoro')">Pomodoro Shuru Karo</button></div>`;
-  window._plTxt=lines.join('\n');
+  window._plTxt=lines.join('\n');return true;
  };
+ $('plGo').onclick=()=>plGo();
+ /* Download hamesha current din/ghante/subjects se fresh plan banata hai — fields badal kar purana plan nahi jayega. */
+ window.plDl=function(){if(plGo())download('study-plan.txt',window._plTxt);};
 };
 
 /* ---- TARGET CGPA PLANNER ---- */
@@ -3467,22 +3550,23 @@ TOOL_FN.jsoncsv=function(el){
  <div class="btnrow">
   <button class="btn btn-brand" id="jcToCsv">JSON → CSV</button>
   <button class="btn btn-ghost" id="jcToJson">CSV → JSON</button>
-  <button class="btn btn-ghost" onclick="copyText(document.getElementById('jcOut').value,'Output copy ho gaya ✓')">Output Copy Karo</button>
+  <button class="btn btn-ghost" id="jcCopy">Output Copy Karo</button>
  </div>
  <label class="lbl">Output</label>
  <textarea class="ta mono" id="jcOut" style="min-height:140px;font-size:.88rem" readonly placeholder="Result yaha aayega…"></textarea>
  <div class="btnrow"><button class="btn btn-ghost" id="jcDl">Output Download Karo</button></div>
  <p class="note">CSV → JSON mein saari values text rehti hain (number bhi). JSON → CSV mein nested object/array apne JSON text ke roop mein cell mein jata hai.</p>`;
- let ext='csv';
+ let ext='csv',jcLastIn=null,jcLastMode=null;
  const csvCell=v=>{v=v===null||v===undefined?'':typeof v==='object'?JSON.stringify(v):String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
- $('jcToCsv').onclick=()=>{
+ const jcToCsvFn=()=>{
   let arr;
-  try{arr=JSON.parse($('jcIn').value);}catch(e){toast('Invalid JSON: '+e.message);return;}
-  if(!Array.isArray(arr)||!arr.length||arr.some(o=>!o||typeof o!=='object'||Array.isArray(o))){toast('JSON ek array of objects hona chahiye');return;}
+  try{arr=JSON.parse($('jcIn').value);}catch(e){toast('Invalid JSON: '+e.message);return false;}
+  if(!Array.isArray(arr)||!arr.length||arr.some(o=>!o||typeof o!=='object'||Array.isArray(o))){toast('JSON ek array of objects hona chahiye');return false;}
   const keys=[...new Set(arr.flatMap(o=>Object.keys(o)))];
-  if(!keys.length){toast('Objects mein kam se kam ek field chahiye');return;}
-  $('jcOut').value=keys.map(csvCell).join(',')+'\n'+arr.map(o=>keys.map(k=>csvCell(o[k])).join(',')).join('\n');ext='csv';
+  if(!keys.length){toast('Objects mein kam se kam ek field chahiye');return false;}
+  $('jcOut').value=keys.map(csvCell).join(',')+'\n'+arr.map(o=>keys.map(k=>csvCell(o[k])).join(',')).join('\n');ext='csv';jcLastIn=$('jcIn').value;jcLastMode='csv';return true;
  };
+ $('jcToCsv').onclick=jcToCsvFn;
  const parseCsv=text=>{
   text=String(text).replace(/^\uFEFF/,'');
   const rows=[];let row=[],cur='',inQ=false,afterQ=false,started=false;
@@ -3508,20 +3592,27 @@ TOOL_FN.jsoncsv=function(el){
   if(started||cur!==''||row.length)endRow();
   return rows.filter(r=>!(r.length===1&&r[0].trim()===''));
  };
- $('jcToJson').onclick=()=>{
+ const jcToJsonFn=()=>{
   let rows;
-  try{rows=parseCsv($('jcIn').value);}catch(e){toast(e.message);return;}
-  if(rows.length<2){toast('CSV mein header + kam se kam ek row chahiye');return;}
+  try{rows=parseCsv($('jcIn').value);}catch(e){toast(e.message);return false;}
+  if(rows.length<2){toast('CSV mein header + kam se kam ek row chahiye');return false;}
   const head=rows[0].map(h=>h.trim());
-  if(head.some(h=>!h)){toast('CSV header mein khaali column naam hai');return;}
-  if(new Set(head).size!==head.length){toast('CSV header mein duplicate column naam hai');return;}
+  if(head.some(h=>!h)){toast('CSV header mein khaali column naam hai');return false;}
+  if(new Set(head).size!==head.length){toast('CSV header mein duplicate column naam hai');return false;}
   for(let r=1;r<rows.length;r++){
-   if(rows[r].length!==head.length){toast('CSV row '+(r+1)+' mein '+rows[r].length+' cells hain, header mein '+head.length);return;}
+   if(rows[r].length!==head.length){toast('CSV row '+(r+1)+' mein '+rows[r].length+' cells hain, header mein '+head.length);return false;}
   }
   const arr=rows.slice(1).map(cells=>{const o={};head.forEach((h,i)=>o[h]=cells[i]);return o;});
-  $('jcOut').value=JSON.stringify(arr,null,2);ext='json';
+  $('jcOut').value=JSON.stringify(arr,null,2);ext='json';jcLastIn=$('jcIn').value;jcLastMode='json';return true;
  };
- $('jcDl').onclick=()=>{if($('jcOut').value)download('converted.'+ext,$('jcOut').value);else toast('Pehle convert karo');};
+ $('jcToJson').onclick=jcToJsonFn;
+ /* Copy/download hamesha current input se fresh convert karta hai (aakhri mode yaad rehta hai) —
+    input badal kar purana output copy/download nahi hoga, galat input par ruk jayega. */
+ const jcFresh=()=>{if(jcLastMode===null){toast('Pehle convert karo — copy karne ko kuch nahi hai');return false;}
+  if($('jcIn').value!==jcLastIn)return jcLastMode==='csv'?jcToCsvFn():jcToJsonFn();
+  return true;};
+ $('jcCopy').onclick=()=>{if(jcFresh())copyText($('jcOut').value,'Output copy ho gaya ✓');};
+ $('jcDl').onclick=()=>{if(jcFresh())download('converted.'+ext,$('jcOut').value);};
  $('jcToCsv').click();
 };
 
@@ -3921,7 +4012,7 @@ TOOL_FN.idealweight=function(el){
 TOOL_FN.timestamp=function(el){
  el.innerHTML=`
  <div class="result" style="display:block;text-align:center">Abhi ka Unix Timestamp<br/><b class="mono" style="font-size:1.6rem" id="tsNow">—</b><br/><span style="color:var(--muted);font-size:.85rem" id="tsNowDate"></span>
- <div class="btnrow" style="justify-content:center"><button class="btn btn-ghost btn-sm" onclick="copyText(document.getElementById('tsNow').textContent,'Timestamp copy ho gaya ✓')">Copy Karo</button></div></div>
+ <div class="btnrow" style="justify-content:center"><button class="btn btn-ghost btn-sm" onclick="tsCopyNow()">Copy Karo</button></div></div>
  <label class="lbl">Timestamp → Date (seconds ya milliseconds)</label>
  <div class="frow"><div class="field"><input class="ti mono" id="tsIn" placeholder="Jaise 1735689600"/></div><button class="btn btn-brand" onclick="tsToDate()">Date Banao</button></div>
  <div class="result" id="tsOut1"></div>
@@ -3932,15 +4023,22 @@ TOOL_FN.timestamp=function(el){
  const tick=()=>{const n=$('tsNow');if(!n){clearInterval(window._tpInt);window._tpInt=null;return;}
   const s=Math.floor(Date.now()/1000);n.textContent=s;$('tsNowDate').textContent=new Date().toLocaleString('en-IN');};
  tick();window._tpInt=setInterval(tick,1000);
+ /* Copy dabate hi fresh timestamp banta hai — tab background mein raha ho
+    to screen par purana second dikh sakta hai, wahi copy nahi hoga. */
+ window.tsCopyNow=function(){tick();const n=$('tsNow');if(n&&/^\d+$/.test(n.textContent))copyText(n.textContent,'Timestamp copy ho gaya ✓');};
  window.tsToDate=function(){const raw=$('tsIn').value.trim();
   if(!/^-?\d+$/.test(raw)){$('tsOut1').innerHTML='Sahi timestamp daalo — sirf poori sankhya (decimal ya 1e12 jaisi value nahi chalegi).';return;}
   const v=Number(raw);const isMs=Math.abs(v)>=1e11;
   const ms=isMs?v:v*1000;const d=new Date(ms);
   if(isNaN(d.getTime())){$('tsOut1').innerHTML='Ye timestamp valid date nahi bana.';return;}
   $('tsOut1').innerHTML=`Local: <b>${d.toLocaleString('en-IN')}</b><br/>UTC: <b>${d.toUTCString()}</b><br/><span style="color:var(--muted);font-size:.85rem">${isMs?'Input milliseconds mein mana gaya.':'Input seconds mein mana gaya.'}</span>`;};
- window.tsToTs=function(){const v=$('tsDate').value;if(!v){$('tsOut2').innerHTML='Pehle date-time chuno.';return;}
-  const d=new Date(v);if(isNaN(d.getTime())){$('tsOut2').innerHTML='Sahi date-time chuno.';return;}$('tsOut2').innerHTML=`Seconds: <b class="mono">${Math.floor(d.getTime()/1000)}</b><br/>Milliseconds: <b class="mono">${d.getTime()}</b>
-  <div class="btnrow"><button class="btn btn-ghost btn-sm" onclick="copyText('${Math.floor(d.getTime()/1000)}','Seconds copy ho gaye ✓')">Seconds Copy Karo</button></div>`;};
+ window.tsToTs=function(){const v=$('tsDate').value;if(!v){$('tsOut2').innerHTML='Pehle date-time chuno.';return null;}
+  const d=new Date(v);if(isNaN(d.getTime())){$('tsOut2').innerHTML='Sahi date-time chuno.';return null;}const sec=Math.floor(d.getTime()/1000);
+  $('tsOut2').innerHTML=`Seconds: <b class="mono">${sec}</b><br/>Milliseconds: <b class="mono">${d.getTime()}</b>
+  <div class="btnrow"><button class="btn btn-ghost btn-sm" onclick="tsCopyDate()">Seconds Copy Karo</button></div>`;return sec;};
+ /* Date badal kar purane result ka Copy dabao to fresh seconds copy honge,
+    galat/khaali date par purana timestamp copy nahi hoga. */
+ window.tsCopyDate=function(){const sec=window.tsToTs();if(sec!==null)copyText(String(sec),'Seconds copy ho gaye ✓');else toast('Date-time sahi karo — purana timestamp copy nahi kiya gaya');};
 };
 
 /* ---- SLUG ---- */
@@ -3949,15 +4047,20 @@ TOOL_FN.slug=function(el){
  <label class="lbl">Title ya heading likho</label>
  <input class="ti" id="slIn" value="Meri Pehli Blog Post — AKTU Notes Guide 2026!"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="slGo()">Slug Banao</button>
- <button class="btn btn-ghost" onclick="copyText(document.getElementById('slugOut').value,'Slug copy ho gaya ✓')">Copy Karo</button></div>
+ <button class="btn btn-ghost" onclick="slugCopy()">Copy Karo</button></div>
  <label class="lbl">URL Slug</label>
  <input class="ti mono" id="slugOut" readonly/>
  <p class="note">Slug chhota, saaf aur shabdon ko hyphen (-) se juda hona chahiye — yahi links share karne aur SEO dono ke liye best rehta hai. Hindi (Devanagari) akshar slug mein nahi aate — title ko Hinglish (Roman) mein likho, jaise "meri pehli post".</p>`;
- window.slGo=function(){const raw=$('slIn').value;
+ let slugLastIn=null;
+ const slugGo=function(){const raw=$('slIn').value;
   const s=raw.replace(/['\u2019]/g,'').replace(/ß/g,'ss').replace(/Æ/g,'AE').replace(/æ/g,'ae').replace(/Œ/g,'OE').replace(/œ/g,'oe').replace(/Ø/g,'O').replace(/ø/g,'o').replace(/Ð/g,'D').replace(/ð/g,'d').replace(/Þ/g,'TH').replace(/þ/g,'th').replace(/Ł/g,'L').replace(/ł/g,'l').replace(/Đ/g,'D').replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').trim().replace(/[\s_]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
-  if(!s){$('slugOut').value='';toast(raw.trim()?'Slug nahi bana — title English/Hinglish aksharon mein likho':'Pehle title likho');return;}
-  $('slugOut').value=s;};
- slGo();
+  if(!s){$('slugOut').value='';slugLastIn=null;toast(raw.trim()?'Slug nahi bana — title English/Hinglish aksharon mein likho':'Pehle title likho');return;}
+  $('slugOut').value=s;slugLastIn=raw;};
+ window.slGo=slugGo;
+ window.slugCopy=function(){if($('slIn').value!==slugLastIn)slugGo();
+  if(slugLastIn===null||$('slIn').value!==slugLastIn)return;
+  copyText($('slugOut').value,'Slug copy ho gaya ✓');};
+ slugGo();
 };
 
 /* ---- HTML ENTITY ---- */
@@ -3968,13 +4071,14 @@ TOOL_FN.htmlentity=function(el){
  <div class="btnrow">
   <button class="btn btn-brand" onclick="heGo(true)">Encode Karo →</button>
   <button class="btn btn-ghost" onclick="heGo(false)">← Decode Karo</button>
-  <button class="btn btn-ghost" onclick="copyText(document.getElementById('heOut').value,'Copy ho gaya ✓')">Output Copy Karo</button>
+  <button class="btn btn-ghost" onclick="heCopy()">Output Copy Karo</button>
  </div>
  <label class="lbl">Output</label>
  <textarea class="ta" id="heOut" readonly placeholder="Result yaha aayega…"></textarea>`;
- window.heGo=function(enc){const v=$('heIn').value;
+ let heLastEnc=null,heLastIn=null;
+ const heGo=function(enc){const v=$('heIn').value;
   if(!v){toast('Pehle text ya HTML likho');return;}
-  if(enc){$('heOut').value=v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');return;}
+  if(enc){$('heOut').value=v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');heLastEnc=enc;heLastIn=v;return;}
   const latin='nbsp iexcl cent pound curren yen brvbar sect uml copy ordf laquo not shy reg macr deg plusmn sup2 sup3 acute micro para middot cedil sup1 ordm raquo frac14 frac12 frac34 iquest Agrave Aacute Acirc Atilde Auml Aring AElig Ccedil Egrave Eacute Ecirc Euml Igrave Iacute Icirc Iuml ETH Ntilde Ograve Oacute Ocirc Otilde Ouml times Oslash Ugrave Uacute Ucirc Uuml Yacute THORN szlig agrave aacute acirc atilde auml aring aelig ccedil egrave eacute ecirc euml igrave iacute icirc iuml eth ntilde ograve oacute ocirc otilde ouml divide oslash ugrave uacute ucirc uuml yacute thorn yuml'.split(' ');
   const named={quot:34,amp:38,apos:39,lt:60,gt:62,OElig:338,oelig:339,Scaron:352,scaron:353,Yuml:376,fnof:402,circ:710,tilde:732,ensp:8194,emsp:8195,thinsp:8201,zwnj:8204,zwj:8205,lrm:8206,rlm:8207,ndash:8211,mdash:8212,lsquo:8216,rsquo:8217,sbquo:8218,ldquo:8220,rdquo:8221,bdquo:8222,dagger:8224,Dagger:8225,bull:8226,hellip:8230,permil:8240,prime:8242,Prime:8243,lsaquo:8249,rsaquo:8250,oline:8254,frasl:8260,euro:8364,trade:8482,larr:8592,uarr:8593,rarr:8594,darr:8595,harr:8596,minus:8722,lowast:8727,radic:8730,prop:8733,infin:8734,ang:8736,and:8743,or:8744,cap:8745,cup:8746,int:8747,there4:8756,sim:8764,cong:8773,asymp:8776,ne:8800,equiv:8801,le:8804,ge:8805,sub:8834,sup:8835,nsub:8836,sube:8838,supe:8839,oplus:8853,otimes:8855,perp:8869,sdot:8901,alpha:945,beta:946,gamma:947,delta:948,epsilon:949,theta:952,lambda:955,mu:956,pi:960,sigma:963,tau:964,phi:966,omega:969,Alpha:913,Beta:914,Gamma:915,Delta:916,Theta:920,Lambda:923,Pi:928,Sigma:931,Phi:934,Omega:937,spades:9824,clubs:9827,hearts:9829,diams:9830};
   latin.forEach((n,i)=>named[n]=160+i);
@@ -3985,8 +4089,12 @@ TOOL_FN.htmlentity=function(el){
    else cp=named[body];
    if(cp===undefined||!(cp>0)||cp>1114111||(cp>=55296&&cp<=57343)){bad++;return whole;}
    return String.fromCodePoint(cp);});
-  $('heOut').value=out;
-  if(bad)toast(bad+' entity pehchani nahi gayi — waise hi chhod di hai');}
+  $('heOut').value=out;heLastEnc=enc;heLastIn=v;
+  if(bad)toast(bad+' entity pehchani nahi gayi — waise hi chhod di hai');};
+ window.heGo=heGo;
+ window.heCopy=function(){if(heLastEnc===null){toast('Pehle Encode ya Decode karo — copy karne ko kuch nahi hai');return;}
+  if($('heIn').value!==heLastIn){heGo(heLastEnc);if($('heIn').value!==heLastIn)return;}
+  copyText($('heOut').value,'Copy ho gaya ✓');};
 };
 
 /* ---- TEXT <-> BINARY ---- */
@@ -3997,14 +4105,15 @@ TOOL_FN.binarytext=function(el){
  <div class="btnrow">
   <button class="btn btn-brand" onclick="bnGo(true)">Text → Binary</button>
   <button class="btn btn-ghost" onclick="bnGo(false)">Binary → Text</button>
-  <button class="btn btn-ghost" onclick="copyText(document.getElementById('bnOut').value,'Copy ho gaya ✓')">Output Copy Karo</button>
+  <button class="btn btn-ghost" onclick="bnCopy()">Output Copy Karo</button>
  </div>
  <label class="lbl">Output</label>
  <textarea class="ta mono" id="bnOut" readonly style="font-size:.85rem" placeholder="Result yaha aayega…"></textarea>
  <p class="note">Har akshar uske byte(s) ke 8-bit binary mein badalta hai — DSA aur Computer Organization ke number-system sawalon ke liye perfect practice.</p>`;
- window.bnGo=function(enc){const v=$('bnIn').value;
+ let bnLastEnc=null,bnLastIn=null;
+ const bnGo=function(enc){const v=$('bnIn').value;
   if(enc){if(!v){toast('Pehle text likho');return;}
-   const bytes=new TextEncoder().encode(v);$('bnOut').value=[...bytes].map(b=>b.toString(2).padStart(8,'0')).join(' ');}
+   const bytes=new TextEncoder().encode(v);$('bnOut').value=[...bytes].map(b=>b.toString(2).padStart(8,'0')).join(' ');bnLastEnc=enc;bnLastIn=v;}
   else{const t=v.trim();
    if(!t){toast('Pehle binary likho');return;}
    if(/[^01\s]/.test(t)){toast('Binary mein sirf 0, 1 aur space chalenge');return;}
@@ -4013,10 +4122,14 @@ TOOL_FN.binarytext=function(el){
     parts=t.match(/.{8}/g);}
    else if(parts.some(p=>p.length!==8)){toast('Har binary group poora 8-bit ka hona chahiye');return;}
    const bytes=new Uint8Array(parts.map(p=>parseInt(p,2)));
-   try{$('bnOut').value=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}
+   try{$('bnOut').value=new TextDecoder('utf-8',{fatal:true}).decode(bytes);bnLastEnc=enc;bnLastIn=v;}
    catch(e){toast('Ye binary sahi UTF-8 text nahi hai');}
   }
  };
+ window.bnGo=bnGo;
+ window.bnCopy=function(){if(bnLastEnc===null){toast('Pehle Text ya Binary badlo — copy karne ko kuch nahi hai');return;}
+  if($('bnIn').value!==bnLastIn){bnGo(bnLastEnc);if($('bnIn').value!==bnLastIn)return;}
+  copyText($('bnOut').value,'Copy ho gaya ✓');};
  bnGo(true);
 };
 
@@ -4031,27 +4144,34 @@ TOOL_FN.morse=function(el){
   <button class="btn btn-brand" onclick="moGo(true)">Text → Morse</button>
   <button class="btn btn-ghost" onclick="moGo(false)">Morse → Text</button>
   <button class="btn btn-accent" onclick="moPlay()">🔊 Morse Suno</button>
-  <button class="btn btn-ghost" onclick="copyText(document.getElementById('moOut').value,'Copy ho gaya ✓')">Output Copy Karo</button>
+  <button class="btn btn-ghost" onclick="moCopy()">Output Copy Karo</button>
  </div>
  <label class="lbl">Output</label>
  <textarea class="ta mono" id="moOut" readonly placeholder="Result yaha aayega…"></textarea>
  <p class="note">Morse mein akshar space se, shabd " / " se alag hote hain. SOS (... --- ...) duniya bhar ka madad ka signal hai.</p>`;
+ let lastEnc=true,lastIn=null;
  const moEncode=function(v){const t=v.toUpperCase().replace(/\s+/g,' ').trim();
   if(!t){toast('Pehle text likho');return null;}
   const bad=[...new Set(t.split('').filter(c=>!MAP[c]))];
   if(bad.length){toast('Morse mein ye akshar nahi chalte: '+bad.join(' '));return null;}
   return t.split('').map(c=>MAP[c]).join(' ');};
  window.moGo=function(enc){const v=$('moIn').value;
-  if(enc){const code=moEncode(v);if(code!==null)$('moOut').value=code;}
+  if(enc){const code=moEncode(v);if(code!==null){$('moOut').value=code;lastEnc=true;lastIn=v;}}
   else{const t=v.trim();
    if(!t){toast('Pehle Morse code likho');return;}
-   const toks=t.split(/\s+/),bad=toks.find(tok=>tok!=='/'&&!REV[tok]);
+   const toks=t.replace(/[\/|]/g,' / ').split(/\s+/).filter(Boolean),bad=toks.find(tok=>tok!=='/'&&!REV[tok]);
    if(bad!==undefined){toast('Ye Morse hissa samajh nahi aaya: '+bad);return;}
-   $('moOut').value=toks.map(tok=>tok==='/'?' ':REV[tok]).join('').replace(/\s+/g,' ').trim();}
+   $('moOut').value=toks.map(tok=>tok==='/'?' ':REV[tok]).join('').replace(/\s+/g,' ').trim();lastEnc=false;lastIn=v;}
  };
+ window.moCopy=function(){if($('moIn').value!==lastIn){moGo(lastEnc);if($('moIn').value!==lastIn)return;}
+  copyText($('moOut').value,'Copy ho gaya ✓');};
  window.moPlay=function(){const isMorse=s=>/^[.\-\/\s]+$/.test(s)&&/[.\-]/.test(s);
-  const out=($('moOut').value||'').trim(),inp=$('moIn').value.trim();
-  const code=isMorse(out)?out:(isMorse(inp)?inp:moEncode(inp));
+  const inp=$('moIn').value.trim();
+  let code;
+  if(isMorse(inp)){const toks=inp.replace(/\//g,' / ').split(/\s+/).filter(Boolean),bad=toks.find(tok=>tok!=='/'&&!REV[tok]);
+   if(bad!==undefined){toast('Ye Morse hissa samajh nahi aaya: '+bad);return;}
+   code=toks.join(' ');}
+  else{code=moEncode(inp);if(code!==null){$('moOut').value=code;lastEnc=true;lastIn=$('moIn').value;}}
   if(!code)return;
   const syms=code.replace(/\//g,'   ').split('');
   if(syms.length>600){toast('Suno ke liye Morse bahut lamba hai — chhota hissa rakho');return;}
@@ -4073,12 +4193,18 @@ TOOL_FN.gradient=function(el){
  <div id="grPrev" style="height:110px;border-radius:16px;margin-top:16px;border:1.5px solid var(--line)"></div>
  <label class="lbl">Ready CSS</label>
  <textarea class="ta mono" id="grOut" readonly style="min-height:64px;font-size:.88rem"></textarea>
- <div class="btnrow"><button class="btn btn-brand" onclick="copyText(document.getElementById('grOut').value,'CSS copy ho gaya ✓')">CSS Copy Karo</button>
+ <div class="btnrow"><button class="btn btn-brand" onclick="grCopy()">CSS Copy Karo</button>
  <button class="btn btn-ghost" onclick="grRandom()">Random Rang</button></div>`;
- const upd=()=>{const css=`linear-gradient(${$('grD').value}, ${$('grA').value}, ${$('grB').value})`;
-  $('grPrev').style.background=css;$('grOut').value='background: '+css+';';};
+ const upd=()=>{const a=$('grA').value,b=$('grB').value,d=$('grD').value;
+  if(!/^#[0-9a-f]{6}$/i.test(a)||!/^#[0-9a-f]{6}$/i.test(b)||!['to right','to bottom','135deg','to top right'].includes(d))return false;
+  const css=`linear-gradient(${d}, ${a}, ${b})`;
+  $('grPrev').style.background=css;$('grOut').value='background: '+css+';';return true;};
+ /* Copy hamesha current rang/direction se fresh banta hai — kuch browsers
+    mein select/color par sirf 'change' aata hai, 'input' nahi, isliye
+    purani CSS copy ho sakti thi. */
+ window.grCopy=function(){if(upd())copyText($('grOut').value,'CSS copy ho gaya ✓');else toast('Rang/direction sahi karo — purani CSS copy nahi ki gayi');};
  window.grRandom=function(){$('grA').value='#'+Math.floor(Math.random()*16777216).toString(16).padStart(6,'0');$('grB').value='#'+Math.floor(Math.random()*16777216).toString(16).padStart(6,'0');upd();};
- ['grA','grB','grD'].forEach(id=>$(id).addEventListener('input',upd));upd();
+ ['grA','grB','grD'].forEach(id=>{$(id).addEventListener('input',upd);$(id).addEventListener('change',upd);});upd();
 };
 
 /* ---- CSS BOX SHADOW ---- */
@@ -4096,15 +4222,17 @@ TOOL_FN.boxshadow=function(el){
  <div id="bsMsg" style="color:var(--danger);font-size:.9rem;margin-top:8px"></div>
  <label class="lbl">Ready CSS</label>
  <textarea class="ta mono" id="bsOut" readonly style="min-height:60px;font-size:.88rem"></textarea>
- <div class="btnrow"><button class="btn btn-brand" onclick="copyText(document.getElementById('bsOut').value,'CSS copy ho gaya ✓')">CSS Copy Karo</button></div>`;
+ <div class="btnrow"><button class="btn btn-brand" onclick="bsCopy()">CSS Copy Karo</button></div>`;
  const upd=()=>{const x=$('bsX').value,y=$('bsY').value,b=$('bsB').value,s=$('bsS').value;
   $('bsXv').textContent=x;$('bsYv').textContent=y;$('bsBv').textContent=b;$('bsSv').textContent=s;
   const oRaw=$('bsO').value.trim(),o=Number(oRaw);
-  if(oRaw===''||!Number.isFinite(o)||o<0||o>1){$('bsMsg').textContent='Opacity 0 se 1 ke beech daalo (0 = bilkul halka, 1 = poora gehra). Upar purani shadow hi hai.';return;}
+  if(oRaw===''||!Number.isFinite(o)||o<0||o>1){$('bsMsg').textContent='Opacity 0 se 1 ke beech daalo (0 = bilkul halka, 1 = poora gehra). Upar purani shadow hi hai.';return false;}
   $('bsMsg').textContent='';
   const hex=$('bsC').value;const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),bl=parseInt(hex.slice(5,7),16);
   const css=`${x}px ${y}px ${b}px ${s}px rgba(${r}, ${g}, ${bl}, ${o})`;
-  $('bsBox').style.boxShadow=css;$('bsOut').value='box-shadow: '+css+';';};
+  $('bsBox').style.boxShadow=css;$('bsOut').value='box-shadow: '+css+';';return true;};
+ /* Copy hamesha current settings se fresh banta hai — galat opacity par purani CSS copy nahi hogi. */
+ window.bsCopy=function(){if(upd())copyText($('bsOut').value,'CSS copy ho gaya ✓');else toast('Opacity sahi karo — purani CSS copy nahi ki gayi');};
  ['bsX','bsY','bsB','bsS','bsC','bsO'].forEach(id=>$(id).addEventListener('input',upd));upd();
 };
 
@@ -4386,12 +4514,12 @@ DSA</textarea>
  window.rvGo=function(){
   const subs=$('rvSubs').value.split('\n').map(s=>s.trim()).filter(Boolean);
   const hrs=num($('rvHrs').value);const stv=$('rvStart').value;
-  if(!subs.length||hrs===null||hrs<=0||hrs>16||!stv){$('rvOut').innerHTML='<div class="result">Kam se kam ek subject, shuru ka time aur 1–16 ghante ke beech samay daalo.</div>';return;}
+  if(!subs.length||hrs===null||hrs<=0||hrs>16||!stv){$('rvOut').innerHTML='<div class="result">Kam se kam ek subject, shuru ka time aur 1–16 ghante ke beech samay daalo.</div>';return false;}
   const st=stv.split(':');let cur=(+st[0])*60+(+st[1]||0);
   const totalMin=Math.round(hrs*60);
   const breakMin=10*(subs.length-1);
   const per=Math.floor((totalMin-breakMin)/subs.length/5)*5;
-  if(per<10){$('rvOut').innerHTML='<div class="result">Itne samay mein '+subs.length+' subjects nahi samayenge — har subject ko kam se kam 10 minute aur beech mein break chahiye. Subjects kam karo ya ghante badhao.</div>';return;}
+  if(per<10){$('rvOut').innerHTML='<div class="result">Itne samay mein '+subs.length+' subjects nahi samayenge — har subject ko kam se kam 10 minute aur beech mein break chahiye. Subjects kam karo ya ghante badhao.</div>';return false;}
   const tips=['Pehle PYQ ke repeat sawal','Formula aur definitions likhkar','Ek purana paper time par','Galtiyon ki list dubara dekho','Viva one-liners bolkar revise karo','Diagrams bana kar samjho'];
   let rows='',used=0;
   subs.forEach((s,i)=>{rows+=`<tr><td class="mono">${fmtT(cur)} – ${fmtT(cur+per)}</td><td><b>${esc(s)}</b></td><td>${tips[i%tips.length]}</td></tr>`;cur+=per;used+=per;
@@ -4400,9 +4528,10 @@ DSA</textarea>
   if(left>=10){rows+=`<tr><td class="mono">${fmtT(cur)} – ${fmtT(cur+left)}</td><td><b>Final Quick Revision</b></td><td>Sab subjects ki one-page sheets palto</td></tr>`;}
   $('rvOut').innerHTML=`<table class="mini"><tr><th>Samay</th><th>Subject</th><th>Focus</th></tr>${rows}</table>
   <div class="btnrow"><button class="btn btn-ghost" onclick="rvDl()">Plan Download Karo (.txt)</button></div>`;
-  window._rvText='Aaj ka Revision Plan\n'+subs.map((s,i)=>s+' — '+per+' min').join('\n')+'\nHar block ke baad 10 min break.';
+  window._rvText='Aaj ka Revision Plan\n'+subs.map((s,i)=>s+' — '+per+' min').join('\n')+'\nHar block ke baad 10 min break.';return true;
  };
- window.rvDl=function(){if(window._rvText)download('revision-plan.txt',window._rvText);};
+ /* Download hamesha current time/ghante/subjects se fresh plan banata hai — fields badal kar purana plan nahi jayega. */
+ window.rvDl=function(){if(rvGo())download('revision-plan.txt',window._rvText);};
  rvGo();
 };
 
@@ -4429,8 +4558,8 @@ TOOL_FN.citation=function(el){
   const clean=v=>v.trim().replace(/\s+/g,' ');
   const a=clean($('ctAuth').value),y=clean($('ctYear').value),ti=clean($('ctTitle').value),
         s=clean($('ctSrc').value),x=clean($('ctExtra').value);
-  if(!ti){$('ctOut').innerHTML='Title zaroor bharo — author na ho to bhi reference ban jayega.';return;}
-  if(y&&(!/^\d{4}$/.test(y)||+y<1000||+y>2100)){$('ctOut').innerHTML='Year 4 ankon mein daalo (jaise 2024), ya khaali chhodo.';return;}
+  if(!ti){$('ctOut').innerHTML='Title zaroor bharo — author na ho to bhi reference ban jayega.';return false;}
+  if(y&&(!/^\d{4}$/.test(y)||+y<1000||+y>2100)){$('ctOut').innerHTML='Year 4 ankon mein daalo (jaise 2024), ya khaali chhodo.';return false;}
   const dot=v=>/[.!?]$/.test(v)?v:v+'.';
   /* display ke liye esc+italics, copy ke liye saaf text — dono ek hi builder se */
   const build=(e,it)=>{
@@ -4452,7 +4581,9 @@ TOOL_FN.citation=function(el){
   const[apaPlain,mlaPlain]=build(v=>v,v=>v);
   window._ctApa=apaPlain;window._ctMla=mlaPlain;
   $('ctOut').innerHTML=`<b>APA Style:</b><br/>${apa}<br/><br/><b>MLA Style:</b><br/>${mla}
-  <div class="btnrow"><button class="btn btn-ghost" onclick="copyText(window._ctApa,'APA reference copy ho gaya')">APA Copy Karo</button><button class="btn btn-ghost" onclick="copyText(window._ctMla,'MLA reference copy ho gaya')">MLA Copy Karo</button></div>`;};
+  <div class="btnrow"><button class="btn btn-ghost" onclick="ctCopy('apa')">APA Copy Karo</button><button class="btn btn-ghost" onclick="ctCopy('mla')">MLA Copy Karo</button></div>`;return true;};
+ /* Copy hamesha current fields se fresh reference banata hai — fields badal kar purana reference copy nahi hoga. */
+ window.ctCopy=function(which){if(window.ctGo())copyText(which==='apa'?window._ctApa:window._ctMla,(which==='apa'?'APA':'MLA')+' reference copy ho gaya');};
  ctGo();
 };
 
@@ -4495,7 +4626,7 @@ TOOL_FN.summarizer=function(el){
   const prot=txt.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(?:Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\.|\b[A-Z]\./gi,m=>m.replace(/\./g,'\u0001'));
   const sents=(prot.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).map(s=>s.replace(/\u0001/g,'.').trim()).filter(s=>s.length>12);
   const n=parseInt($('smN').value)||3;
-  if(sents.length<=n){$('smOut').innerHTML='Text pehle se hi chhota hai — summary ki zarurat nahi.';return;}
+  if(sents.length<=n){$('smOut').innerHTML='Text pehle se hi chhota hai — summary ki zarurat nahi.';return false;}
   const STOP=new Set(['the','is','a','an','of','to','in','and','or','ka','ki','ke','hai','hain','se','mein','ek','ko','aur','par','jo','ye','wo','bhi','liye','hota','hoti','karta','karti','karte','bhi']);
   const freq={};
   (txt.toLowerCase().match(/[a-zA-Z0-9\u0900-\u097F]+/g)||[]).forEach(w=>{if(w.length>2&&!STOP.has(w))freq[w]=(freq[w]||0)+1;});
@@ -4504,7 +4635,9 @@ TOOL_FN.summarizer=function(el){
   const red=Math.round((1-picked.reduce((a,p)=>a+p.s.length,0)/txt.length)*100);
   window._smText=picked.map(p=>p.s).join(' ');
   $('smOut').innerHTML='<b>Summary ('+picked.length+' lines · text '+red+'% chhota):</b><br/><br/>'+picked.map(p=>esc(p.s)).join(' ')+
-  `<div class="btnrow"><button class="btn btn-ghost" onclick="copyText(window._smText,'Summary copy ho gaya')">Copy Karo</button></div>`;};
+  `<div class="btnrow"><button class="btn btn-ghost" onclick="smCopy()">Copy Karo</button></div>`;return true;};
+ /* Copy hamesha current text/lines se fresh summary banata hai — text badal kar purani summary copy nahi hogi. */
+ window.smCopy=function(){if(window.smGo())copyText(window._smText,'Summary copy ho gaya');};
 };
 
 /* ---- SALARY IN-HAND ESTIMATOR ---- */
@@ -4849,10 +4982,14 @@ TOOL_FN.sqlfmt=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="sqGo()">Format Karo</button></div>
  <label class="lbl">Formatted SQL</label>
  <textarea class="ta mono" id="sqOut" style="min-height:150px;font-size:.9rem" readonly placeholder="Result yaha aayega…"></textarea>
- <div class="btnrow"><button class="btn btn-ghost" onclick="copyText(document.getElementById('sqOut').value,'SQL copy ho gaya')">Copy Karo</button></div>`;
+ <div class="btnrow"><button class="btn btn-ghost" onclick="sqCopy()">Copy Karo</button></div>`;
+ let sqLastIn=null;
+ window.sqCopy=function(){if(sqLastIn===null){toast('Pehle SQL format karo — copy karne ko kuch nahi hai');return;}
+  if($('sqIn').value!==sqLastIn){sqGo();if($('sqIn').value!==sqLastIn)return;}
+  copyText($('sqOut').value,'SQL copy ho gaya');};
  window.sqGo=function(){
   const rawQ=$('sqIn').value||'';
-  if(!rawQ.trim()){$('sqOut').value='';return;}
+  if(!rawQ.trim()){$('sqOut').value='';toast('Pehle SQL likho — khaali input format nahi hoga');return;}
   const keep=[];
   let q=rawQ.replace(/'(?:[^']|'')*'|"(?:[^"]|"")*"|`[^`]*`|--[^\n]*|\/\*[\s\S]*?\*\//g,m=>{keep.push(m);return '\u0001'+(keep.length-1)+'\u0002';});
   q=q.replace(/\s+/g,' ').trim();
@@ -4862,7 +4999,7 @@ TOOL_FN.sqlfmt=function(el){
   q=q.replace(/\s+(INNER JOIN|LEFT JOIN|RIGHT JOIN|FULL JOIN|JOIN)\b/g,'\n$1');
   q=q.replace(/\s+(AND|OR)\b/g,'\n  $1');
   q=q.replace(/\u0001(\d+)\u0002/g,(m,i)=>keep[+i]);
-  $('sqOut').value=q;
+  $('sqOut').value=q;sqLastIn=$('sqIn').value;
  };
  sqGo();
 };
@@ -4883,10 +5020,15 @@ TOOL_FN.metatag=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="mtGo()">Tags Banao</button></div>
  <label class="lbl">Ready Tags — page ke &lt;head&gt; mein lagao</label>
  <textarea class="ta mono" id="mtOut" style="min-height:190px;font-size:.85rem" readonly></textarea>
- <div class="btnrow"><button class="btn btn-ghost" onclick="copyText(document.getElementById('mtOut').value,'Meta tags copy ho gaye')">Tags Copy Karo</button></div>`;
+ <div class="btnrow"><button class="btn btn-ghost" onclick="mtCopy()">Tags Copy Karo</button></div>`;
+ let mtLastKey=null;
+ const mtKey=()=>[$('mtT').value,$('mtU').value,$('mtD').value,$('mtI').value,$('mtTy').value].join('\u0001');
+ window.mtCopy=function(){if(mtLastKey===null){toast('Pehle tags banao — copy karne ko kuch nahi hai');return;}
+  if(mtKey()!==mtLastKey){mtGo();if(mtKey()!==mtLastKey)return;}
+  copyText($('mtOut').value,'Meta tags copy ho gaye');};
  window.mtGo=function(){
   const t=esc($('mtT').value.trim()),d=esc($('mtD').value.trim()),u=esc($('mtU').value.trim()),im=esc($('mtI').value.trim()),ty=esc($('mtTy').value);
-  if(!t&&!d){$('mtOut').value='Pehle Page Title ya Description bharo — phir Tags Banao dabao.';return;}
+  if(!t&&!d){$('mtOut').value='Pehle Page Title ya Description bharo — phir Tags Banao dabao.';mtLastKey=null;return;}
   const lines=[`<title>${t}</title>`,
 `<meta name="description" content="${d}" />`,
 `<meta property="og:type" content="${ty}" />`,
@@ -4898,7 +5040,7 @@ TOOL_FN.metatag=function(el){
 `<meta name="twitter:title" content="${t}" />`,
 `<meta name="twitter:description" content="${d}" />`);
   if(im)lines.push(`<meta name="twitter:image" content="${im}" />`);
-  $('mtOut').value=lines.join('\n');
+  $('mtOut').value=lines.join('\n');mtLastKey=mtKey();
  };
  mtGo();
 };
@@ -5433,10 +5575,13 @@ TOOL_FN.coverletter=function(el){
  <div class="result" id="cvOut" style="white-space:pre-wrap"></div>`;
  window.clGo=function(){
   const stripEnd=s=>s.replace(/[\s.,;:]+$/,'');
-  const nm=stripEnd($('clName').value.trim()),col=stripEnd($('clCol').value.trim()),role=stripEnd($('clRole').value.trim()),comp=stripEnd($('clComp').value.trim()),sk=stripEnd($('clSkills').value.trim());
+  const nm=stripEnd($('clName').value.trim()),col=stripEnd($('clCol').value.trim()),role=stripEnd($('clRole').value.trim()),comp=stripEnd($('clComp').value.trim());
+  const skSeen=new Set(),skList=[];
+  $('clSkills').value.split(',').map(s=>stripEnd(s.trim())).filter(Boolean).forEach(s=>{const k=s.toLowerCase();if(!skSeen.has(k)){skSeen.add(k);skList.push(s);}});
+  const sk=skList.join(', ');
   let ach=stripEnd($('clAch').value.trim());
   if(ach)ach=ach.charAt(0).toUpperCase()+ach.slice(1);
-  if(!nm||!role||!comp){window._clLetter='';$('cvOut').innerHTML='Naam, role aur company zaroor bharo.';return;}
+  if(!nm||!role||!comp){window._clLetter='';$('cvOut').innerHTML='Naam, role aur company zaroor bharo.';return false;}
   const letter=
 `Dear Hiring Manager,
 
@@ -5449,8 +5594,12 @@ I would welcome the opportunity to discuss how I can contribute to ${comp}. Than
 Sincerely,
 ${nm}`;
   window._clLetter=letter;
-  $('cvOut').innerHTML=esc(letter)+`<div class="btnrow"><button class="btn btn-ghost" onclick="copyText(window._clLetter,'Cover letter copy ho gaya')">Copy Karo</button><button class="btn btn-ghost" onclick="download('cover-letter.txt',window._clLetter)">Download Karo (.txt)</button></div>
-  <span style="color:var(--muted);font-size:.87rem;white-space:normal">Bhejne se pehle company ke baare mein ek line apni taraf se jodo — personal touch hi letter ko bheed se alag karta hai.</span>`;};
+  $('cvOut').innerHTML=esc(letter)+`<div class="btnrow"><button class="btn btn-ghost" onclick="clCopy()">Copy Karo</button><button class="btn btn-ghost" onclick="clDl()">Download Karo (.txt)</button></div>
+  <span style="color:var(--muted);font-size:.87rem;white-space:normal">Bhejne se pehle company ke baare mein ek line apni taraf se jodo — personal touch hi letter ko bheed se alag karta hai.</span>`;return true;};
+ /* Copy/download hamesha current fields se fresh letter banata hai —
+    preview ke baad naam/company badla ho to purana letter nahi jayega. */
+ window.clCopy=function(){if(window.clGo())copyText(window._clLetter,'Cover letter copy ho gaya');};
+ window.clDl=function(){if(window.clGo())download('cover-letter.txt',window._clLetter);};
 };
 
 /* ---- JOB OFFER COMPARATOR ---- */
@@ -5518,7 +5667,7 @@ TOOL_FN.emailwriter=function(el){
  window.ewGo=function(){
   const stripEnd=s=>s.replace(/[\s.,;:]+$/,'');
   const t=$('ewType').value,nm=stripEnd($('ewName').value.trim()),cls=stripEnd($('ewClass').value.trim()),to=stripEnd($('ewTo').value.trim())||'Sir/Madam',det=stripEnd($('ewDet').value.trim());
-  if(!nm){window._ewMail='';$('ewOut').innerHTML='Pehle apna naam bharo.';return;}
+  if(!nm){window._ewMail='';$('ewOut').innerHTML='Pehle apna naam bharo.';return false;}
   const sign='\n\nRespectfully,\n'+nm+(cls?'\n'+cls:'');
   let sub='',body='';
   if(t==='leave'){sub='Application for Leave'+(det?' — '+det:'');
@@ -5530,8 +5679,12 @@ TOOL_FN.emailwriter=function(el){
   else{sub='Request for Certificate / Document'+(det?' — '+det:'');
    body=`Respected ${to},\n\nI am ${nm}${cls?', '+cls:''}. I kindly request you to issue ${det||'the required certificate/document'} at the earliest convenience. I need it for an official purpose and would be grateful for your help.\n\nI have completed all required formalities from my side. Please let me know if anything else is needed.`+sign;}
   window._ewMail='Subject: '+sub+'\n\n'+body;
-  $('ewOut').innerHTML='<b>Subject:</b> '+esc(sub)+'\n\n'+esc(body)+`<div class="btnrow"><button class="btn btn-ghost" onclick="copyText(window._ewMail,'Email copy ho gaya')">Poora Email Copy Karo</button><button class="btn btn-ghost" onclick="download('email.txt',window._ewMail)">Download Karo (.txt)</button></div>
-  <span style="color:var(--muted);font-size:.87rem;white-space:normal">Bhejne se pehle naam, dates aur details ek baar khud padh lo — template madad hai, par aakhri check tumhara hai.${t==='intern'?' Email mein resume attach karna mat bhoolna — mail mein likha hai ki resume laga hai.':t==='cert'?' Agar formalities abhi poori nahi hui hain to woh line hata do.':''}</span>`;};
+  $('ewOut').innerHTML='<b>Subject:</b> '+esc(sub)+'\n\n'+esc(body)+`<div class="btnrow"><button class="btn btn-ghost" onclick="ewCopy()">Poora Email Copy Karo</button><button class="btn btn-ghost" onclick="ewDl()">Download Karo (.txt)</button></div>
+  <span style="color:var(--muted);font-size:.87rem;white-space:normal">Bhejne se pehle naam, dates aur details ek baar khud padh lo — template madad hai, par aakhri check tumhara hai.${t==='intern'?' Email mein resume attach karna mat bhoolna — mail mein likha hai ki resume laga hai.':t==='cert'?' Agar formalities abhi poori nahi hui hain to woh line hata do.':''}</span>`;return true;};
+ /* Copy/download hamesha current fields/type se fresh email banata hai —
+    preview ke baad kuch badla ho to purana email nahi jayega. */
+ window.ewCopy=function(){if(window.ewGo())copyText(window._ewMail,'Email copy ho gaya');};
+ window.ewDl=function(){if(window.ewGo())download('email.txt',window._ewMail);};
 };
 </script>
 
