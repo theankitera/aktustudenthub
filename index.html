@@ -2417,11 +2417,11 @@ TOOL_FN.color=function(el){
 /* ---- REGEX ---- */
 TOOL_FN.regex=function(el){
  el.innerHTML=`
- <label class="lbl">Pattern (bina / / ke)</label>
+ <label class="lbl" for="rxPat">Pattern (bina / / ke)</label>
  <input class="ti mono" id="rxPat" value="\\d{10}" placeholder="Jaise: \\d{10} ya [A-Z][a-z]+"/>
- <label class="lbl">Flags</label>
+ <label class="lbl" for="rxFlags">Flags</label>
  <input class="ti mono" id="rxFlags" value="g" placeholder="g, i, m…"/>
- <label class="lbl">Test text</label>
+ <label class="lbl" for="rxText">Test text</label>
  <textarea class="ta" id="rxText">Mera number 9876543210 hai aur dost ka 9123456780. Email: student@example.com</textarea>
  <div class="btnrow"><button class="btn btn-brand" onclick="rxGo()">Test Karo</button></div>
  <div class="result" id="rxOut"></div>`;
@@ -2435,13 +2435,14 @@ TOOL_FN.regex=function(el){
   if(!matches.length){$('rxOut').innerHTML='Koi match nahi mila.';return;}
   $('rxOut').innerHTML=`<b>${more?'1000 se zyada':matches.length} match mile:</b><br/>`+matches.slice(0,20).map(m=>`<span class="mono" style="background:var(--brand-soft);padding:2px 8px;border-radius:6px;display:inline-block;margin:3px 3px 0 0">${m[0]?esc(m[0]):'(khaali match)'}</span>`).join('')+(more?'<br/>…aur bhi matches hain (pehle 20 dikhaye)':matches.length>20?'<br/>…aur '+(matches.length-20)+' matches':'');
  };
+ ['rxPat','rxFlags','rxText'].forEach(id=>$(id).addEventListener('input',()=>{$('rxOut').innerHTML='Input badal gaya hai — purana result hata diya, "Test Karo" dobara dabao.';}));
  rxGo();
 };
 
 /* ---- JWT ---- */
 TOOL_FN.jwt=function(el){
  el.innerHTML=`
- <label class="lbl">JWT token paste karo</label>
+ <label class="lbl" for="jwIn">JWT token paste karo</label>
  <textarea class="ta mono" id="jwIn" style="font-size:.85rem" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signature"></textarea>
  <div class="btnrow"><button class="btn btn-brand" onclick="jwGo()">Decode Karo</button>
  <button class="btn btn-ghost" onclick="jwDemo()">Demo Token Bharo</button></div>
@@ -2470,6 +2471,7 @@ TOOL_FN.jwt=function(el){
    $('jwOut').innerHTML=`<b>Header:</b><pre class="mono" style="white-space:pre-wrap;margin:6px 0 12px;font-size:.85rem">${esc(h)}</pre><b>Payload:</b><pre class="mono" style="white-space:pre-wrap;margin:6px 0;font-size:.85rem">${esc(p)}</pre>${extra}<br/><span style="color:var(--muted)">Note: ye sirf decode hai — signature verify nahi hua, isliye token asli hai ye pakka nahi.</span>`;}
   catch(e){$('jwOut').innerHTML='<span style="color:var(--danger)">Decode fail:</span> '+esc(e.message);}
  };
+ $('jwIn').addEventListener('input',()=>{$('jwOut').innerHTML=$('jwIn').value.trim()?'Token badal gaya hai — purana decode hata diya, "Decode Karo" dobara dabao.':'';});
 };
 
 /* ---- QR ---- */
@@ -2509,7 +2511,7 @@ TOOL_FN.imgpdf=function(el){
  <div class="btnrow"><button class="btn btn-brand" id="ipGo" onclick="ipGo()">PDF Banao & Download Karo</button></div>
  <div class="result" id="ipOut" aria-live="polite"></div>
  <p class="note">JPG, PNG aur WebP best chalte hain. Ek baar mein zyada se zyada 50 photos aur kul 100 MB rakho — phone par badi file se browser slow ho sakta hai. Aur photos chunne par woh list mein jud jayengi; galat photo × se hata sakte ho.</p>`;
- let files=[],running=false;
+ let files=[],running=false,runSeq=0;
  const fmtSize=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
  const draw=()=>{
   $('ipList').innerHTML=files.length?files.map((f,i)=>`<div class="taskitem"><span style="flex:1;font-weight:600">${i+1}. ${esc(f.name)} <span style="color:var(--muted)">(${fmtSize(f.size)})</span></span>
@@ -2517,10 +2519,14 @@ TOOL_FN.imgpdf=function(el){
    <button class="delbtn" data-mv="1" data-i="${i}" ${i===files.length-1?'disabled':''} style="color:var(--brand)" aria-label="${esc(f.name)} neeche karo">↓</button>
    <button class="delbtn" data-del="${i}" aria-label="${esc(f.name)} hatao">×</button></div>`).join('')
   :'<p style="color:var(--muted);font-weight:700">Abhi koi photo nahi chuni.</p>';
-  $('ipList').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{if(running)return;const i=+b.dataset.i,j=i+(+b.dataset.mv);if(j<0||j>=files.length)return;[files[i],files[j]]=[files[j],files[i]];draw();});
-  $('ipList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(running)return;files.splice(+b.dataset.del,1);draw();});
+  $('ipList').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+(+b.dataset.mv);if(j<0||j>=files.length)return;[files[i],files[j]]=[files[j],files[i]];listChanged();});
+  $('ipList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{files.splice(+b.dataset.del,1);listChanged();});
  };
- $('ipFiles').addEventListener('change',e=>{if(!running){files.push(...e.target.files);draw();$('ipOut').innerHTML='';}e.target.value='';});
+ /* PDF bante waqt list badle to chal raha kaam radd — pehle badlaav chup-chaap
+    ignore ho jata tha aur purani list ki PDF download ho jati thi. */
+ const listChanged=()=>{const was=running;runSeq++;running=false;const b=$('ipGo');if(b)b.disabled=false;draw();
+  $('ipOut').innerHTML=was?'List badal gayi hai — chal raha PDF radd kar diya. Nayi list ke liye PDF Banao phir dabao.':'';};
+ $('ipFiles').addEventListener('change',e=>{if(e.target.files.length){files.push(...e.target.files);listChanged();}e.target.value='';});
  const loadImage=file=>new Promise((resolve,reject)=>{
   const url=URL.createObjectURL(file),img=new Image();
   img.onload=()=>{URL.revokeObjectURL(url);if(img.naturalWidth&&img.naturalHeight)resolve(img);else reject(new Error(file.name+' photo padhi nahi gayi'));};
@@ -2536,18 +2542,21 @@ TOOL_FN.imgpdf=function(el){
   if(files.length>50){say('Ek baar mein zyada se zyada <b>50 photos</b> rakho — kuch photos hata kar dobara try karo.');return;}
   const total=files.reduce((a,f)=>a+f.size,0);
   if(total>100*1024*1024){say('Photos kul <b>'+fmtSize(total)+'</b> hain — 100 MB se zyada par phone browser atak sakta hai. Kuch photos kam karke do hisso mein PDF banao.');return;}
+  const list=files.slice(),seq=++runSeq;
   running=true;btn.disabled=true;
   try{
    say('PDF library load ho rahi hai…');
-   if(!(await loadLib('jspdf'))){say('PDF library load nahi hui — net check karke dobara try karo.');return;}
+   if(!(await loadLib('jspdf'))){if(seq===runSeq)say('PDF library load nahi hui — net check karke dobara try karo.');return;}
+   if(seq!==runSeq)return;
    const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
-   for(let i=0;i<files.length;i++){
-    const file=files[i];
-    say('PDF ban raha hai… photo <b>'+(i+1)+'/'+files.length+'</b> ('+esc(file.name)+')');
+   for(let i=0;i<list.length;i++){
+    const file=list[i];
+    say('PDF ban raha hai… photo <b>'+(i+1)+'/'+list.length+'</b> ('+esc(file.name)+')');
     const img=await loadImage(file);
+    if(seq!==runSeq)return;
     let data,format;
     if((file.type==='image/jpeg'||file.type==='image/png')&&Math.max(img.naturalWidth,img.naturalHeight)<=3000){
-     data=await readDataUrl(file);format=file.type==='image/png'?'PNG':'JPEG';
+     data=await readDataUrl(file);if(seq!==runSeq)return;format=file.type==='image/png'?'PNG':'JPEG';
     }else{
      const scale=Math.min(1,2480/Math.max(img.naturalWidth,img.naturalHeight));
      const c=document.createElement('canvas');
@@ -2561,17 +2570,18 @@ TOOL_FN.imgpdf=function(el){
     if(i>0)doc.addPage();
     doc.addImage(data,format,(pw-fw)/2,margin,fw,fh);
    }
+   if(seq!==runSeq)return;
    doc.save('assignment.pdf');
-   say('✓ PDF download ho gaya — <b>'+files.length+' pages</b>.');
-  }catch(e){say('PDF nahi bana: '+esc(e&&e.message?e.message:'kuch gadbad hui, dobara try karo'));}
-  finally{running=false;if(btn.isConnected)btn.disabled=false;}
+   say('✓ PDF download ho gaya — <b>'+list.length+' pages</b>.');
+  }catch(e){if(seq===runSeq)say('PDF nahi bana: '+esc(e&&e.message?e.message:'kuch gadbad hui, dobara try karo'));}
+  finally{if(seq===runSeq){running=false;if(btn.isConnected)btn.disabled=false;}}
  };
  draw();
 };
 
 /* ---- IMAGE COMPRESSOR ---- */
 TOOL_FN.imgcompress=function(el){
- let outBlob=null,outName='compressed.jpg',loadSeq=0;
+ let outBlob=null,outName='compressed.jpg',loadSeq=0,pending=false;
  el.innerHTML=`
  <label class="lbl">Photo chuno</label>
  <input class="ti" id="icFile" type="file" accept="image/*"/>
@@ -2583,22 +2593,27 @@ TOOL_FN.imgcompress=function(el){
  <div class="result" id="icOut" aria-live="polite"></div>
  <p class="note">Output JPG banta hai. Transparent PNG/WebP ka khaali hissa safed background par aayega, kaala nahi hoga.</p>`;
  const clearOut=()=>{outBlob=null;$('icOut').innerHTML='';};
- $('icQ').addEventListener('input',()=>{$('icQVal').textContent=$('icQ').value;clearOut();});
- $('icW').addEventListener('input',clearOut);
- $('icFile').addEventListener('change',()=>{loadSeq++;clearOut();});
+ /* Setting badle to chal raha compress bhi radd — warna purani width/quality
+    wala result nayi setting ke saamne aa jata tha. */
+ const settingChanged=()=>{loadSeq++;const had=pending||!!outBlob;pending=false;clearOut();
+  if(had)$('icOut').innerHTML='Setting badal gayi hai — nayi quality/width ke liye Compress phir dabao.';};
+ $('icQ').addEventListener('input',()=>{$('icQVal').textContent=$('icQ').value;settingChanged();});
+ $('icW').addEventListener('input',settingChanged);
+ $('icFile').addEventListener('change',()=>{loadSeq++;pending=false;clearOut();});
  window.icGo=function(){const f=$('icFile').files[0];if(!f){toast('Pehle photo chuno');return;}
   const mw=num($('icW').value);
-  if(mw===null||mw%1!==0||mw<16||mw>10000){clearOut();$('icOut').innerHTML='Max width poori sankhya mein 16 se 10,000 px ke beech daalo.';return;}
-  if(f.type&&!f.type.startsWith('image/')){clearOut();$('icOut').innerHTML='Ye image file nahi lagti — JPG, PNG ya WebP photo chuno.';return;}
-  const seq=++loadSeq,img=new Image(),url=URL.createObjectURL(f);
+  if(mw===null||mw%1!==0||mw<16||mw>10000){loadSeq++;pending=false;clearOut();$('icOut').innerHTML='Max width poori sankhya mein 16 se 10,000 px ke beech daalo.';return;}
+  if(f.type&&!f.type.startsWith('image/')){loadSeq++;pending=false;clearOut();$('icOut').innerHTML='Ye image file nahi lagti — JPG, PNG ya WebP photo chuno.';return;}
+  const q=(+$('icQ').value)/100;
+  const seq=++loadSeq,img=new Image(),url=URL.createObjectURL(f);pending=true;
   $('icOut').innerHTML='Photo load ho rahi hai…';
   img.onload=()=>{URL.revokeObjectURL(url);if(seq!==loadSeq)return;
    const iw=img.naturalWidth,ih=img.naturalHeight;
-   if(!iw||!ih){clearOut();$('icOut').innerHTML='Photo padhi nahi gayi — dusri image try karo.';return;}
+   if(!iw||!ih){pending=false;clearOut();$('icOut').innerHTML='Photo padhi nahi gayi — dusri image try karo.';return;}
    const scale=Math.min(1,mw/iw,10000/ih);
    const c=document.createElement('canvas');c.width=Math.max(1,Math.round(iw*scale));c.height=Math.max(1,Math.round(ih*scale));
    const ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
-   c.toBlob(b=>{if(seq!==loadSeq)return;
+   c.toBlob(b=>{if(seq!==loadSeq)return;pending=false;
     if(!b){clearOut();$('icOut').innerHTML='Compress nahi hua — photo bahut badi ho sakti hai, max width kam karke try karo.';return;}
     const ext=b.type==='image/png'?'png':b.type==='image/webp'?'webp':'jpg';
     const base=(f.name.replace(/\.[^.]+$/,'')||'photo').replace(/[\\/:*?"<>|]/g,'-');
@@ -2610,8 +2625,8 @@ TOOL_FN.imgcompress=function(el){
       :'<span style="font-weight:800">Size lagbhag utna hi raha — quality ya max width kam karo</span>';
     $('icOut').innerHTML=`Pehle: <b>${size(f.size)}</b> (${iw}×${ih}) → Ab: <b>${size(b.size)}</b> (${c.width}×${c.height})<br/>${verdict}
     <div class="btnrow"><button class="btn btn-brand btn-sm" onclick="icDl()">Compressed Photo Download Karo</button></div>`;
-   },'image/jpeg',(+$('icQ').value)/100);};
-  img.onerror=()=>{URL.revokeObjectURL(url);if(seq!==loadSeq)return;clearOut();$('icOut').innerHTML='Photo khul nahi payi — file kharab ho sakti hai ya browser is format ko support nahi karta. JPG/PNG try karo.';};
+   },'image/jpeg',q);};
+  img.onerror=()=>{URL.revokeObjectURL(url);if(seq!==loadSeq)return;pending=false;clearOut();$('icOut').innerHTML='Photo khul nahi payi — file kharab ho sakti hai ya browser is format ko support nahi karta. JPG/PNG try karo.';};
   img.src=url;};
  window.icDl=function(){if(outBlob)download(outName,outBlob);};
 };
@@ -2620,30 +2635,33 @@ TOOL_FN.imgcompress=function(el){
 TOOL_FN.resume=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Poora Naam</label><input class="ti" id="rsName" value=""/></div>
-  <div class="field"><label>Role / Target</label><input class="ti" id="rsRole" placeholder="Software Developer Intern"/></div>
+  <div class="field"><label for="rsName">Poora Naam</label><input class="ti" id="rsName" value="" autocomplete="name"/></div>
+  <div class="field"><label for="rsRole">Role / Target</label><input class="ti" id="rsRole" placeholder="Software Developer Intern"/></div>
  </div>
  <div class="frow" style="margin-top:10px">
-  <div class="field"><label>Email</label><input class="ti" id="rsEmail" placeholder="name@gmail.com"/></div>
-  <div class="field"><label>Phone</label><input class="ti" id="rsPhone" placeholder="98765 43210"/></div>
-  <div class="field"><label>City</label><input class="ti" id="rsCity" placeholder="Lucknow, UP"/></div>
+  <div class="field"><label for="rsEmail">Email</label><input class="ti" id="rsEmail" type="email" autocomplete="email" placeholder="name@gmail.com"/></div>
+  <div class="field"><label for="rsPhone">Phone</label><input class="ti" id="rsPhone" type="tel" autocomplete="tel" placeholder="98765 43210"/></div>
+  <div class="field"><label for="rsCity">City</label><input class="ti" id="rsCity" placeholder="Lucknow, UP"/></div>
  </div>
- <label class="lbl">Education (College, Degree, CGPA, Year)</label>
+ <label class="lbl" for="rsEdu">Education (College, Degree, CGPA, Year)</label>
  <input class="ti" id="rsEdu" placeholder="ABC Institute of Technology — B.Tech CSE, AKTU · CGPA 8.4 · 2022–2026"/>
- <label class="lbl">Skills (comma se alag)</label>
+ <label class="lbl" for="rsSkills">Skills (comma se alag)</label>
  <input class="ti" id="rsSkills" placeholder="Java, DSA, DBMS, SQL, HTML, CSS, JavaScript, Git"/>
- <label class="lbl">Projects (har line mein ek)</label>
+ <label class="lbl" for="rsProj">Projects (har line mein ek)</label>
  <textarea class="ta" id="rsProj" style="min-height:80px" placeholder="Student Portal — login, dashboard aur result module banaya (Java + MySQL)"></textarea>
- <label class="lbl">Summary (2 line)</label>
+ <label class="lbl" for="rsSum">Summary (2 line)</label>
  <textarea class="ta" id="rsSum" style="min-height:64px" placeholder="Final-year B.Tech CSE student…"></textarea>
  <div class="btnrow"><button class="btn btn-brand" onclick="rsGo()">Resume Preview Dekho</button></div>
+ <p class="note" id="rsMsg" aria-live="polite"></p>
  <div id="rsPrev"></div>`;
  window.rsGo=function(){
   const raw=id=>$(id).value.trim();
   const g=id=>esc(raw(id));
-  if(!raw('rsName')){toast('Pehle apna naam likho — bina naam ke resume nahi banega');window._rsHtml='';return false;}
-  if(raw('rsEmail')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw('rsEmail'))){toast('Email sahi likho, jaise name@gmail.com');return false;}
-  if(raw('rsPhone')&&!/^[+()\-\s\d]{7,18}$/.test(raw('rsPhone'))){toast('Phone number sahi likho — sirf ank, +, space ya -');return false;}
+  const fail=(id,msg)=>{window._rsHtml='';window._rsName='';$('rsPrev').innerHTML='';$('rsMsg').textContent=msg;toast(msg);if($(id)&&$(id).focus)$(id).focus();return false;};
+  if(!raw('rsName'))return fail('rsName','Pehle apna naam likho — bina naam ke resume nahi banega');
+  if(raw('rsEmail')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw('rsEmail')))return fail('rsEmail','Email sahi likho, jaise name@gmail.com');
+  const phoneDigits=raw('rsPhone').replace(/\D/g,'');
+  if(raw('rsPhone')&&(!/^\+?[\d\s()-]{7,18}$/.test(raw('rsPhone'))||phoneDigits.length<10||phoneDigits.length>15))return fail('rsPhone','Phone number sahi likho — 10 se 15 ank, shuru mein + chalega');
   const skills=g('rsSkills').split(',').map(s=>s.trim()).filter(Boolean);
   const projs=g('rsProj').split('\n').map(s=>s.trim()).filter(Boolean);
   const sum=g('rsSum').split('\n').map(s=>s.trim()).filter(Boolean).join('<br/>');
@@ -2658,6 +2676,7 @@ TOOL_FN.resume=function(el){
    ${projs.length?`<h4 style="color:#0a1730;margin:14px 0 4px">PROJECTS</h4>`+projs.map(p=>`<p style="font-size:.93rem;margin:3px 0">• ${p}</p>`).join(''):''}
   </div>`;
   $('rsPrev').innerHTML=card+'<div class="btnrow"><button class="btn btn-brand" onclick="rsDl()">Resume File Download Karo</button></div>';
+  $('rsMsg').textContent='Preview taiyaar hai — details badlo to Download dabane par file fresh details se banegi.';
   window._rsHtml=card;window._rsName=raw('rsName');return true;};
  window.rsDl=function(){if(!rsGo())return;
   const slug=(window._rsName||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
@@ -2668,12 +2687,12 @@ TOOL_FN.resume=function(el){
 /* ---- KEYWORD MATCH ---- */
 TOOL_FN.keyword=function(el){
  el.innerHTML=`
- <label class="lbl">Job Description (JD) paste karo</label>
+ <label class="lbl" for="kwJd">Job Description (JD) paste karo</label>
  <textarea class="ta" id="kwJd" style="min-height:110px" placeholder="Poora job description yaha paste karo…"></textarea>
- <label class="lbl">Apna Resume text paste karo</label>
+ <label class="lbl" for="kwRs">Apna Resume text paste karo</label>
  <textarea class="ta" id="kwRs" style="min-height:110px" placeholder="Apne resume ka text yaha paste karo…"></textarea>
  <div class="btnrow"><button class="btn btn-brand" onclick="kwGo()">Match Check Karo</button></div>
- <div class="result" id="kwOut"></div>
+ <div class="result" id="kwOut" aria-live="polite"></div>
  <p class="note">Ek hi skill ke alag naam ek maane jate hain — JS = JavaScript, React.js = React, Node.js = NodeJS, ML = Machine Learning, DSA = Data Structures. Isliye resume mein skill kisi bhi aam naam se likhi ho, match pakda jayega.</p>`;
  const STOP=new Set('the and for with you your are will have has our their this that from can all any per job work team role skills experience year years required requirements including etc ability strong good excellent knowledge using use used develop development build join help support day new one two who what when where how into over more most other about should would into across within plus must nice want looking candidate responsibilities qualifications preferred bachelor degree relevant field proven track record environment fast paced dynamic opportunity grow growth company business solutions products services customers clients stakeholders cross functional collaborate collaboration drive deliver ensure support maintain create design implement test code software systems applications tools technologies platform platforms data technical engineering engineer engineers developer developers team members projects project quality best practices standards processes documentation requirements specifications agile scrum'.split(' '));
  const SHORT=new Set('c r go ai ml ui ux qa hr js ts c# f#'.split(' '));
@@ -2694,6 +2713,7 @@ TOOL_FN.keyword=function(el){
   <b style="color:var(--teal)">Resume mein hai:</b><br/>${hit.map(w=>`<span class="mono" style="background:var(--teal-soft);padding:2px 8px;border-radius:6px;display:inline-block;margin:2px">${esc(w)}</span>`).join('')||'—'}<br/><br/>
   <b style="color:var(--danger)">Missing keywords (jo sach mein aate hain wahi add karo):</b><br/>${miss.map(w=>`<span class="mono" style="background:#fdeceb;padding:2px 8px;border-radius:6px;display:inline-block;margin:2px">${esc(w)}</span>`).join('')||'Kuch missing nahi — badhaai!'}`;
  };
+ ['kwJd','kwRs'].forEach(id=>$(id).addEventListener('input',()=>{if($('kwOut').innerHTML)$('kwOut').innerHTML='JD/resume badal gaya hai — purana match score hata diya, "Match Check Karo" dobara dabao.';}));
 };
 
 /* ---- HR Q&A ---- */
@@ -2832,10 +2852,10 @@ TOOL_FN.calculator=function(el){
 /* ---- NUMBER TO WORDS ---- */
 TOOL_FN.numwords=function(el){
  el.innerHTML=`
- <label class="lbl">Number daalo (0 – 99,99,99,999)</label>
+ <label class="lbl" for="nwIn">Number daalo (0 – 99,99,99,999)</label>
  <input class="ti" id="nwIn" type="number" min="0" max="999999999" value="125000"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="nwGo()">Words Mein Badlo</button></div>
- <div class="result" id="nwOut"></div>`;
+ <div class="result" id="nwOut" aria-live="polite"></div>`;
  const ones=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
  const tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
  const two=n=>n<20?ones[n]:tens[Math.floor(n/10)]+(n%10?' '+ones[n%10]:'');
@@ -2846,6 +2866,7 @@ TOOL_FN.numwords=function(el){
   const parts=[];const cr=Math.floor(n/1e7);n%=1e7;const lk=Math.floor(n/1e5);n%=1e5;const th=Math.floor(n/1e3);n%=1e3;
   if(cr)parts.push(two(cr)+' Crore');if(lk)parts.push(two(lk)+' Lakh');if(th)parts.push(two(th)+' Thousand');if(n)parts.push(three(n));
   $('nwOut').innerHTML='<b style="font-size:1.15rem">'+parts.join(' ')+'</b>';};
+ $('nwIn').addEventListener('input',()=>{$('nwOut').innerHTML=$('nwIn').value.trim()?'Number badal gaya hai — purana result hata diya, "Words Mein Badlo" dobara dabao.':'';});
  nwGo();
 };
 
@@ -2854,11 +2875,11 @@ TOOL_FN.datediff=function(el){
  const _n=new Date();const today=_n.getFullYear()+'-'+String(_n.getMonth()+1).padStart(2,'0')+'-'+String(_n.getDate()).padStart(2,'0');
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Pehli Date</label><input class="ti" id="ddA" type="date" value="2026-01-01"/></div>
-  <div class="field"><label>Dusri Date</label><input class="ti" id="ddB" type="date" value="${today}"/></div>
+  <div class="field"><label for="ddA">Pehli Date</label><input class="ti" id="ddA" type="date" value="2026-01-01"/></div>
+  <div class="field"><label for="ddB">Dusri Date</label><input class="ti" id="ddB" type="date" value="${today}"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="ddGo()">Difference Nikalo</button></div>
- <div class="result" id="ddOut"></div>`;
+ <div class="result" id="ddOut" aria-live="polite"></div>`;
  window.ddGo=function(){const a=$('ddA').value,b=$('ddB').value;if(!a||!b){$('ddOut').innerHTML='Dono dates chuno.';return;}
   const d1=new Date(a+'T00:00:00'),d2=new Date(b+'T00:00:00');
   if(isNaN(d1.getTime())||isNaN(d2.getTime())){$('ddOut').innerHTML='Dono sahi dates chuno.';return;}
@@ -2869,6 +2890,7 @@ TOOL_FN.datediff=function(el){
   if(anniv(tm)>to)tm--;
   const dd=Math.round((to-anniv(tm))/864e5),y=Math.floor(tm/12),m=tm%12;
   $('ddOut').innerHTML=`Difference: <b style="font-size:1.2rem">${y} saal, ${m} mahine, ${dd} din</b><br/>Kul din: <b>${days.toLocaleString('en-IN')}</b> · Kul hafte: <b>${(days/7).toFixed(1)}</b> · Kul ghante: <b>${(days*24).toLocaleString('en-IN')}</b>`;};
+ ['ddA','ddB'].forEach(id=>$(id).addEventListener('input',()=>{$('ddOut').innerHTML='Date badal gayi hai — purana difference hata diya, "Difference Nikalo" dobara dabao.';}));
  ddGo();
 };
 
@@ -2906,12 +2928,12 @@ TOOL_FN.linetools=function(el){
 /* ---- NUMBER BASE CONVERTER ---- */
 TOOL_FN.numconv=function(el){
  el.innerHTML=`
- <label class="lbl">Value daalo</label>
+ <label class="lbl" for="nbIn">Value daalo</label>
  <input class="ti mono" id="nbIn" value="255"/>
- <label class="lbl">Input base</label>
+ <label class="lbl" for="nbBase">Input base</label>
  <select class="ti" id="nbBase"><option value="10">Decimal (10)</option><option value="2">Binary (2)</option><option value="8">Octal (8)</option><option value="16">Hexadecimal (16)</option></select>
  <div class="btnrow"><button class="btn btn-brand" onclick="nbGo()">Convert Karo</button></div>
- <div class="result" id="nbOut"></div>`;
+ <div class="result" id="nbOut" aria-live="polite"></div>`;
  window.nbGo=function(){const base=+$('nbBase').value;const raw=$('nbIn').value.trim();
   const pat={2:/^[01]+$/,8:/^[0-7]+$/,10:/^\d+$/,16:/^[0-9a-fA-F]+$/}[base];
   if(!pat.test(raw)){$('nbOut').innerHTML='Is base mein ye value valid nahi hai — sirf is base ke digits daalo (jaise Binary mein sirf 0–1, aadhi value nahi chalegi).';return;}
@@ -2921,6 +2943,7 @@ TOOL_FN.numconv=function(el){
    <tr><td>Binary</td><td><b class="mono">${n.toString(2)}</b></td></tr>
    <tr><td>Octal</td><td><b class="mono">${n.toString(8)}</b></td></tr>
    <tr><td>Hexadecimal</td><td><b class="mono">${n.toString(16).toUpperCase()}</b></td></tr></table>`;};
+ ['nbIn','nbBase'].forEach(id=>$(id).addEventListener('input',()=>{$('nbOut').innerHTML=$('nbIn').value.trim()?'Value/base badal gaya hai — purana conversion hata diya, "Convert Karo" dobara dabao.':'';}));
  nbGo();
 };
 
@@ -3165,19 +3188,19 @@ TOOL_FN.bgremove=function(el){
  <div class="btnrow"><button class="btn btn-brand" id="bgGo">Background Hatao</button>
  <button class="btn btn-ghost" id="bgDl">Transparent PNG Download Karo</button></div>
  <div id="bgPrev" class="checker" style="margin-top:16px;min-height:180px;display:grid;place-items:center;padding:12px"><span style="color:#5a6b87;font-weight:700">Preview yaha aayega</span></div>`;
- let canvas=null,bgSeq=0,bgLoading=false;
+ let canvas=null,bgSeq=0,bgLoading=false,bgDlSeq=0;
  const bgPrev=$('bgPrev');
  const bgReset=msg=>{canvas=null;bgPrev.innerHTML='<span style="color:#5a6b87;font-weight:700">'+msg+'</span>';};
  /* Nayi photo ya tolerance badalne par purana result download na ho;
     photo load hote waqt badlaav ho to purani photo ka onload result
     canvas mein na aaye (sequence guard). */
- $('bgFile').addEventListener('change',()=>{bgSeq++;bgLoading=false;bgReset('Preview yaha aayega');});
- $('bgTol').addEventListener('input',()=>{$('bgTolVal').textContent=$('bgTol').value;bgSeq++;
+ $('bgFile').addEventListener('change',()=>{bgSeq++;bgDlSeq++;bgLoading=false;bgReset('Preview yaha aayega');});
+ $('bgTol').addEventListener('input',()=>{$('bgTolVal').textContent=$('bgTol').value;bgSeq++;bgDlSeq++;
   if(canvas||bgLoading)bgReset('Tolerance badal gaya — dobara Background Hatao dabao');bgLoading=false;});
  $('bgGo').onclick=()=>{
   const f=$('bgFile').files[0];if(!f){toast('Pehle photo chuno');return;}
-  if(f.type&&!f.type.startsWith('image/')){bgSeq++;bgReset('Ye photo wali file nahi lagti — JPG/PNG photo chuno');return;}
-  canvas=null;bgLoading=true;
+  if(f.type&&!f.type.startsWith('image/')){bgSeq++;bgDlSeq++;bgReset('Ye photo wali file nahi lagti — JPG/PNG photo chuno');return;}
+  canvas=null;bgLoading=true;bgDlSeq++;
   const mySeq=++bgSeq,tolAtClick=+$('bgTol').value;
   const img=new Image();const url=URL.createObjectURL(f);
   img.onerror=()=>{URL.revokeObjectURL(url);if(mySeq!==bgSeq)return;bgLoading=false;canvas=null;
@@ -3202,8 +3225,12 @@ TOOL_FN.bgremove=function(el){
   };
   img.src=url;
  };
+ /* Download bante waqt photo/tolerance badle ya dobara chalao to purana
+    PNG download na ho — toBlob async hai, isliye sequence guard. */
  $('bgDl').onclick=()=>{if(!canvas){toast('Pehle background hatao');return;}
-  canvas.toBlob(b=>{if(b)download('no-bg.png',b);else toast('PNG nahi bana — dobara try karo');},'image/png');};
+  const c=canvas,seq=++bgDlSeq;
+  c.toBlob(b=>{if(seq!==bgDlSeq||c!==canvas)return;
+   if(b)download('no-bg.png',b);else toast('PNG nahi bana — dobara try karo');},'image/png');};
 };
 
 /* ---- HACKATHON RADAR ---- */
@@ -3509,10 +3536,10 @@ Normal form jitna upar, redundancy utni kam.
 TOOL_FN.diff=function(el){
  el.innerHTML=`
  <div class="ws-grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-  <div><label class="lbl">Purana Text (A)</label><textarea class="ta" id="dfA" style="min-height:140px">Normalization redundancy khatam karta hai.
+  <div><label class="lbl" for="dfA">Purana Text (A)</label><textarea class="ta" id="dfA" style="min-height:140px">Normalization redundancy khatam karta hai.
 ACID transaction ki guarantee hai.
 Index search ko fast karta hai.</textarea></div>
-  <div><label class="lbl">Naya Text (B)</label><textarea class="ta" id="dfB" style="min-height:140px">Normalization redundancy aur anomalies khatam karta hai.
+  <div><label class="lbl" for="dfB">Naya Text (B)</label><textarea class="ta" id="dfB" style="min-height:140px">Normalization redundancy aur anomalies khatam karta hai.
 ACID transaction ki guarantee hai.
 Deadlock chaar shartein mangta hai.</textarea></div>
  </div>
@@ -3521,7 +3548,7 @@ Deadlock chaar shartein mangta hai.</textarea></div>
  $('dfGo').onclick=()=>{
   const splitLines=v=>v===''?[]:v.replace(/\r\n?/g,'\n').replace(/\n$/,'').split('\n');
   const A=splitLines($('dfA').value),B=splitLines($('dfB').value);
-  if(A.length>1500||B.length>1500){toast('Diff ke liye har text 1500 lines tak rakho');return;}
+  if(A.length>1500||B.length>1500){$('dfOut').innerHTML='<div class="result" style="display:block">Diff ke liye har text 1500 lines tak rakho — purana result hata diya hai.</div>';toast('Diff ke liye har text 1500 lines tak rakho');return;}
   const n=A.length,m=B.length,W=m+1,dp=new Int32Array((n+1)*W);
   for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i*W+j]=A[i]===B[j]?dp[(i+1)*W+j+1]+1:Math.max(dp[(i+1)*W+j],dp[i*W+j+1]);
   const ops=[];let i=0,j=0;
@@ -3539,6 +3566,7 @@ Deadlock chaar shartein mangta hai.</textarea></div>
    +((!removed&&!added)?'<p style="margin-top:10px;font-weight:700;color:var(--teal)">Dono texts bilkul ek jaise hain ✓</p>'
      :`<div class="mono" style="margin-top:10px;font-size:.9rem">${ops.map(row).join('')}</div><p class="note">Line ke aage-peeche ke spaces aur lines ka order bhi antar maana jata hai.</p>`);
  };
+ ['dfA','dfB'].forEach(id=>$(id).addEventListener('input',()=>{$('dfOut').innerHTML='<div class="result" style="display:block">Text badal gaya hai — purana antar hata diya, "Antar Dekho" dobara dabao.</div>';}));
  $('dfGo').click();
 };
 
@@ -4387,10 +4415,10 @@ TOOL_FN.randnum=function(el){
 /* ---- ROMAN NUMERALS ---- */
 TOOL_FN.roman=function(el){
  el.innerHTML=`
- <label class="lbl">Number (1 – 3999) ya Roman numeral likho</label>
+ <label class="lbl" for="rmIn">Number (1 – 3999) ya Roman numeral likho</label>
  <input class="ti" id="rmIn" value="2026"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="rmGo()">Convert Karo</button></div>
- <div class="result" id="rmOut"></div>
+ <div class="result" id="rmOut" aria-live="polite"></div>
  <p class="note">Roman ank: I=1, V=5, X=10, L=50, C=100, D=500, M=1000. Chhota ank bade se pehle aaye to ghatao (IV=4), baad mein aaye to jodo (VI=6).</p>`;
  const TABLE=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
  const toRoman=n=>{let s='';for(const[v,r] of TABLE){while(n>=v){s+=r;n-=v;}}return s;};
@@ -4406,6 +4434,7 @@ TOOL_FN.roman=function(el){
    return;}
   $('rmOut').innerHTML='Number ya Roman numeral (I, V, X, L, C, D, M) likho.';
  };
+ $('rmIn').addEventListener('input',()=>{$('rmOut').innerHTML=$('rmIn').value.trim()?'Input badal gaya hai — purana conversion hata diya, "Convert Karo" dobara dabao.':'';});
  rmGo();
 };
 </script>
@@ -4590,6 +4619,7 @@ TOOL_FN.citation=function(el){
 /* ---- WORD FREQUENCY ANALYZER ---- */
 TOOL_FN.wordfreq=function(el){
  el.innerHTML=`
+ <label class="lbl" for="wfIn">Text</label>
  <textarea class="ta" id="wfIn" style="min-height:140px" placeholder="Essay, paragraph ya notes paste karo…">Normalization database design ka ek important process hai. Normalization se redundancy kam hoti hai aur data consistent rehta hai. Har normal form ke apne rules hote hain. Database ko sahi design karna har developer ke liye zaroori skill hai, kyunki galat design baad mein badi problems khada karta hai.</textarea>
  <div class="btnrow"><button class="btn btn-brand" onclick="wfGo()">Analyze Karo</button></div>
  <div class="result" id="wfOut"></div>`;
@@ -4604,10 +4634,11 @@ TOOL_FN.wordfreq=function(el){
   const prot=txt.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(?:Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\.|\b[A-Z]\./gi,m=>m.replace(/\./g,'\u0001'));
   const sents=prot.split(/[.!?]+/).filter(s=>s.trim()).length||1;
   const max=top.length?top[0][1]:1;
-  const rows=top.map(([w,c])=>`<tr><td><b>${esc(w)}</b></td><td>${c} baar</td><td style="width:45%"><div style="height:9px;background:var(--brand);border-radius:99px;width:${Math.round(c/max*100)}%"></div></td></tr>`).join('');
-  $('wfOut').innerHTML=`Kul shabd: <b>${words.length}</b> · Unique shabd: <b>${uniq}</b> · Vakya (sentences): <b>${sents}</b> · Avg sentence length: <b>${(words.length/sents).toFixed(1)} shabd</b>
+  const rows=top.length?top.map(([w,c])=>`<tr><td><b>${esc(w)}</b></td><td>${c} baar</td><td style="width:45%"><div style="height:9px;background:var(--brand);border-radius:99px;width:${Math.round(c/max*100)}%"></div></td></tr>`).join(''):'<tr><td colspan="3">Top shabd nahi bane — text mein sirf chhote/common shabd (the, hai, ka…) hain, jo top list se hataye jate hain.</td></tr>';
+  $('wfOut').innerHTML=`Kul shabd: <b>${words.length}</b> · Unique shabd: <b>${uniq} (${(uniq/words.length*100).toFixed(1)}%)</b> · Vakya (sentences): <b>${sents}</b> · Avg sentence length: <b>${(words.length/sents).toFixed(1)} shabd</b>
   <table class="mini"><tr><th>Shabd</th><th>Count</th><th></th></tr>${rows}</table>
   <span style="color:var(--muted);font-size:.87rem">Ek hi shabd baar-baar repeat ho raha ho to essay kamzor lagta hai — synonyms use karo.</span>`;};
+ $('wfIn').addEventListener('input',()=>{$('wfOut').innerHTML=$('wfIn').value.trim()?'Text badal gaya hai — purana analysis hata diya, "Analyze Karo" dobara dabao.':'';});
  wfGo();
 };
 
@@ -4843,7 +4874,7 @@ TOOL_FN.onerm=function(el){
 /* ---- CRON EXPLAINER ---- */
 TOOL_FN.cron=function(el){
  el.innerHTML=`
- <label class="lbl">Cron Expression (5 hisse: minute hour date month weekday)</label>
+ <label class="lbl" for="crIn">Cron Expression (5 hisse: minute hour date month weekday)</label>
  <input class="ti mono" id="crIn" value="30 9 * * 1-5"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="crGo()">Samjhao + Agle Runs</button></div>
  <div class="result" id="crOut"></div>
@@ -4911,6 +4942,7 @@ TOOL_FN.cron=function(el){
   }
   $('crOut').innerHTML=desc+'<br/><br/><b>Agle 5 runs:</b><br/>'+(runs.length?runs.map(r=>'• '+esc(r)).join('<br/>')+(runs.length<5?'<br/>Agle 21 saal mein itne hi run mile — expression bahut hi kam chalta hai ya tareekh kabhi aati hi nahi (jaise 30 February).':''):'Agle 21 saal mein koi run nahi mila — tareekh kabhi aati hi nahi (jaise 30 February), expression check karo.');
  };
+ $('crIn').addEventListener('input',()=>{$('crOut').innerHTML='Expression badal gaya hai — purana matlab/runs hata diye, "Samjhao + Agle Runs" dobara dabao.';});
  crGo();
 };
 
@@ -4918,8 +4950,8 @@ TOOL_FN.cron=function(el){
 TOOL_FN.subnet=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>IP Address</label><input class="ti mono" id="snIp" value="192.168.1.10"/></div>
-  <div class="field"><label>CIDR ( / )</label><input class="ti" id="snC" type="number" min="0" max="32" value="24"/></div>
+  <div class="field"><label for="snIp">IP Address</label><input class="ti mono" id="snIp" value="192.168.1.10"/></div>
+  <div class="field"><label for="snC">CIDR ( / )</label><input class="ti" id="snC" type="number" min="0" max="32" value="24"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="snGo()">Subnet Nikalo</button></div>
  <div class="result" id="snOut"></div>
@@ -4946,6 +4978,7 @@ TOOL_FN.subnet=function(el){
   <tr><td>Usable Host Range</td><td><b class="mono">${range}</b></td></tr>
   <tr><td>Kul Addresses</td><td><b>${total.toLocaleString('en-IN')}</b></td></tr>
   <tr><td>Usable Hosts</td><td><b>${usable.toLocaleString('en-IN')}</b></td></tr></table>${cidr===31?'<p class="note">/31 point-to-point link ke liye hota hai (RFC 3021) — dono address usable hain, alag network/broadcast nahi bachta.</p>':cidr===32?'<p class="note">/32 ek hi host ka route hai — sirf ye ek address usable hai.</p>':''}`;};
+ ['snIp','snC'].forEach(id=>$(id).addEventListener('input',()=>{$('snOut').innerHTML='Input badal gaya hai — purana result hata diya, "Subnet Nikalo" dobara dabao.';}));
  snGo();
 };
 
@@ -5049,14 +5082,14 @@ TOOL_FN.metatag=function(el){
 TOOL_FN.aspect=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Width</label><input class="ti" id="arW" type="number" min="1" value="1920"/></div>
-  <div class="field"><label>Height</label><input class="ti" id="arH" type="number" min="1" value="1080"/></div>
+  <div class="field"><label for="arW">Width</label><input class="ti" id="arW" type="number" min="1" value="1920"/></div>
+  <div class="field"><label for="arH">Height</label><input class="ti" id="arH" type="number" min="1" value="1080"/></div>
  </div>
  <div class="modechips" style="justify-content:flex-start;margin-top:12px" id="arPresets"></div>
  <div class="result" id="arOut" style="display:block"></div>
  <div class="frow">
-  <div class="field"><label>Nayi Width daalo</label><input class="ti" id="arTW" type="number" min="1" value="1280"/></div>
-  <div class="field"><label>Ya Nayi Height daalo</label><input class="ti" id="arTH" type="number" min="1" placeholder="Khali chhodo"/></div>
+  <div class="field"><label for="arTW">Nayi Width daalo</label><input class="ti" id="arTW" type="number" min="1" value="1280"/></div>
+  <div class="field"><label for="arTH">Ya Nayi Height daalo</label><input class="ti" id="arTH" type="number" min="1" placeholder="Khali chhodo"/></div>
  </div>
  <div class="result" id="arOut2"></div>`;
  const presets=[[16,9],[4,3],[1,1],[9,16],[21,9],[3,2]];
@@ -5070,7 +5103,7 @@ TOOL_FN.aspect=function(el){
   const disp=(w*9===h*21)?'21 : 9':(w/g)+' : '+(h/g);
   $('arOut').innerHTML=`Aspect Ratio: <b style="font-size:1.35rem">${disp}</b> <span style="color:var(--muted)">(decimal: ${(w/h).toFixed(3)})</span>`;
   const tw=num($('arTW').value),th=num($('arTH').value);
-  if((tw!==null&&(!Number.isInteger(tw)||tw<1))||(tw===null&&th!==null&&(!Number.isInteger(th)||th<1))){$('arOut2').innerHTML='Nayi width/height poori sankhya mein 1 ya usse zyada daalo.';}
+  if((tw!==null&&(!Number.isInteger(tw)||tw<1))||(th!==null&&(!Number.isInteger(th)||th<1))){$('arOut2').innerHTML='Nayi width/height poori sankhya mein 1 ya usse zyada daalo.';}
   else if(tw){const nh=Math.max(1,Math.round(tw*h/w));$('arOut2').innerHTML=`Width <b>${tw}</b> rakhne par Height = <b style="font-size:1.2rem">${nh}</b>${th?' <span style="color:var(--muted)">(dono bhare hain, isliye width wala hisaab liya gaya; height wala chahiye to nayi width khaali karo)</span>':''}`;}
   else if(th){const nw=Math.max(1,Math.round(th*w/h));$('arOut2').innerHTML=`Height <b>${th}</b> rakhne par Width = <b style="font-size:1.2rem">${nw}</b>`;}
   else $('arOut2').innerHTML='';
@@ -5082,11 +5115,11 @@ TOOL_FN.aspect=function(el){
 /* ---- KEYCODE FINDER ---- */
 TOOL_FN.keycode=function(el){
  el.innerHTML=`
- <div id="kcBox" tabindex="0" style="background:var(--navy);color:#fff;border-radius:18px;padding:30px 22px;text-align:center;cursor:pointer">
+ <div id="kcBox" tabindex="0" role="button" aria-label="Keycode box — click karke keyboard ki key dabao" style="background:var(--navy);color:#fff;border-radius:18px;padding:30px 22px;text-align:center;cursor:pointer">
   <p style="color:var(--navy-muted);font-weight:700;font-size:.88rem">Is box par click karo, phir keyboard ki koi bhi key dabao</p>
   <p id="kcKey" style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.6rem,9vw,3rem);font-weight:800;margin-top:8px;line-height:1.1;overflow-wrap:anywhere">⌨️</p>
  </div>
- <div class="result" id="kcOut" style="display:block">JavaScript keyboard events ke liye: <b>e.key</b> (asli character), <b>e.code</b> (physical key ki jagah) aur purana <b>e.keyCode</b> — teeno yaha live dikhenge.</div>`;
+ <div class="result" id="kcOut" style="display:block" aria-live="polite">JavaScript keyboard events ke liye: <b>e.key</b> (asli character), <b>e.code</b> (physical key ki jagah) aur purana <b>e.keyCode</b> — teeno yaha live dikhenge.</div>`;
  const box=$('kcBox');
  const kcPrevent=e=>!e.ctrlKey&&!e.metaKey&&!e.altKey&&[' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageUp','PageDown','Home','End'].includes(e.key);
  box.addEventListener('keydown',e=>{
@@ -5135,6 +5168,7 @@ TOOL_FN.httpcodes=function(el){
   [504,'Gateway Timeout','Gateway ko samay par jawab nahi mila.'],
   [511,'Network Authentication Required','Network login chahiye — jaise public Wi-Fi ka captive portal.']];
  el.innerHTML=`
+ <label class="lbl" for="hcQ">Status code search karo</label>
  <input class="ti" id="hcQ" placeholder="Code ya naam search karo — jaise 404, 4xx ya timeout…"/>
  <div id="hcList" style="margin-top:14px"></div>`;
  const hcMatch=(c,q)=>{if(!q)return true;const m=q.match(/^([1-5])xx$/);if(m)return Math.floor(c[0]/100)===+m[1];
@@ -5152,7 +5186,7 @@ TOOL_FN.httpcodes=function(el){
 
 /* ---- PDF MERGER ---- */
 TOOL_FN.pdfmerge=function(el){
- let files=[],running=false;
+ let files=[],running=false,runSeq=0;
  el.innerHTML=`
  <label class="lbl">PDF Files Chuno (2 ya zyada)</label>
  <input class="ti" id="pmFile" type="file" accept="application/pdf,.pdf" multiple/>
@@ -5167,10 +5201,14 @@ TOOL_FN.pdfmerge=function(el){
    <button class="delbtn" data-mv="1" data-i="${i}" ${i===files.length-1?'disabled':''} style="color:var(--brand)" aria-label="${esc(f.name)} neeche karo">↓</button>
    <button class="delbtn" data-del="${i}" aria-label="${esc(f.name)} hatao">×</button></div>`).join('')
   :'<p style="color:var(--muted);font-weight:700">Abhi koi file nahi chuni.</p>';
-  $('pmList').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{if(running)return;const i=+b.dataset.i,j=i+(+b.dataset.mv);if(j<0||j>=files.length)return;[files[i],files[j]]=[files[j],files[i]];draw();});
-  $('pmList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(running)return;files.splice(+b.dataset.del,1);draw();});
+  $('pmList').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+(+b.dataset.mv);if(j<0||j>=files.length)return;[files[i],files[j]]=[files[j],files[i]];listChanged();});
+  $('pmList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{files.splice(+b.dataset.del,1);listChanged();});
  };
- $('pmFile').addEventListener('change',()=>{if(!running){files.push(...$('pmFile').files);draw();$('pmgStat').textContent='';}$('pmFile').value='';});
+ /* Merge chalte waqt list badle to chal raha kaam radd — pehle badlaav
+    chup-chaap ignore hota tha aur purani list ki PDF download ho jati thi. */
+ const listChanged=()=>{const was=running;runSeq++;running=false;const b=$('pmGo');if(b)b.disabled=false;draw();
+  $('pmgStat').textContent=was?'List badal gayi hai — chal raha merge radd kar diya. Nayi list ke liye Merge phir dabao.':'';};
+ $('pmFile').addEventListener('change',()=>{if($('pmFile').files.length){files.push(...$('pmFile').files);listChanged();}$('pmFile').value='';});
  $('pmGo').onclick=async()=>{
   if(running)return;
   const stat=$('pmgStat'),btn=$('pmGo');
@@ -5179,36 +5217,41 @@ TOOL_FN.pdfmerge=function(el){
   if(files.length>50){say('Ek baar mein zyada se zyada 50 PDF files rakho — kuch files hata kar dobara try karo.');return;}
   const total=files.reduce((a,f)=>a+f.size,0);
   if(total>100*1024*1024){say('Files kul '+fmtSize(total)+' hain — 100 MB se zyada par phone browser atak sakta hai. Do hisso mein merge karo.');return;}
+  const list=files.slice(),seq=++runSeq;
   running=true;btn.disabled=true;
   try{
    say('PDF library load ho rahi hai…');
-   if(!(await loadLib('pdflib'))){say('PDF library load nahi hui — internet check karke dobara try karo.');return;}
+   if(!(await loadLib('pdflib'))){if(seq===runSeq)say('PDF library load nahi hui — internet check karke dobara try karo.');return;}
+   if(seq!==runSeq)return;
    const out=await PDFLib.PDFDocument.create();
-   for(let i=0;i<files.length;i++){
-    const f=files[i];
-    say('Merge ho raha hai… file '+(i+1)+'/'+files.length+' ('+f.name+')');
+   for(let i=0;i<list.length;i++){
+    const f=list[i];
+    say('Merge ho raha hai… file '+(i+1)+'/'+list.length+' ('+f.name+')');
     let doc;
     try{
      const buf=await f.arrayBuffer(),head=new TextDecoder('latin1').decode(new Uint8Array(buf.slice(0,1024)));
      if(!head.includes('%PDF-'))throw new Error('not-pdf');
      doc=await PDFLib.PDFDocument.load(buf);
     }catch(e){throw new Error(f.name+' merge nahi hui — ye asli PDF nahi hai, file kharab hai, ya password-protected hai. Is file ko hata kar ya sahi PDF chun kar dobara try karo.');}
+    if(seq!==runSeq)return;
     if(!doc.getPageCount())throw new Error(f.name+' mein ek bhi page nahi mila — is file ko hata kar dobara try karo.');
     const pages=await out.copyPages(doc,doc.getPageIndices());
+    if(seq!==runSeq)return;
     pages.forEach(pg=>out.addPage(pg));
    }
    const bytes=await out.save();
+   if(seq!==runSeq)return;
    download('merged.pdf',new Blob([bytes],{type:'application/pdf'}));
    say('Ho gaya ✓ Merged PDF download ho gayi ('+out.getPageCount()+' pages).');
-  }catch(err){say(err&&err.message?err.message:'Merge nahi hua — dobara try karo.');}
-  finally{running=false;if(btn.isConnected)btn.disabled=false;}
+  }catch(err){if(seq===runSeq)say(err&&err.message?err.message:'Merge nahi hua — dobara try karo.');}
+  finally{if(seq===runSeq){running=false;if(btn.isConnected)btn.disabled=false;}}
  };
  draw();
 };
 
 /* ---- IMAGE FORMAT CONVERTER ---- */
 TOOL_FN.imgconvert=function(el){
- let img=null,srcFile=null,outBlob=null,outName='converted.png',loadSeq=0,prevUrl='';
+ let img=null,srcFile=null,outBlob=null,outName='converted.png',loadSeq=0,prevUrl='',convSeq=0,converting=false;
  const size=x=>x>=1048576?(x/1048576).toFixed(2)+' MB':(x/1024).toFixed(1)+' KB';
  el.innerHTML=`
  <label class="lbl">Photo Chuno</label>
@@ -5221,11 +5264,13 @@ TOOL_FN.imgconvert=function(el){
  <div class="result" id="icvOut" aria-live="polite"></div>
  <div id="icvPrev" style="margin-top:14px"></div>`;
  const clearOut=()=>{outBlob=null;$('icvDl').disabled=true;$('icvPrev').innerHTML='';if(prevUrl){URL.revokeObjectURL(prevUrl);prevUrl='';}};
- const settingChanged=()=>{if(outBlob){clearOut();$('icvOut').innerHTML='Setting badal gayi hai — naye format/quality ke liye Convert phir dabao.';}};
+ /* Convert chalte waqt setting badle to bhi purana format wala result radd —
+    pehle sirf ready result saaf hota tha, beech wala nahi. */
+ const settingChanged=()=>{convSeq++;if(outBlob||converting){converting=false;clearOut();$('icvOut').innerHTML='Setting badal gayi hai — naye format/quality ke liye Convert phir dabao.';}};
  $('icvQ').addEventListener('input',()=>{$('icvQVal').textContent=$('icvQ').value;settingChanged();});
  $('icvFmt').addEventListener('change',settingChanged);
  $('icvFile').addEventListener('change',()=>{
-  const f=$('icvFile').files[0],seq=++loadSeq;
+  const f=$('icvFile').files[0],seq=++loadSeq;convSeq++;converting=false;
   img=null;srcFile=null;clearOut();
   if(!f){$('icvOut').innerHTML='';return;}
   if(f.type&&!f.type.startsWith('image/')){$('icvOut').innerHTML='Ye image file nahi lagti — JPG, PNG ya WebP photo chuno.';return;}
@@ -5242,12 +5287,12 @@ TOOL_FN.imgconvert=function(el){
   if(!img||!srcFile){$('icvOut').innerHTML='Pehle photo chuno.';return;}
   if(img.naturalWidth>16384||img.naturalHeight>16384||img.naturalWidth*img.naturalHeight>60000000){
    clearOut();$('icvOut').innerHTML='Photo bahut badi hai ('+img.naturalWidth+' × '+img.naturalHeight+') — pehle Image Compressor se chhoti karke phir convert karo.';return;}
-  const fmt=$('icvFmt').value,q=(+$('icvQ').value)/100,seq=loadSeq;
+  const fmt=$('icvFmt').value,q=(+$('icvQ').value)/100,seq=++convSeq;converting=true;
   const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
   const ctx=c.getContext('2d');
   if(fmt==='jpeg'){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);}
   ctx.drawImage(img,0,0);
-  c.toBlob(b=>{if(seq!==loadSeq)return;
+  c.toBlob(b=>{if(seq!==convSeq)return;converting=false;
    if(!b){clearOut();$('icvOut').innerHTML='Convert nahi hua — photo bahut badi ho sakti hai, pehle compress karke try karo.';return;}
    const actual=b.type==='image/jpeg'?'jpeg':b.type==='image/webp'?'webp':'png';
    const base=(srcFile.name.replace(/\.[^.]+$/,'')||'photo').replace(/[\\/:*?"<>|]/g,'-');
@@ -5318,9 +5363,10 @@ TOOL_FN.rotateflip=function(el){
  $('rfR').onclick=()=>{rot=(rot+90)%360;redraw();};
  $('rfH').onclick=()=>{fh=!fh;redraw();};
  $('rfV').onclick=()=>{fv=!fv;redraw();};
- $('rfDl').onclick=()=>{if(outCanvas)outCanvas.toBlob(b=>{
+ $('rfDl').onclick=()=>{if(!outCanvas)return;const c=outCanvas,n=srcName;c.toBlob(b=>{
+   if(c!==outCanvas){$('rfStat').textContent='Photo badal gayi hai — nayi edited photo ke liye Download phir dabao.';return;}
    if(!b){$('rfStat').textContent='PNG nahi ban paya — photo bahut badi ho sakti hai, pehle compress karke try karo.';return;}
-   download(srcName+'-edited.png',b);},'image/png');};
+   download(n+'-edited.png',b);},'image/png');};
 };
 
 /* ---- TEXT → PDF ---- */
@@ -5340,7 +5386,15 @@ TOOL_FN.textpdf=function(el){
  </div>
  <p style="color:var(--muted);font-weight:700" id="txStat" aria-live="polite"></p>
  <p class="note">Lamba text apne aap agli page par chala jayega. Hindi (Devanagari) text ke liye Image → PDF ya browser print behtar rehta hai, kyunki basic PDF fonts Devanagari ko sahi nahi dikha pate — aisa text mile to ye tool kharab PDF banane ki jagah pehle hi rok dega.</p>`;
- let running=false;
+ let running=false,runSeq=0;
+ /* PDF bante waqt text/setting badle to chal raha kaam radd — warna purane
+    text ki PDF download ho jati thi; safal message bhi badlaav par saaf hota hai. */
+ const edited=()=>{if(running){runSeq++;running=false;$('txGo').disabled=false;
+   $('txStat').textContent='Text/setting badal gayi hai — chal raha PDF radd kar diya. Naye text ke liye PDF Banao phir dabao.';}
+  else $('txStat').textContent='';};
+ $('txTitle').addEventListener('input',edited);
+ $('txBody').addEventListener('input',edited);
+ $('txSize').addEventListener('change',edited);
  $('txGo').onclick=async()=>{
   if(running)return;
   const stat=$('txStat'),btn=$('txGo');
@@ -5352,12 +5406,13 @@ TOOL_FN.textpdf=function(el){
   const title=clean(rawTitle)||'Document',body=clean(rawBody);
   const bad=[...(title+'\n'+body)].find(ch=>{const c=ch.codePointAt(0);return c>255&&!'—–‘’“”•…'.includes(ch);});
   if(bad){say('Is text mein Devanagari/emoji jaisa akshar hai jo basic PDF font sahi nahi dikhayega. Text ko Hinglish (Roman) mein likho, ya Image → PDF / browser print use karo.');return;}
+  const size=parseInt($('txSize').value)||13,seq=++runSeq;
   running=true;btn.disabled=true;
   try{
    say('PDF library load ho rahi hai…');
-   if(!(await loadLib('jspdf'))){say('PDF library load nahi hui — internet check karke dobara try karo.');return;}
+   if(!(await loadLib('jspdf'))){if(seq===runSeq)say('PDF library load nahi hui — internet check karke dobara try karo.');return;}
+   if(seq!==runSeq)return;
    const{jsPDF}=window.jspdf,doc=new jsPDF();
-   const size=parseInt($('txSize').value)||13;
    const wrap=text=>text.split('\n').flatMap(p=>p.trim()?doc.splitTextToSize(p,180):['']);
    let y=20;
    doc.setFont('helvetica','bold');doc.setFontSize(size+5);
@@ -5369,8 +5424,8 @@ TOOL_FN.textpdf=function(el){
    const slug=title.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase();
    doc.save((slug||'document')+'.pdf');
    say('Ho gaya ✓ PDF download ho gayi ('+doc.getNumberOfPages()+' pages).'+(hadRupee?' ₹ ko PDF mein "Rs." likha gaya hai, kyunki basic PDF font mein ₹ nahi hota.':''));
-  }catch(e){say('PDF nahi bani — dobara try karo.');}
-  finally{running=false;if(btn.isConnected)btn.disabled=false;}
+  }catch(e){if(seq===runSeq)say('PDF nahi bani — dobara try karo.');}
+  finally{if(seq===runSeq){running=false;if(btn.isConnected)btn.disabled=false;}}
  };
 };
 
@@ -5378,40 +5433,48 @@ TOOL_FN.textpdf=function(el){
 TOOL_FN.signature=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Pen ka Rang</label><select class="ti" id="sgColor"><option value="#10203c">Gehra Neela (sign jaisa)</option><option value="#000000">Kaala</option><option value="#0b4fd6">Neela</option><option value="#d92d20">Laal</option></select></div>
-  <div class="field"><label>Pen ki Motai: <span id="sgWVal">3</span></label><input type="range" id="sgW" min="1" max="8" value="3"/></div>
+  <div class="field"><label for="sgColor">Pen ka Rang</label><select class="ti" id="sgColor"><option value="#10203c">Gehra Neela (sign jaisa)</option><option value="#000000">Kaala</option><option value="#0b4fd6">Neela</option><option value="#d92d20">Laal</option></select></div>
+  <div class="field"><label for="sgW">Pen ki Motai: <span id="sgWVal">3</span></label><input type="range" id="sgW" min="1" max="8" value="3"/></div>
  </div>
- <canvas id="sgPad" width="720" height="260" style="width:100%;height:auto;background:#fff;border:1.5px solid var(--line);border-radius:14px;touch-action:none;cursor:crosshair;margin-top:10px"></canvas>
+ <canvas id="sgPad" width="720" height="260" role="img" aria-label="Signature banane ka pad — ungli ya mouse se sign banao" style="width:100%;height:auto;background:#fff;border:1.5px solid var(--line);border-radius:14px;touch-action:none;cursor:crosshair;margin-top:10px"></canvas>
  <div class="btnrow">
   <button class="btn btn-ghost" id="sgClear">Saaf Karo</button>
   <button class="btn btn-brand" id="sgDl">Transparent PNG Download Karo</button>
  </div>
+ <div class="result" id="sgOut" aria-live="polite"></div>
  <p class="note">Background transparent rehta hai — PNG ko kisi bhi form ya document par chipka sakte ho. Sign sirf tumhare browser mein banta hai, kahin upload nahi hota.</p>`;
  const cv=$('sgPad'),ctx=cv.getContext('2d');
  if(!ctx){el.innerHTML='<div class="result" style="display:block">Tumhara browser canvas support nahi karta — signature pad ke liye koi modern browser (Chrome, Edge, Firefox, Safari) use karo.</div>';return;}
  ctx.lineCap='round';ctx.lineJoin='round';
- let drawing=false,last=null,hasInk=false;
+ let drawing=false,last=null,hasInk=false,dlSeq=0,dlPending=false;
  const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};};
  const pen=()=>{ctx.strokeStyle=$('sgColor').value;ctx.fillStyle=$('sgColor').value;ctx.lineWidth=+$('sgW').value;};
- cv.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);try{cv.setPointerCapture(e.pointerId);}catch(_){}
+ /* PNG bante waqt (toBlob async hai) pad badle — naya stroke ya Saaf Karo —
+    to purana sign download na ho; safal message bhi purana na rahe. */
+ const padChanged=msg=>{dlSeq++;if(dlPending){dlPending=false;$('sgOut').textContent=msg;}
+  else if($('sgOut').textContent)$('sgOut').textContent='';};
+ cv.addEventListener('pointerdown',e=>{padChanged('Pad badal gaya hai — naye sign ke liye Download phir dabao.');drawing=true;last=pos(e);try{cv.setPointerCapture(e.pointerId);}catch(_){}
   pen();ctx.beginPath();ctx.arc(last.x,last.y,Math.max(1,ctx.lineWidth/2),0,Math.PI*2);ctx.fill();hasInk=true;});
- cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);pen();ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();hasInk=true;last=p;});
+ cv.addEventListener('pointermove',e=>{if(!drawing)return;if(dlPending)padChanged('Pad badal gaya hai — naye sign ke liye Download phir dabao.');const p=pos(e);pen();ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();hasInk=true;last=p;});
  cv.addEventListener('pointerup',()=>{drawing=false;});
  cv.addEventListener('pointercancel',()=>{drawing=false;});
  $('sgW').addEventListener('input',()=>$('sgWVal').textContent=$('sgW').value);
- $('sgClear').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height);hasInk=false;};
+ $('sgClear').onclick=()=>{padChanged('Pad saaf kar diya hai — purana sign download nahi hoga.');ctx.clearRect(0,0,cv.width,cv.height);hasInk=false;};
  $('sgDl').onclick=()=>{if(!hasInk){toast('Pehle pad par sign banao — khaali pad download nahi hoga');return;}
-  cv.toBlob(b=>{if(!b){toast('PNG nahi ban paya — dobara try karo');return;}download('signature.png',b);},'image/png');};
+  const seq=++dlSeq;dlPending=true;$('sgOut').textContent='PNG ban raha hai…';
+  cv.toBlob(b=>{if(seq!==dlSeq)return;dlPending=false;
+   if(!b){$('sgOut').textContent='PNG nahi ban paya — dobara try karo.';toast('PNG nahi ban paya — dobara try karo');return;}
+   download('signature.png',b);$('sgOut').textContent='Ho gaya ✓ signature.png download ho gaya.';},'image/png');};
 };
 
 /* ---- WEEKDAY & DATE FACTS ---- */
 TOOL_FN.weekday=function(el){
  const _n=new Date();const today=_n.getFullYear()+'-'+String(_n.getMonth()+1).padStart(2,'0')+'-'+String(_n.getDate()).padStart(2,'0');
  el.innerHTML=`
- <label class="lbl">Date Chuno</label>
+ <label class="lbl" for="wdDate">Date Chuno</label>
  <input class="ti" id="wdDate" type="date" value="${today}"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="wdGo()">Date Ki Details Nikalo</button></div>
- <div class="result" id="wdOut"></div>`;
+ <div class="result" id="wdOut" aria-live="polite"></div>`;
  const HIN=['Ravivar','Somvar','Mangalvar','Budhvar','Guruvar','Shukravar','Shanivar'];
  const ZOD=[[1,19,'Capricorn (Makar)'],[2,18,'Aquarius (Kumbh)'],[3,20,'Pisces (Meen)'],[4,19,'Aries (Mesh)'],[5,20,'Taurus (Vrishabh)'],[6,20,'Gemini (Mithun)'],[7,22,'Cancer (Kark)'],[8,22,'Leo (Singh)'],[9,22,'Virgo (Kanya)'],[10,22,'Libra (Tula)'],[11,21,'Scorpio (Vrishchik)'],[12,21,'Sagittarius (Dhanu)'],[12,31,'Capricorn (Makar)']];
  window.wdGo=function(){
@@ -5433,6 +5496,7 @@ TOOL_FN.weekday=function(el){
   $('wdOut').innerHTML=`Din: <b style="font-size:1.35rem">${d.toLocaleDateString('en-IN',{weekday:'long'})} (${HIN[d.getDay()]})</b><br/>
   Saal ka <b>${doy}</b>va din · Saal mein <b>${total-doy}</b> din bache · Week number: <b>${week}</b><br/>
   Zodiac sign: <b>${zod}</b> · <span style="color:var(--muted)">${rel}</span>`;};
+ $('wdDate').addEventListener('input',()=>{$('wdOut').innerHTML=$('wdDate').value?'Date badal gayi hai — purani details hata di, "Date Ki Details Nikalo" dobara dabao.':'';});
  wdGo();
 };
 
@@ -5486,17 +5550,17 @@ TOOL_FN.countdown=function(el){
 TOOL_FN.bestdeal=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Pack A — Price (₹)</label><input class="ti" id="bdPa" type="number" min="0" value="99"/></div>
-  <div class="field"><label>Pack A — Quantity</label><input class="ti" id="bdQa" type="number" min="0" value="400"/></div>
-  <div class="field"><label>Pack A — Unit</label><select class="ti" id="bdUa"><option value="g">gram (g)</option><option value="kg">kg</option><option value="ml">ml</option><option value="L">Litre (L)</option><option value="pc">pieces</option></select></div>
+  <div class="field"><label for="bdPa">Pack A — Price (₹)</label><input class="ti" id="bdPa" type="number" min="0" value="99"/></div>
+  <div class="field"><label for="bdQa">Pack A — Quantity</label><input class="ti" id="bdQa" type="number" min="0" value="400"/></div>
+  <div class="field"><label for="bdUa">Pack A — Unit</label><select class="ti" id="bdUa"><option value="g">gram (g)</option><option value="kg">kg</option><option value="ml">ml</option><option value="L">Litre (L)</option><option value="pc">pieces</option></select></div>
  </div>
  <div class="frow" style="margin-top:8px">
-  <div class="field"><label>Pack B — Price (₹)</label><input class="ti" id="bdPb" type="number" min="0" value="179"/></div>
-  <div class="field"><label>Pack B — Quantity</label><input class="ti" id="bdQb" type="number" min="0" value="1"/></div>
-  <div class="field"><label>Pack B — Unit</label><select class="ti" id="bdUb"><option value="g">gram (g)</option><option value="kg" selected>kg</option><option value="ml">ml</option><option value="L">Litre (L)</option><option value="pc">pieces</option></select></div>
+  <div class="field"><label for="bdPb">Pack B — Price (₹)</label><input class="ti" id="bdPb" type="number" min="0" value="179"/></div>
+  <div class="field"><label for="bdQb">Pack B — Quantity</label><input class="ti" id="bdQb" type="number" min="0" value="1"/></div>
+  <div class="field"><label for="bdUb">Pack B — Unit</label><select class="ti" id="bdUb"><option value="g">gram (g)</option><option value="kg" selected>kg</option><option value="ml">ml</option><option value="L">Litre (L)</option><option value="pc">pieces</option></select></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="bdGo()">Sasta Kaunsa Hai?</button></div>
- <div class="result" id="bdOut"></div>
+ <div class="result" id="bdOut" aria-live="polite"></div>
  <p class="note">Bada pack hamesha sasta nahi hota — per-unit price hi asli sach hai. Kirana aur online shopping dono mein ye hisaab kaam aata hai.</p>`;
  const FAM={g:['weight',1],kg:['weight',1000],ml:['volume',1],L:['volume',1000],pc:['count',1]};
  window.bdGo=function(){
@@ -5517,6 +5581,7 @@ TOOL_FN.bestdeal=function(el){
   const fmt=v=>(v!==0&&Math.abs(v)<0.01)?'₹'+fmtNum(v,6):'₹'+v.toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec});
   $('bdOut').innerHTML=`Pack A: <b>${fmt(dispA)}</b> per ${base}<br/>Pack B: <b>${fmt(dispB)}</b> per ${base}<br/>`+
    (win?`<b style="font-size:1.25rem">Pack ${win} sasta hai — per unit ${fmtNum(save,2)}% ki bachat!</b>`:'<b style="font-size:1.2rem">Dono ki per-unit price barabar hai.</b>');};
+ ['bdPa','bdQa','bdUa','bdPb','bdQb','bdUb'].forEach(id=>$(id).addEventListener('input',()=>{$('bdOut').innerHTML='Pack ki detail badal gayi hai — purana hisaab hata diya, "Sasta Kaunsa Hai?" dobara dabao.';}));
  bdGo();
 };
 
@@ -5606,23 +5671,23 @@ ${nm}`;
 TOOL_FN.offercompare=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Offer A — Company</label><input class="ti" id="ofNa" value="Company A"/></div>
-  <div class="field"><label>Offer B — Company</label><input class="ti" id="ofNb" value="Company B"/></div>
+  <div class="field"><label for="ofNa">Offer A — Company</label><input class="ti" id="ofNa" value="Company A"/></div>
+  <div class="field"><label for="ofNb">Offer B — Company</label><input class="ti" id="ofNb" value="Company B"/></div>
  </div>
  <div class="frow" style="margin-top:8px">
-  <div class="field"><label>A ka CTC (₹ / saal)</label><input class="ti" id="ofCa" type="number" min="0" value="700000"/></div>
-  <div class="field"><label>B ka CTC (₹ / saal)</label><input class="ti" id="ofCb" type="number" min="0" value="650000"/></div>
+  <div class="field"><label for="ofCa">A ka CTC (₹ / saal)</label><input class="ti" id="ofCa" type="number" min="0" value="700000"/></div>
+  <div class="field"><label for="ofCb">B ka CTC (₹ / saal)</label><input class="ti" id="ofCb" type="number" min="0" value="650000"/></div>
  </div>
  <div class="frow" style="margin-top:8px">
-  <div class="field"><label>A ka Joining Bonus (₹)</label><input class="ti" id="ofBa" type="number" min="0" value="0"/></div>
-  <div class="field"><label>B ka Joining Bonus (₹)</label><input class="ti" id="ofBb" type="number" min="0" value="50000"/></div>
+  <div class="field"><label for="ofBa">A ka Joining Bonus (₹)</label><input class="ti" id="ofBa" type="number" min="0" value="0"/></div>
+  <div class="field"><label for="ofBb">B ka Joining Bonus (₹)</label><input class="ti" id="ofBb" type="number" min="0" value="50000"/></div>
  </div>
  <div class="frow" style="margin-top:8px">
-  <div class="field"><label>A ki Est. In-Hand / Mahina (₹)</label><input class="ti" id="ofIa" type="number" min="0" value="46000"/></div>
-  <div class="field"><label>B ki Est. In-Hand / Mahina (₹)</label><input class="ti" id="ofIb" type="number" min="0" value="44000"/></div>
+  <div class="field"><label for="ofIa">A ki Est. In-Hand / Mahina (₹)</label><input class="ti" id="ofIa" type="number" min="0" value="46000"/></div>
+  <div class="field"><label for="ofIb">B ki Est. In-Hand / Mahina (₹)</label><input class="ti" id="ofIb" type="number" min="0" value="44000"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="ofGo()">Compare Karo</button><button class="btn btn-ghost" onclick="openTool('salary')">In-Hand Estimate Nikalo</button></div>
- <div class="result" id="ofOut"></div>
+ <div class="result" id="ofOut" aria-live="polite"></div>
  <p class="note">Paisa hi sab kuch nahi — role, seekhne ka mauka, location aur company ki stability bhi dekho. Ye tool sirf numbers ki seedhi tulna karta hai. Joining bonus agar CTC ke andar hi shamil hai to bonus 0 rakho, warna kul value do baar gin jayegi.</p>`;
  window.ofGo=function(){
   const na=esc($('ofNa').value.trim()||'Company A'),nb=esc($('ofNb').value.trim()||'Company B');
@@ -5641,6 +5706,7 @@ TOOL_FN.offercompare=function(el){
   <tr><td><b>Pehle Saal ki Kul Value</b></td><td><b>${money(fa)}</b></td><td><b>${money(fb)}</b></td></tr>
   <tr><td>Est. In-Hand / Mahina</td><td>${money(ia)}</td><td>${money(ib)}</td></tr></table>
   Pehle saal mein aage: <b>${winY}</b><br/>Mahine ke cash mein aage: <b>${winM}</b>`;};
+ ['ofNa','ofNb','ofCa','ofCb','ofBa','ofBb','ofIa','ofIb'].forEach(id=>$(id).addEventListener('input',()=>{$('ofOut').innerHTML='Offer ki detail badal gayi hai — purani tulna hata di, "Compare Karo" dobara dabao.';}));
  ofGo();
 };
 
