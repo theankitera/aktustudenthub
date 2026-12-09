@@ -1662,10 +1662,10 @@ const randBelow=n=>{if(window.crypto&&crypto.getRandomValues){const lim=Math.flo
 /* ---- CGPA ---- */
 TOOL_FN.cgpa=function(el){
  el.innerHTML=`
- <label class="lbl">Apna CGPA daalo (0 – 10)</label>
+ <label class="lbl" for="cgIn">Apna CGPA daalo (0 – 10)</label>
  <input class="ti" id="cgIn" type="number" min="0" max="10" step="0.01" value="8.45"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="cgCalc()">Convert Karo</button><button class="btn btn-ghost" onclick="openTool('sgpa')">SGPA Se CGPA Banana Hai?</button></div>
- <div class="result" id="cgOut"></div>
+ <div class="result" id="cgOut" aria-live="polite"></div>
  <p class="note">AKTU grading: O=10, E=9, A=8, B=7, C=6, D=5, F=0. Percentage ke dono chalan wale formula diye gaye hain — form mein jo maanga ho wahi use karo.</p>`;
  window.cgCalc=function(){
   const raw=num($('cgIn').value);
@@ -1680,6 +1680,8 @@ TOOL_FN.cgpa=function(el){
    <tr><td>Division</td><td><b>${div}</b></td></tr></table>${v!==raw?'<br/><span style="color:var(--muted);font-size:.87rem">CGPA ko 2 decimal ('+v.toFixed(2)+') tak round karke hisaab hai — result par CGPA itne hi decimal mein aata hai.</span>':''}`;
  };
  cgCalc();
+ /* Input badalte hi purana result saaf — purana percentage naye CGPA ka na lage. */
+ ['input','change'].forEach(ev=>$('cgIn').addEventListener(ev,()=>{$('cgOut').innerHTML=$('cgIn').value.trim()===''?'':'Detail badal gayi hai — purana result hata diya, \"Convert Karo\" dobara dabao.';}));
 };
 
 /* ---- SGPA ---- */
@@ -1692,17 +1694,20 @@ TOOL_FN.sgpa=function(el){
    <button class="btn btn-ghost" onclick="sgAdd()">+ Subject Add Karo</button>
    <button class="btn btn-brand" onclick="sgCalc()">SGPA Calculate Karo</button>
  </div>
- <div class="result" id="sgOut"></div>`;
+ <div class="result" id="sgOut" aria-live="polite"></div>`;
  const grades=[['O — Outstanding',10],['E — Excellent',9],['A — Very Good',8],['B — Good',7],['C — Average',6],['D — Below Average',5],['F — Fail',0]];
+ const sgStale=()=>{if($('sgOut').innerHTML)$('sgOut').innerHTML='Detail badal gayi hai — purana result hata diya, \"SGPA Calculate Karo\" dobara dabao.';};
+ window.sgRemove=function(n){const r=document.getElementById('sgRow'+n);if(r)r.remove();sgStale();};
  window.sgAdd=function(){
   if(document.querySelectorAll('#sgRows .frow').length>=30){toast('Ek semester mein 30 se zyada subject nahi hote');return;}
   rows++;
   const d=document.createElement('div');d.className='frow';d.style.marginTop='10px';d.id='sgRow'+rows;
-  d.innerHTML=`<div class="field" style="flex:2"><label>Subject ${rows}</label><input class="ti" placeholder="Subject ka naam (optional)"/></div>
-   <div class="field"><label>Credits</label><input class="ti sg-cr" type="number" min="0" max="10" step="0.5" value="4"/></div>
-   <div class="field"><label>Grade</label><select class="ti sg-gr">${grades.map(g=>`<option value="${g[1]}" ${g[1]===8?'selected':''}>${g[0]}</option>`).join('')}</select></div>
-   <button class="delbtn" onclick="document.getElementById('sgRow${rows}').remove()" aria-label="Subject hatao">×</button>`;
+  d.innerHTML=`<div class="field" style="flex:2"><label for="sgName${rows}">Subject ${rows}</label><input class="ti" id="sgName${rows}" placeholder="Subject ka naam (optional)"/></div>
+   <div class="field"><label for="sgCr${rows}">Credits</label><input class="ti sg-cr" id="sgCr${rows}" type="number" min="0" max="10" step="0.5" value="4"/></div>
+   <div class="field"><label for="sgGr${rows}">Grade</label><select class="ti sg-gr" id="sgGr${rows}">${grades.map(g=>`<option value="${g[1]}" ${g[1]===8?'selected':''}>${g[0]}</option>`).join('')}</select></div>
+   <button class="delbtn" onclick="sgRemove(${rows})" aria-label="Subject ${rows} hatao">×</button>`;
   $('sgRows').appendChild(d);
+  sgStale();
  };
  window.sgCalc=function(){
   let tp=0,tc=0,bad=0;
@@ -1716,6 +1721,8 @@ TOOL_FN.sgpa=function(el){
   const s=Math.round(tp/tc*100)/100; /* dikhne wala SGPA hi percentage ka aadhar — 7.50 dikhkar 71.21% wala mismatch nahi */
   $('sgOut').innerHTML=`Tumhara SGPA: <b style="font-size:1.3rem">${s.toFixed(2)}</b> / 10 &nbsp;·&nbsp; Total credits: <b>${fmtNum(tc,2)}</b><br/>Percentage (× 9.5): <b>${fmtNum(s*9.5,2)}%</b> · Percentage (×10 − 7.5): <b>${fmtNum(Math.max(0,s*10-7.5),2)}%</b>`;
  };
+ /* Credits/grade badalte hi purana SGPA saaf — purana hisaab nayi detail ka na lage. */
+ ['input','change'].forEach(ev=>$('sgRows').addEventListener(ev,e=>{if(e.target.classList&&(e.target.classList.contains('sg-cr')||e.target.classList.contains('sg-gr')))sgStale();}));
  for(let i=0;i<5;i++)sgAdd();
 };
 
@@ -1723,12 +1730,12 @@ TOOL_FN.sgpa=function(el){
 TOOL_FN.attendance=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Attend ki hui classes</label><input class="ti" id="atA" type="number" min="0" value="54"/></div>
-  <div class="field"><label>Total classes hui</label><input class="ti" id="atT" type="number" min="1" value="68"/></div>
-  <div class="field"><label>Target %</label><input class="ti" id="atG" type="number" min="1" max="100" value="75"/></div>
+  <div class="field"><label for="atA">Attend ki hui classes</label><input class="ti" id="atA" type="number" min="0" value="54"/></div>
+  <div class="field"><label for="atT">Total classes hui</label><input class="ti" id="atT" type="number" min="1" value="68"/></div>
+  <div class="field"><label for="atG">Target %</label><input class="ti" id="atG" type="number" min="1" max="100" value="75"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="atCalc()">Hisaab Karo</button></div>
- <div class="result" id="atOut"></div>
+ <div class="result" id="atOut" aria-live="polite"></div>
  <p class="note">Formula: 75% ke liye zaruri classes = ceil((target × total − 100 × attended) / (100 − target)). Bunk tabhi safe hai jab uske baad bhi percentage target se upar rahe.</p>`;
  window.atCalc=function(){
   const a=num($('atA').value),t=num($('atT').value),g=num($('atG').value);
@@ -1747,6 +1754,8 @@ TOOL_FN.attendance=function(el){
   $('atOut').innerHTML=msg;
  };
  atCalc();
+ /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
+ ['atA','atT','atG'].forEach(id=>{const clear=()=>{$('atOut').innerHTML='Detail badal gayi hai — purana result hata diya, \"Hisaab Karo\" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- POMODORO ---- */
@@ -1767,7 +1776,7 @@ TOOL_FN.pomodoro=function(el){
    <button class="btn btn-brand" id="pmBtn">Start Karo</button>
    <button class="btn btn-ghost" id="pmReset">Reset</button>
  </div>
- <label class="lbl">Custom minutes</label>
+ <label class="lbl" for="pmCustom">Custom minutes</label>
  <div class="frow"><div class="field"><input class="ti" id="pmCustom" type="number" min="1" max="180" placeholder="Jaise 40"/></div><button class="btn btn-ghost" id="pmSet">Set Karo</button></div>
  <p class="note">Time khatam hone par halki si beep bajegi. Tool band karke dobara kholne par timer aur focus sessions is page-session mein bache rahenge (page refresh par reset). Break session mein nahi gina jata.</p>`;
  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
@@ -1811,9 +1820,9 @@ TOOL_FN.flashcards=function(el){
    <button class="btn btn-ghost" id="fcNext">Agla →</button>
  </div>
  <p style="text-align:center;color:var(--muted);font-weight:700" id="fcScore"></p>
- <label class="lbl">Apna card add karo</label>
+ <label class="lbl" for="fcNewQ">Apna card add karo</label>
  <input class="ti" id="fcNewQ" placeholder="Sawal likho…"/>
- <label class="lbl">Jawab</label>
+ <label class="lbl" for="fcNewA">Jawab</label>
  <input class="ti" id="fcNewA" placeholder="Jawab likho…"/>
  <div class="btnrow"><button class="btn btn-brand" id="fcAdd">Card Add Karo</button></div>`;
  const show=()=>{$('fcInner').classList.remove('flip');$('fcQ').textContent=deck[i][0];$('fcA').textContent=deck[i][1];$('fcNum').textContent=i+1;$('fcTot').textContent=deck.length;$('fcScore').textContent='Yaad hue: '+knownSet.size+' / '+deck.length+' cards';};
@@ -1900,7 +1909,7 @@ TOOL_FN.typing=function(el){
  let started=false,startT=0,endAt=0,timer=null,done=false;
  el.innerHTML=`
  <p style="background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:15px;font-size:1.05rem;line-height:1.7" id="tpText">${esc(target)}</p>
- <label class="lbl">Yaha type karo — pehla character dabate hi timer shuru</label>
+ <label class="lbl" for="tpIn">Yaha type karo — pehla character dabate hi timer shuru</label>
  <textarea class="ta" id="tpIn" placeholder="Type karna shuru karo…" style="min-height:80px"></textarea>
  <div class="outrow">
    <div class="outbox"><span>Time</span><b class="bl" id="tpTime">60</b></div>
@@ -1933,7 +1942,7 @@ TOOL_FN.typing=function(el){
 /* ---- WORD COUNTER ---- */
 TOOL_FN.wordcounter=function(el){
  el.innerHTML=`
- <label class="lbl">Apna text paste karo</label>
+ <label class="lbl" for="wcIn">Apna text paste karo</label>
  <textarea class="ta" id="wcIn" placeholder="Essay, assignment, SOP — kuch bhi paste karo…" style="min-height:150px"></textarea>
  <div class="outrow">
   <div class="outbox"><span>Words</span><b class="bl" id="wcW">0</b></div>
@@ -2010,12 +2019,12 @@ TOOL_FN.stopwatch=function(el){
 TOOL_FN.emi=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Loan Amount (₹)</label><input class="ti" id="emP" type="number" value="150000"/></div>
-  <div class="field"><label>Interest Rate (% / year)</label><input class="ti" id="emR" type="number" step="0.1" value="11"/></div>
-  <div class="field"><label>Time (saal)</label><input class="ti" id="emY" type="number" value="3"/></div>
+  <div class="field"><label for="emP">Loan Amount (₹)</label><input class="ti" id="emP" type="number" value="150000"/></div>
+  <div class="field"><label for="emR">Interest Rate (% / year)</label><input class="ti" id="emR" type="number" step="0.1" value="11"/></div>
+  <div class="field"><label for="emY">Time (saal)</label><input class="ti" id="emY" type="number" value="3"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="emCalc()">EMI Nikalo</button></div>
- <div class="result" id="emOut"></div>`;
+ <div class="result" id="emOut" aria-live="polite"></div>`;
  window.emCalc=function(){const P=num($('emP').value),R=num($('emR').value),Y=num($('emY').value);
   if(P===null||R===null||Y===null||P<=0||R<0||Y<=0){$('emOut').innerHTML='Loan amount aur time 0 se zyada, interest rate 0 ya usse zyada daalo.';return;}
   const n=Math.round(Y*12);
@@ -2026,18 +2035,20 @@ TOOL_FN.emi=function(el){
   if(!isFinite(emi)||!isFinite(total)){$('emOut').innerHTML='Value bahut badi hai — rakam, rate ya time kam karke dekho.';return;}
   $('emOut').innerHTML=`Monthly EMI: <b style="font-size:1.25rem">${inrP(emiP)}</b><br/>Total Interest: <b>${inrP(total-P)}</b> · Total Payment: <b>${inrP(total)}</b> · Kul kistein: <b>${n}</b>`;};
  emCalc();
+ /* Input badalte hi purana result saaf — purani EMI naye loan ki na lage. */
+ ['emP', 'emR', 'emY'].forEach(id=>{const clear=()=>{$('emOut').innerHTML='Detail badal gayi hai — purana result hata diya, "EMI Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- SIP ---- */
 TOOL_FN.sip=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Monthly SIP (₹)</label><input class="ti" id="siP" type="number" value="2000"/></div>
-  <div class="field"><label>Expected Return (% / year)</label><input class="ti" id="siR" type="number" step="0.1" value="12"/></div>
-  <div class="field"><label>Time (saal)</label><input class="ti" id="siY" type="number" value="5"/></div>
+  <div class="field"><label for="siP">Monthly SIP (₹)</label><input class="ti" id="siP" type="number" value="2000"/></div>
+  <div class="field"><label for="siR">Expected Return (% / year)</label><input class="ti" id="siR" type="number" step="0.1" value="12"/></div>
+  <div class="field"><label for="siY">Time (saal)</label><input class="ti" id="siY" type="number" value="5"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="siCalc()">Calculate Karo</button></div>
- <div class="result" id="siOut"></div>
+ <div class="result" id="siOut" aria-live="polite"></div>
  <p class="note">Ye sirf ek estimate hai — market returns fix nahi hote. Investment ka faisla soch-samajh kar lo.</p>`;
  window.siCalc=function(){const P=num($('siP').value),R=num($('siR').value),Y=num($('siY').value);
   if(P===null||R===null||Y===null||P<=0||R<-50||Y<=0){$('siOut').innerHTML='Monthly SIP aur time 0 se zyada, expected return −50% ya usse zyada daalo (market girne ka andaz bhi dekh sakte ho).';return;}
@@ -2047,17 +2058,19 @@ TOOL_FN.sip=function(el){
   if(!isFinite(fv)){$('siOut').innerHTML='Value bahut badi hai — rakam, return ya time kam karke dekho.';return;}
   $('siOut').innerHTML=`Kul kistein: <b>${n} mahine</b> · Total Invested: <b>${inrP(inv)}</b><br/>Estimated Value: <b style="font-size:1.25rem">${inrP(fv)}</b><br/>${fv>=inv?'Wealth Gain':'Nuksaan ka andaz'}: <b style="color:${fv>=inv?'var(--teal)':'#dc2626'}">${inrP(Math.abs(fv-inv))}</b>`;};
  siCalc();
+ /* Input badalte hi purana result saaf — purana estimate nayi SIP ka na lage. */
+ ['siP', 'siR', 'siY'].forEach(id=>{const clear=()=>{$('siOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Calculate Karo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- BMI ---- */
 TOOL_FN.bmi=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Weight (kg)</label><input class="ti" id="bmW" type="number" step="0.1" value="65"/></div>
-  <div class="field"><label>Height (cm)</label><input class="ti" id="bmH" type="number" value="170"/></div>
+  <div class="field"><label for="bmW">Weight (kg)</label><input class="ti" id="bmW" type="number" step="0.1" value="65"/></div>
+  <div class="field"><label for="bmH">Height (cm)</label><input class="ti" id="bmH" type="number" value="170"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="bmCalc()">BMI Nikalo</button></div>
- <div class="result" id="bmOut"></div>`;
+ <div class="result" id="bmOut" aria-live="polite"></div>`;
  window.bmCalc=function(){const w=num($('bmW').value),h=num($('bmH').value);
   if(w===null||h===null||w<2||w>500||h<50||h>250){$('bmOut').innerHTML='Weight 2–500 kg aur height 50–250 cm ke beech sahi daalo.';return;}
   const bmi=+(w/Math.pow(h/100,2)).toFixed(2);
@@ -2065,15 +2078,17 @@ TOOL_FN.bmi=function(el){
   const col=bmi>=18.5&&bmi<25?'var(--teal)':'var(--accent)';
   $('bmOut').innerHTML=`Tumhara BMI: <b style="font-size:1.35rem">${fmtNum(bmi,2)}</b> — Category: <b style="color:${col}">${cat}</b><br/><span style="color:var(--muted);font-size:.88rem">Healthy range: 18.5 – 24.9. BMI ek general indicator hai, medical advice nahi.</span>`;};
  bmCalc();
+ /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
+ ['bmW', 'bmH'].forEach(id=>{const clear=()=>{$('bmOut').innerHTML='Detail badal gayi hai — purana result hata diya, "BMI Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- AGE ---- */
 TOOL_FN.age=function(el){
  el.innerHTML=`
- <label class="lbl">Date of Birth</label>
+ <label class="lbl" for="agDob">Date of Birth</label>
  <input class="ti" id="agDob" type="date" value="2003-08-15"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="agCalc()">Age Nikalo</button></div>
- <div class="result" id="agOut"></div>`;
+ <div class="result" id="agOut" aria-live="polite"></div>`;
  window.agCalc=function(){const v=$('agDob').value;if(!v){$('agOut').innerHTML='Pehle date of birth chuno.';return;}
   const dob=new Date(v+'T00:00:00'),now=new Date();
   const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -2090,6 +2105,8 @@ TOOL_FN.age=function(el){
   const nd=birthdayToday?0:dayDiff(addMonths(dob,(y+1)*12),today);
   $('agOut').innerHTML=`Tumhari age: <b style="font-size:1.25rem">${y} saal, ${m} mahine, ${d} din</b><br/>Kul din jeeye: <b>${days.toLocaleString('en-IN')}</b> · Agla birthday: ${birthdayToday?'<b>aaj hai</b> 🎂':`<b>${nd} din</b> baad 🎂`}`;};
  agCalc();
+ /* DOB badalte hi purana result saaf — purani age nayi DOB ki na lage. */
+ ['agDob'].forEach(id=>{const clear=()=>{$('agOut').innerHTML='Date badal gayi hai — purana result hata diya, "Age Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- UNIT CONVERTER ---- */
@@ -2100,15 +2117,15 @@ TOOL_FN.unit=function(el){
   data:{label:'Data',units:{'MB':1,'GB':1024,'KB':1/1024,'TB':1048576,'Byte':1/1048576}}
  };
  el.innerHTML=`
- <label class="lbl">Category</label>
+ <label class="lbl" for="unCat">Category</label>
  <select class="ti" id="unCat"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option><option value="data">Data</option></select>
  <div class="frow" style="margin-top:12px">
-  <div class="field"><label>Value</label><input class="ti" id="unV" type="number" value="1"/></div>
-  <div class="field"><label>From</label><select class="ti" id="unF"></select></div>
-  <div class="field"><label>To</label><select class="ti" id="unT"></select></div>
+  <div class="field"><label for="unV">Value</label><input class="ti" id="unV" type="number" value="1"/></div>
+  <div class="field"><label for="unF">From</label><select class="ti" id="unF"></select></div>
+  <div class="field"><label for="unT">To</label><select class="ti" id="unT"></select></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="unCalc()">Convert Karo</button></div>
- <div class="result" id="unOut"></div>`;
+ <div class="result" id="unOut" aria-live="polite"></div>`;
  const fill=()=>{const c=$('unCat').value;let names;
   if(c==='temp')names=['Celsius','Fahrenheit','Kelvin'];else names=Object.keys(U[c].units);
   $('unF').innerHTML=names.map(n=>`<option>${n}</option>`).join('');
@@ -2123,19 +2140,21 @@ TOOL_FN.unit=function(el){
   if(!isFinite(r)){$('unOut').innerHTML='Value bahut badi hai — chhoti value daalo.';return;}
   $('unOut').innerHTML=`${v} ${f} = <b style="font-size:1.2rem">${fmtNum(r)}</b> ${t}`;};
  $('unCat').addEventListener('change',fill);fill();
+ /* Value/From/To badalte hi purana result saaf — purana conversion naye input ka na lage (category badalne par fill() fresh hisaab karta hai). */
+ ['unV', 'unF', 'unT'].forEach(id=>{const clear=()=>{$('unOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Convert Karo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- PERCENTAGE ---- */
 TOOL_FN.percent=function(el){
  el.innerHTML=`
- <label class="lbl">Mode</label>
+ <label class="lbl" for="pcMode">Mode</label>
  <select class="ti" id="pcMode"><option value="of">X% of Y kitna hota hai?</option><option value="is">X, Y ka kitna % hai?</option><option value="chg">Increase / Decrease % (purani → nayi value)</option></select>
  <div class="frow" style="margin-top:12px">
-  <div class="field"><label id="pcL1">X (%)</label><input class="ti" id="pcA" type="number" value="15"/></div>
-  <div class="field"><label id="pcL2">Y</label><input class="ti" id="pcB" type="number" value="2400"/></div>
+  <div class="field"><label id="pcL1" for="pcA">X (%)</label><input class="ti" id="pcA" type="number" value="15"/></div>
+  <div class="field"><label id="pcL2" for="pcB">Y</label><input class="ti" id="pcB" type="number" value="2400"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="pcCalc()">Calculate Karo</button></div>
- <div class="result" id="pcOut"></div>`;
+ <div class="result" id="pcOut" aria-live="polite"></div>`;
  window.pcCalc=function(){const a=num($('pcA').value),b=num($('pcB').value),m=$('pcMode').value;
   if(a===null||b===null){$('pcOut').innerHTML='Dono values daalo.';return;}
   if(!isFinite(a)||!isFinite(b)){$('pcOut').innerHTML='Value bahut badi hai — chhoti value daalo.';return;}
@@ -2150,33 +2169,35 @@ TOOL_FN.percent=function(el){
  const pcSync=()=>{const l=pcLabels[$('pcMode').value];$('pcL1').textContent=l[0];$('pcL2').textContent=l[1];pcCalc();};
  $('pcMode').addEventListener('change',pcSync);
  pcSync();
+ /* Value badalte hi purana result saaf — purana hisaab nayi value ka na lage (mode badalne par pcSync fresh hisaab karta hai). */
+ ['pcA', 'pcB'].forEach(id=>{const clear=()=>{$('pcOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Calculate Karo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- JSON ---- */
 TOOL_FN.json=function(el){
  el.innerHTML=`
- <label class="lbl">Apna JSON paste karo</label>
+ <label class="lbl" for="jsIn">Apna JSON paste karo</label>
  <textarea class="ta" id="jsIn" style="min-height:140px" placeholder='{"name":"AKTU","tools":30}'></textarea>
  <div class="btnrow">
   <button class="btn btn-brand" onclick="jsFmt(2)">Format Karo</button>
   <button class="btn btn-ghost" onclick="jsFmt(0)">Minify Karo</button>
   <button class="btn btn-ghost" onclick="jsCopy()">Output Copy Karo</button>
  </div>
- <label class="lbl">Output</label>
+ <label class="lbl" for="jsOut">Output</label>
  <textarea class="ta" id="jsOut" style="min-height:140px" readonly placeholder="Result yaha aayega…"></textarea>
- <div class="result" id="jsMsg"></div>`;
+ <div class="result" id="jsMsg" aria-live="polite"></div>`;
  let jsLastSp=null,jsLastIn=null;
  window.jsCopy=function(){if(jsLastSp===null){toast('Pehle JSON format karo — copy karne ko kuch nahi hai');return;}
   if($('jsIn').value!==jsLastIn){jsFmt(jsLastSp);if($('jsIn').value!==jsLastIn)return;}
   copyText($('jsOut').value,'JSON copy ho gaya ✓');};
  window.jsFmt=function(sp){const raw=$('jsIn').value.trim();
-  if(!raw){$('jsMsg').innerHTML='Pehle JSON paste karo.';return;}
+  if(!raw){$('jsOut').value='';jsLastIn=null;$('jsMsg').innerHTML='Pehle JSON paste karo.';return;}
   let obj;
   try{obj=JSON.parse(raw);}
   catch(e){let loc='';const m=/position (\d+)/.exec(e.message||'');
    if(m){const pos=+m[1],before=raw.slice(0,pos);
     loc=' (line '+before.split('\n').length+', column '+(pos-before.lastIndexOf('\n'))+')';}
-   $('jsMsg').innerHTML='<span style="color:var(--danger)">✗ Invalid JSON'+loc+':</span> '+esc(e.message)+' — purana output barkarar hai.';return;}
+   $('jsOut').value='';jsLastIn=null;$('jsMsg').innerHTML='<span style="color:var(--danger)">✗ Invalid JSON'+loc+':</span> '+esc(e.message);return;}
   $('jsOut').value=sp?JSON.stringify(obj,null,sp):JSON.stringify(obj);jsLastSp=sp;jsLastIn=$('jsIn').value;
   const kind=Array.isArray(obj)?'Array — '+obj.length+' items':obj===null?'null value':
    typeof obj==='object'?'Object — '+Object.keys(obj).length+' top-level keys':
@@ -2203,23 +2224,26 @@ TOOL_FN.json=function(el){
   $('jsMsg').innerHTML='✓ Valid JSON hai. <b>'+kind+'</b>'+
    (warns.length?'<br/><span style="color:var(--danger)">⚠ '+warns.map(esc).join('<br/>⚠ ')+'</span>':'');
  };
+ /* Input badalte hi purana output saaf — purana JSON naye input ka na lage; Copy phir bhi current input se fresh banayega. */
+ $('jsIn').addEventListener('input',()=>{if(jsLastIn!==null&&$('jsIn').value!==jsLastIn){$('jsOut').value='';jsLastIn=null;$('jsMsg').innerHTML='Input badal gaya hai — purana output hata diya, Format ya Minify dobara dabao.';}});
 };
 
 /* ---- BASE64 ---- */
 TOOL_FN.base64=function(el){
  el.innerHTML=`
- <label class="lbl">Text</label>
+ <label class="lbl" for="b6In">Text</label>
  <textarea class="ta" id="b6In" placeholder="Text ya Base64 yaha daalo…"></textarea>
  <div class="btnrow">
   <button class="btn btn-brand" onclick="b6Go(true)">Encode Karo →</button>
   <button class="btn btn-ghost" onclick="b6Go(false)">← Decode Karo</button>
   <button class="btn btn-ghost" onclick="b6Copy()">Output Copy Karo</button>
  </div>
- <label class="lbl">Output</label>
- <textarea class="ta" id="b6Out" readonly placeholder="Result yaha aayega…"></textarea>`;
+ <label class="lbl" for="b6Out">Output</label>
+ <textarea class="ta" id="b6Out" readonly placeholder="Result yaha aayega…"></textarea>
+ <div class="result" id="b6Msg" aria-live="polite"></div>`;
  let b6LastEnc=null,b6LastIn=null;
  window.b6Go=function(enc){const v=$('b6In').value;
-  if(!v.trim()){toast(enc?'Pehle text likho':'Pehle Base64 likho');return;}
+  if(!v.trim()){$('b6Out').value='';b6LastIn=null;toast(enc?'Pehle text likho':'Pehle Base64 likho');return;}
   try{
    if(enc){const bytes=new TextEncoder().encode(v);let bin='';
     for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
@@ -2230,42 +2254,45 @@ TOOL_FN.base64=function(el){
     const bin=atob(s);const bytes=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
     $('b6Out').value=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}
-   b6LastEnc=enc;b6LastIn=v;
-  }catch(e){toast('Galat input — '+(enc?'encode nahi hua':'ye valid Base64 nahi hai'));}
+   b6LastEnc=enc;b6LastIn=v;$('b6Msg').innerHTML='';
+  }catch(e){$('b6Out').value='';b6LastIn=null;toast('Galat input — '+(enc?'encode nahi hua':'ye valid Base64 nahi hai'));}
  };
  window.b6Copy=function(){if(b6LastEnc===null){toast('Pehle Encode ya Decode karo — copy karne ko kuch nahi hai');return;}
   if($('b6In').value!==b6LastIn){b6Go(b6LastEnc);if($('b6In').value!==b6LastIn)return;}
   copyText($('b6Out').value,'Copy ho gaya ✓');};
+ $('b6In').addEventListener('input',()=>{if(b6LastIn!==null&&$('b6In').value!==b6LastIn){$('b6Out').value='';b6LastIn=null;$('b6Msg').innerHTML='Input badal gaya hai — purana output hata diya, Encode ya Decode dobara dabao.';}});
 };
 
 /* ---- URL ---- */
 TOOL_FN.urltool=function(el){
  el.innerHTML=`
- <label class="lbl">Text / URL</label>
+ <label class="lbl" for="urIn">Text / URL</label>
  <textarea class="ta" id="urIn" placeholder="aktu notes &amp; pyq? page=1"></textarea>
  <div class="btnrow">
   <button class="btn btn-brand" onclick="urGo(true)">Encode Karo →</button>
   <button class="btn btn-ghost" onclick="urGo(false)">← Decode Karo</button>
   <button class="btn btn-ghost" onclick="urCopy()">Output Copy Karo</button>
  </div>
- <label class="lbl">Output</label>
+ <label class="lbl" for="urOut">Output</label>
  <textarea class="ta" id="urOut" readonly placeholder="Result yaha aayega…"></textarea>
+ <div class="result" id="urMsg" aria-live="polite"></div>
  <p class="note">Ye URL ka ek hissa (component) encode karta hai — : / ? &amp; jaise nishan bhi encode honge, poora link waise ka waisa nahi rahega. Decode mein + ko space mana jata hai (query-string wala niyam).</p>`;
  let urLastEnc=null,urLastIn=null;
  window.urGo=function(enc){const v=$('urIn').value;
-  if(!v){toast('Pehle text ya encoded hissa likho');return;}
-  try{$('urOut').value=enc?encodeURIComponent(v):decodeURIComponent(v.replace(/\+/g,' '));urLastEnc=enc;urLastIn=v;}
-  catch(e){toast(enc?'Encode nahi hua — input mein kharab character hai':'Decode nahi hua — % ke baad sahi code chahiye');}
+  if(!v){$('urOut').value='';urLastIn=null;toast('Pehle text ya encoded hissa likho');return;}
+  try{$('urOut').value=enc?encodeURIComponent(v):decodeURIComponent(v.replace(/\+/g,' '));urLastEnc=enc;urLastIn=v;$('urMsg').innerHTML='';}
+  catch(e){$('urOut').value='';urLastIn=null;toast(enc?'Encode nahi hua — input mein kharab character hai':'Decode nahi hua — % ke baad sahi code chahiye');}
  };
  window.urCopy=function(){if(urLastEnc===null){toast('Pehle Encode ya Decode karo — copy karne ko kuch nahi hai');return;}
   if($('urIn').value!==urLastIn){urGo(urLastEnc);if($('urIn').value!==urLastIn)return;}
   copyText($('urOut').value,'Copy ho gaya ✓');};
+ $('urIn').addEventListener('input',()=>{if(urLastIn!==null&&$('urIn').value!==urLastIn){$('urOut').value='';urLastIn=null;$('urMsg').innerHTML='Input badal gaya hai — purana output hata diya, Encode ya Decode dobara dabao.';}});
 };
 
 /* ---- CASE ---- */
 TOOL_FN.casetool=function(el){
  el.innerHTML=`
- <label class="lbl">Apna text</label>
+ <label class="lbl" for="csIn">Apna text</label>
  <textarea class="ta" id="csIn" placeholder="Assignment title, essay, code variable — kuch bhi…"></textarea>
  <div class="btnrow">
   <button class="btn btn-brand" onclick="csGo('upper')">UPPERCASE</button>
@@ -2276,12 +2303,13 @@ TOOL_FN.casetool=function(el){
   <button class="btn btn-ghost" onclick="csGo('snake')">snake_case</button>
   <button class="btn btn-ghost" onclick="csGo('kebab')">kebab-case</button>
  </div>
- <label class="lbl">Output</label>
+ <label class="lbl" for="csOut">Output</label>
  <textarea class="ta" id="csOut" readonly placeholder="Result yaha aayega…"></textarea>
- <div class="btnrow"><button class="btn btn-ghost" onclick="csCopy()">Output Copy Karo</button></div>`;
+ <div class="btnrow"><button class="btn btn-ghost" onclick="csCopy()">Output Copy Karo</button></div>
+ <div class="result" id="csMsg" aria-live="polite"></div>`;
  let csLastMode=null,csLastIn=null;
  window.csGo=function(m){const t=$('csIn').value;
-  if(!t.trim()){toast('Pehle text likho');return;}
+  if(!t.trim()){$('csOut').value='';csLastIn=null;toast('Pehle text likho');return;}
   const splitWords=x=>x.replace(/([\p{Ll}\p{N}])(\p{Lu})/gu,'$1 $2').replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu,'$1 $2').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   const cap=w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();
   let r=t;
@@ -2292,28 +2320,30 @@ TOOL_FN.casetool=function(el){
   else if(m==='camel')r=splitWords(t).map((w,i)=>i?cap(w):w.toLowerCase()).join('');
   else if(m==='snake')r=splitWords(t).map(w=>w.toLowerCase()).join('_');
   else if(m==='kebab')r=splitWords(t).map(w=>w.toLowerCase()).join('-');
-  if((m==='camel'||m==='snake'||m==='kebab')&&!r){toast('Text mein akshar ya ank chahiye');return;}
-  $('csOut').value=r;csLastMode=m;csLastIn=t;};
+  if((m==='camel'||m==='snake'||m==='kebab')&&!r){$('csOut').value='';csLastIn=null;toast('Text mein akshar ya ank chahiye');return;}
+  $('csOut').value=r;csLastMode=m;csLastIn=t;$('csMsg').innerHTML='';};
  window.csCopy=function(){if(csLastMode===null){toast('Pehle koi case chuno — copy karne ko kuch nahi hai');return;}
   if($('csIn').value!==csLastIn){csGo(csLastMode);if($('csIn').value!==csLastIn)return;}
   copyText($('csOut').value,'Copy ho gaya ✓');};
+ $('csIn').addEventListener('input',()=>{if(csLastIn!==null&&$('csIn').value!==csLastIn){$('csOut').value='';csLastIn=null;$('csMsg').innerHTML='Input badal gaya hai — purana output hata diya, case wala button dobara dabao.';}});
 };
 
 /* ---- PASSWORD ---- */
 TOOL_FN.password=function(el){
  el.innerHTML=`
- <label class="lbl">Length: <span id="pwLenVal">16</span> characters</label>
+ <label class="lbl" for="pwLen">Length: <span id="pwLenVal">16</span> characters</label>
  <input type="range" id="pwLen" min="6" max="64" value="16"/>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
-  <label class="chk"><input type="checkbox" id="pwUp" checked/> ABC</label>
-  <label class="chk"><input type="checkbox" id="pwLo" checked/> abc</label>
-  <label class="chk"><input type="checkbox" id="pwNum" checked/> 123</label>
-  <label class="chk"><input type="checkbox" id="pwSym" checked/> #$&</label>
+  <label class="chk" for="pwUp"><input type="checkbox" id="pwUp" checked/> ABC</label>
+  <label class="chk" for="pwLo"><input type="checkbox" id="pwLo" checked/> abc</label>
+  <label class="chk" for="pwNum"><input type="checkbox" id="pwNum" checked/> 123</label>
+  <label class="chk" for="pwSym"><input type="checkbox" id="pwSym" checked/> #$&</label>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="pwGo()">Naya Password Banao</button>
  <button class="btn btn-ghost" onclick="pwCopy()">Copy Karo</button></div>
- <label class="lbl">Tumhara password</label>
+ <label class="lbl" for="pwOut">Tumhara password</label>
  <input class="ti mono" id="pwOut" readonly style="font-size:1.05rem"/>
+ <div class="result" id="pwMsg" aria-live="polite"></div>
  <p class="note">Password tumhare browser mein hi banta hai — kahin save ya send nahi hota. Har chune hue type (ABC / abc / 123 / #$&) se kam se kam ek character pakka aayega. Har site ke liye alag password rakho.</p>`;
  const upd=()=>{$('pwLenVal').textContent=$('pwLen').value;};
  $('pwLen').addEventListener('input',upd);
@@ -2329,23 +2359,28 @@ TOOL_FN.password=function(el){
   const chars=sets.map(pick);
   while(chars.length<len)chars.push(pick(all));
   for(let i=chars.length-1;i>0;i--){const j=randInt(i+1);const t=chars[i];chars[i]=chars[j];chars[j]=t;}
-  $('pwOut').value=chars.join('');pwLast=pwSettings();return true;
+  $('pwOut').value=chars.join('');pwLast=pwSettings();$('pwMsg').innerHTML='';return true;
  };
  /* Copy hamesha current length/options ka password deta hai — settings badal kar purana password copy nahi hoga; settings wahi hon to dikh raha password hi copy hoga. */
  window.pwCopy=function(){if(pwSettings()!==pwLast&&!pwGo())return;
   copyText($('pwOut').value,'Password copy ho gaya ✓');};
+ /* Settings badalte hi purana password saaf — purani length/options ka password nayi setting ka na lage; Copy current settings se fresh banayega. */
+ const pwStale=()=>{if(pwLast!==null&&pwSettings()!==pwLast){$('pwOut').value='';pwLast=null;$('pwMsg').innerHTML='Settings badal gayi hain — purana password hata diya, "Naya Password Banao" dabao.';}};
+ $('pwLen').addEventListener('input',pwStale);
+ ['pwUp','pwLo','pwNum','pwSym'].forEach(id=>$(id).addEventListener('change',pwStale));
  pwGo();
 };
 
 /* ---- UUID ---- */
 TOOL_FN.uuid=function(el){
  el.innerHTML=`
- <label class="lbl">Kitne UUID chahiye?</label>
+ <label class="lbl" for="uuN">Kitne UUID chahiye?</label>
  <input class="ti" id="uuN" type="number" min="1" max="50" value="5"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="uuGo()">Generate Karo</button>
  <button class="btn btn-ghost" onclick="uuCopy()">Copy Karo</button></div>
- <label class="lbl">Output</label>
- <textarea class="ta mono" id="uuOut" readonly style="font-size:.88rem"></textarea>`;
+ <label class="lbl" for="uuOut">Output</label>
+ <textarea class="ta mono" id="uuOut" readonly style="font-size:.88rem"></textarea>
+ <div class="result" id="uuMsg" aria-live="polite"></div>`;
  let uuLast=null;
  window.uuGo=function(){const n=num($('uuN').value);if(n===null||!Number.isInteger(n)||n<1||n>50){toast('UUID ki sankhya 1–50 ke beech poori sankhya daalo');return false;}const out=[];
   if(!(window.crypto&&(crypto.randomUUID||crypto.getRandomValues))){toast('Is browser mein secure random uplabdh nahi hai — UUID nahi ban sakta');return false;}
@@ -2353,10 +2388,11 @@ TOOL_FN.uuid=function(el){
    const b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=(b[6]&0x0f)|0x40;b[8]=(b[8]&0x3f)|0x80;
    const hx=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
    out.push(hx.slice(0,8)+'-'+hx.slice(8,12)+'-'+hx.slice(12,16)+'-'+hx.slice(16,20)+'-'+hx.slice(20));}
-  $('uuOut').value=out.join('\n');uuLast=n;return true;};
+  $('uuOut').value=out.join('\n');uuLast=n;$('uuMsg').innerHTML='';return true;};
  /* Copy hamesha current sankhya ke UUID deta hai — sankhya badal kar purani list copy nahi hogi; sankhya wahi ho to dikh rahi list hi copy hogi. */
  window.uuCopy=function(){if(num($('uuN').value)!==uuLast&&!uuGo())return;
   copyText($('uuOut').value,'UUIDs copy ho gaye ✓');};
+ $('uuN').addEventListener('input',()=>{if(uuLast!==null&&num($('uuN').value)!==uuLast){$('uuOut').value='';uuLast=null;$('uuMsg').innerHTML='Sankhya badal gayi hai — purani list hata di, "Generate Karo" dobara dabao.';}});
  uuGo();
 };
 
@@ -2364,12 +2400,12 @@ TOOL_FN.uuid=function(el){
 TOOL_FN.color=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Color chuno</label><input type="color" id="clPick" value="#0b4fd6"/></div>
-  <div class="field" style="flex:2"><label>HEX value</label><input class="ti mono" id="clHex" value="#0B4FD6"/></div>
+  <div class="field"><label for="clPick">Color chuno</label><input type="color" id="clPick" value="#0b4fd6"/></div>
+  <div class="field" style="flex:2"><label for="clHex">HEX value</label><input class="ti mono" id="clHex" value="#0B4FD6"/></div>
  </div>
  <div id="clPrev" style="height:74px;border-radius:14px;margin-top:16px;border:1.5px solid var(--line);background:#0b4fd6"></div>
- <div id="clMsg" style="color:var(--danger);font-size:.9rem;margin-top:8px"></div>
- <div class="result" id="clOut"></div>`;
+ <div id="clMsg" aria-live="polite" style="color:var(--danger);font-size:.9rem;margin-top:8px"></div>
+ <div class="result" id="clOut" aria-live="polite"></div>`;
  const parseHex=(raw)=>{
   let hex=String(raw).trim().replace(/^#/,'');
   if(!/^[0-9a-fA-F]+$/.test(hex)||![3,4,6,8].includes(hex.length))return null;
@@ -2477,15 +2513,16 @@ TOOL_FN.jwt=function(el){
 /* ---- QR ---- */
 TOOL_FN.qr=function(el){
  el.innerHTML=`
- <label class="lbl">Link ya text</label>
+ <label class="lbl" for="qrIn">Link ya text</label>
  <input class="ti" id="qrIn" value="https://aktu.ac.in" placeholder="https://… ya koi bhi text"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="qrGo()">QR Banao</button>
  <button class="btn btn-ghost" onclick="qrDl()">PNG Download Karo</button></div>
  <div id="qrBox" style="display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:22px;margin-top:16px;min-height:220px"></div>`;
- let qrLast=null;
- window.qrGo=async function(){const v=$('qrIn').value.trim();if(!v){toast('Pehle link ya text daalo');return false;}
+ let qrLast=null,qrSeq=0;
+ window.qrGo=async function(){const v=$('qrIn').value.trim();if(!v){toast('Pehle link ya text daalo');return false;}const seq=++qrSeq;
   const box=$('qrBox');box.innerHTML='<p style="color:#333;font-weight:600">QR ban raha hai…</p>';
-  if(!(await loadLib('qr'))){box.innerHTML='<p style="color:#333;font-weight:600">QR library load nahi hui — net check karke dobara try karo.</p>';qrLast=null;return false;}
+  const loaded=await loadLib('qr');if(seq!==qrSeq)return false;
+  if(!loaded){box.innerHTML='<p style="color:#333;font-weight:600">QR library load nahi hui — net check karke dobara try karo.</p>';qrLast=null;return false;}
   box.innerHTML='';
   try{new QRCode(box,{text:v,width:200,height:200,correctLevel:QRCode.CorrectLevel.M});qrLast=v;return true;}
   catch(e){box.innerHTML='<p style="color:#333;font-weight:600">Text bahut lamba hai — QR mein itna nahi sama sakta. Chhota link ya chhota text daalo, phir dobara try karo.</p>';qrLast=null;return false;}};
@@ -2498,6 +2535,8 @@ TOOL_FN.qr=function(el){
   const g=out.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,out.width,out.height);
   g.imageSmoothingEnabled=false;g.drawImage(c,pad*scale,pad*scale,c.width*scale,c.height*scale);
   const a=document.createElement('a');a.href=out.toDataURL('image/png');a.download='aktu-hub-qr.png';a.click();};
+ /* Text badalte hi purana QR saaf — purana QR naye link ka na lage, aur library load hote waqt badla text purane QR se na dhake. Download current text se fresh banayega. */
+ $('qrIn').addEventListener('input',()=>{qrSeq++;if($('qrIn').value.trim()!==qrLast){qrLast=null;$('qrBox').innerHTML=$('qrIn').value.trim()?'<p style="color:#333;font-weight:600">Text badal gaya hai — purana QR hata diya, "QR Banao" dobara dabao.</p>':'';}});
  qrGo();
 };
 
@@ -2505,7 +2544,7 @@ TOOL_FN.qr=function(el){
 TOOL_FN.imgpdf=function(el){
  el.innerHTML=`
  <p style="color:var(--ink2);font-size:.93rem">Assignment ki photos select karo — order waisa hi rahega jaisa list mein dikhega. Sab kuch browser mein banta hai, photo kahin upload nahi hoti.</p>
- <label class="lbl">Photos chuno (multiple)</label>
+ <label class="lbl" for="ipFiles">Photos chuno (multiple)</label>
  <input class="ti" id="ipFiles" type="file" accept="image/*" multiple/>
  <div id="ipList" style="margin-top:10px"></div>
  <div class="btnrow"><button class="btn btn-brand" id="ipGo" onclick="ipGo()">PDF Banao & Download Karo</button></div>
@@ -2583,11 +2622,11 @@ TOOL_FN.imgpdf=function(el){
 TOOL_FN.imgcompress=function(el){
  let outBlob=null,outName='compressed.jpg',loadSeq=0,pending=false;
  el.innerHTML=`
- <label class="lbl">Photo chuno</label>
+ <label class="lbl" for="icFile">Photo chuno</label>
  <input class="ti" id="icFile" type="file" accept="image/*"/>
- <label class="lbl">Quality: <span id="icQVal">70</span>% (kam quality = chhoti file)</label>
+ <label class="lbl" for="icQ">Quality: <span id="icQVal">70</span>% (kam quality = chhoti file)</label>
  <input type="range" id="icQ" min="10" max="95" value="70"/>
- <label class="lbl">Max width (px)</label>
+ <label class="lbl" for="icW">Max width (px)</label>
  <input class="ti" id="icW" type="number" min="16" max="10000" step="1" value="1280"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="icGo()">Compress Karo</button></div>
  <div class="result" id="icOut" aria-live="polite"></div>
@@ -2682,6 +2721,10 @@ TOOL_FN.resume=function(el){
   const slug=(window._rsName||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
   const full='<!doctype html><html><head><meta charset="utf-8"><title>Resume — '+esc(window._rsName)+'</title></head><body style="margin:0;padding:20px;background:#fff">'+window._rsHtml.replace(/var\(--line\)/g,'#ccc')+'</body></html>';
   download((slug?'resume-'+slug:'resume')+'.html',full,'text/html');toast('Resume download ho gaya — browser mein kholkar print/PDF kar sakte ho');};
+ /* detail badle to preview purana ho jata hai — saaf batao, warna student purana
+    preview dekhkar samjhega nayi detail jud gayi (download waise bhi fresh banta hai) */
+ ['rsName','rsRole','rsEmail','rsPhone','rsCity','rsEdu','rsSkills','rsProj','rsSum'].forEach(id=>$(id).addEventListener('input',()=>{
+  if($('rsPrev').innerHTML)$('rsMsg').textContent='Details badal gayi hain — neeche wala preview purana hai. "Resume Preview Dekho" dobara dabao; Download dabane par file fresh details se banegi.';}));
 };
 
 /* ---- KEYWORD MATCH ---- */
@@ -2739,6 +2782,7 @@ TOOL_FN.hrqa=function(el){
 /* ---- NOTEPAD ---- */
 TOOL_FN.notepad=function(el){
  el.innerHTML=`
+ <label class="lbl" for="npIn">Apne notes likho</label>
  <textarea class="ta" id="npIn" style="min-height:220px" placeholder="Yaha turant notes likho — lecture points, formulas, kuch bhi…"></textarea>
  <p style="color:var(--muted);font-weight:700;margin-top:8px" id="npCount">0 words · 0 characters</p>
  <div class="btnrow">
@@ -2760,7 +2804,7 @@ TOOL_FN.notepad=function(el){
 TOOL_FN.examcount=function(el){
  const d=new Date();d.setDate(d.getDate()+30);const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  el.innerHTML=`
- <label class="lbl">Exam ki date chuno</label>
+ <label class="lbl" for="ecDate">Exam ki date chuno</label>
  <input class="ti" id="ecDate" type="date" value="${iso}"/>
  <div class="outrow">
   <div class="outbox"><span>Din Bache</span><b class="bl" id="ecD">—</b></div>
@@ -2897,7 +2941,7 @@ TOOL_FN.datediff=function(el){
 /* ---- LINE TOOLS ---- */
 TOOL_FN.linetools=function(el){
  el.innerHTML=`
- <label class="lbl">Text (har line alag)</label>
+ <label class="lbl" for="ltIn">Text (har line alag)</label>
  <textarea class="ta" id="ltIn" style="min-height:130px" placeholder="Ek-ek line mein items likho ya paste karo…"></textarea>
  <div class="btnrow">
   <button class="btn btn-brand" onclick="ltGo('sort')">A → Z Sort</button>
@@ -2906,7 +2950,7 @@ TOOL_FN.linetools=function(el){
   <button class="btn btn-ghost" onclick="ltGo('rev')">Lines Reverse</button>
   <button class="btn btn-ghost" onclick="ltGo('trim')">Extra Spaces Saaf</button>
  </div>
- <label class="lbl">Output</label>
+ <label class="lbl" for="ltOut">Output</label>
  <textarea class="ta" id="ltOut" style="min-height:130px" readonly placeholder="Result yaha aayega…"></textarea>
  <div class="btnrow"><button class="btn btn-ghost" onclick="ltCopy()">Output Copy Karo</button></div>`;
  let ltLastMode=null,ltLastIn=null;
@@ -2950,12 +2994,12 @@ TOOL_FN.numconv=function(el){
 /* ---- HASH ---- */
 TOOL_FN.hash=function(el){
  el.innerHTML=`
- <label class="lbl">Text daalo</label>
+ <label class="lbl" for="hsIn">Text daalo</label>
  <textarea class="ta" id="hsIn" placeholder="Koi bhi text — uska SHA-256 hash banega">AKTU Student Hub</textarea>
  <div class="btnrow"><button class="btn btn-brand" onclick="hsGo()">Hash Banao</button>
  <button class="btn btn-ghost" onclick="hsCopy()">Copy Karo</button></div>
- <label class="lbl">SHA-256 Hash</label>
- <textarea class="ta mono" id="hsOut" readonly style="font-size:.85rem;min-height:80px"></textarea>
+ <label class="lbl" for="hsOut">SHA-256 Hash</label>
+ <textarea class="ta mono" id="hsOut" readonly placeholder="Result yaha aayega…" style="font-size:.85rem;min-height:80px"></textarea>
  <p class="note">Hash browser ke andar hi banta hai (Web Crypto) — text kahin jata nahi. Ek akshar badalne se poora hash badal jata hai.</p>`;
  let hsLastIn=null;
  window.hsCopy=async function(){if(hsLastIn===null){toast('Pehle hash banao — copy karne ke liye kuch nahi hai');return;}
@@ -2965,8 +3009,10 @@ TOOL_FN.hash=function(el){
   if(!txt){toast('Pehle text daalo — khaali text ka hash nahi banaya');return;}
   if(!window.crypto||!crypto.subtle){toast('Is browser mein Web Crypto uplabdh nahi — hash nahi ban paya');return;}
   try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));
+   if($('hsIn').value!==txt){$('hsOut').value='';$('hsOut').placeholder='Text badal gaya hai — purana hash hata diya, "Hash Banao" dobara dabao.';return;}
    $('hsOut').value=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');hsLastIn=txt;}
   catch(e){toast('Hash nahi ban paya — dobara koshish karo');}};
+ $('hsIn').addEventListener('input',()=>{$('hsOut').value='';$('hsOut').placeholder=$('hsIn').value?'Text badal gaya hai — purana hash hata diya, "Hash Banao" dobara dabao.':'Result yaha aayega…';});
  hsGo();
 };
 
@@ -2994,12 +3040,12 @@ TOOL_FN.dice=function(el){
 /* ---- LOREM ---- */
 TOOL_FN.lorem=function(el){
  el.innerHTML=`
- <label class="lbl">Kitne paragraphs?</label>
+ <label class="lbl" for="loN">Kitne paragraphs?</label>
  <input class="ti" id="loN" type="number" min="1" max="10" value="3"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="loGo()">Generate Karo</button>
  <button class="btn btn-ghost" onclick="loCopy()">Copy Karo</button></div>
- <label class="lbl">Output</label>
- <textarea class="ta" id="loOut" style="min-height:170px" readonly></textarea>`;
+ <label class="lbl" for="loOut">Output</label>
+ <textarea class="ta" id="loOut" style="min-height:170px" readonly placeholder="Result yaha aayega…"></textarea>`;
  const S=['Lorem ipsum dolor sit amet, consectetur adipiscing elit.','Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.','Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.','Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.','Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.','Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.','Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.','Quis autem vel eum iure reprehenderit qui in ea voluptate velit.'];
  let loLast=null;
  window.loGo=function(){const raw=$('loN').value.trim();const n=+raw;
@@ -3010,6 +3056,7 @@ TOOL_FN.lorem=function(el){
  /* Copy hamesha current paragraphs ka text deta hai — sankhya badal kar purana text copy nahi hoga; sankhya wahi ho to dikh raha text hi copy hoga. */
  window.loCopy=function(){const raw=$('loN').value.trim();if((!raw||+raw!==loLast)&&!loGo())return;
   copyText($('loOut').value,'Dummy text copy ho gaya ✓');};
+ $('loN').addEventListener('input',()=>{$('loOut').value='';$('loOut').placeholder='Sankhya badal gayi hai — purana text hata diya, "Generate Karo" dobara dabao.';});
  loGo();
 };
 </script>
@@ -3075,7 +3122,7 @@ TOOL_FN.tutor=function(el){
  </div>
  <p style="color:var(--ink2);font-size:.92rem">Topic chip dabao ya apna sawal likho — jaise "deadlock kya hai", "TCP vs UDP", "normalization samjhao". Tutor isi page ke taiyaar explanations se jawab deta hai; sawal kahin upload nahi hota.</p>
  <div class="tutor-q" id="tuChips"></div>
- <label class="lbl">Apna sawal likho</label>
+ <label class="lbl" for="tuQ">Apna sawal likho</label>
  <div class="frow">
    <div class="field"><input class="ti" id="tuQ" placeholder="Jaise: paging kya hota hai?"/></div>
    <button class="btn btn-brand" id="tuAsk">Samjhao →</button>
@@ -3120,13 +3167,13 @@ TOOL_FN.tutor=function(el){
 TOOL_FN.ocr=function(el){
  el.innerHTML=`
  <p style="color:var(--ink2);font-size:.93rem">Notes, book page ya printed handout ki saaf photo daalo — usmein chhapa text yaha nikal aayega. Photo tumhare browser mein hi process hoti hai, kahin upload nahi hoti. Haath ki likhai par result kamzor ho sakta hai; printed text par best aata hai.</p>
- <label class="lbl">Photo chuno</label>
+ <label class="lbl" for="ocFile">Photo chuno</label>
  <input class="ti" id="ocFile" type="file" accept="image/*"/>
- <label class="lbl">Bhasha</label>
+ <label class="lbl" for="ocLang">Bhasha</label>
  <select class="ti" id="ocLang"><option value="eng">English</option><option value="hin+eng">Hindi + English</option><option value="hin">Hindi (Devanagari)</option></select>
  <div class="btnrow"><button class="btn btn-brand" id="ocGo">Text Nikalo →</button></div>
  <p style="color:var(--muted);font-weight:700" id="ocStat"></p>
- <label class="lbl">Nikla hua text</label>
+ <label class="lbl" for="ocOut">Nikla hua text</label>
  <textarea class="ta" id="ocOut" style="min-height:160px" placeholder="Text yaha aayega…"></textarea>
  <div class="btnrow">
   <button class="btn btn-ghost" id="ocCopy">Copy Karo</button>
@@ -3181,9 +3228,9 @@ TOOL_FN.ocr=function(el){
 TOOL_FN.bgremove=function(el){
  el.innerHTML=`
  <p style="color:var(--ink2);font-size:.93rem">Photo ke kone (corner) ka rang background mana jata hai — usse milta-julta rang transparent ho jayega. Ye tareeka <b>solid ya halke background</b> (safed diwaar, ek-rang backdrop) par sabse accha kaam karta hai; busy background par result saaf nahi aayega.</p>
- <label class="lbl">Photo chuno</label>
+ <label class="lbl" for="bgFile">Photo chuno</label>
  <input class="ti" id="bgFile" type="file" accept="image/*"/>
- <label class="lbl">Tolerance: <span id="bgTolVal">42</span> (zyada = zyada rang katega)</label>
+ <label class="lbl" for="bgTol">Tolerance: <span id="bgTolVal">42</span> (zyada = zyada rang katega)</label>
  <input type="range" id="bgTol" min="5" max="130" value="42"/>
  <div class="btnrow"><button class="btn btn-brand" id="bgGo">Background Hatao</button>
  <button class="btn btn-ghost" id="bgDl">Transparent PNG Download Karo</button></div>
@@ -3274,12 +3321,12 @@ TOOL_FN.jobguide=function(el){
   ['Accenture','Cognitive + Technical Assessment + Coding + Communication','Stage-wise elimination hota hai — pehla stage fail = bahar. Communication round mein bolne ka confidence chahiye.']
  ];
  el.innerHTML=`
- <label class="lbl">Tum kis year mein ho?</label>
+ <div class="lbl">Tum kis year mein ho?</div>
  <div class="modechips" id="jgSeg" role="group" aria-label="Apna year chuno" style="justify-content:flex-start">
   ${['1','2','3','4'].map(y=>`<button type="button" data-y="${y}" aria-pressed="${y==='3'?'true':'false'}" class="${y==='3'?'on':''}">${y}${y==='1'?'st':y==='2'?'nd':y==='3'?'rd':'th'} Year</button>`).join('')}
  </div>
  <div class="result" id="jgRoad" aria-live="polite" style="display:block"></div>
- <label class="lbl">Badi Companies Ka Aam Exam Pattern</label>
+ <div class="lbl">Badi Companies Ka Aam Exam Pattern</div>
  <p style="color:var(--muted);font-size:.85rem;font-weight:600">Pattern har saal thoda badalta hai — apply karne se pehle company ki official careers page par confirm kar lo.</p>
  ${COMP.map(c=>`<div style="background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px"><b>${esc(c[0])}</b><span style="display:block;font-size:.8rem;font-weight:800;color:var(--brand);margin:2px 0 5px">${esc(c[1])}</span><p style="color:var(--ink2);font-size:.9rem">${esc(c[2])}</p></div>`).join('')}
  <div class="btnrow"><button class="btn btn-brand" onclick="openTool('aptitude')">Aptitude Practice Shuru Karo</button><button class="btn btn-ghost" onclick="openTool('resume')">Resume Banao</button></div>`;
@@ -3353,10 +3400,10 @@ TOOL_FN.aptitude=function(el){
 TOOL_FN.planner=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Kitne din ka plan?</label><input class="ti" id="plDays" type="number" min="1" max="60" value="10"/></div>
-  <div class="field"><label>Roz kitne ghante padhoge?</label><input class="ti" id="plHrs" type="number" min="0.5" max="14" step="0.5" value="4.5"/></div>
+  <div class="field"><label for="plDays">Kitne din ka plan?</label><input class="ti" id="plDays" type="number" min="1" max="60" value="10"/></div>
+  <div class="field"><label for="plHrs">Roz kitne ghante padhoge?</label><input class="ti" id="plHrs" type="number" min="0.5" max="14" step="0.5" value="4.5"/></div>
  </div>
- <label class="lbl">Subjects (har line mein ek)</label>
+ <label class="lbl" for="plSubs">Subjects (har line mein ek)</label>
  <textarea class="ta" id="plSubs" style="min-height:96px">DBMS
 Operating Systems
 Computer Networks
@@ -3399,15 +3446,16 @@ DAA</textarea>
  $('plGo').onclick=()=>plGo();
  /* Download hamesha current din/ghante/subjects se fresh plan banata hai — fields badal kar purana plan nahi jayega. */
  window.plDl=function(){if(plGo())download('study-plan.txt',window._plTxt);};
+ ['plDays','plHrs','plSubs'].forEach(id=>$(id).addEventListener('input',()=>{window._plTxt='';if($('plOut').innerHTML)$('plOut').innerHTML='<div class="result">Detail badal gayi hai — purana plan hata diya, "Plan Banao" dobara dabao.</div>';}));
 };
 
 /* ---- TARGET CGPA PLANNER ---- */
 TOOL_FN.targetcgpa=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Abhi ka CGPA</label><input class="ti" id="tgCur" type="number" min="0" max="10" step="0.01" value="7.8"/></div>
-  <div class="field"><label>Ho chuke semesters</label><input class="ti" id="tgDone" type="number" min="0" max="7" value="4"/></div>
-  <div class="field"><label>Target CGPA</label><input class="ti" id="tgGoal" type="number" min="0" max="10" step="0.01" value="8.5"/></div>
+  <div class="field"><label for="tgCur">Abhi ka CGPA</label><input class="ti" id="tgCur" type="number" min="0" max="10" step="0.01" value="7.8"/></div>
+  <div class="field"><label for="tgDone">Ho chuke semesters</label><input class="ti" id="tgDone" type="number" min="0" max="7" value="4"/></div>
+  <div class="field"><label for="tgGoal">Target CGPA</label><input class="ti" id="tgGoal" type="number" min="0" max="10" step="0.01" value="8.5"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" id="tgGo">Hisaab Karo</button></div>
  <div class="result" id="tgOut"></div>
@@ -3424,15 +3472,16 @@ TOOL_FN.targetcgpa=function(el){
   else if(need<=cur)$('tgOut').innerHTML=`Badhaai — target <b>${goal}</b> ke liye baaki ${rem} semesters mein sirf <b>${needDisp}</b> average SGPA chahiye. Apni abhi ki raftaar (${cur}) banaye rakho, target aaram se milega.`;
   else $('tgOut').innerHTML=`Target <b>${goal}</b> ke liye baaki <b>${rem} semesters</b> mein har semester average <b style="font-size:1.25rem">${needDisp} SGPA</b> laana hoga.<br/>Abhi ke CGPA ${cur} se ye <b>+${(need-cur).toFixed(2)}</b> ka jump hai — har subject mein lagbhag ek grade upar ka target rakho. SGPA Calculator se apna semester plan banao.`;
  };
+ ['tgCur','tgDone','tgGoal'].forEach(id=>$(id).addEventListener('input',()=>{if($('tgOut').innerHTML)$('tgOut').innerHTML='Detail badal gayi hai — purana hisaab hata diya, "Hisaab Karo" dobara dabao.';}));
  $('tgGo').click();
 };
 
 /* ---- NOTES READER (TTS) ---- */
 TOOL_FN.tts=function(el){
  el.innerHTML=`
- <label class="lbl">Apne notes paste karo</label>
+ <label class="lbl" for="ttIn">Apne notes paste karo</label>
  <textarea class="ta" id="ttIn" style="min-height:150px" placeholder="Notes yaha paste karo — page bolkar sunayega. Revision ke liye aankhein band karke sunna bahut kaam aata hai.">Deadlock is a situation where two or more processes wait forever for resources held by each other. The four conditions for deadlock are mutual exclusion, hold and wait, no preemption, and circular wait.</textarea>
- <label class="lbl">Speed: <span id="ttRateVal">1.0</span>x</label>
+ <label class="lbl" for="ttRate">Speed: <span id="ttRateVal">1.0</span>x</label>
  <input type="range" id="ttRate" min="0.6" max="1.8" step="0.1" value="1"/>
  <div class="btnrow">
   <button class="btn btn-brand" id="ttPlay">▶ Sunao</button>
@@ -3478,7 +3527,7 @@ TOOL_FN.markdown=function(el){
  el.innerHTML=`
  <div class="ws-grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
   <div>
-   <label class="lbl">Markdown likho</label>
+   <label class="lbl" for="mdIn">Markdown likho</label>
    <textarea class="ta mono" id="mdIn" style="min-height:240px;font-size:.9rem"># Mere Notes — DBMS Unit 3
 
 ## Normalization
@@ -3492,8 +3541,8 @@ Normal form jitna upar, redundancy utni kam.
 \`SELECT * FROM students;\`</textarea>
   </div>
   <div>
-   <label class="lbl">Live Preview</label>
-   <div id="mdPrev" style="background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;min-height:240px"></div>
+   <div class="lbl" id="mdPrevLbl">Live Preview</div>
+   <div id="mdPrev" role="region" aria-labelledby="mdPrevLbl" style="background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;min-height:240px"></div>
   </div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" id="mdDl">HTML File Download Karo</button>
@@ -3573,14 +3622,14 @@ Deadlock chaar shartein mangta hai.</textarea></div>
 /* ---- JSON <-> CSV ---- */
 TOOL_FN.jsoncsv=function(el){
  el.innerHTML=`
- <label class="lbl">Input</label>
+ <label class="lbl" for="jcIn">Input</label>
  <textarea class="ta mono" id="jcIn" style="min-height:140px;font-size:.88rem">[{"name":"Aman","branch":"CSE","cgpa":8.4},{"name":"Priya","branch":"ECE","cgpa":9.1}]</textarea>
  <div class="btnrow">
   <button class="btn btn-brand" id="jcToCsv">JSON → CSV</button>
   <button class="btn btn-ghost" id="jcToJson">CSV → JSON</button>
   <button class="btn btn-ghost" id="jcCopy">Output Copy Karo</button>
  </div>
- <label class="lbl">Output</label>
+ <label class="lbl" for="jcOut">Output</label>
  <textarea class="ta mono" id="jcOut" style="min-height:140px;font-size:.88rem" readonly placeholder="Result yaha aayega…"></textarea>
  <div class="btnrow"><button class="btn btn-ghost" id="jcDl">Output Download Karo</button></div>
  <p class="note">CSV → JSON mein saari values text rehti hain (number bhi). JSON → CSV mein nested object/array apne JSON text ke roop mein cell mein jata hai.</p>`;
@@ -3641,16 +3690,17 @@ TOOL_FN.jsoncsv=function(el){
   return true;};
  $('jcCopy').onclick=()=>{if(jcFresh())copyText($('jcOut').value,'Output copy ho gaya ✓');};
  $('jcDl').onclick=()=>{if(jcFresh())download('converted.'+ext,$('jcOut').value);};
+ $('jcIn').addEventListener('input',()=>{$('jcOut').value='';jcLastIn=null;jcLastMode=null;$('jcOut').placeholder=$('jcIn').value.trim()?'Input badal gaya hai — purana output hata diya, convert wala button dobara dabao.':'Result yaha aayega…';});
  $('jcToCsv').click();
 };
 
 /* ---- PASSWORD STRENGTH ---- */
 TOOL_FN.pwdstrength=function(el){
  el.innerHTML=`
- <label class="lbl">Password daalo (check ke liye — kahin save ya bheja nahi jata)</label>
+ <label class="lbl" for="psIn">Password daalo (check ke liye — kahin save ya bheja nahi jata)</label>
  <div style="display:flex;gap:8px"><input class="ti mono" id="psIn" type="password" placeholder="Apna password likho…" autocomplete="off" spellcheck="false" style="flex:1"/><button class="btn btn-ghost" id="psShow" type="button" aria-pressed="false">Dikhao</button></div>
  <div style="height:12px;background:var(--surface2);border-radius:99px;margin-top:14px;overflow:hidden"><div id="psBar" style="height:100%;width:0%;background:var(--danger);transition:width .3s,background .3s"></div></div>
- <div class="result" id="psOut" style="display:block">Password likhte hi strength, entropy aur andaz se crack-time yaha dikhega.</div>`;
+ <div class="result" id="psOut" aria-live="polite" style="display:block">Password likhte hi strength, entropy aur andaz se crack-time yaha dikhega.</div>`;
  const COMMON=['password','123456','123456789','12345678','12345','123123','111111','000000','qwerty','abc123','password123','admin','letmein','welcome','monkey','dragon','football','iloveyou','sunshine','princess','superman','michael','shadow','master','killer','hunter','charlie','aa123456','donald','freedom','whatever','qazwsx','trustno1','starwars','computer','internet','samsung','naruto','lol123','india','india123','rahul','rohit','ankit','student','college','aktu','cricket','sachin','virat','mahadev','krishna','ganesh','love','baby','jaan','sharma','kumar','singh','gupta','yadav','verma','passw0rd','p@ssw0rd','changeme','secret','login','guest','default','abcd1234','zxcvbnm','1q2w3e4r','qwerty123','123qwe','654321','7777777','123321','666666','888888','112233','121212','12344321','11223344'];
  const psAnalyze=p=>{
   const chars=[...p],len=chars.length;let pool=0;const have=[];
@@ -3695,7 +3745,7 @@ TOOL_FN.pwdstrength=function(el){
 /* ---- RANDOM PICKER & GROUPS ---- */
 TOOL_FN.randompicker=function(el){
  el.innerHTML=`
- <label class="lbl">Naam (har line mein ek)</label>
+ <label class="lbl" for="rpIn">Naam (har line mein ek)</label>
  <textarea class="ta" id="rpIn" style="min-height:130px">Aman
 Priya
 Rahul
@@ -3705,15 +3755,17 @@ Anjali
 Rohit
 Kavya</textarea>
  <div class="frow">
-  <div class="field"><label>Group size (groups banane ke liye)</label><input class="ti" id="rpSize" type="number" min="2" max="20" value="3"/></div>
+  <div class="field"><label for="rpSize">Group size (groups banane ke liye)</label><input class="ti" id="rpSize" type="number" min="2" max="20" value="3"/></div>
  </div>
  <div class="btnrow">
   <button class="btn btn-brand" id="rpPick">Ek Random Naam Chuno</button>
   <button class="btn btn-ghost" id="rpGroups">Random Groups Banao</button>
   <button class="btn btn-ghost" id="rpShuffle">Sirf Shuffle Karo</button>
  </div>
- <div class="result" id="rpOut"></div>`;
+ <div class="result" id="rpOut" aria-live="polite"></div>`;
  const names=()=>$('rpIn').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ const rpStale=()=>{$('rpOut').innerHTML=$('rpIn').value.trim()?'Input badal gaya hai — purana result hata diya, upar wala button dobara dabao.':'';};
+ $('rpIn').addEventListener('input',rpStale);$('rpSize').addEventListener('input',rpStale);
  const shuffled=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=randBelow(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
  $('rpPick').onclick=()=>{const n=names();if(!n.length){toast('Pehle naam likho');return;}
   const pick=n[randBelow(n.length)];beep(740,.15);
@@ -3735,14 +3787,14 @@ Kavya</textarea>
 /* ---- GST ---- */
 TOOL_FN.gst=function(el){
  el.innerHTML=`
- <label class="lbl">Mode</label>
+ <label class="lbl" for="gsMode">Mode</label>
  <select class="ti" id="gsMode"><option value="add">Amount par GST jodo (Exclusive)</option><option value="rem">GST-included price se GST nikalo (Inclusive)</option></select>
  <div class="frow" style="margin-top:12px">
-  <div class="field"><label>Amount (₹)</label><input class="ti" id="gsAmt" type="number" min="0" value="10000"/></div>
-  <div class="field"><label>GST Rate</label><select class="ti" id="gsRate"><option value="0">0% (exempt / nil)</option><option value="3">3% (sona-chandi special)</option><option value="5">5% (roz-marra / merit)</option><option value="18" selected>18% (standard)</option><option value="40">40% (luxury / sin special)</option></select></div>
+  <div class="field"><label for="gsAmt">Amount (₹)</label><input class="ti" id="gsAmt" type="number" min="0" value="10000"/></div>
+  <div class="field"><label for="gsRate">GST Rate</label><select class="ti" id="gsRate"><option value="0">0% (exempt / nil)</option><option value="3">3% (sona-chandi special)</option><option value="5">5% (roz-marra / merit)</option><option value="18" selected>18% (standard)</option><option value="40">40% (luxury / sin special)</option></select></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="gsCalc()">Hisaab Karo</button></div>
- <div class="result" id="gsOut"></div>
+ <div class="result" id="gsOut" aria-live="polite"></div>
  <p class="note">Rates GST 2.0 (22 Sep 2025 se) ke hain — purane 12% aur 28% slabs hat gaye. CGST + SGST ka split tab lagta hai jab kharid ek hi state ke andar ho; dusre state mein IGST lagta hai — kul GST utna hi rehta hai. Apni cheez ka sahi rate official GST portal par confirm karo.</p>`;
  window.gsCalc=function(){const amtRaw=num($('gsAmt').value),r=num($('gsRate').value)||0;
   if(amtRaw===null||amtRaw<0){$('gsOut').innerHTML='Sahi amount daalo.';return;}
@@ -3755,6 +3807,8 @@ TOOL_FN.gst=function(el){
    $('gsOut').innerHTML=`GST-Included Price: <b>${paise(amt)}</b><br/>Base Amount (bina GST): <b style="font-size:1.2rem">${paise(base)}</b><br/>GST (${r}%): <b>${paise(g)}</b> &nbsp;·&nbsp; CGST ${paise(cg)} + SGST ${paise(sg)}`;}
  };
  gsCalc();
+ /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
+ ['gsMode', 'gsAmt', 'gsRate'].forEach(id=>{const clear=()=>{$('gsOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Hisaab Karo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- INCOME TAX ---- */
@@ -3772,10 +3826,10 @@ function taxFY2627(gross){
 }
 TOOL_FN.incometax=function(el){
  el.innerHTML=`
- <label class="lbl">Saalana Gross Income (₹) — salary + stipend sab milakar</label>
+ <label for="itInc" class="lbl">Saalana Gross Income (₹) — salary + stipend sab milakar</label>
  <input class="ti" id="itInc" type="number" min="0" value="900000"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="itCalc()">Tax Nikalo</button></div>
- <div class="result" id="itOut"></div>
+ <div class="result" id="itOut" aria-live="polite"></div>
  <p class="note">FY 2026-27, naya regime: standard deduction ₹75,000, 87A rebate (taxable ₹12L tak tax ₹0; salary par gross ₹12.75L tak) aur marginal relief included. Surcharge (₹50L+ income), special-rate income (capital gains) aur dusri deductions is estimate mein nahi hain — return bharne se pehle official portal ya CA se confirm karo.</p>`;
  window.itCalc=function(){const gross=num($('itInc').value);
   if(gross===null||gross<0){$('itOut').innerHTML='Sahi income daalo.';return;}
@@ -3787,20 +3841,22 @@ TOOL_FN.incometax=function(el){
   <br/>Tax (rebate/relief ke baad): <b>${inr(r.tax)}</b> + Cess (4%): <b>${inr(r.cess)}</b><br/>Kul Tax: <b style="font-size:1.3rem">${inr(r.total)}</b> ${r.total===0?'🎉':''}<br/>Andaz In-Hand: <b>${inr(gross-r.total)}</b>/saal · <b>${inr(r.inHand/12)}</b>/mahina<br/><span style="color:var(--muted);font-size:.87rem">Effective tax rate: ${gross?(r.total/gross*100).toFixed(1):0}% — ye estimate hai, asal tax tumhari dusri income aur deductions par nirbhar karega.</span>`;
  };
  itCalc();
+ /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
+ ['itInc'].forEach(id=>{const clear=()=>{$('itOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Tax Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- FD ---- */
 TOOL_FN.fd=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Jama Rakam (₹)</label><input class="ti" id="fdP" type="number" min="0" value="100000"/></div>
-  <div class="field"><label>Interest Rate (% / saal)</label><input class="ti" id="fdR" type="number" step="0.05" value="7"/></div>
-  <div class="field"><label>Samay (saal)</label><input class="ti" id="fdY" type="number" step="0.25" value="5"/></div>
+  <div class="field"><label for="fdP">Jama Rakam (₹)</label><input class="ti" id="fdP" type="number" min="0" value="100000"/></div>
+  <div class="field"><label for="fdR">Interest Rate (% / saal)</label><input class="ti" id="fdR" type="number" step="0.05" value="7"/></div>
+  <div class="field"><label for="fdY">Samay (saal)</label><input class="ti" id="fdY" type="number" step="0.25" value="5"/></div>
  </div>
- <label class="lbl">Compounding</label>
+ <label class="lbl" for="fdN">Compounding</label>
  <select class="ti" id="fdN"><option value="4" selected>Quarterly (3 mahine) — bank FD mein aam</option><option value="12">Monthly</option><option value="2">Half-Yearly</option><option value="1">Yearly</option></select>
  <div class="btnrow"><button class="btn btn-brand" onclick="fdCalc()">Maturity Nikalo</button></div>
- <div class="result" id="fdOut"></div>`;
+ <div class="result" id="fdOut" aria-live="polite"></div>`;
  window.fdCalc=function(){const P=num($('fdP').value),R=num($('fdR').value),Y=num($('fdY').value),n=+$('fdN').value;
   if(P===null||R===null||Y===null||P<=0||R<0||Y<=0){$('fdOut').innerHTML='Jama rakam aur samay 0 se zyada, interest rate 0 ya usse zyada daalo.';return;}
   if(R>100||Y>50){$('fdOut').innerHTML='Rate 100% se zyada aur samay 50 saal se zyada nahi daalo.';return;}
@@ -3809,18 +3865,20 @@ TOOL_FN.fd=function(el){
   $('fdOut').innerHTML=`Jama: <b>${inrP(P)}</b><br/>Maturity Value: <b style="font-size:1.3rem">${inrP(A)}</b><br/>Kul Interest: <b style="color:var(--teal)">${inrP(A-P)}</b>`;
  };
  fdCalc();
+ /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
+ ['fdP', 'fdR', 'fdY', 'fdN'].forEach(id=>{const clear=()=>{$('fdOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Maturity Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- RD ---- */
 TOOL_FN.rd=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Har Mahine Jama (₹)</label><input class="ti" id="rdP" type="number" min="0" value="3000"/></div>
-  <div class="field"><label>Interest Rate (% / saal)</label><input class="ti" id="rdR" type="number" step="0.05" value="7.5"/></div>
-  <div class="field"><label>Samay (saal)</label><input class="ti" id="rdY" type="number" step="0.5" value="3"/></div>
+  <div class="field"><label for="rdP">Har Mahine Jama (₹)</label><input class="ti" id="rdP" type="number" min="0" value="3000"/></div>
+  <div class="field"><label for="rdR">Interest Rate (% / saal)</label><input class="ti" id="rdR" type="number" step="0.05" value="7.5"/></div>
+  <div class="field"><label for="rdY">Samay (saal)</label><input class="ti" id="rdY" type="number" step="0.5" value="3"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="rdCalc()">Maturity Nikalo</button></div>
- <div class="result" id="rdOut"></div>
+ <div class="result" id="rdOut" aria-live="polite"></div>
  <p class="note">Bank RD mein interest har 3 mahine compound hota hai — hisaab usi standard formula se hai.</p>`;
  window.rdCalc=function(){const P=num($('rdP').value),R=num($('rdR').value),Y=num($('rdY').value);
   if(P===null||R===null||Y===null||P<=0||R<0||Y<=0){$('rdOut').innerHTML='Mahine ki jama aur samay 0 se zyada, interest rate 0 ya usse zyada daalo.';return;}
@@ -3831,18 +3889,20 @@ TOOL_FN.rd=function(el){
   $('rdOut').innerHTML=`Kul Jama: <b>${inrP(dep)}</b><br/>Maturity Value: <b style="font-size:1.3rem">${inrP(A)}</b><br/>Kul Interest: <b style="color:var(--teal)">${inrP(A-dep)}</b>`;
  };
  rdCalc();
+ /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
+ ['rdP', 'rdR', 'rdY'].forEach(id=>{const clear=()=>{$('rdOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Maturity Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- PPF ---- */
 TOOL_FN.ppf=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Har Saal Jama (₹)</label><input class="ti" id="ppD" type="number" min="0" max="150000" value="60000"/></div>
-  <div class="field"><label>Interest Rate (%)</label><input class="ti" id="ppR" type="number" step="0.1" value="7.1"/></div>
-  <div class="field"><label>Samay (saal)</label><input class="ti" id="ppY" type="number" min="1" max="50" value="15"/></div>
+  <div class="field"><label for="ppD">Har Saal Jama (₹)</label><input class="ti" id="ppD" type="number" min="0" max="150000" value="60000"/></div>
+  <div class="field"><label for="ppR">Interest Rate (%)</label><input class="ti" id="ppR" type="number" step="0.1" value="7.1"/></div>
+  <div class="field"><label for="ppY">Samay (saal)</label><input class="ti" id="ppY" type="number" min="1" max="50" value="15"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="ppCalc()">Maturity Nikalo</button></div>
- <div class="result" id="ppOut"></div>
+ <div class="result" id="ppOut" aria-live="polite"></div>
  <p class="note">PPF ka rate sarkar har 3 mahine review karti hai — upar wala rate sirf default hai, jama karne se pehle current rate official source se confirm karke yaha badal do. Ek saal mein zyada se zyada ₹1.5 lakh jama hota hai, aur interest poori tarah tax-free hota hai. Hisaab maanta hai ki jama saal ki shuruaat mein hoti hai.</p>`;
  window.ppCalc=function(){const D=num($('ppD').value),R=num($('ppR').value),Yv=num($('ppY').value),Y=Math.round(Yv||0);
   if(D===null||R===null||Yv===null||D<=0||R<0||R>100||Y<1||Y>50||Math.abs(Yv-Y)>1e-9){$('ppOut').innerHTML='Saalana jama 0 se zyada, interest rate 0–100% aur samay poora 1–50 saal daalo.';return;}
@@ -3853,20 +3913,22 @@ TOOL_FN.ppf=function(el){
   $('ppOut').innerHTML=`${capped?'<b>Note:</b> PPF mein ek saal mein zyada se zyada ₹1,50,000 jama hota hai — hisaab usi seema se hai.<br/>':''}Kul Jama: <b>${inrP(dep)}</b><br/>Maturity Value (${Y} saal): <b style="font-size:1.3rem">${inrP(bal)}</b><br/>Kul Interest (tax-free): <b style="color:var(--teal)">${inrP(bal-dep)}</b>`;
  };
  ppCalc();
+ /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
+ ['ppD', 'ppR', 'ppY'].forEach(id=>{const clear=()=>{$('ppOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Maturity Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- COMPOUND INTEREST ---- */
 TOOL_FN.compound=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Rakam (₹)</label><input class="ti" id="ciP" type="number" min="0" value="10000"/></div>
-  <div class="field"><label>Rate (% / saal)</label><input class="ti" id="ciR" type="number" step="0.1" value="10"/></div>
-  <div class="field"><label>Samay (saal)</label><input class="ti" id="ciY" type="number" step="0.5" value="10"/></div>
+  <div class="field"><label for="ciP">Rakam (₹)</label><input class="ti" id="ciP" type="number" min="0" value="10000"/></div>
+  <div class="field"><label for="ciR">Rate (% / saal)</label><input class="ti" id="ciR" type="number" step="0.1" value="10"/></div>
+  <div class="field"><label for="ciY">Samay (saal)</label><input class="ti" id="ciY" type="number" step="0.5" value="10"/></div>
  </div>
- <label class="lbl">Compounding</label>
+ <label class="lbl" for="ciN">Compounding</label>
  <select class="ti" id="ciN"><option value="1" selected>Yearly</option><option value="2">Half-Yearly</option><option value="4">Quarterly</option><option value="12">Monthly</option></select>
  <div class="btnrow"><button class="btn btn-brand" onclick="ciCalc()">Compare Karo</button></div>
- <div class="result" id="ciOut"></div>`;
+ <div class="result" id="ciOut" aria-live="polite"></div>`;
  window.ciCalc=function(){const P=num($('ciP').value),R=num($('ciR').value),Y=num($('ciY').value),n=+$('ciN').value;
   if(P===null||R===null||Y===null||P<=0||R<0||Y<=0){$('ciOut').innerHTML='Rakam aur samay 0 se zyada, rate 0 ya usse zyada daalo.';return;}
   if(R>100||Y>50){$('ciOut').innerHTML='Rate 100% se zyada aur samay 50 saal se zyada nahi daalo.';return;}
@@ -3878,6 +3940,8 @@ TOOL_FN.compound=function(el){
   Compounding ka fayda: <b style="color:var(--teal)">${inrP(A-P-si)}</b> zyada — samay jitna lamba, antar utna bada. Isi ko "paisa par paisa" kehte hain.`;
  };
  ciCalc();
+ /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
+ ['ciP', 'ciR', 'ciY', 'ciN'].forEach(id=>{const clear=()=>{$('ciOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Compare Karo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 </script>
 <script>
@@ -3886,14 +3950,14 @@ TOOL_FN.compound=function(el){
 TOOL_FN.calorie=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Gender</label><select class="ti" id="clG"><option value="m">Male</option><option value="f">Female</option></select></div>
-  <div class="field"><label>Umar (saal)</label><input class="ti" id="clA" type="number" value="21"/></div>
+  <div class="field"><label for="clG">Gender</label><select class="ti" id="clG"><option value="m">Male</option><option value="f">Female</option></select></div>
+  <div class="field"><label for="clA">Umar (saal)</label><input class="ti" id="clA" type="number" value="21"/></div>
  </div>
  <div class="frow" style="margin-top:10px">
-  <div class="field"><label>Weight (kg)</label><input class="ti" id="clW" type="number" step="0.1" value="65"/></div>
-  <div class="field"><label>Height (cm)</label><input class="ti" id="clH" type="number" value="170"/></div>
+  <div class="field"><label for="clW">Weight (kg)</label><input class="ti" id="clW" type="number" step="0.1" value="65"/></div>
+  <div class="field"><label for="clH">Height (cm)</label><input class="ti" id="clH" type="number" value="170"/></div>
  </div>
- <label class="lbl">Activity Level</label>
+ <label class="lbl" for="clAct">Activity Level</label>
  <select class="ti" id="clAct">
   <option value="1.2">Baitha kaam — padhai/desk, bahut kam chalna</option>
   <option value="1.375">Halki activity — hafte mein 1–3 din exercise</option>
@@ -3902,7 +3966,7 @@ TOOL_FN.calorie=function(el){
   <option value="1.9">Athlete / physical kaam — roz 2x training</option>
  </select>
  <div class="btnrow"><button class="btn btn-brand" onclick="clCalc()">Calorie Nikalo</button></div>
- <div class="result" id="calOut"></div>
+ <div class="result" id="calOut" aria-live="polite"></div>
  <p class="note">Formula: Mifflin-St Jeor — aaj ka sabse bharosemand estimate. Ye general jaankari hai, medical ya diet prescription nahi.</p>`;
  window.clCalc=function(){const w=num($('clW').value),h=num($('clH').value),a=num($('clA').value);
   if(w===null||h===null||a===null||w<10||w>500||h<100||h>250||a<5||a>120){$('calOut').innerHTML='Saari values sahi daalo — weight 10–500 kg, height 100–250 cm, umar 5–120 saal.';return;}
@@ -3920,17 +3984,19 @@ TOOL_FN.calorie=function(el){
   <span style="color:var(--muted);font-size:.87rem">1200 (mahila) / 1500 (purush) kcal se neeche bina doctor ki salah ke mat jao.</span>`;
  };
  clCalc();
+ /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
+ ['clG', 'clA', 'clW', 'clH', 'clAct'].forEach(id=>{const clear=()=>{$('calOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Calorie Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- WATER INTAKE ---- */
 TOOL_FN.water=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Weight (kg)</label><input class="ti" id="waW" type="number" step="0.1" value="65"/></div>
-  <div class="field"><label>Roz Exercise (minutes)</label><input class="ti" id="waE" type="number" min="0" value="30"/></div>
+  <div class="field"><label for="waW">Weight (kg)</label><input class="ti" id="waW" type="number" step="0.1" value="65"/></div>
+  <div class="field"><label for="waE">Roz Exercise (minutes)</label><input class="ti" id="waE" type="number" min="0" value="30"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="waCalc()">Paani Nikalo</button></div>
- <div class="result" id="waOut"></div>
+ <div class="result" id="waOut" aria-live="polite"></div>
  <p class="note">Aam niyam: har kg weight par lagbhag 35 ml paani, exercise par extra. Garmi aur zyada pasina ho to aur badha lo — peshab ka rang halka peela rehna chahiye, yahi sabse aasan signal hai.</p>`;
  window.waCalc=function(){const w=num($('waW').value),e=num($('waE').value);
   if(w===null||w<10||w>500||e===null||e<0||e>1440){$('waOut').innerHTML='Weight 10–500 kg aur exercise 0–1440 minute daalo (exercise na ho to 0 likho).';return;}
@@ -3939,17 +4005,19 @@ TOOL_FN.water=function(el){
   $('waOut').innerHTML=`Roz ka target: <b style="font-size:1.35rem">${(ml/1000).toFixed(2)} litre</b> (${Math.round(ml)} ml)<br/>Lagbhag <b>${fmtNum(ml/250,2)} glass</b> (250 ml wale) ya <b>${fmtNum(ml/1000,2)} bottle</b> (1 litre wali).<br/><span style="color:var(--muted);font-size:.87rem">Ek saath gut-gut mat piyo — din bhar ghut-ghut karke poora karo. Hostel ki bottle par nishan laga lo, hisaab aasan rahega.</span>`;
  };
  waCalc();
+ /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
+ ['waW', 'waE'].forEach(id=>{const clear=()=>{$('waOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Paani Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- SLEEP CYCLE ---- */
 TOOL_FN.sleep=function(el){
  el.innerHTML=`
  <p style="color:var(--ink2);font-size:.93rem">Neend 90-minute ke cycles mein chalti hai. Cycle ke beech mein uthne se din bhar susti rehti hai — cycle poora karke utho to fresh lagta hai. Neend aane ke ~15 minute bhi jode gaye hain.</p>
- <label class="lbl">Mujhe is time uthna hai</label>
+ <label class="lbl" for="slWake">Mujhe is time uthna hai</label>
  <input class="ti" id="slWake" type="time" value="06:30"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="slCalc()">Kab Soun? Nikalo</button>
  <button class="btn btn-ghost" onclick="slNow()">Abhi Soun To Kab Uthun?</button></div>
- <div class="result" id="slOut"></div>`;
+ <div class="result" id="slOut" aria-live="polite"></div>`;
  const fmtT=d=>{let h=d.getHours(),m=d.getMinutes();const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap;};
  const fmtDay=d=>{const t=new Date();t.setHours(0,0,0,0);const x=new Date(d);x.setHours(0,0,0,0);const diff=Math.round((x-t)/864e5);const lbl=diff===0?'aaj':diff===1?'kal':diff===-1?'kal (beeta hua)':d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});return fmtT(d)+' ('+lbl+')';};
  window.slCalc=function(){const v=$('slWake').value;if(!v){toast('Pehle uthne ka time chuno');return;}
@@ -3962,19 +4030,21 @@ TOOL_FN.sleep=function(el){
   $('slOut').innerHTML=`Abhi (${fmtT(now)}) so jao to in time par uthna fresh rahega:<table class="mini"><tr><th>Uthne ka Time</th><th>Cycles</th><th>Kul Neend</th></tr>${rows}</table>`;
  };
  slCalc();
+ /* Uthne ka time badalte hi purana result saaf — purane time ka plan naye time ka na lage. */
+ ['slWake'].forEach(id=>{const clear=()=>{$('slOut').innerHTML='Time badal gaya hai — purana result hata diya, "Kab Soun? Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- PERIOD CALCULATOR ---- */
 TOOL_FN.period=function(el){
  el.innerHTML=`
- <label class="lbl">Pichli period ki pehli date</label>
+ <label class="lbl" for="pdLast">Pichli period ki pehli date</label>
  <input class="ti" id="pdLast" type="date"/>
  <div class="frow" style="margin-top:10px">
-  <div class="field"><label>Cycle ki lambai (din)</label><input class="ti" id="pdCycle" type="number" min="21" max="40" value="28"/></div>
-  <div class="field"><label>Period kitne din chalta hai</label><input class="ti" id="pdLen" type="number" min="2" max="10" value="5"/></div>
+  <div class="field"><label for="pdCycle">Cycle ki lambai (din)</label><input class="ti" id="pdCycle" type="number" min="21" max="40" value="28"/></div>
+  <div class="field"><label for="pdLen">Period kitne din chalta hai</label><input class="ti" id="pdLen" type="number" min="2" max="10" value="5"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="pdCalc()">Dates Nikalo</button></div>
- <div class="result" id="pdOut"></div>
+ <div class="result" id="pdOut" aria-live="polite"></div>
  <p class="note">Ye aam cycle par based estimate hai — asal dates 2–4 din idhar-udhar ho sakti hain, khaaskar stress, yatra ya bimari mein. Cycle lagatar bahut aniyamit ho to doctor ko dikhao.</p>`;
  const dstr=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
  const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
@@ -3992,18 +4062,20 @@ TOOL_FN.period=function(el){
   $('pdOut').innerHTML=`${ongoing?'Period (estimate) abhi chal raha ho sakta hai:':'Agli period (estimate):'} <b style="font-size:1.2rem">${dstr(next)}</b> se ${dstr(addD(next,len-1))}<br/>Uske baad wali: <b>${dstr(next2)}</b><br/>Ovulation ka andaz: <b>${dstr(ov)}</b><br/>Fertile window: <b>${dstr(f1)} – ${dstr(f2)}</b>${skipped?`<br/><span style="color:var(--muted);font-size:.87rem">Tumhari di hui date purani hai — beech ke ${skipped} cycle beet chuke maankar hisaab aage badhaya gaya hai. Asal pichli date daalo to estimate zyada sahi hoga.</span>`:''}<br/><span style="color:var(--muted);font-size:.87rem">Exam ya trip ke aas-paas date aa rahi ho to pehle se taiyaari rakhna aasan hoga — isiliye ye planner hai, medical salah nahi.</span>`;
  };
  pdCalc();
+ /* Input badalte hi purana result saaf — purani dates naye input ki na lagein. */
+ ['pdLast', 'pdCycle', 'pdLen'].forEach(id=>{const clear=()=>{$('pdOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Dates Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- STEPS CONVERTER ---- */
 TOOL_FN.steps=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Roz ke Steps</label><input class="ti" id="stN" type="number" min="0" value="8000"/></div>
-  <div class="field"><label>Kadam ki lambai (cm)</label><input class="ti" id="stStride" type="number" value="74"/></div>
-  <div class="field"><label>Weight (kg)</label><input class="ti" id="stW" type="number" value="65"/></div>
+  <div class="field"><label for="stN">Roz ke Steps</label><input class="ti" id="stN" type="number" min="0" value="8000"/></div>
+  <div class="field"><label for="stStride">Kadam ki lambai (cm)</label><input class="ti" id="stStride" type="number" value="74"/></div>
+  <div class="field"><label for="stW">Weight (kg)</label><input class="ti" id="stW" type="number" value="65"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="stCalc()">Convert Karo</button></div>
- <div class="result" id="stOut"></div>
+ <div class="result" id="stOut" aria-live="polite"></div>
  <p class="note">Kadam ki lambai aam taur par height ka ~41% hoti hai (170 cm height ≈ 70–76 cm). Calories ka hisaab chalne ki aam dar par based estimate hai.</p>`;
  window.stCalc=function(){const n=num($('stN').value),stride=num($('stStride').value),w=num($('stW').value);
   if(n===null||!Number.isInteger(n)||n<0||n>300000||stride===null||stride<20||stride>200||w===null||w<10||w>500){$('stOut').innerHTML='Steps poori sankhya mein 0–3,00,000, kadam ki lambai 20–200 cm aur weight 10–500 kg daalo.';return;}
@@ -4011,17 +4083,19 @@ TOOL_FN.steps=function(el){
   $('stOut').innerHTML=`Distance: <b style="font-size:1.3rem">${fmtNum(km,km<1?4:2)} km</b>${km>0&&km<1?' ('+fmtNum(km*1000,km*1000<10?1:0)+' metre)':''}<br/>Calories burn (andaz): <b>${calTxt} kcal</b><br/><span style="color:var(--muted);font-size:.87rem">${n>=10000?'10,000 steps ka mashhoor target paar — badhaai! Roz yahi raftaar = dil aur wazan dono khush.':n>=7000?'Acchi raftaar hai — 10,000 tak pahunchne ke liye aur '+(10000-n).toLocaleString('en-IN')+' steps, matlab lagbhag '+fmtNum((10000-n)*stride/100000,2)+' km aur.':'Shuruaat ke liye theek hai — roz 500 steps badhane ka target rakho, ek mahine mein bada farak dikhega.'}</span>`;
  };
  stCalc();
+ /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
+ ['stN', 'stStride', 'stW'].forEach(id=>{const clear=()=>{$('stOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Convert Karo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- IDEAL WEIGHT ---- */
 TOOL_FN.idealweight=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Gender</label><select class="ti" id="iwG"><option value="m">Male</option><option value="f">Female</option></select></div>
-  <div class="field"><label>Height (cm)</label><input class="ti" id="iwH" type="number" value="170"/></div>
+  <div class="field"><label for="iwG">Gender</label><select class="ti" id="iwG"><option value="m">Male</option><option value="f">Female</option></select></div>
+  <div class="field"><label for="iwH">Height (cm)</label><input class="ti" id="iwH" type="number" value="170"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="iwCalc()">Ideal Weight Nikalo</button></div>
- <div class="result" id="iwOut"></div>
+ <div class="result" id="iwOut" aria-live="polite"></div>
  <p class="note">Do hisaab diye gaye hain: BMI healthy range (18.5–24.9) aur Devine formula. Dono estimates hain — muscle wale sharir par BMI zyada dikh sakta hai, isiliye ek number nahi, ek range dekho.</p>`;
  window.iwCalc=function(){const h=num($('iwH').value);
   if(!h||h<100||h>250){$('iwOut').innerHTML='Height sahi daalo (100–250 cm).';return;}
@@ -4031,6 +4105,8 @@ TOOL_FN.idealweight=function(el){
   $('iwOut').innerHTML=`${h} cm height ke liye:<br/>BMI Healthy Range: <b style="font-size:1.25rem">${lo.toFixed(1)} – ${hi.toFixed(1)} kg</b><br/>${h>=140?`Devine Formula ka point estimate: <b>${devine.toFixed(1)} kg</b>`:'Devine Formula 140 cm se kam height par reliable nahi hai — BMI range hi dekho.'}<br/><span style="color:var(--muted);font-size:.87rem">Apna weight is range ke aas-paas hai to aam taur par chinta ki baat nahi. Range se bahut bahar ho aur thakan/saans ki takleef ho to doctor se milna sahi rahega.</span>`;
  };
  iwCalc();
+ /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
+ ['iwG', 'iwH'].forEach(id=>{const clear=()=>{$('iwOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Ideal Weight Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 </script>
 
@@ -4041,13 +4117,13 @@ TOOL_FN.timestamp=function(el){
  el.innerHTML=`
  <div class="result" style="display:block;text-align:center">Abhi ka Unix Timestamp<br/><b class="mono" style="font-size:1.6rem" id="tsNow">—</b><br/><span style="color:var(--muted);font-size:.85rem" id="tsNowDate"></span>
  <div class="btnrow" style="justify-content:center"><button class="btn btn-ghost btn-sm" onclick="tsCopyNow()">Copy Karo</button></div></div>
- <label class="lbl">Timestamp → Date (seconds ya milliseconds)</label>
+ <label class="lbl" for="tsIn">Timestamp → Date (seconds ya milliseconds)</label>
  <div class="frow"><div class="field"><input class="ti mono" id="tsIn" placeholder="Jaise 1735689600"/></div><button class="btn btn-brand" onclick="tsToDate()">Date Banao</button></div>
- <div class="result" id="tsOut1"></div>
- <label class="lbl">Date → Timestamp</label>
+ <div class="result" id="tsOut1" aria-live="polite"></div>
+ <label class="lbl" for="tsDate">Date → Timestamp</label>
  <input class="ti" id="tsDate" type="datetime-local"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="tsToTs()">Timestamp Banao</button></div>
- <div class="result" id="tsOut2"></div>`;
+ <div class="result" id="tsOut2" aria-live="polite"></div>`;
  const tick=()=>{const n=$('tsNow');if(!n){clearInterval(window._tpInt);window._tpInt=null;return;}
   const s=Math.floor(Date.now()/1000);n.textContent=s;$('tsNowDate').textContent=new Date().toLocaleString('en-IN');};
  tick();window._tpInt=setInterval(tick,1000);
@@ -4067,17 +4143,21 @@ TOOL_FN.timestamp=function(el){
  /* Date badal kar purane result ka Copy dabao to fresh seconds copy honge,
     galat/khaali date par purana timestamp copy nahi hoga. */
  window.tsCopyDate=function(){const sec=window.tsToTs();if(sec!==null)copyText(String(sec),'Seconds copy ho gaye ✓');else toast('Date-time sahi karo — purana timestamp copy nahi kiya gaya');};
+ /* Input badalte hi purana result saaf — purani date/seconds naye input ke result jaise na dikhen. */
+ $('tsIn').addEventListener('input',()=>{$('tsOut1').innerHTML=$('tsIn').value.trim()?'Timestamp badal gaya hai — purana result hata diya, "Date Banao" dobara dabao.':'';});
+ $('tsDate').addEventListener('input',()=>{$('tsOut2').innerHTML=$('tsDate').value?'Date-time badal gaya hai — purana result hata diya, "Timestamp Banao" dobara dabao.':'';});
+ $('tsDate').addEventListener('change',()=>{if(!$('tsDate').value)$('tsOut2').innerHTML='';});
 };
 
 /* ---- SLUG ---- */
 TOOL_FN.slug=function(el){
  el.innerHTML=`
- <label class="lbl">Title ya heading likho</label>
+ <label class="lbl" for="slIn">Title ya heading likho</label>
  <input class="ti" id="slIn" value="Meri Pehli Blog Post — AKTU Notes Guide 2026!"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="slGo()">Slug Banao</button>
  <button class="btn btn-ghost" onclick="slugCopy()">Copy Karo</button></div>
- <label class="lbl">URL Slug</label>
- <input class="ti mono" id="slugOut" readonly/>
+ <label class="lbl" for="slugOut">URL Slug</label>
+ <input class="ti mono" id="slugOut" readonly placeholder="Result yaha aayega…"/>
  <p class="note">Slug chhota, saaf aur shabdon ko hyphen (-) se juda hona chahiye — yahi links share karne aur SEO dono ke liye best rehta hai. Hindi (Devanagari) akshar slug mein nahi aate — title ko Hinglish (Roman) mein likho, jaise "meri pehli post".</p>`;
  let slugLastIn=null;
  const slugGo=function(){const raw=$('slIn').value;
@@ -4088,20 +4168,21 @@ TOOL_FN.slug=function(el){
  window.slugCopy=function(){if($('slIn').value!==slugLastIn)slugGo();
   if(slugLastIn===null||$('slIn').value!==slugLastIn)return;
   copyText($('slugOut').value,'Slug copy ho gaya ✓');};
+ $('slIn').addEventListener('input',()=>{$('slugOut').value='';$('slugOut').placeholder=$('slIn').value.trim()?'Title badal gaya hai — purana slug hata diya, "Slug Banao" dobara dabao.':'Result yaha aayega…';});
  slugGo();
 };
 
 /* ---- HTML ENTITY ---- */
 TOOL_FN.htmlentity=function(el){
  el.innerHTML=`
- <label class="lbl">Text ya HTML</label>
+ <label class="lbl" for="heIn">Text ya HTML</label>
  <textarea class="ta" id="heIn" placeholder="<b>AKTU</b> &amp; &quot;notes&quot;">Tom &amp; Jerry &lt;3 "quotes" — 5 &gt; 3</textarea>
  <div class="btnrow">
   <button class="btn btn-brand" onclick="heGo(true)">Encode Karo →</button>
   <button class="btn btn-ghost" onclick="heGo(false)">← Decode Karo</button>
   <button class="btn btn-ghost" onclick="heCopy()">Output Copy Karo</button>
  </div>
- <label class="lbl">Output</label>
+ <label class="lbl" for="heOut">Output</label>
  <textarea class="ta" id="heOut" readonly placeholder="Result yaha aayega…"></textarea>`;
  let heLastEnc=null,heLastIn=null;
  const heGo=function(enc){const v=$('heIn').value;
@@ -4123,19 +4204,20 @@ TOOL_FN.htmlentity=function(el){
  window.heCopy=function(){if(heLastEnc===null){toast('Pehle Encode ya Decode karo — copy karne ko kuch nahi hai');return;}
   if($('heIn').value!==heLastIn){heGo(heLastEnc);if($('heIn').value!==heLastIn)return;}
   copyText($('heOut').value,'Copy ho gaya ✓');};
+ $('heIn').addEventListener('input',()=>{$('heOut').value='';heLastEnc=null;heLastIn=null;$('heOut').placeholder=$('heIn').value.trim()?'Input badal gaya hai — purana output hata diya, Encode ya Decode dobara dabao.':'Result yaha aayega…';});
 };
 
 /* ---- TEXT <-> BINARY ---- */
 TOOL_FN.binarytext=function(el){
  el.innerHTML=`
- <label class="lbl">Text ya Binary</label>
+ <label class="lbl" for="bnIn">Text ya Binary</label>
  <textarea class="ta mono" id="bnIn" style="font-size:.9rem">AKTU</textarea>
  <div class="btnrow">
   <button class="btn btn-brand" onclick="bnGo(true)">Text → Binary</button>
   <button class="btn btn-ghost" onclick="bnGo(false)">Binary → Text</button>
   <button class="btn btn-ghost" onclick="bnCopy()">Output Copy Karo</button>
  </div>
- <label class="lbl">Output</label>
+ <label class="lbl" for="bnOut">Output</label>
  <textarea class="ta mono" id="bnOut" readonly style="font-size:.85rem" placeholder="Result yaha aayega…"></textarea>
  <p class="note">Har akshar uske byte(s) ke 8-bit binary mein badalta hai — DSA aur Computer Organization ke number-system sawalon ke liye perfect practice.</p>`;
  let bnLastEnc=null,bnLastIn=null;
@@ -4158,6 +4240,7 @@ TOOL_FN.binarytext=function(el){
  window.bnCopy=function(){if(bnLastEnc===null){toast('Pehle Text ya Binary badlo — copy karne ko kuch nahi hai');return;}
   if($('bnIn').value!==bnLastIn){bnGo(bnLastEnc);if($('bnIn').value!==bnLastIn)return;}
   copyText($('bnOut').value,'Copy ho gaya ✓');};
+ $('bnIn').addEventListener('input',()=>{$('bnOut').value='';$('bnOut').placeholder=$('bnIn').value.trim()?'Input badal gaya hai — purana result hata diya, upar wala button dobara dabao.':'Result yaha aayega…';});
  bnGo(true);
 };
 
@@ -4166,7 +4249,7 @@ TOOL_FN.morse=function(el){
  const MAP={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..','0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.','.':'.-.-.-',',':'--..--','?':'..--..','!':'-.-.--','/':'-..-.','\'':'.----.','-':'-....-','(':'-.--.',')':'-.--.-','&':'.-...',':':'---...',';':'-.-.-.','=':'-...-','+':'.-.-.','_':'..--.-','"':'.-..-.','$':'...-..-','@':'.--.-.',' ':'/'};
  const REV={};Object.keys(MAP).forEach(k=>{if(k!==' ')REV[MAP[k]]=k;});
  el.innerHTML=`
- <label class="lbl">Text ya Morse code</label>
+ <label class="lbl" for="moIn">Text ya Morse code</label>
  <textarea class="ta mono" id="moIn">SOS AKTU</textarea>
  <div class="btnrow">
   <button class="btn btn-brand" onclick="moGo(true)">Text → Morse</button>
@@ -4174,7 +4257,7 @@ TOOL_FN.morse=function(el){
   <button class="btn btn-accent" onclick="moPlay()">🔊 Morse Suno</button>
   <button class="btn btn-ghost" onclick="moCopy()">Output Copy Karo</button>
  </div>
- <label class="lbl">Output</label>
+ <label class="lbl" for="moOut">Output</label>
  <textarea class="ta mono" id="moOut" readonly placeholder="Result yaha aayega…"></textarea>
  <p class="note">Morse mein akshar space se, shabd " / " se alag hote hain. SOS (... --- ...) duniya bhar ka madad ka signal hai.</p>`;
  let lastEnc=true,lastIn=null;
@@ -4207,6 +4290,7 @@ TOOL_FN.morse=function(el){
   syms.forEach(s=>{if(s==='.'){setTimeout(()=>beep(700,.12),delay);delay+=220;}
    else if(s==='-'){setTimeout(()=>beep(700,.34),delay);delay+=440;}
    else delay+=160;});};
+ $('moIn').addEventListener('input',()=>{$('moOut').value='';$('moOut').placeholder=$('moIn').value.trim()?'Input badal gaya hai — purana result hata diya, upar wala button dobara dabao.':'Result yaha aayega…';});
  moGo(true);
 };
 
@@ -4214,12 +4298,12 @@ TOOL_FN.morse=function(el){
 TOOL_FN.gradient=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Pehla Rang</label><input type="color" id="grA" value="#0b4fd6"/></div>
-  <div class="field"><label>Dusra Rang</label><input type="color" id="grB" value="#ff6b1a"/></div>
-  <div class="field"><label>Direction</label><select class="ti" id="grD"><option value="to right">Left → Right</option><option value="to bottom">Top → Bottom</option><option value="135deg">Diagonal 135°</option><option value="to top right">Corner ↗</option></select></div>
+  <div class="field"><label for="grA">Pehla Rang</label><input type="color" id="grA" value="#0b4fd6"/></div>
+  <div class="field"><label for="grB">Dusra Rang</label><input type="color" id="grB" value="#ff6b1a"/></div>
+  <div class="field"><label for="grD">Direction</label><select class="ti" id="grD"><option value="to right">Left → Right</option><option value="to bottom">Top → Bottom</option><option value="135deg">Diagonal 135°</option><option value="to top right">Corner ↗</option></select></div>
  </div>
  <div id="grPrev" style="height:110px;border-radius:16px;margin-top:16px;border:1.5px solid var(--line)"></div>
- <label class="lbl">Ready CSS</label>
+ <label class="lbl" for="grOut">Ready CSS</label>
  <textarea class="ta mono" id="grOut" readonly style="min-height:64px;font-size:.88rem"></textarea>
  <div class="btnrow"><button class="btn btn-brand" onclick="grCopy()">CSS Copy Karo</button>
  <button class="btn btn-ghost" onclick="grRandom()">Random Rang</button></div>`;
@@ -4241,14 +4325,14 @@ TOOL_FN.boxshadow=function(el){
  <div style="background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:34px;display:grid;place-items:center;margin-bottom:6px">
   <div id="bsBox" style="width:150px;height:96px;background:var(--surface);border-radius:14px"></div>
  </div>
- <label class="lbl">Horizontal (X): <span id="bsXv">0</span>px</label><input type="range" id="bsX" min="-40" max="40" value="0"/>
- <label class="lbl">Vertical (Y): <span id="bsYv">14</span>px</label><input type="range" id="bsY" min="-40" max="40" value="14"/>
- <label class="lbl">Blur: <span id="bsBv">28</span>px</label><input type="range" id="bsB" min="0" max="80" value="28"/>
- <label class="lbl">Spread: <span id="bsSv">-6</span>px</label><input type="range" id="bsS" min="-30" max="40" value="-6"/>
- <div class="frow" style="margin-top:6px"><div class="field"><label>Shadow ka Rang</label><input type="color" id="bsC" value="#082542"/></div>
- <div class="field"><label>Halka-pan (Opacity)</label><input class="ti" id="bsO" type="number" min="0" max="1" step="0.05" value="0.28"/></div></div>
+ <label class="lbl" for="bsX">Horizontal (X): <span id="bsXv">0</span>px</label><input type="range" id="bsX" min="-40" max="40" value="0"/>
+ <label class="lbl" for="bsY">Vertical (Y): <span id="bsYv">14</span>px</label><input type="range" id="bsY" min="-40" max="40" value="14"/>
+ <label class="lbl" for="bsB">Blur: <span id="bsBv">28</span>px</label><input type="range" id="bsB" min="0" max="80" value="28"/>
+ <label class="lbl" for="bsS">Spread: <span id="bsSv">-6</span>px</label><input type="range" id="bsS" min="-30" max="40" value="-6"/>
+ <div class="frow" style="margin-top:6px"><div class="field"><label for="bsC">Shadow ka Rang</label><input type="color" id="bsC" value="#082542"/></div>
+ <div class="field"><label for="bsO">Halka-pan (Opacity)</label><input class="ti" id="bsO" type="number" min="0" max="1" step="0.05" value="0.28"/></div></div>
  <div id="bsMsg" style="color:var(--danger);font-size:.9rem;margin-top:8px"></div>
- <label class="lbl">Ready CSS</label>
+ <label class="lbl" for="bsOut">Ready CSS</label>
  <textarea class="ta mono" id="bsOut" readonly style="min-height:60px;font-size:.88rem"></textarea>
  <div class="btnrow"><button class="btn btn-brand" onclick="bsCopy()">CSS Copy Karo</button></div>`;
  const upd=()=>{const x=$('bsX').value,y=$('bsY').value,b=$('bsB').value,s=$('bsS').value;
@@ -4296,12 +4380,12 @@ TOOL_FN.palette=function(el){
 TOOL_FN.billsplit=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Kul Bill (₹)</label><input class="ti" id="blT" type="number" min="0" value="1200"/></div>
-  <div class="field"><label>Tip (%)</label><input class="ti" id="blTip" type="number" min="0" value="10"/></div>
-  <div class="field"><label>Kitne Log</label><input class="ti" id="blN" type="number" min="1" value="4"/></div>
+  <div class="field"><label for="blT">Kul Bill (₹)</label><input class="ti" id="blT" type="number" min="0" value="1200"/></div>
+  <div class="field"><label for="blTip">Tip (%)</label><input class="ti" id="blTip" type="number" min="0" value="10"/></div>
+  <div class="field"><label for="blN">Kitne Log</label><input class="ti" id="blN" type="number" min="1" value="4"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="blCalc()">Per Person Nikalo</button></div>
- <div class="result" id="blOut"></div>`;
+ <div class="result" id="blOut" aria-live="polite"></div>`;
  window.blCalc=function(){const t=num($('blT').value),tip=num($('blTip').value),n=num($('blN').value);
   if(t===null||t<0){$('blOut').innerHTML='Sahi bill amount daalo.';return;}
   if(tip===null||tip<0||tip>100){$('blOut').innerHTML='Tip 0 se 100% ke beech daalo.';return;}
@@ -4313,19 +4397,21 @@ TOOL_FN.billsplit=function(el){
   $('blOut').innerHTML=`Bill: <b>${inrP(t)}</b> + Tip (${tip}%): <b>${inrP(tipAmt)}</b><br/>Kul Dena Hai: <b>${inrP(total)}</b><br/>${splitLine}<br/><span style="color:var(--muted);font-size:.87rem">Hissa paise tak baanta gaya hai taaki sabke hisse jodkar kul bill ke barabar hon — round karne se 1-2 rupaye kam-zyada nahi honge.</span>`;
  };
  blCalc();
+ /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
+ ['blT', 'blTip', 'blN'].forEach(id=>{const clear=()=>{$('blOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Per Person Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- FUEL COST ---- */
 TOOL_FN.fuel=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Distance — ek taraf (km)</label><input class="ti" id="fuD" type="number" min="0" value="120"/></div>
-  <div class="field"><label>Mileage (km / litre)</label><input class="ti" id="fuM" type="number" step="0.1" value="18"/></div>
-  <div class="field"><label>Fuel Price (₹ / litre)</label><input class="ti" id="fuP" type="number" step="0.1" value="105"/></div>
+  <div class="field"><label for="fuD">Distance — ek taraf (km)</label><input class="ti" id="fuD" type="number" min="0" value="120"/></div>
+  <div class="field"><label for="fuM">Mileage (km / litre)</label><input class="ti" id="fuM" type="number" step="0.1" value="18"/></div>
+  <div class="field"><label for="fuP">Fuel Price (₹ / litre)</label><input class="ti" id="fuP" type="number" step="0.1" value="105"/></div>
  </div>
- <label class="chk" style="margin-top:12px"><input type="checkbox" id="fuR" checked/> Wapsi (round trip) bhi jodo</label>
+ <label class="chk" style="margin-top:12px" for="fuR"><input type="checkbox" id="fuR" checked/> Wapsi (round trip) bhi jodo</label>
  <div class="btnrow"><button class="btn btn-brand" onclick="fuCalc()">Kharcha Nikalo</button></div>
- <div class="result" id="fuOut"></div>
+ <div class="result" id="fuOut" aria-live="polite"></div>
  <p class="note">Fuel price har sheher mein alag hota hai — pump par jo rate hai wahi daalo. AC aur pahadi raaste par mileage 10–15% kam mankar chalo.</p>`;
  window.fuCalc=function(){const d=num($('fuD').value),m=num($('fuM').value),p=num($('fuP').value);
   if(d===null||m===null||p===null||d<=0||m<=0||p<0){$('fuOut').innerHTML='Saari values sahi daalo — distance aur mileage zero se bade, price negative nahi.';return;}
@@ -4334,18 +4420,20 @@ TOOL_FN.fuel=function(el){
   $('fuOut').innerHTML=`Kul Distance: <b>${fmtNum(dist,2)} km</b><br/>Fuel Lagega: <b>${fmtNum(litres,3)} litre</b><br/>Kul Kharcha: <b style="font-size:1.35rem">${inrP(cost)}</b><br/><span style="color:var(--muted);font-size:.87rem">Per km kharcha: ${inrP(cost/dist)} — doston ke saath ja rahe ho to Bill Splitter se hissa banto.</span>`;
  };
  fuCalc();
+ /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
+ ['fuD', 'fuM', 'fuP', 'fuR'].forEach(id=>{const clear=()=>{$('fuOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Kharcha Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- ELECTRICITY BILL ---- */
 TOOL_FN.electricity=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Units Kharch (kWh)</label><input class="ti" id="elU" type="number" min="0" value="240"/></div>
-  <div class="field"><label>Rate (₹ / unit)</label><input class="ti" id="elR" type="number" step="0.1" value="6.5"/></div>
-  <div class="field"><label>Fixed Charge (₹)</label><input class="ti" id="elF" type="number" min="0" value="90"/></div>
+  <div class="field"><label for="elU">Units Kharch (kWh)</label><input class="ti" id="elU" type="number" min="0" value="240"/></div>
+  <div class="field"><label for="elR">Rate (₹ / unit)</label><input class="ti" id="elR" type="number" step="0.1" value="6.5"/></div>
+  <div class="field"><label for="elF">Fixed Charge (₹)</label><input class="ti" id="elF" type="number" min="0" value="90"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="elCalc()">Bill Estimate Karo</button></div>
- <div class="result" id="elOut"></div>
+ <div class="result" id="elOut" aria-live="polite"></div>
  <p class="note">Rate har state aur slab mein alag hota hai — apne pichhle bill par chhapa per-unit rate yaha daalo. Asal bill mein duty aur surcharge jud sakte hain, isliye ye estimate hai.</p>`;
  window.elCalc=function(){const u=num($('elU').value),r=num($('elR').value),f=num($('elF').value);
   if(u===null||r===null||f===null||u<0||r<0||f<0){$('elOut').innerHTML='Units, rate aur fixed charge sahi daalo — negative nahi ho sakte.';return;}
@@ -4354,20 +4442,22 @@ TOOL_FN.electricity=function(el){
   $('elOut').innerHTML=`Energy Charge (${fmtNum(u,2)} units × ${inrP(r)}): <b>${inrP(energy)}</b><br/>Fixed Charge: <b>${inrP(f)}</b><br/>Andaz Kul Bill: <b style="font-size:1.35rem">${inrP(total)}</b><br/><span style="color:var(--muted);font-size:.87rem">Roz ka andaz kharcha: ${inrP(total/30)} — AC (1.5 ton) 1 ghanta ≈ 1.2–1.5 unit khata hai; hostel/PG ka hisaab rakhne ke liye ye kaafi hai.</span>`;
  };
  elCalc();
+ /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
+ ['elU', 'elR', 'elF'].forEach(id=>{const clear=()=>{$('elOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Bill Estimate Karo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- SPEED DISTANCE TIME ---- */
 TOOL_FN.speed=function(el){
  el.innerHTML=`
- <label class="lbl">Kya nikaalna hai?</label>
+ <label class="lbl" for="spMode">Kya nikaalna hai?</label>
  <select class="ti" id="spMode"><option value="speed">Speed (distance + time se)</option><option value="dist">Distance (speed + time se)</option><option value="time">Time (distance + speed se)</option></select>
  <div class="frow" style="margin-top:12px">
-  <div class="field"><label>Distance (km)</label><input class="ti" id="spD" type="number" step="0.1" value="180"/></div>
-  <div class="field"><label>Speed (km/h)</label><input class="ti" id="spS" type="number" step="0.1" value="60"/></div>
-  <div class="field"><label>Time (ghante)</label><input class="ti" id="spT" type="number" step="0.1" value="3"/></div>
+  <div class="field"><label for="spD">Distance (km)</label><input class="ti" id="spD" type="number" step="0.1" value="180"/></div>
+  <div class="field"><label for="spS">Speed (km/h)</label><input class="ti" id="spS" type="number" step="0.1" value="60"/></div>
+  <div class="field"><label for="spT">Time (ghante)</label><input class="ti" id="spT" type="number" step="0.1" value="3"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="spCalc()">Hisaab Karo</button></div>
- <div class="result" id="spOut"></div>
+ <div class="result" id="spOut" aria-live="polite"></div>
  <p class="note">Formula ek hi hai: Speed = Distance ÷ Time. Physics ke numericals aur train ke sawalon mein yahi teen roop ghumte hain.</p>`;
  window.spCalc=function(){const d=num($('spD').value),s=num($('spS').value),t=num($('spT').value),m=$('spMode').value;
   if(m==='speed'){if(d===null||t===null||d<0||t<=0){$('spOut').innerHTML='Distance aur time sahi daalo (time zero se bada).';return;}
@@ -4382,6 +4472,7 @@ TOOL_FN.speed=function(el){
    const human=totSec<60?secs+' second':h?h+' ghante '+mins+' minute':mins+' minute'+(secs?' '+secs+' second':'');
    $('spOut').innerHTML=`Time: <b style="font-size:1.3rem">${fmtNum(hrs,4)} ghante</b> (lagbhag ${human})`;}
  };
+ ['spMode','spD','spS','spT'].forEach(id=>$(id).addEventListener('input',()=>{$('spOut').innerHTML='Input badal gaya hai — purana hisaab hata diya, "Hisaab Karo" dobara dabao.';}));
  spCalc();
 };
 
@@ -4389,13 +4480,13 @@ TOOL_FN.speed=function(el){
 TOOL_FN.randnum=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Min</label><input class="ti" id="rnMin" type="number" value="1"/></div>
-  <div class="field"><label>Max</label><input class="ti" id="rnMax" type="number" value="100"/></div>
-  <div class="field"><label>Kitne Numbers</label><input class="ti" id="rnN" type="number" min="1" max="100" value="5"/></div>
+  <div class="field"><label for="rnMin">Min</label><input class="ti" id="rnMin" type="number" value="1"/></div>
+  <div class="field"><label for="rnMax">Max</label><input class="ti" id="rnMax" type="number" value="100"/></div>
+  <div class="field"><label for="rnN">Kitne Numbers</label><input class="ti" id="rnN" type="number" min="1" max="100" value="5"/></div>
  </div>
- <label class="chk" style="margin-top:12px"><input type="checkbox" id="rnU" checked/> Saare numbers alag (unique) hon</label>
+ <label class="chk" style="margin-top:12px" for="rnU"><input type="checkbox" id="rnU" checked/> Saare numbers alag (unique) hon</label>
  <div class="btnrow"><button class="btn btn-brand" onclick="rnGo()">Numbers Banao</button></div>
- <div class="result" id="rnOut"></div>
+ <div class="result" id="rnOut" aria-live="polite"></div>
  <p class="note">Numbers browser ke crypto-random generator se bante hain — lucky draw, roll-number chunna ya practice set ke sawal chunne ke liye sahi.</p>`;
  window.rnGo=function(){let lo=num($('rnMin').value),hi=num($('rnMax').value);const n=num($('rnN').value);
   if(lo===null||hi===null||n===null||!Number.isInteger(lo)||!Number.isInteger(hi)||!Number.isInteger(n)||n<1||n>100){$('rnOut').innerHTML='Min, Max aur Kitne Numbers — teeno poori sankhya mein daalo (numbers 1–100).';return;}
@@ -4409,6 +4500,7 @@ TOOL_FN.randnum=function(el){
   else{arr=[];for(let i=0;i<n;i++)arr.push(draw());}
   $('rnOut').innerHTML='<b style="font-size:1.25rem">'+arr.join(', ')+'</b><br/><span style="color:var(--muted);font-size:.87rem">Range: '+lo+' – '+hi+' · '+n+' numbers'+(uniq?' · saare alag':' · dohra sakte hain')+(swapped?' · Min/Max ulta tha, sahi karke banaye hain':'')+'</span>';
  };
+ ['rnMin','rnMax','rnN','rnU'].forEach(id=>$(id).addEventListener('input',()=>{$('rnOut').innerHTML='Setting badal gayi hai — purane numbers hata diye, "Numbers Banao" dobara dabao.';}));
  rnGo();
 };
 
@@ -4510,8 +4602,8 @@ TOOL_FN.viva=function(el){
 TOOL_FN.markscgpa=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Kul Marks Mile (Obtained)</label><input class="ti" id="mcOb" type="number" min="0" value="612"/></div>
-  <div class="field"><label>Kul Max Marks</label><input class="ti" id="mcMx" type="number" min="1" value="800"/></div>
+  <div class="field"><label for="mcOb">Kul Marks Mile (Obtained)</label><input class="ti" id="mcOb" type="number" min="0" value="612"/></div>
+  <div class="field"><label for="mcMx">Kul Max Marks</label><input class="ti" id="mcMx" type="number" min="1" value="800"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="mcGo()">Estimate Nikalo</button><button class="btn btn-ghost" onclick="openTool('cgpa')">CGPA → Percentage</button></div>
  <div class="result" id="mcOut"></div>
@@ -4522,6 +4614,7 @@ TOOL_FN.markscgpa=function(el){
   const cgShown=Math.round(cg*100)/100;
   const div=cgShown>=7.5?'First Division with Honours':cgShown>=6.5?'First Division':cgShown>=5?'Second Division':'Second se neeche — agle sem mein cover karo';
   $('mcOut').innerHTML=`Percentage: <b style="font-size:1.3rem">${fmtNum(pct,2)}%</b> (${fmtNum(ob,2)} / ${fmtNum(mx,2)})<br/>Estimated CGPA: <b style="font-size:1.3rem">${cg>0&&cg<0.01?'0.01 se kam':fmtNum(cg,2)}</b> / 10<br/>Division (andaz): <b>${div}</b>`+(cgRaw>10?'<br/><span style="color:var(--muted);font-size:.87rem">95% se upar ye formula 10 se zyada CGPA deta hai, isliye 10 par roka gaya hai — asli CGPA grade points se hi banta hai.</span>':'');};
+ ['mcOb','mcMx'].forEach(id=>$(id).addEventListener('input',()=>{if($('mcOut').innerHTML)$('mcOut').innerHTML='Marks badal gaye hain — purana estimate hata diya, "Estimate Nikalo" dobara dabao.';}));
  mcGo();
 };
 
@@ -4529,10 +4622,10 @@ TOOL_FN.markscgpa=function(el){
 TOOL_FN.revision=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Padhai Shuru (Time)</label><input class="ti" id="rvStart" type="time" value="09:00"/></div>
-  <div class="field"><label>Kul Kitne Ghante Hain?</label><input class="ti" id="rvHrs" type="number" min="1" max="16" step="0.5" value="6"/></div>
+  <div class="field"><label for="rvStart">Padhai Shuru (Time)</label><input class="ti" id="rvStart" type="time" value="09:00"/></div>
+  <div class="field"><label for="rvHrs">Kul Kitne Ghante Hain?</label><input class="ti" id="rvHrs" type="number" min="1" max="16" step="0.5" value="6"/></div>
  </div>
- <label class="lbl">Subjects (ek line mein ek — pehle sabse weak)</label>
+ <label class="lbl" for="rvSubs">Subjects (ek line mein ek — pehle sabse weak)</label>
  <textarea class="ta" id="rvSubs" style="min-height:96px">DBMS
 Operating Systems
 Computer Networks
@@ -4561,23 +4654,24 @@ DSA</textarea>
  };
  /* Download hamesha current time/ghante/subjects se fresh plan banata hai — fields badal kar purana plan nahi jayega. */
  window.rvDl=function(){if(rvGo())download('revision-plan.txt',window._rvText);};
+ ['rvStart','rvHrs','rvSubs'].forEach(id=>$(id).addEventListener('input',()=>{window._rvText='';if($('rvOut').innerHTML)$('rvOut').innerHTML='<div class="result">Detail badal gayi hai — purana plan hata diya, "Aaj Ka Plan Banao" dobara dabao.</div>';}));
  rvGo();
 };
 
 /* ---- CITATION FORMATTER ---- */
 TOOL_FN.citation=function(el){
  el.innerHTML=`
- <label class="lbl">Source ki Type</label>
+ <label class="lbl" for="ctType">Source ki Type</label>
  <select class="ti" id="ctType"><option value="web">Website / Online Article</option><option value="book">Book</option><option value="journal">Journal / Research Paper</option></select>
  <div class="frow" style="margin-top:6px">
-  <div class="field"><label>Author (jaise: Sharma, R. K.)</label><input class="ti" id="ctAuth" value="Sharma, R. K."/></div>
-  <div class="field"><label>Year</label><input class="ti" id="ctYear" type="number" value="2024"/></div>
+  <div class="field"><label for="ctAuth">Author (jaise: Sharma, R. K.)</label><input class="ti" id="ctAuth" value="Sharma, R. K."/></div>
+  <div class="field"><label for="ctYear">Year</label><input class="ti" id="ctYear" type="number" value="2024"/></div>
  </div>
- <label class="lbl">Title</label>
+ <label class="lbl" for="ctTitle">Title</label>
  <input class="ti" id="ctTitle" value="Database System Concepts"/>
  <div class="frow" style="margin-top:6px">
-  <div class="field"><label>Source (Site / Publisher / Journal ka naam)</label><input class="ti" id="ctSrc" value="McGraw Hill"/></div>
-  <div class="field"><label>Extra (URL / Volume-Pages)</label><input class="ti" id="ctExtra" value=""/></div>
+  <div class="field"><label for="ctSrc">Source (Site / Publisher / Journal ka naam)</label><input class="ti" id="ctSrc" value="McGraw Hill"/></div>
+  <div class="field"><label for="ctExtra">Extra (URL / Volume-Pages)</label><input class="ti" id="ctExtra" value=""/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="ctGo()">Reference Banao</button></div>
  <div class="result" id="ctOut"></div>
@@ -4613,6 +4707,7 @@ TOOL_FN.citation=function(el){
   <div class="btnrow"><button class="btn btn-ghost" onclick="ctCopy('apa')">APA Copy Karo</button><button class="btn btn-ghost" onclick="ctCopy('mla')">MLA Copy Karo</button></div>`;return true;};
  /* Copy hamesha current fields se fresh reference banata hai — fields badal kar purana reference copy nahi hoga. */
  window.ctCopy=function(which){if(window.ctGo())copyText(which==='apa'?window._ctApa:window._ctMla,(which==='apa'?'APA':'MLA')+' reference copy ho gaya');};
+ ['ctType','ctAuth','ctYear','ctTitle','ctSrc','ctExtra'].forEach(id=>$(id).addEventListener('input',()=>{window._ctApa='';window._ctMla='';$('ctOut').innerHTML='Detail badal gayi hai — purana reference hata diya, "Reference Banao" dobara dabao.';}));
  ctGo();
 };
 
@@ -4645,9 +4740,9 @@ TOOL_FN.wordfreq=function(el){
 /* ---- TEXT SUMMARIZER (EXTRACTIVE) ---- */
 TOOL_FN.summarizer=function(el){
  el.innerHTML=`
- <textarea class="ta" id="smIn" style="min-height:170px" placeholder="Lamba paragraph ya notes paste karo…">Operating system computer ka sabse important software hai. Ye hardware aur user ke beech mein kaam karta hai. Operating system memory ko manage karta hai aur decide karta hai ki kis process ko kitni memory milegi. Process management bhi operating system ka kaam hai, jisme CPU scheduling shamil hai. File system ke dwara operating system data ko store aur organize karta hai. Security bhi operating system ki zimmedari hai, taaki unauthorized access na ho. Aaj ke samay mein Windows, Linux aur Android sabse common operating systems hain. Bina operating system ke computer sirf ek khaali machine hai.</textarea>
+ <textarea class="ta" id="smIn" aria-label="Summary ke liye text" style="min-height:170px" placeholder="Lamba paragraph ya notes paste karo…">Operating system computer ka sabse important software hai. Ye hardware aur user ke beech mein kaam karta hai. Operating system memory ko manage karta hai aur decide karta hai ki kis process ko kitni memory milegi. Process management bhi operating system ka kaam hai, jisme CPU scheduling shamil hai. File system ke dwara operating system data ko store aur organize karta hai. Security bhi operating system ki zimmedari hai, taaki unauthorized access na ho. Aaj ke samay mein Windows, Linux aur Android sabse common operating systems hain. Bina operating system ke computer sirf ek khaali machine hai.</textarea>
  <div class="frow" style="align-items:flex-end">
-  <div class="field"><label>Summary mein kitni lines?</label><select class="ti" id="smN"><option value="3">3 lines</option><option value="5" selected>5 lines</option></select></div>
+  <div class="field"><label for="smN">Summary mein kitni lines?</label><select class="ti" id="smN"><option value="3">3 lines</option><option value="5" selected>5 lines</option></select></div>
   <button class="btn btn-brand" onclick="smGo()">Summary Banao</button>
  </div>
  <div class="result" id="smOut"></div>
@@ -4669,22 +4764,23 @@ TOOL_FN.summarizer=function(el){
   `<div class="btnrow"><button class="btn btn-ghost" onclick="smCopy()">Copy Karo</button></div>`;return true;};
  /* Copy hamesha current text/lines se fresh summary banata hai — text badal kar purani summary copy nahi hogi. */
  window.smCopy=function(){if(window.smGo())copyText(window._smText,'Summary copy ho gaya');};
+ ['smIn','smN'].forEach(id=>$(id).addEventListener('input',()=>{window._smText='';if($('smOut').innerHTML)$('smOut').innerHTML=$('smIn').value.trim()?'Text/lines badal gayi hain — purani summary hata di, "Summary Banao" dobara dabao.':'';}));
 };
 
 /* ---- SALARY IN-HAND ESTIMATOR ---- */
 TOOL_FN.salary=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Saalana CTC (₹)</label><input class="ti" id="slCtc" type="number" min="0" value="600000"/></div>
-  <div class="field"><label>Mahine ka PF Katauti (₹)</label><input class="ti" id="slPf" type="number" min="0" value="1800"/></div>
+  <div class="field"><label for="slCtc">Saalana CTC (₹)</label><input class="ti" id="slCtc" type="number" min="0" value="600000"/></div>
+  <div class="field"><label for="slPf">Mahine ka PF Katauti (₹)</label><input class="ti" id="slPf" type="number" min="0" value="1800"/></div>
  </div>
  <div class="frow" style="margin-top:8px">
-  <div class="field"><label>Professional Tax / Mahina (₹)</label><input class="ti" id="slPt" type="number" min="0" value="200"/></div>
-  <div class="field"><label>Dusri Katauti / Mahina (₹)</label><input class="ti" id="slOt" type="number" min="0" value="0"/></div>
-  <div class="field"><label>Saalana Income Tax Est. (₹)</label><input class="ti" id="slTx" type="number" min="0" value="0"/></div>
+  <div class="field"><label for="slPt">Professional Tax / Mahina (₹)</label><input class="ti" id="slPt" type="number" min="0" value="200"/></div>
+  <div class="field"><label for="slOt">Dusri Katauti / Mahina (₹)</label><input class="ti" id="slOt" type="number" min="0" value="0"/></div>
+  <div class="field"><label for="slTx">Saalana Income Tax Est. (₹)</label><input class="ti" id="slTx" type="number" min="0" value="0"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="slGo()">In-Hand Nikalo</button><button class="btn btn-ghost" onclick="openTool('incometax')">Tax Estimate Pehle Nikalo</button></div>
- <div class="result" id="salOut"></div>
+ <div class="result" id="salOut" aria-live="polite"></div>
  <p class="note">CTC mein employer ka PF aur variable pay bhi shamil hota hai, isliye in-hand hamesha CTC ÷ 12 se kam aata hai. Apni offer letter ki salary structure se PF aur deduction ke asli numbers daalo — tabhi estimate sahi baithega.</p>`;
  window.slGo=function(){const ctc=num($('slCtc').value)||0,pf=num($('slPf').value)||0,pt=num($('slPt').value)||0,ot=num($('slOt').value)||0,tx=num($('slTx').value)||0;
   if(ctc<=0){$('salOut').innerHTML='Pehle CTC daalo.';return;}
@@ -4697,19 +4793,21 @@ TOOL_FN.salary=function(el){
   <tr><td>Estimated In-Hand / Mahina</td><td><b style="font-size:1.2rem">${inrP(inh)}</b></td></tr>
   <tr><td>Estimated In-Hand / Saal</td><td><b>${inrP(inh*12)}</b></td></tr></table>${inh<0?'<br/><b style="color:var(--danger)">Katauti gross se zyada hai — numbers dobara check karo, in-hand negative nahi hota.</b>':''}`;};
  slGo();
+ /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
+ ['slCtc', 'slPf', 'slPt', 'slOt', 'slTx'].forEach(id=>{const clear=()=>{$('salOut').innerHTML='Detail badal gayi hai — purana result hata diya, "In-Hand Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- DISCOUNT CALCULATOR ---- */
 TOOL_FN.discount=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>MRP / Asli Price (₹)</label><input class="ti" id="dcMrp" type="number" min="0" value="2000"/></div>
-  <div class="field"><label>Pehla Discount (%)</label><input class="ti" id="dcD1" type="number" min="0" max="100" value="40"/></div>
-  <div class="field"><label>Extra Discount (%) — agar hai</label><input class="ti" id="dcD2" type="number" min="0" max="100" value="10"/></div>
-  <div class="field"><label>Quantity</label><input class="ti" id="dcQ" type="number" min="1" value="1"/></div>
+  <div class="field"><label for="dcMrp">MRP / Asli Price (₹)</label><input class="ti" id="dcMrp" type="number" min="0" value="2000"/></div>
+  <div class="field"><label for="dcD1">Pehla Discount (%)</label><input class="ti" id="dcD1" type="number" min="0" max="100" value="40"/></div>
+  <div class="field"><label for="dcD2">Extra Discount (%) — agar hai</label><input class="ti" id="dcD2" type="number" min="0" max="100" value="10"/></div>
+  <div class="field"><label for="dcQ">Quantity</label><input class="ti" id="dcQ" type="number" min="1" value="1"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="dcGo()">Final Price Nikalo</button></div>
- <div class="result" id="dcOut"></div>
+ <div class="result" id="dcOut" aria-live="polite"></div>
  <p class="note">Extra discount hamesha pehle discount ke baad bachi price par lagta hai — isliye 40% + 10% ka matlab 50% off nahi, 46% off hota hai. Sale ke jhoothe numbers yahi pakde jate hain.</p>`;
  window.dcGo=function(){const mrp=num($('dcMrp').value),d1=num($('dcD1').value),d2=num($('dcD2').value),q=num($('dcQ').value);
   if(mrp===null||mrp<=0){$('dcOut').innerHTML='MRP daalo.';return;}
@@ -4719,19 +4817,21 @@ TOOL_FN.discount=function(el){
   if(!isFinite(fin*q)){$('dcOut').innerHTML='Numbers bahut bade hain — sahi price aur quantity daalo.';return;}
   $('dcOut').innerHTML=`Pehle discount ke baad: <b>${inrP(after1)}</b><br/>Final price (per piece): <b style="font-size:1.3rem">${inrP(fin)}</b><br/>Kul dena hai (${q} piece): <b>${inrP(fin*q)}</b><br/>Kul bachat: <b>${inrP((mrp-fin)*q)}</b> · Asli kul discount: <b>${fmtNum(eff,4)}%</b>`;};
  dcGo();
+ /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
+ ['dcMrp', 'dcD1', 'dcD2', 'dcQ'].forEach(id=>{const clear=()=>{$('dcOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Final Price Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- BUDGET PLANNER 50/30/20 ---- */
 TOOL_FN.budget=function(el){
  el.innerHTML=`
- <div class="field"><label>Mahine ki Income / Pocket Money (₹)</label><input class="ti" id="bgInc" type="number" min="0" value="15000"/></div>
+ <div class="field"><label for="bgInc">Mahine ki Income / Pocket Money (₹)</label><input class="ti" id="bgInc" type="number" min="0" value="15000"/></div>
  <div class="frow" style="margin-top:8px">
-  <div class="field"><label>Needs par asal kharch (₹)</label><input class="ti" id="bgN" type="number" min="0" value="7000"/></div>
-  <div class="field"><label>Wants par asal kharch (₹)</label><input class="ti" id="bgW" type="number" min="0" value="5000"/></div>
-  <div class="field"><label>Asal Savings (₹)</label><input class="ti" id="bgS" type="number" min="0" value="2000"/></div>
+  <div class="field"><label for="bgN">Needs par asal kharch (₹)</label><input class="ti" id="bgN" type="number" min="0" value="7000"/></div>
+  <div class="field"><label for="bgW">Wants par asal kharch (₹)</label><input class="ti" id="bgW" type="number" min="0" value="5000"/></div>
+  <div class="field"><label for="bgS">Asal Savings (₹)</label><input class="ti" id="bgS" type="number" min="0" value="2000"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="bgGo()">Budget Check Karo</button></div>
- <div class="result" id="bgOut"></div>
+ <div class="result" id="bgOut" aria-live="polite"></div>
  <p class="note">50/30/20 rule: income ka 50% zaruri cheezon (Needs — khana, rent, travel), 30% shauk (Wants — bahar khana, movies, shopping) aur 20% Savings mein. Student ke liye ye ek disha hai, pabandi nahi.</p>`;
  window.bgGo=function(){const inc=num($('bgInc').value)||0;
   if(inc<=0){$('bgOut').innerHTML='Income daalo.';return;}
@@ -4747,22 +4847,24 @@ TOOL_FN.budget=function(el){
   if(!isFinite(kul)){$('bgOut').innerHTML='Numbers bahut bade hain — sahi income aur kharch daalo.';return;}
   $('bgOut').innerHTML=`<table class="mini"><tr><th>Category</th><th>Target</th><th>Tumhara</th><th>Status</th></tr>${tr}</table><br/>Kul kharch + savings: <b>${inrP(kul)}</b> · ${bacha>=0?'Income se <b style="color:var(--teal)">'+inrP(bacha)+' bacha</b> — savings mein daal sakte ho.':'Income se <b style="color:var(--danger)">'+inrP(-bacha)+' zyada</b> kharch ho raha hai — kuch kam karna padega.'}`;};
  bgGo();
+ /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
+ ['bgInc', 'bgN', 'bgW', 'bgS'].forEach(id=>{const clear=()=>{$('bgOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Budget Check Karo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- HOSTEL / RENT COST ---- */
 TOOL_FN.rentcost=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Mahine ka Rent / Hostel Fees (₹)</label><input class="ti" id="rcR" type="number" min="0" value="4000"/></div>
-  <div class="field"><label>Khana / Mess / Mahina (₹)</label><input class="ti" id="rcF" type="number" min="0" value="3000"/></div>
+  <div class="field"><label for="rcR">Mahine ka Rent / Hostel Fees (₹)</label><input class="ti" id="rcR" type="number" min="0" value="4000"/></div>
+  <div class="field"><label for="rcF">Khana / Mess / Mahina (₹)</label><input class="ti" id="rcF" type="number" min="0" value="3000"/></div>
  </div>
  <div class="frow" style="margin-top:8px">
-  <div class="field"><label>Travel / Mahina (₹)</label><input class="ti" id="rcT" type="number" min="0" value="800"/></div>
-  <div class="field"><label>Dusra Kharcha / Mahina (₹)</label><input class="ti" id="rcO" type="number" min="0" value="1200"/></div>
-  <div class="field"><label>Semester ke Mahine</label><input class="ti" id="rcM" type="number" min="1" max="12" value="6"/></div>
+  <div class="field"><label for="rcT">Travel / Mahina (₹)</label><input class="ti" id="rcT" type="number" min="0" value="800"/></div>
+  <div class="field"><label for="rcO">Dusra Kharcha / Mahina (₹)</label><input class="ti" id="rcO" type="number" min="0" value="1200"/></div>
+  <div class="field"><label for="rcM">Semester ke Mahine</label><input class="ti" id="rcM" type="number" min="1" max="12" value="6"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="rcGo()">Kul Kharcha Nikalo</button></div>
- <div class="result" id="rcOut"></div>`;
+ <div class="result" id="rcOut" aria-live="polite"></div>`;
  window.rcGo=function(){const parts=[num($('rcR').value)||0,num($('rcF').value)||0,num($('rcT').value)||0,num($('rcO').value)||0];
   if(parts.some(v=>v<0)){$('rcOut').innerHTML='Kharcha negative nahi ho sakta — har kharcha 0 ya usse zyada daalo.';return;}
   const mo=num($('rcM').value);
@@ -4776,21 +4878,23 @@ TOOL_FN.rentcost=function(el){
    <div class="outbox"><span>Semester (${mo} mahine)</span><b class="gr">${inrP(m*mo)}</b></div>
    <div class="outbox"><span>Poora Saal</span><b>${inrP(m*12)}</b></div></div>`;};
  rcGo();
+ /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
+ ['rcR', 'rcF', 'rcT', 'rcO', 'rcM'].forEach(id=>{const clear=()=>{$('rcOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Kul Kharcha Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- CURRENCY CONVERTER (MANUAL RATE) ---- */
 TOOL_FN.currency=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Currency ka Naam</label><input class="ti" id="cuName" value="US Dollar ($)"/></div>
-  <div class="field"><label>1 Unit = Kitne ₹ (apni rate)</label><input class="ti" id="cuRate" type="number" min="0" step="0.01" value="83"/></div>
+  <div class="field"><label for="cuName">Currency ka Naam</label><input class="ti" id="cuName" value="US Dollar ($)"/></div>
+  <div class="field"><label for="cuRate">1 Unit = Kitne ₹ (apni rate)</label><input class="ti" id="cuRate" type="number" min="0" step="0.01" value="83"/></div>
  </div>
  <div class="frow" style="margin-top:8px">
-  <div class="field"><label>Amount</label><input class="ti" id="cuAmt" type="number" min="0" value="100"/></div>
-  <div class="field"><label>Direction</label><select class="ti" id="cuDir"><option value="f2i">Foreign → ₹ Rupees</option><option value="i2f">₹ Rupees → Foreign</option></select></div>
+  <div class="field"><label for="cuAmt">Amount</label><input class="ti" id="cuAmt" type="number" min="0" value="100"/></div>
+  <div class="field"><label for="cuDir">Direction</label><select class="ti" id="cuDir"><option value="f2i">Foreign → ₹ Rupees</option><option value="i2f">₹ Rupees → Foreign</option></select></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="cuGo()">Convert Karo</button></div>
- <div class="result" id="cuOut"></div>
+ <div class="result" id="cuOut" aria-live="polite"></div>
  <p class="note">Rate roz badalti hai — apne bank, UPI app ya Google par dikh rahi aaj ki rate upar daalo, hisaab turant sahi ho jayega. Tool koi purani rate store nahi karta.</p>`;
  window.cuGo=function(){const rate=num($('cuRate').value)||0,amt=num($('cuAmt').value)||0,nm=esc($('cuName').value.trim()||'Foreign currency');
   if(rate<=0){$('cuOut').innerHTML='Sahi rate daalo (1 unit = kitne ₹).';return;}
@@ -4798,6 +4902,7 @@ TOOL_FN.currency=function(el){
   if(!isFinite(amt*rate)||!isFinite(amt/rate)){$('cuOut').innerHTML='Numbers bahut bade hain — sahi amount aur rate daalo.';return;}
   if($('cuDir').value==='f2i'){$('cuOut').innerHTML=`<b>${amt.toLocaleString('en-IN')}</b> ${nm} = <b style="font-size:1.3rem">${inrP(amt*rate)}</b><br/><span style="color:var(--muted)">Rate: 1 ${nm} = ₹${rate}</span>`;}
   else{const r=amt/rate;$('cuOut').innerHTML=`<b>${inrP(amt)}</b> = <b style="font-size:1.3rem">${r.toLocaleString('en-IN',{maximumFractionDigits:(r>0&&r<0.01)?4:2})}</b> ${nm}<br/><span style="color:var(--muted)">Rate: 1 ${nm} = ₹${rate}</span>`;}};
+ ['cuName','cuRate','cuAmt','cuDir'].forEach(id=>$(id).addEventListener('input',()=>{$('cuOut').innerHTML='Input badal gaya hai — purana conversion hata diya, "Convert Karo" dobara dabao.';}));
  cuGo();
 };
 
@@ -4805,14 +4910,14 @@ TOOL_FN.currency=function(el){
 TOOL_FN.bodyfat=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Gender</label><select class="ti" id="bfG"><option value="m">Male</option><option value="f">Female</option></select></div>
-  <div class="field"><label>Height (cm)</label><input class="ti" id="bfH" type="number" value="170"/></div>
-  <div class="field"><label>Kamar / Waist (cm) — naabhi ke paas</label><input class="ti" id="bfW" type="number" value="82"/></div>
-  <div class="field"><label>Gardan / Neck (cm)</label><input class="ti" id="bfN" type="number" value="38"/></div>
-  <div class="field" id="bfHipWrap" style="display:none"><label>Hip (cm) — Female ke liye</label><input class="ti" id="bfHip" type="number" value="95"/></div>
+  <div class="field"><label for="bfG">Gender</label><select class="ti" id="bfG"><option value="m">Male</option><option value="f">Female</option></select></div>
+  <div class="field"><label for="bfH">Height (cm)</label><input class="ti" id="bfH" type="number" value="170"/></div>
+  <div class="field"><label for="bfW">Kamar / Waist (cm) — naabhi ke paas</label><input class="ti" id="bfW" type="number" value="82"/></div>
+  <div class="field"><label for="bfN">Gardan / Neck (cm)</label><input class="ti" id="bfN" type="number" value="38"/></div>
+  <div class="field" id="bfHipWrap" style="display:none"><label for="bfHip">Hip (cm) — Female ke liye</label><input class="ti" id="bfHip" type="number" value="95"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="bfGo()">Body Fat Nikalo</button></div>
- <div class="result" id="bfOut"></div>
+ <div class="result" id="bfOut" aria-live="polite"></div>
  <p class="note">Ye US Navy tape-measure method ka estimate hai — asli body fat scan (DEXA) se 3–4% ka antar ho sakta hai. Sehat ke faisle ke liye doctor ki salah lo.</p>`;
  $('bfG').onchange=()=>{$('bfHipWrap').style.display=$('bfG').value==='f'?'':'none';};
  window.bfGo=function(){const g=$('bfG').value,H=num($('bfH').value),W=num($('bfW').value),N=num($('bfN').value),Hp=num($('bfHip').value);
@@ -4827,17 +4932,19 @@ TOOL_FN.bodyfat=function(el){
   const cat=cats.find(c=>bf<=c[0])[1];
   $('bfOut').innerHTML=`Estimated Body Fat: <b style="font-size:1.4rem">${fmtNum(bf,2)}%</b><br/>Category: <b>${cat}</b>`;};
  bfGo();
+ /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
+ ['bfG', 'bfH', 'bfW', 'bfN', 'bfHip'].forEach(id=>{const clear=()=>{$('bfOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Body Fat Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- HEART RATE ZONES ---- */
 TOOL_FN.heartrate=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Umar (saal)</label><input class="ti" id="hrAge" type="number" min="5" max="100" value="21"/></div>
-  <div class="field"><label>Resting HR (bpm) — khali bhi chalega</label><input class="ti" id="hrRest" type="number" min="30" max="120" placeholder="Jaise 68"/></div>
+  <div class="field"><label for="hrAge">Umar (saal)</label><input class="ti" id="hrAge" type="number" min="5" max="100" value="21"/></div>
+  <div class="field"><label for="hrRest">Resting HR (bpm) — khali bhi chalega</label><input class="ti" id="hrRest" type="number" min="30" max="120" placeholder="Jaise 68"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="hrGo()">Zones Nikalo</button></div>
- <div class="result" id="hrOut"></div>
+ <div class="result" id="hrOut" aria-live="polite"></div>
  <p class="note">Max HR ka andaz Tanaka formula (208 − 0.7 × umar) se hai — asli max HR vyakti ke hisaab se alag ho sakta hai. Dil ki koi takleef ho to exercise plan doctor se poochho.</p>`;
  window.hrGo=function(){const age=num($('hrAge').value),rest=num($('hrRest').value);
   if(age===null||!Number.isInteger(age)||age<5||age>100){$('hrOut').innerHTML='Umar poori sankhya mein 5–100 saal daalo.';return;}
@@ -4849,17 +4956,19 @@ TOOL_FN.heartrate=function(el){
    return `<tr><td><b>${nm}</b><br/><span style="color:var(--muted);font-size:.84rem">${d}</span></td><td><b>${lo}–${hi}</b> bpm</td></tr>`;}).join('');
   $('hrOut').innerHTML=`Estimated Max HR: <b style="font-size:1.25rem">${mx} bpm</b>${rest?' · Method: Karvonen (resting HR ke saath)':' · Method: Max HR ka %'}<table class="mini"><tr><th>Zone</th><th>Range</th></tr>${rows}</table>`;};
  hrGo();
+ /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
+ ['hrAge', 'hrRest'].forEach(id=>{const clear=()=>{$('hrOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Zones Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- 1RM CALCULATOR ---- */
 TOOL_FN.onerm=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Uthaya Gaya Weight (kg)</label><input class="ti" id="rm1W" type="number" min="1" value="60"/></div>
-  <div class="field"><label>Kitne Reps Kiye? (1–12)</label><input class="ti" id="rm1R" type="number" min="1" max="12" value="8"/></div>
+  <div class="field"><label for="rm1W">Uthaya Gaya Weight (kg)</label><input class="ti" id="rm1W" type="number" min="1" value="60"/></div>
+  <div class="field"><label for="rm1R">Kitne Reps Kiye? (1–12)</label><input class="ti" id="rm1R" type="number" min="1" max="12" value="8"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="rm1Go()">1RM Nikalo</button></div>
- <div class="result" id="rm1Out"></div>
+ <div class="result" id="rm1Out" aria-live="polite"></div>
  <p class="note">Epley aur Brzycki — dono mashhoor formulas ka average diya gaya hai. Ye andaz hai; asal 1RM try karte samay hamesha spotter saath rakho aur form pehle, weight baad mein.</p>`;
  window.rm1Go=function(){const w=num($('rm1W').value),r=num($('rm1R').value);
   if(w===null||w<=0||w>1000||r===null||!Number.isInteger(r)||r<1||r>12){$('rm1Out').innerHTML='Weight (0 se zyada) aur reps poori sankhya mein 1–12 ke beech sahi daalo.';return;}
@@ -4869,6 +4978,8 @@ TOOL_FN.onerm=function(el){
   const rows=pcts.map(([p,d])=>`<tr><td>${p}%</td><td><b>${kg(avg*p/100)} kg</b></td><td>${d}</td></tr>`).join('');
   $('rm1Out').innerHTML=`Estimated 1RM: <b style="font-size:1.4rem">${kg(avg)} kg</b> <span style="color:var(--muted)">(Epley ${kg(epley)} · Brzycki ${kg(brz)})</span><table class="mini"><tr><th>% of 1RM</th><th>Weight</th><th>Andaz Reps</th></tr>${rows}</table>`;};
  rm1Go();
+ /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
+ ['rm1W', 'rm1R'].forEach(id=>{const clear=()=>{$('rm1Out').innerHTML='Detail badal gayi hai — purana result hata diya, "1RM Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
 };
 
 /* ---- CRON EXPLAINER ---- */
@@ -4987,12 +5098,12 @@ TOOL_FN.chmod=function(el){
  const st={Owner:{r:1,w:1,x:1},Group:{r:1,w:0,x:1},Others:{r:1,w:0,x:1}};
  el.innerHTML=`
  <div id="chGroups"></div>
- <div class="result" id="chOut" style="display:block"></div>`;
+ <div class="result" id="chOut" style="display:block" aria-live="polite"></div>`;
  const sym={r:'Read',w:'Write',x:'Execute'};
  const draw=()=>{
   $('chGroups').innerHTML=Object.keys(st).map(g=>`
-   <label class="lbl">${g}</label>
-   <div class="modechips" style="justify-content:flex-start;margin-bottom:6px">${['r','w','x'].map(k=>`<button class="${st[g][k]?'on':''}" aria-pressed="${st[g][k]?'true':'false'}" data-g="${g}" data-k="${k}">${sym[k]} (${k})</button>`).join('')}</div>`).join('');
+   <div class="lbl" id="chLbl${g}">${g}</div>
+   <div class="modechips" role="group" aria-labelledby="chLbl${g}" style="justify-content:flex-start;margin-bottom:6px">${['r','w','x'].map(k=>`<button class="${st[g][k]?'on':''}" aria-pressed="${st[g][k]?'true':'false'}" data-g="${g}" data-k="${k}">${sym[k]} (${k})</button>`).join('')}</div>`).join('');
   $('chGroups').querySelectorAll('button').forEach(b=>b.onclick=()=>{st[b.dataset.g][b.dataset.k]=st[b.dataset.g][b.dataset.k]?0:1;draw();});
   const oct=Object.values(st).map(g=>g.r*4+g.w*2+g.x*1).join('');
   const str=Object.values(st).map(g=>(g.r?'r':'-')+(g.w?'w':'-')+(g.x?'x':'-')).join('');
@@ -5013,7 +5124,7 @@ TOOL_FN.sqlfmt=function(el){
  el.innerHTML=`
  <textarea class="ta mono" id="sqIn" style="min-height:120px;font-size:.9rem">select s.name, c.title from students s join courses c on s.course_id = c.id where s.cgpa > 8 and c.semester = 5 order by s.name limit 10</textarea>
  <div class="btnrow"><button class="btn btn-brand" onclick="sqGo()">Format Karo</button></div>
- <label class="lbl">Formatted SQL</label>
+ <label class="lbl" for="sqOut">Formatted SQL</label>
  <textarea class="ta mono" id="sqOut" style="min-height:150px;font-size:.9rem" readonly placeholder="Result yaha aayega…"></textarea>
  <div class="btnrow"><button class="btn btn-ghost" onclick="sqCopy()">Copy Karo</button></div>`;
  let sqLastIn=null;
@@ -5034,6 +5145,7 @@ TOOL_FN.sqlfmt=function(el){
   q=q.replace(/\u0001(\d+)\u0002/g,(m,i)=>keep[+i]);
   $('sqOut').value=q;sqLastIn=$('sqIn').value;
  };
+ $('sqIn').addEventListener('input',()=>{$('sqOut').value='';sqLastIn=null;$('sqOut').placeholder=$('sqIn').value.trim()?'SQL badal gayi hai — purana formatted SQL hata diya, "Format Karo" dobara dabao.':'Result yaha aayega…';});
  sqGo();
 };
 
@@ -5041,18 +5153,18 @@ TOOL_FN.sqlfmt=function(el){
 TOOL_FN.metatag=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Page Title</label><input class="ti" id="mtT" value="AKTU Student Hub — Free Tools"/></div>
-  <div class="field"><label>Page URL</label><input class="ti" id="mtU" value="https://example.com/"/></div>
+  <div class="field"><label for="mtT">Page Title</label><input class="ti" id="mtT" value="AKTU Student Hub — Free Tools"/></div>
+  <div class="field"><label for="mtU">Page URL</label><input class="ti" id="mtU" value="https://example.com/"/></div>
  </div>
- <label class="lbl">Description (150–160 characters best)</label>
+ <label class="lbl" for="mtD">Description (150–160 characters best)</label>
  <textarea class="ta" id="mtD" style="min-height:70px">AKTU students ke liye free tools, notes study maps aur placement taiyaari — bina login.</textarea>
  <div class="frow">
-  <div class="field"><label>Share Image URL (og:image)</label><input class="ti" id="mtI" value="https://example.com/cover.jpg"/></div>
-  <div class="field"><label>Type</label><select class="ti" id="mtTy"><option value="website">website</option><option value="article">article</option></select></div>
+  <div class="field"><label for="mtI">Share Image URL (og:image)</label><input class="ti" id="mtI" value="https://example.com/cover.jpg"/></div>
+  <div class="field"><label for="mtTy">Type</label><select class="ti" id="mtTy"><option value="website">website</option><option value="article">article</option></select></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="mtGo()">Tags Banao</button></div>
- <label class="lbl">Ready Tags — page ke &lt;head&gt; mein lagao</label>
- <textarea class="ta mono" id="mtOut" style="min-height:190px;font-size:.85rem" readonly></textarea>
+ <label class="lbl" for="mtOut">Ready Tags — page ke &lt;head&gt; mein lagao</label>
+ <textarea class="ta mono" id="mtOut" style="min-height:190px;font-size:.85rem" readonly placeholder="Result yaha aayega…"></textarea>
  <div class="btnrow"><button class="btn btn-ghost" onclick="mtCopy()">Tags Copy Karo</button></div>`;
  let mtLastKey=null;
  const mtKey=()=>[$('mtT').value,$('mtU').value,$('mtD').value,$('mtI').value,$('mtTy').value].join('\u0001');
@@ -5075,6 +5187,7 @@ TOOL_FN.metatag=function(el){
   if(im)lines.push(`<meta name="twitter:image" content="${im}" />`);
   $('mtOut').value=lines.join('\n');mtLastKey=mtKey();
  };
+ ['mtT','mtU','mtD','mtI','mtTy'].forEach(id=>$(id).addEventListener('input',()=>{$('mtOut').value='';mtLastKey=null;$('mtOut').placeholder='Detail badal gayi hai — purane tags hata diye, "Tags Banao" dobara dabao.';}));
  mtGo();
 };
 
@@ -5188,7 +5301,7 @@ TOOL_FN.httpcodes=function(el){
 TOOL_FN.pdfmerge=function(el){
  let files=[],running=false,runSeq=0;
  el.innerHTML=`
- <label class="lbl">PDF Files Chuno (2 ya zyada)</label>
+ <label class="lbl" for="pmFile">PDF Files Chuno (2 ya zyada)</label>
  <input class="ti" id="pmFile" type="file" accept="application/pdf,.pdf" multiple/>
  <div id="pmList" style="margin-top:12px"></div>
  <div class="btnrow"><button class="btn btn-brand" id="pmGo">Saari PDFs Merge Karo</button></div>
@@ -5254,11 +5367,11 @@ TOOL_FN.imgconvert=function(el){
  let img=null,srcFile=null,outBlob=null,outName='converted.png',loadSeq=0,prevUrl='',convSeq=0,converting=false;
  const size=x=>x>=1048576?(x/1048576).toFixed(2)+' MB':(x/1024).toFixed(1)+' KB';
  el.innerHTML=`
- <label class="lbl">Photo Chuno</label>
+ <label class="lbl" for="icvFile">Photo Chuno</label>
  <input class="ti" id="icvFile" type="file" accept="image/*"/>
  <div class="frow" style="margin-top:6px">
-  <div class="field"><label>Convert Kis Format Mein?</label><select class="ti" id="icvFmt"><option value="png">PNG (bina quality loss)</option><option value="jpeg">JPG (chhoti file)</option><option value="webp">WebP (sabse chhoti)</option></select></div>
-  <div class="field"><label>Quality (JPG/WebP): <span id="icvQVal">85</span>%</label><input type="range" id="icvQ" min="20" max="100" value="85"/></div>
+  <div class="field"><label for="icvFmt">Convert Kis Format Mein?</label><select class="ti" id="icvFmt"><option value="png">PNG (bina quality loss)</option><option value="jpeg">JPG (chhoti file)</option><option value="webp">WebP (sabse chhoti)</option></select></div>
+  <div class="field"><label for="icvQ">Quality (JPG/WebP): <span id="icvQVal">85</span>%</label><input type="range" id="icvQ" min="20" max="100" value="85"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" id="icvGo">Convert Karo</button><button class="btn btn-ghost" id="icvDl" disabled>Download Karo</button></div>
  <div class="result" id="icvOut" aria-live="polite"></div>
@@ -5311,7 +5424,7 @@ TOOL_FN.imgconvert=function(el){
 TOOL_FN.rotateflip=function(el){
  let img=null,srcName='edited-photo',outCanvas=null,rot=0,fh=false,fv=false,loadSeq=0;
  el.innerHTML=`
- <label class="lbl">Photo Chuno</label>
+ <label class="lbl" for="rfFile">Photo Chuno</label>
  <input class="ti" id="rfFile" type="file" accept="image/*"/>
  <div class="btnrow">
   <button class="btn btn-ghost" id="rfL">⟲ Left Ghumao</button>
@@ -5372,16 +5485,16 @@ TOOL_FN.rotateflip=function(el){
 /* ---- TEXT → PDF ---- */
 TOOL_FN.textpdf=function(el){
  el.innerHTML=`
- <label class="lbl">Document ka Title</label>
+ <label class="lbl" for="txTitle">Document ka Title</label>
  <input class="ti" id="txTitle" value="Mere Notes — DBMS Unit 3"/>
- <label class="lbl">Text / Notes Likho</label>
+ <label class="lbl" for="txBody">Text / Notes Likho</label>
  <textarea class="ta" id="txBody" style="min-height:170px">Normalization ek process hai jisme bade table ko chhote tables mein toda jata hai taaki redundancy khatam ho.
 
 1NF: Har cell mein sirf ek value.
 2NF: Partial dependency khatam.
 3NF: Transitive dependency khatam.</textarea>
  <div class="frow" style="align-items:flex-end">
-  <div class="field"><label>Font Size</label><select class="ti" id="txSize"><option value="11">Chhota (11)</option><option value="13" selected>Medium (13)</option><option value="15">Bada (15)</option></select></div>
+  <div class="field"><label for="txSize">Font Size</label><select class="ti" id="txSize"><option value="11">Chhota (11)</option><option value="13" selected>Medium (13)</option><option value="15">Bada (15)</option></select></div>
   <button class="btn btn-brand" id="txGo">PDF Banao & Download Karo</button>
  </div>
  <p style="color:var(--muted);font-weight:700" id="txStat" aria-live="polite"></p>
@@ -5441,7 +5554,7 @@ TOOL_FN.signature=function(el){
   <button class="btn btn-ghost" id="sgClear">Saaf Karo</button>
   <button class="btn btn-brand" id="sgDl">Transparent PNG Download Karo</button>
  </div>
- <div class="result" id="sgOut" aria-live="polite"></div>
+ <div class="result" id="sigOut" aria-live="polite"></div>
  <p class="note">Background transparent rehta hai — PNG ko kisi bhi form ya document par chipka sakte ho. Sign sirf tumhare browser mein banta hai, kahin upload nahi hota.</p>`;
  const cv=$('sgPad'),ctx=cv.getContext('2d');
  if(!ctx){el.innerHTML='<div class="result" style="display:block">Tumhara browser canvas support nahi karta — signature pad ke liye koi modern browser (Chrome, Edge, Firefox, Safari) use karo.</div>';return;}
@@ -5451,8 +5564,8 @@ TOOL_FN.signature=function(el){
  const pen=()=>{ctx.strokeStyle=$('sgColor').value;ctx.fillStyle=$('sgColor').value;ctx.lineWidth=+$('sgW').value;};
  /* PNG bante waqt (toBlob async hai) pad badle — naya stroke ya Saaf Karo —
     to purana sign download na ho; safal message bhi purana na rahe. */
- const padChanged=msg=>{dlSeq++;if(dlPending){dlPending=false;$('sgOut').textContent=msg;}
-  else if($('sgOut').textContent)$('sgOut').textContent='';};
+ const padChanged=msg=>{dlSeq++;if(dlPending){dlPending=false;$('sigOut').textContent=msg;}
+  else if($('sigOut').textContent)$('sigOut').textContent='';};
  cv.addEventListener('pointerdown',e=>{padChanged('Pad badal gaya hai — naye sign ke liye Download phir dabao.');drawing=true;last=pos(e);try{cv.setPointerCapture(e.pointerId);}catch(_){}
   pen();ctx.beginPath();ctx.arc(last.x,last.y,Math.max(1,ctx.lineWidth/2),0,Math.PI*2);ctx.fill();hasInk=true;});
  cv.addEventListener('pointermove',e=>{if(!drawing)return;if(dlPending)padChanged('Pad badal gaya hai — naye sign ke liye Download phir dabao.');const p=pos(e);pen();ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();hasInk=true;last=p;});
@@ -5461,10 +5574,10 @@ TOOL_FN.signature=function(el){
  $('sgW').addEventListener('input',()=>$('sgWVal').textContent=$('sgW').value);
  $('sgClear').onclick=()=>{padChanged('Pad saaf kar diya hai — purana sign download nahi hoga.');ctx.clearRect(0,0,cv.width,cv.height);hasInk=false;};
  $('sgDl').onclick=()=>{if(!hasInk){toast('Pehle pad par sign banao — khaali pad download nahi hoga');return;}
-  const seq=++dlSeq;dlPending=true;$('sgOut').textContent='PNG ban raha hai…';
+  const seq=++dlSeq;dlPending=true;$('sigOut').textContent='PNG ban raha hai…';
   cv.toBlob(b=>{if(seq!==dlSeq)return;dlPending=false;
-   if(!b){$('sgOut').textContent='PNG nahi ban paya — dobara try karo.';toast('PNG nahi ban paya — dobara try karo');return;}
-   download('signature.png',b);$('sgOut').textContent='Ho gaya ✓ signature.png download ho gaya.';},'image/png');};
+   if(!b){$('sigOut').textContent='PNG nahi ban paya — dobara try karo.';toast('PNG nahi ban paya — dobara try karo');return;}
+   download('signature.png',b);$('sigOut').textContent='Ho gaya ✓ signature.png download ho gaya.';},'image/png');};
 };
 
 /* ---- WEEKDAY & DATE FACTS ---- */
@@ -5505,8 +5618,8 @@ TOOL_FN.countdown=function(el){
  el.innerHTML=`
  <div class="big-clock" id="cdDisp">10:00</div>
  <div class="frow">
-  <div class="field"><label>Minutes</label><input class="ti" id="cdMin" type="number" min="0" max="999" value="10"/></div>
-  <div class="field"><label>Seconds</label><input class="ti" id="cdSec" type="number" min="0" max="59" value="0"/></div>
+  <div class="field"><label for="cdMin">Minutes</label><input class="ti" id="cdMin" type="number" min="0" max="999" value="10"/></div>
+  <div class="field"><label for="cdSec">Seconds</label><input class="ti" id="cdSec" type="number" min="0" max="59" value="0"/></div>
  </div>
  <div class="btnrow" style="justify-content:center">
   <button class="btn btn-brand" id="cdBtn">Start Karo</button>
@@ -5625,16 +5738,16 @@ TOOL_FN.worldclock=function(el){
 TOOL_FN.coverletter=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label>Tumhara Naam</label><input class="ti" id="clName" value=""/></div>
-  <div class="field"><label>College / Course</label><input class="ti" id="clCol" placeholder="ABC Institute — B.Tech CSE, AKTU"/></div>
+  <div class="field"><label for="clName">Tumhara Naam</label><input class="ti" id="clName" value=""/></div>
+  <div class="field"><label for="clCol">College / Course</label><input class="ti" id="clCol" placeholder="ABC Institute — B.Tech CSE, AKTU"/></div>
  </div>
  <div class="frow" style="margin-top:8px">
-  <div class="field"><label>Role / Post</label><input class="ti" id="clRole" placeholder="Software Developer Intern"/></div>
-  <div class="field"><label>Company ka Naam</label><input class="ti" id="clComp" placeholder="TechNova Solutions"/></div>
+  <div class="field"><label for="clRole">Role / Post</label><input class="ti" id="clRole" placeholder="Software Developer Intern"/></div>
+  <div class="field"><label for="clComp">Company ka Naam</label><input class="ti" id="clComp" placeholder="TechNova Solutions"/></div>
  </div>
- <label class="lbl">Apni Top Skills (comma se alag)</label>
+ <label class="lbl" for="clSkills">Apni Top Skills (comma se alag)</label>
  <input class="ti" id="clSkills" placeholder="Java, DSA, DBMS, SQL, JavaScript"/>
- <label class="lbl">Ek Achievement / Project Line (khali bhi chalega)</label>
+ <label class="lbl" for="clAch">Ek Achievement / Project Line (khali bhi chalega)</label>
  <input class="ti" id="clAch" placeholder="Student result portal banaya jo 500+ students use karte hain"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="clGo()">Cover Letter Banao</button></div>
  <div class="result" id="cvOut" style="white-space:pre-wrap"></div>`;
@@ -5665,6 +5778,7 @@ ${nm}`;
     preview ke baad naam/company badla ho to purana letter nahi jayega. */
  window.clCopy=function(){if(window.clGo())copyText(window._clLetter,'Cover letter copy ho gaya');};
  window.clDl=function(){if(window.clGo())download('cover-letter.txt',window._clLetter);};
+ ['clName','clCol','clRole','clComp','clSkills','clAch'].forEach(id=>$(id).addEventListener('input',()=>{window._clLetter='';if($('cvOut').innerHTML)$('cvOut').innerHTML='Detail badal gayi hai — purana letter hata diya, "Cover Letter Banao" dobara dabao.';}));
 };
 
 /* ---- JOB OFFER COMPARATOR ---- */
@@ -5713,7 +5827,7 @@ TOOL_FN.offercompare=function(el){
 /* ---- PROFESSIONAL EMAIL WRITER ---- */
 TOOL_FN.emailwriter=function(el){
  el.innerHTML=`
- <label class="lbl">Email ki Type</label>
+ <label class="lbl" for="ewType">Email ki Type</label>
  <select class="ti" id="ewType">
   <option value="leave">Leave Application (College)</option>
   <option value="intern">Internship ke Liye Mail (Company)</option>
@@ -5721,12 +5835,12 @@ TOOL_FN.emailwriter=function(el){
   <option value="cert">Certificate / Document Request</option>
  </select>
  <div class="frow" style="margin-top:6px">
-  <div class="field"><label>Tumhara Naam</label><input class="ti" id="ewName" value=""/></div>
-  <div class="field"><label>Class / Branch / Roll (college mail ke liye)</label><input class="ti" id="ewClass" placeholder="B.Tech CSE 3rd Year, Roll 21"/></div>
+  <div class="field"><label for="ewName">Tumhara Naam</label><input class="ti" id="ewName" value=""/></div>
+  <div class="field"><label for="ewClass">Class / Branch / Roll (college mail ke liye)</label><input class="ti" id="ewClass" placeholder="B.Tech CSE 3rd Year, Roll 21"/></div>
  </div>
  <div class="frow" style="margin-top:8px">
-  <div class="field"><label>Kisko Bhej Rahe Ho?</label><input class="ti" id="ewTo" placeholder="Class Coordinator / HR Team / Prof. Sharma"/></div>
-  <div class="field"><label>Detail (kaaran / topic / dates)</label><input class="ti" id="ewDet" placeholder="ghar par shaadi hai, 12–14 Feb"/></div>
+  <div class="field"><label for="ewTo">Kisko Bhej Rahe Ho?</label><input class="ti" id="ewTo" placeholder="Class Coordinator / HR Team / Prof. Sharma"/></div>
+  <div class="field"><label for="ewDet">Detail (kaaran / topic / dates)</label><input class="ti" id="ewDet" placeholder="ghar par shaadi hai, 12–14 Feb"/></div>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="ewGo()">Email Banao</button></div>
  <div class="result" id="ewOut" style="white-space:pre-wrap"></div>`;
@@ -5751,6 +5865,7 @@ TOOL_FN.emailwriter=function(el){
     preview ke baad kuch badla ho to purana email nahi jayega. */
  window.ewCopy=function(){if(window.ewGo())copyText(window._ewMail,'Email copy ho gaya');};
  window.ewDl=function(){if(window.ewGo())download('email.txt',window._ewMail);};
+ ['ewType','ewName','ewClass','ewTo','ewDet'].forEach(id=>$(id).addEventListener('input',()=>{window._ewMail='';if($('ewOut').innerHTML)$('ewOut').innerHTML='Detail/type badal gaya hai — purana email hata diya, "Email Banao" dobara dabao.';}));
 };
 </script>
 
