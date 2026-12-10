@@ -8,7 +8,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#ffffff" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1020" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -197,7 +198,7 @@ nav.main a.hot{color:var(--brand);background:var(--brand-soft)}
 .node span{display:inline-block;margin-top:7px;font-size:.68rem;font-weight:800;background:var(--navy2);border:1px solid color-mix(in srgb,var(--nc,#4d8dff) 55%,transparent);color:#fff;padding:2px 9px;border-radius:999px}
 .hp-card{position:relative;z-index:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:16px}
 .hp-card .kick{font-size:.66rem;letter-spacing:.14em;font-weight:800;color:var(--gold);text-transform:uppercase}
-.hp-card h3{color:#fff;font-size:1.15rem;margin:5px 0 4px}
+.hp-card h2{color:#fff;font-size:1.15rem;margin:5px 0 4px}
 .hp-card p{color:var(--navy-muted);font-size:.86rem}
 .hp-mini{display:flex;gap:10px;align-items:flex-end;margin-top:12px;flex-wrap:wrap}
 .hp-mini label{font-size:.72rem;font-weight:700;color:var(--navy-muted);display:block;margin-bottom:4px}
@@ -347,7 +348,7 @@ section.blk{padding:56px 0 8px}
 /* footer */
 footer.site{margin-top:64px;background:var(--navy);color:var(--navy-ink)}
 .ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:44px 0 30px}
-.ft h4{color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-size:1rem;margin:0 0 13px}
+.ft h3{color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-size:1rem;margin:0 0 13px}
 .ft a{display:block;color:var(--navy-muted);font-weight:600;font-size:.9rem;padding:5px 0;min-height:32px}
 .ft a:hover{color:var(--gold)}
 .ft .fbrand p{color:var(--navy-muted);font-size:.9rem;margin-top:10px;max-width:300px}
@@ -507,7 +508,7 @@ nav.main a.hot{background:var(--brand-soft);color:var(--brand-deep)}
 .hubpanel{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:none;padding:22px}
 .hubpanel::after,.searchpanel::after{display:none}
 .hp-top{color:var(--muted)}.hp-card{background:transparent;border:0;padding:14px 0 0}
-.hp-card .kick{color:var(--brand)}.hp-card h3{color:var(--ink);font-size:1.35rem}.hp-card p{color:var(--ink2)}
+.hp-card .kick{color:var(--brand)}.hp-card h2{color:var(--ink);font-size:1.35rem}.hp-card p{color:var(--ink2)}
 .hp-mini input{background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
 .hp-mini label{color:var(--muted)}
 .hp-out div{background:var(--surface2);border:1px solid var(--line)}
@@ -549,7 +550,7 @@ section.blk{padding:64px 0 4px}
 .tipband{border-width:1px;border-left-width:1px;box-shadow:none;background:var(--brand-soft)}
 .faq details{border-width:1px;background:var(--surface)}
 footer.site{background:var(--surface2);color:var(--ink);border-top:1px solid var(--line);margin-top:72px}
-.ft h4,.ft .logo-name{color:var(--ink)!important}
+.ft h3,.ft .logo-name{color:var(--ink)!important}
 .ft a,.ft .fbrand p,.ft-bottom{color:var(--muted)}
 .ft a:hover{color:var(--brand)}
 .ft-bottom{border-top:1px solid var(--line)}.ft-bottom b{color:var(--ink)}
@@ -578,24 +579,13 @@ footer.site{background:var(--surface2);color:var(--ink);border-top:1px solid var
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 
-<style id="eco-ui">
-.eco-stage{position:relative;height:318px;margin:6px 0 2px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 46%,var(--brand-soft),transparent 68%)}
-.eco-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.eco-fallback{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s ease}
-.eco-fallback svg{width:min(92%,390px);height:auto}
-.eco-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-weight:800;text-align:center;line-height:1.05;font-size:.95rem;pointer-events:none}
-.eco-stage.ready .eco-fallback{opacity:0}
-.eco-chip{position:absolute;z-index:2;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-weight:800;font-size:.84rem;padding:8px 14px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
-.eco-chip:hover{border-color:var(--brand);color:var(--brand)}
-.eco-study{left:7%;top:16%}.eco-tools{right:7%;top:12%}.eco-career{right:16%;bottom:9%}
+<style id="hero-mobile">
 @media (max-width:860px){
  .hero .wrap{display:grid}
  .hero .wrap>div:first-child{display:contents}
  .hero .greet{order:1;justify-self:start}.hero h1{order:2}.hero .sub{order:3}
  .hero .hubpanel{order:4}.hero .hero-cta{order:5}.hero .trustrow{order:6}.hero .stats{order:7}
- .eco-stage{height:262px}
 }
-@media (prefers-reduced-motion:reduce){.eco-fallback{transition:none}}
 </style>
 
 <style id="colorful-clean">
@@ -651,20 +641,12 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
 .tipband{background:linear-gradient(90deg,var(--study-soft),var(--tools-soft));border-color:var(--line)}.tipband .kick,.tipband .free{color:var(--study)}.tipband .free{background:#fff}
 @media (prefers-color-scheme:dark){.tipband .free{background:var(--surface)}}
 .faq summary::after{color:var(--tools)}footer.site{background:linear-gradient(135deg,#111827,#312e81 58%,#134e4a);color:#e5e7eb;border:0;margin-top:84px}
-.ft h4,.ft .logo-name{color:#fff!important}.ft a,.ft .fbrand p,.ft-bottom{color:#cbd5e1}.ft a:hover{color:#fbbf24}.ft-bottom{border-top-color:rgba(255,255,255,.16)}.ft-bottom b{color:#fff}
+.ft h3,.ft .logo-name{color:#fff!important}.ft a,.ft .fbrand p,.ft-bottom{color:#cbd5e1}.ft a:hover{color:#fbbf24}.ft-bottom{border-top-color:rgba(255,255,255,.16)}.ft-bottom b{color:#fff}
 .sheet{box-shadow:var(--shadow);border-top:5px solid var(--tools)}.result{background:var(--tools-soft);border-color:var(--line)}.result b{color:var(--tools)}
 .backtop{background:linear-gradient(135deg,#6d28d9,#2563eb)}
-.eco-stage{height:330px;background:radial-gradient(circle at 28% 30%,rgba(45,212,191,.24),transparent 42%),radial-gradient(circle at 76% 24%,rgba(167,139,250,.28),transparent 44%),radial-gradient(circle at 68% 82%,rgba(251,146,60,.24),transparent 42%),linear-gradient(160deg,#f8fbff,#f5f3ff);cursor:pointer;touch-action:pan-y}
-@media (prefers-color-scheme:dark){.eco-stage{background:radial-gradient(circle at 28% 30%,rgba(45,212,191,.20),transparent 42%),radial-gradient(circle at 76% 24%,rgba(167,139,250,.24),transparent 44%),radial-gradient(circle at 68% 82%,rgba(251,146,60,.18),transparent 42%),linear-gradient(160deg,#101a30,#171233)}}
-.eco-chip{box-shadow:0 10px 22px -14px rgba(30,41,82,.55);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;will-change:left,top,transform}
-.eco-study{color:#0f766e;border-color:#99f6e4}.eco-tools{color:#6d28d9;border-color:#ddd6fe}.eco-career{color:#ea580c;border-color:#fed7aa}
-.eco-chip.active{transform:translate(-50%,-150%) scale(1.12);box-shadow:0 16px 30px -16px rgba(30,41,82,.65)}
-.eco-stage.labels-live .eco-chip{right:auto;bottom:auto;width:max-content;transform:none}
-.eco-center{z-index:1;text-shadow:0 2px 10px rgba(0,0,0,.28)}
-.eco-stage.labels-live .eco-chip.active{transform:scale(1.12)}
-@media (max-width:860px){section.blk{padding-top:52px}.eco-stage{height:292px}.tool-card{min-height:158px}}
+@media (max-width:860px){section.blk{padding-top:52px}.tool-card{min-height:158px}}
 @media (max-width:600px){.tool-card{padding:16px;min-height:150px}.qcard{padding:15px}.searchpanel{padding:30px 20px}}
-@media (prefers-reduced-motion:reduce){.path-card,.qcard,.tcard,.tool-card,.eco-chip{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.path-card,.qcard,.tcard,.tool-card{transition:none!important}}
 </style>
 <style id="print">
 /* Print: study map / official links saaf kagaz par — nav, search, overlay aur
@@ -672,7 +654,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
 @media print{
   @page{margin:14mm}
   body{background:#fff!important;color:#000!important}
-  header.site,footer.site,.skip-link,.backtop,.overlay,.drawer,.search-overlay,.scrim,.hero-search,.searchpanel,.eco-stage{display:none!important}
+  header.site,footer.site,.skip-link,.backtop,.overlay,.drawer,.search-overlay,.scrim,.hero-search,.searchpanel{display:none!important}
   *{box-shadow:none!important;text-shadow:none!important}
   .wrap{max-width:none;padding:0}
   section.blk{padding:18px 0}
@@ -740,7 +722,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
     <button class="pill" onclick="openTool('attendance')">75% Attendance</button>
     <button class="pill" onclick="openTool('mocktest')">Mock Test</button>
     <button class="pill" onclick="openTool('flashcards')">Flashcards</button>
-    <button class="pill" onclick="openTool('tutor')">AI Study Tutor</button>
+    <button class="pill" onclick="openTool('tutor')">Offline Concept Tutor</button>
     <button class="pill" onclick="openTool('ocr')">Photo → Text (OCR)</button>
     <button class="pill" onclick="openTool('hackathon')">Hackathon Radar</button>
     <button class="pill" onclick="openTool('gst')">GST Calculator</button>
@@ -792,7 +774,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
       <figure class="uni-figure"><img src="aktu-university-1200.jpg" srcset="aktu-university-800.jpg 800w, aktu-university-1200.jpg 1200w, aktu-university-1600.jpg 1600w, aktu-university.jpg 2240w" sizes="(max-width: 900px) 140vw, 900px" width="2240" height="1120" alt="AKTU university campus illustration" loading="eager" fetchpriority="high" decoding="async"><span class="uni-badge">CAMPUS-INSPIRED ILLUSTRATION</span><figcaption><b>Built for AKTU students.</b><span>Dr. A.P.J. Abdul Kalam Technical University &amp; its affiliated colleges</span></figcaption></figure>
       <div class="hp-card">
         <span class="kick">Quick tool</span>
-        <h3>Apna CGPA daalo, percentage turant dekho</h3>
+        <h2>Apna CGPA daalo, percentage turant dekho</h2>
         <p>AKTU grading ke hisaab se — percentage aur 4.0 GPA scale dono.</p>
         <div class="hp-mini">
           <div><label for="hpCgpa">CGPA (0–10)</label><input id="hpCgpa" type="number" min="0" max="10" step="0.01" value="8.45" oninput="heroConvert()"/></div>
@@ -1038,7 +1020,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
     <div class="p2-spot">
       <div class="p2-txt">
         <span class="qi c-blue" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:13px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M12 4h.01"/><path d="M9.5 16.5h5"/></svg></span>
-        <h3>AI Study Tutor — concept samjho, Hindi ya English mein</h3>
+        <h3>Offline Concept Tutor — concept samjho, Hindi ya English mein</h3>
         <p>DBMS, OS, Computer Networks aur DSA ke core concepts — Normalization, Deadlock, Paging, TCP vs UDP, ACID, Sorting complexity aur bhi — har topic ka saaf explanation, ek-line viva answer ke saath. Apna sawal likho ya topic chip dabao.</p>
         <div class="btnrow" style="margin-top:0">
           <button class="btn btn-brand" onclick="openTool('tutor')">Tutor Se Poochho</button>
@@ -1157,7 +1139,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
       <details><summary>Kya tools ke liye login ya fees hai?</summary><p>Bilkul nahi. Saare 116 tools bina login, bina fees chalte hain — aur tumhara data (resume text, images, PDF) tumhare browser mein hi process hota hai, kisi server par upload nahi hota.</p></details>
       <details><summary>Income Tax aur GST calculator ka result kitna sahi hai?</summary><p>Income Tax tool FY 2026-27 ke <b>naye regime</b> ke slabs, ₹75,000 standard deduction, 87A rebate (taxable ₹12L tak tax ₹0) aur 4% cess par based ek majboot estimate deta hai — internship stipend, pehli salary ya family ke hisaab ke liye kaafi hai. Lekin ye CA ki salah nahi hai: asal tax tumhare deductions, HRA aur dusri income par nirbhar karta hai, isliye return bharne se pehle income tax ki official site ya CA se confirm karo. GST tool GST 2.0 ke naye rates (0%, 5%, 18%, 40% special; sona-chandi par 3% special) par sirf rate ka hisaab karta hai (add ya remove), filing ke liye nahi.</p></details>
       <details><summary>Health tools (Calorie, BMI, Sleep) ka result medical advice hai?</summary><p>Nahi. Ye standard formulas (jaise Mifflin-St Jeor) par based general estimates hain — roz ki planning ke liye theek hain, lekin kisi bimari, diet plan ya dawa ke liye doctor ki salah hi sahi hai.</p></details>
-      <details><summary>AI Study Tutor kaise kaam karta hai? Kya ye asli AI hai?</summary><p>Tutor ek offline concept-tutor hai — DBMS, OS, CN aur DSA ke core topics ke taiyaar, expert explanations isi page mein rakhe hain, aur tumhara sawal unhi se match karke jawab deta hai (Hindi ya English mein). Ye koi online AI service nahi hai, isliye tumhara sawal kahin upload nahi hota aur bina net ke bhi explanations milte hain. Kisi topic ka jawab na mile to topic chips se chuno.</p></details>
+      <details><summary>Concept Tutor kaise kaam karta hai? Kya ye asli AI hai?</summary><p>Tutor ek offline concept-tutor hai — DBMS, OS, CN aur DSA ke core topics ke taiyaar, expert explanations isi page mein rakhe hain, aur tumhara sawal unhi se match karke jawab deta hai (Hindi ya English mein). Ye koi online AI service nahi hai, isliye tumhara sawal kahin upload nahi hota aur bina net ke bhi explanations milte hain. Kisi topic ka jawab na mile to topic chips se chuno.</p></details>
       <details><summary>OCR aur Background Remover mein meri photo kaha jati hai?</summary><p>Kahin nahi. OCR (Tesseract) aur BG Remover dono tumhare browser ke andar hi chalte hain — photo kisi server par upload nahi hoti. OCR saaf, seedhi photo par sabse accha kaam karta hai; BG Remover solid/halke background par best result deta hai.</p></details>
       <details><summary>Notes aur PYQ PDFs kaha milenge?</summary><p>Study Resources mein DBMS ke open-licence official notes ke seedhe links diye gaye hain (NPTEL aur MIT OpenCourseWare). Official syllabus AKTU website se milega, aur PYQ ke liye subject-wise taiyaari ka plan aur tools yahi milenge. Agar tumhare paas apne notes ya PDFs hain, to unhe yaha ke tools (Image → PDF, Compressor) se turant taiyaar kar sakte ho.</p></details>
       <details><summary>Attendance 75% se kam ho jaye to kya hoga?</summary><p>AKTU ke niyamon ke hisaab se kam attendance par college tumhe exam se rok (detain) sakta hai. Isiliye hub ka Attendance / Bunk Planner pehle se bata deta hai ki kitni classes aur attend karni hain ya kitni bunk safe hai — risk lene se pehle hisaab kar lo.</p></details>
@@ -1181,7 +1163,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
         <p>AKTU students ke liye bana ek free hub — study maps, PYQ pattern guide, Quantum plan, official links aur 116 browser tools. Independent project; AKTU se officially affiliated nahi hai.</p>
       </div>
       <div>
-        <h4>AKTU Hub</h4>
+        <h3>AKTU Hub</h3>
         <a href="#aktu-hub">Study Map & Quantum Plan</a>
         <a href="#aktu-hub">PYQ Pattern Guide</a>
         <a href="#official">View Circulars ↗</a>
@@ -1189,7 +1171,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
         <a href="#official">Official Website</a>
       </div>
       <div>
-        <h4>Popular Tools</h4>
+        <h3>Popular Tools</h3>
         <a href="#tools" onclick="openTool('cgpa');return false;">CGPA Calculator</a>
         <a href="#tools" onclick="openTool('attendance');return false;">Attendance Planner</a>
         <a href="#tools" onclick="openTool('pomodoro');return false;">Pomodoro Timer</a>
@@ -1197,7 +1179,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
         <a href="#tools" onclick="openTool('resume');return false;">Resume Builder</a>
       </div>
       <div>
-        <h4>Categories</h4>
+        <h3>Categories</h3>
         <a href="#tools">Study Tools</a>
         <a href="#tools">Calculators</a>
         <a href="#tools">Developer Tools</a>
@@ -1239,8 +1221,7 @@ const LIBS={
  qr:['https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js','QRCode'],
  jspdf:['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','jspdf'],
  tesseract:['https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js','Tesseract'],
- pdflib:['https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js','PDFLib'],
- three:['https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js','THREE']
+ pdflib:['https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js','PDFLib']
 };
 const _libP={};
 function loadLib(name){const[url,g]=LIBS[name];if(window[g])return Promise.resolve(true);if(_libP[name])return _libP[name];
@@ -1355,7 +1336,7 @@ const TOOLS=[
  {id:'hash',name:'SHA-256 Hash',desc:'Text ka SHA-256 hash — browser mein hi generate',cat:'dev',color:'c-navy',icon:P.shield,kw:'hash sha256 generator text secure'},
  {id:'dice',name:'Dice & Coin Flip',desc:'Random dice roll aur coin flip — decision ke liye',cat:'study',color:'c-org',icon:P.pct,kw:'dice coin flip random toss decision'},
  {id:'lorem',name:'Lorem Ipsum Generator',desc:'Design aur projects ke liye dummy text',cat:'dev',color:'c-blue',icon:P.text,kw:'lorem ipsum dummy text placeholder generator'},
- {id:'tutor',name:'AI Study Tutor',desc:'DBMS, OS, CN, DSA concepts — Hindi + English, viva line ke saath',cat:'smart',color:'c-blue',icon:P.bot,kw:'ai tutor samjhao explain concept hindi english dbms os viva doubt'},
+ {id:'tutor',name:'Offline Concept Tutor',desc:'DBMS, OS, CN, DSA ke taiyaar explanations — Hindi + English, viva line ke saath (online AI nahi)',cat:'smart',color:'c-blue',icon:P.bot,kw:'ai tutor samjhao explain concept hindi english dbms os viva doubt'},
  {id:'ocr',name:'Photo → Text (OCR)',desc:'Notes ya book page ki photo se text nikalo — English + Hindi',cat:'smart',color:'c-org',icon:P.scan,kw:'ocr photo se text image to text notes scan extract'},
  {id:'bgremove',name:'Background Remover',desc:'Solid background transparent banao — PNG download',cat:'media',color:'c-teal',icon:P.layers,kw:'background remover transparent png photo bg remove'},
  {id:'hackathon',name:'Hackathon Radar',desc:'SIH, e-Yantra, HackWithInfy — season radar + taiyaari checklist',cat:'career',color:'c-gold',icon:P.trophy,kw:'hackathon sih smart india eyantra competition radar team'},
@@ -1548,7 +1529,13 @@ function searchAll(q){
     ko poora shabd ya shabd ki shuruaat (cgp→CGPA, atten→Attendance) se
     milao; naam ka match keyword se, keyword description se upar rakho. */
  const toks=s=>String(s||'').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
- const words=toks(q);if(!words.length)return[];
+ /* Devanagari mein khojne par tokenizer saare akshar hata deta tha, isliye
+    "परिणाम"/"उपस्थिति" par kuch nahi milta tha. Aam Hindi shabdon ko
+    unke English tool-naam se badal do, phir wahi khoj chalegi. */
+ const HI={'प्रवेश पत्र':'admit card','एडमिट कार्ड':'admit card','परिणाम':'result','रिजल्ट':'result','उपस्थिति':'attendance','हाजिरी':'attendance','नोट्स':'notes','पाठ्यक्रम':'syllabus','सिलेबस':'syllabus','परीक्षा':'exam','शुल्क':'fees','फीस':'fees','नौकरी':'jobs','प्रतिशत':'percentage','कैलकुलेटर':'calculator','पिछले प्रश्न पत्र':'pyq','प्रश्न पत्र':'pyq','परिपत्र':'circulars','सूचना':'circulars','पाठ्यक्रम विवरण':'syllabus'};
+ let qq=String(q||'');
+ Object.keys(HI).sort((a,b)=>b.length-a.length).forEach(k=>{qq=qq.split(k).join(' '+HI[k]+' ');});
+ const words=toks(qq);if(!words.length)return[];
  const wordScore=(w,tokens,exact,prefix)=>{
   let best=0;
   for(const t of tokens){
@@ -1588,7 +1575,17 @@ function runSearch(){
   :`<a class="sr-item" href="${r.href}" ${r.ext?'target="_blank" rel="noopener"':''}><span>${esc(r.name)}<small>${esc(r.desc)}</small></span><span class="tag">${r.tag}</span></a>`).join('');
 }
 function quickSearch(q){$('uniSearch').value=q;runSearch();$('spResults').scrollIntoView({behavior:'smooth',block:'nearest'});}
-function focusSearch(){$('search').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('uniSearch').focus(),450);}
+function focusSearch(){
+ /* Tool/drawer modal khula ho to Ctrl+K peeche wale search par focus na
+    le jaye — modal ka focus trap toot jata tha. Search overlay khula ho
+    to usi ke input par focus karo. Reduced-motion par smooth scroll nahi. */
+ const so=document.getElementById('searchOverlay');
+ if(so&&so.classList.contains('open')){const i=document.getElementById('portalSearchInput');if(i)i.focus();return;}
+ if($('overlay').classList.contains('open')||document.querySelector('.drawer.open'))return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ $('search').scrollIntoView({behavior:reduced?'auto':'smooth'});
+ setTimeout(()=>$('uniSearch').focus(),reduced?0:450);
+}
 
 /* ================= MODAL ================= */
 let lastFocus=null;
@@ -1964,7 +1961,7 @@ TOOL_FN.wordcounter=function(el){
 TOOL_FN.todo=function(el){
  const tasks=window._tdTasks||(window._tdTasks=[{t:'DBMS Unit 3 — Normalization revise karna',d:false},{t:'OS ke 10 PYQ sawal practice',d:false},{t:'Attendance % check karna',d:true}]);
  el.innerHTML=`
- <div class="frow"><div class="field"><input class="ti" id="tdIn" placeholder="Naya study task likho…"/></div><button class="btn btn-brand" id="tdAdd">Add Karo</button></div>
+ <div class="frow"><div class="field"><label for="tdIn">Naya study task</label><input class="ti" id="tdIn" placeholder="Naya study task likho…"/></div><button class="btn btn-brand" id="tdAdd">Add Karo</button></div>
  <p style="color:var(--muted);font-weight:700;margin-top:14px" id="tdStat" aria-live="polite"></p>
  <div id="tdList" style="margin-top:10px"></div>
  <p class="note">Ye list is session ke liye hai — tool band karke dobara kholne par bhi rahegi, page band/refresh karne par reset ho jayegi. Kal ka plan kal fresh banao, wahi sabse kaam karta hai.</p>`;
@@ -1972,7 +1969,7 @@ TOOL_FN.todo=function(el){
   $('tdList').innerHTML=tasks.map((x,i)=>`
   <div class="taskitem ${x.d?'done':''}">
    <label><input type="checkbox" ${x.d?'checked':''} onchange="tdToggle(${i})"/><span>${esc(x.t)}</span></label>
-   <button class="delbtn" onclick="tdDel(${i})" aria-label="Task hatao">×</button>
+   <button class="delbtn" onclick="tdDel(${i})" aria-label="Task hatao: ${esc(x.t)}">×</button>
   </div>`).join('')||'<p style="color:var(--muted);font-weight:600">Koi task nahi — upar se add karo.</p>';};
  window.tdToggle=i=>{tasks[i].d=!tasks[i].d;render();};
  window.tdDel=i=>{tasks.splice(i,1);render();};
@@ -3062,7 +3059,7 @@ TOOL_FN.lorem=function(el){
 </script>
 <script>
 /* ================= PHASE 2 TOOLS ================= */
-/* ---- AI STUDY TUTOR (offline concept tutor) ---- */
+/* ---- OFFLINE CONCEPT TUTOR ---- */
 TOOL_FN.tutor=function(el){
  const KB=[
   {keys:['normalization','normalisation','normal form','1nf','2nf','3nf','bcnf'],t:'Normalization (DBMS)',
@@ -5122,6 +5119,7 @@ TOOL_FN.chmod=function(el){
 /* ---- SQL FORMATTER ---- */
 TOOL_FN.sqlfmt=function(el){
  el.innerHTML=`
+ <label class="lbl" for="sqIn" style="margin-top:0">SQL query</label>
  <textarea class="ta mono" id="sqIn" style="min-height:120px;font-size:.9rem">select s.name, c.title from students s join courses c on s.course_id = c.id where s.cgpa > 8 and c.semester = 5 order by s.name limit 10</textarea>
  <div class="btnrow"><button class="btn btn-brand" onclick="sqGo()">Format Karo</button></div>
  <label class="lbl" for="sqOut">Formatted SQL</label>
@@ -5893,224 +5891,6 @@ if('serviceWorker' in navigator){
  window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});
 }
 </script>
-<script>
-/* Three.js ecosystem — lively motion, lazy, pausable, static fallback in HTML. */
-(function(){
-  var stage=document.getElementById('ecoStage');
-  if(!stage) return;
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduced) return;
-  var chips=[].slice.call(stage.querySelectorAll('.eco-chip'));
-  var started=false,visible=true,raf=0,renderer=null,scene=null,camera=null,group=null,core=null,coreGlow=null,wire=null;
-  var rings=[],nodes=[],trails=[],beams=[],satellites=[],particleLayers=[],bursts=[];
-  var tx=0,ty=0,px=0,py=0,last=0,elapsed=0,speedFactor=1,active=-1,chipActive=-1,pointerIn=false,pointerX=-999,pointerY=-999;
-  var COLORS=[0x14b8a6,0x8b5cf6,0xf97316,0x38bdf8,0xec4899,0xfacc15];
-  function dark(){return window.matchMedia('(prefers-color-scheme: dark)').matches;}
-  function resize(){
-    if(!renderer)return;
-    var w=stage.clientWidth||320,h=stage.clientHeight||300;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<700?1.5:1.75));
-    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
-  }
-  function makeTrail(color){
-    var n=30,pos=new Float32Array(n*3),geo=new THREE.BufferGeometry();
-    geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-    var line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:color,transparent:true,opacity:.52}));
-    line.frustumCulled=false;group.add(line);
-    return {line:line,pos:pos,n:n,history:[]};
-  }
-  function makeBeam(color){
-    var pos=new Float32Array(6),geo=new THREE.BufferGeometry();
-    geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-    var line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:color,transparent:true,opacity:.28}));
-    line.frustumCulled=false;group.add(line);return {line:line,pos:pos};
-  }
-  function burst(x,y,color){
-    if(!scene)return;
-    var count=30,pos=new Float32Array(count*3),vel=[];
-    for(var i=0;i<count;i++){
-      pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=0.7;
-      var a=Math.random()*Math.PI*2,sp=.7+Math.random()*1.7;
-      vel.push([Math.cos(a)*sp,Math.sin(a)*sp,(Math.random()-.5)*1.2]);
-    }
-    var geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-    var pts=new THREE.Points(geo,new THREE.PointsMaterial({color:color||0x8b5cf6,size:.075,transparent:true,opacity:1,depthWrite:false}));
-    pts.frustumCulled=false;scene.add(pts);bursts.push({pts:pts,pos:pos,vel:vel,life:0});
-  }
-  function updateBursts(dt){
-    for(var b=bursts.length-1;b>=0;b--){
-      var item=bursts[b];item.life+=dt;
-      for(var i=0;i<item.vel.length;i++){
-        item.pos[i*3]+=item.vel[i][0]*dt;item.pos[i*3+1]+=item.vel[i][1]*dt;item.pos[i*3+2]+=item.vel[i][2]*dt;
-        item.vel[i][1]-=dt*.55;
-      }
-      item.pts.geometry.attributes.position.needsUpdate=true;
-      item.pts.material.opacity=Math.max(0,1-item.life/.85);
-      if(item.life>.85){scene.remove(item.pts);item.pts.geometry.dispose();item.pts.material.dispose();bursts.splice(b,1);}
-    }
-  }
-  function projectLabels(){
-    var w=stage.clientWidth,h=stage.clientHeight,v=new THREE.Vector3();
-    nodes.forEach(function(node,i){
-      node.getWorldPosition(v);v.project(camera);
-      var x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h;
-      node.userData.screenX=x;node.userData.screenY=y;
-      var chip=chips[i];if(!chip)return;
-      var side=x<w/2?-1:1;
-      var cx=Math.max(8,Math.min(w-92,x+side*24-(side<0?68:0)));
-      var cy=Math.max(10,Math.min(h-42,y-16));
-      chip.style.left=cx+'px';chip.style.top=cy+'px';
-    });
-  }
-  function frame(t){
-    raf=0;if(!visible||document.hidden)return;
-    var rawDt=Math.min(.05,Math.max(.001,(t-(last||t))/1000));last=t;
-    var targetSpeed=(active>=0||chipActive>=0)?.42:1;
-    speedFactor+=(targetSpeed-speedFactor)*.07;
-    elapsed+=rawDt*speedFactor;
-    var time=elapsed;
-    group.rotation.y=Math.sin(time*.42)*.34+px*.22;
-    group.rotation.x=Math.sin(time*.58)*.13-py*.16;
-    group.position.y=Math.sin(time*1.25)*.07;
-    var pulse=1+Math.sin(time*2.6)*.075;
-    core.scale.setScalar(pulse);core.rotation.y+=rawDt*.85;core.rotation.x+=rawDt*.32;
-    core.material.emissiveIntensity=.34+Math.sin(time*2.6)*.16;
-    coreGlow.scale.setScalar(1.18+Math.sin(time*2.6)*.14);
-    coreGlow.material.opacity=.16+Math.sin(time*2.6)*.055;
-    wire.rotation.y-=rawDt*.65;wire.rotation.z+=rawDt*.38;
-    rings.forEach(function(r,i){
-      r.rotation.z+=rawDt*r.userData.spin;
-      r.rotation.x+=rawDt*r.userData.tilt;
-      r.rotation.y+=rawDt*r.userData.yaw;
-      r.material.opacity=r.userData.opacity*(.82+Math.sin(time*1.7+i*1.8)*.18);
-    });
-    nodes.forEach(function(node,i){
-      var u=node.userData,a=time*u.speed+u.phase;
-      node.position.set(Math.cos(a)*u.r,Math.sin(a)*u.r*.58+Math.sin(time*1.8+i)*.03,Math.sin(a)*.35);
-      var boost=(i===active||i===chipActive)?1.48:1;
-      u.scale+=((boost*(1+Math.sin(time*3+i*2)*.07))-u.scale)*.14;
-      node.scale.setScalar(u.scale);
-      node.rotation.y+=rawDt*1.6;node.rotation.x+=rawDt*.7;
-      u.halo.material.opacity=(i===active||i===chipActive)?.42:.18+Math.sin(time*2.4+i)*.05;
-      var trail=trails[i];trail.history.unshift(node.position.clone());
-      if(trail.history.length>trail.n)trail.history.pop();
-      for(var j=0;j<trail.n;j++){
-        var p=trail.history[Math.min(j,trail.history.length-1)]||node.position;
-        trail.pos[j*3]=p.x;trail.pos[j*3+1]=p.y;trail.pos[j*3+2]=p.z;
-      }
-      trail.line.geometry.attributes.position.needsUpdate=true;
-      var beam=beams[i];beam.pos[0]=0;beam.pos[1]=0;beam.pos[2]=0;
-      beam.pos[3]=node.position.x;beam.pos[4]=node.position.y;beam.pos[5]=node.position.z;
-      beam.line.geometry.attributes.position.needsUpdate=true;
-      beam.line.material.opacity=(i===active||i===chipActive)?.62:.22+Math.sin(time*2+i)*.07;
-    });
-    satellites.forEach(function(s,i){
-      var a=time*s.userData.speed+s.userData.phase;
-      s.position.set(Math.cos(a)*s.userData.r,Math.sin(a)*s.userData.r*.72,Math.sin(a)*.16);
-    });
-    particleLayers.forEach(function(layer,i){
-      layer.rotation.y+=rawDt*(i?-.34:.24);
-      layer.rotation.z+=rawDt*(i?.10:-.07);
-      layer.material.opacity=.48+Math.sin(time*2.2+i*2)*.20;
-      layer.material.size=(i?.052:.04)*(1+Math.sin(time*3+i)*.18);
-    });
-    px+=(tx-px)*.065;py+=(ty-py)*.065;
-    camera.position.x=px*.72;camera.position.y=.28-py*.52;camera.lookAt(0,0,0);
-    updateBursts(rawDt);
-    renderer.render(scene,camera);
-    projectLabels();
-    var nearest=-1,best=78;
-    if(pointerIn){nodes.forEach(function(node,i){var d=Math.hypot(pointerX-node.userData.screenX,pointerY-node.userData.screenY);if(d<best){best=d;nearest=i;}});}
-    if(nearest!==active){active=nearest;chips.forEach(function(c,i){c.classList.toggle('active',i===active||i===chipActive);});}
-    raf=requestAnimationFrame(frame);
-  }
-  function play(){if(started&&visible&&!document.hidden&&!raf){last=0;raf=requestAnimationFrame(frame);}}
-  function pause(){if(raf)cancelAnimationFrame(raf);raf=0;}
-  function init(){
-    if(started)return;started=true;
-    try{
-      var T=window.THREE;if(!T)return;
-      renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
-      renderer.setClearColor(0x000000,0);
-      stage.insertBefore(renderer.domElement,chips[0]||null);
-      scene=new T.Scene();camera=new T.PerspectiveCamera(42,1,.1,100);camera.position.set(0,.28,7.35);
-      group=new T.Group();scene.add(group);
-      core=new T.Mesh(new T.IcosahedronGeometry(.76,3),new T.MeshStandardMaterial({color:dark()?0x159a7c:0x0f766e,emissive:0x0d9488,emissiveIntensity:.35,roughness:.24,metalness:.08,flatShading:true}));
-      group.add(core);
-      coreGlow=new T.Mesh(new T.SphereGeometry(.98,32,20),new T.MeshBasicMaterial({color:0x2dd4bf,transparent:true,opacity:.16,depthWrite:false}));
-      group.add(coreGlow);
-      wire=new T.Mesh(new T.IcosahedronGeometry(1.05,1),new T.MeshBasicMaterial({color:0x8b5cf6,wireframe:true,transparent:true,opacity:.34}));
-      group.add(wire);
-      [[2.28,COLORS[0],1.12,.18,.72,.20,-.34,.68],[1.82,COLORS[1],.68,-.52,-.92,-.28,.48,.62],[1.38,COLORS[2],1.92,.82,1.18,.34,-.62,.58]].forEach(function(cfg){
-        var faint=new T.Mesh(new T.TorusGeometry(cfg[0],.012,8,160),new T.MeshBasicMaterial({color:cfg[1],transparent:true,opacity:.24}));
-        faint.rotation.x=cfg[2];faint.rotation.y=cfg[3];faint.userData={spin:cfg[4]*.35,tilt:cfg[5]*.35,yaw:cfg[6]*.35,opacity:.24};
-        group.add(faint);rings.push(faint);
-        var arc=new T.Mesh(new T.TorusGeometry(cfg[0],.032,10,150,4.45),new T.MeshBasicMaterial({color:cfg[1],transparent:true,opacity:cfg[7]}));
-        arc.rotation.x=cfg[2];arc.rotation.y=cfg[3];arc.userData={spin:cfg[4],tilt:cfg[5],yaw:cfg[6],opacity:cfg[7]};
-        group.add(arc);rings.push(arc);
-      });
-      [[2.0,COLORS[0],.8,0],[2.0,COLORS[1],.8,1.047],[2.0,COLORS[2],.8,2.094],[2.0,COLORS[3],.8,3.142],[2.0,COLORS[4],.8,4.189],[2.0,COLORS[5],.8,5.236]].forEach(function(cfg,i){
-        var node=new T.Mesh(new T.SphereGeometry(.215,32,22),new T.MeshStandardMaterial({color:cfg[1],emissive:cfg[1],emissiveIntensity:.28,roughness:.22,metalness:.05}));
-        node.userData={r:cfg[0],speed:cfg[2],phase:cfg[3],scale:1,screenX:0,screenY:0};
-        var halo=new T.Mesh(new T.SphereGeometry(.34,24,16),new T.MeshBasicMaterial({color:cfg[1],transparent:true,opacity:.18,depthWrite:false}));
-        node.add(halo);node.userData.halo=halo;group.add(node);nodes.push(node);
-        trails.push(makeTrail(cfg[1]));beams.push(makeBeam(cfg[1]));
-        for(var k=0;k<2;k++){
-          var sat=new T.Mesh(new T.SphereGeometry(k?.045:.06,16,12),new T.MeshBasicMaterial({color:k?0xffffff:cfg[1]}));
-          sat.userData={r:.34+k*.13,speed:(k?-2.4:3.1),phase:i*1.7+k*2.4};node.add(sat);satellites.push(sat);
-        }
-      });
-      [0,1].forEach(function(layerIndex){
-        var count=window.innerWidth<700?(layerIndex?70:100):(layerIndex?110:170);
-        var pos=new Float32Array(count*3),col=new Float32Array(count*3),palette=[new T.Color(0x14b8a6),new T.Color(0x8b5cf6),new T.Color(0xf97316),new T.Color(0x38bdf8)];
-        for(var i=0;i<count;i++){
-          var r=1.2+Math.random()*2.25,a=Math.random()*Math.PI*2;
-          pos[i*3]=Math.cos(a)*r;pos[i*3+1]=(Math.random()-.5)*2.9;pos[i*3+2]=Math.sin(a)*r*.58;
-          var c=palette[i%palette.length];col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;
-        }
-        var geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('color',new T.BufferAttribute(col,3));
-        var pts=new T.Points(geo,new T.PointsMaterial({size:layerIndex?.052:.04,vertexColors:true,transparent:true,opacity:.55,depthWrite:false}));
-        group.add(pts);particleLayers.push(pts);
-      });
-      scene.add(new T.AmbientLight(0xffffff,1.25));
-      var light=new T.DirectionalLight(0xffffff,2.4);light.position.set(3,4,5);scene.add(light);
-      [[0x14b8a6,-3,1.6],[0x8b5cf6,3,2],[0xf97316,2,-2]].forEach(function(cfg){
-        var pl=new T.PointLight(cfg[0],11,10);pl.position.set(cfg[1],cfg[2],3);scene.add(pl);
-      });
-      resize();renderer.render(scene,camera);projectLabels();
-      stage.classList.add('ready');stage.classList.add('labels-live');
-      if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);
-      window.addEventListener('resize',resize,{passive:true});
-      stage.addEventListener('pointermove',function(e){
-        var r=stage.getBoundingClientRect();pointerIn=true;pointerX=e.clientX-r.left;pointerY=e.clientY-r.top;
-        tx=(pointerX/r.width-.5)*2;ty=(pointerY/r.height-.5)*2;
-      },{passive:true});
-      stage.addEventListener('pointerleave',function(){pointerIn=false;tx=0;ty=0;active=-1;chips.forEach(function(c,i){c.classList.toggle('active',i===chipActive);});},{passive:true});
-      stage.addEventListener('pointerdown',function(e){
-        var r=stage.getBoundingClientRect(),x=((e.clientX-r.left)/r.width-.5)*5.4,y=-((e.clientY-r.top)/r.height-.5)*3.4;
-        var idx=e.target&&e.target.dataset?Number(e.target.dataset.eco):active;
-        burst(x,y,COLORS[isNaN(idx)||idx<0?1:idx]);
-      },{passive:true});
-      chips.forEach(function(chip,i){
-        function on(){chipActive=i;chip.classList.add('active');}
-        function off(){if(chipActive===i)chipActive=-1;chip.classList.toggle('active',i===active);}
-        chip.addEventListener('pointerenter',on);chip.addEventListener('pointerleave',off);
-        chip.addEventListener('focus',on);chip.addEventListener('blur',off);
-      });
-      play();
-    }catch(e){/* static fallback remains visible */}
-  }
-  function load(){if(typeof loadLib==='function')loadLib('three').then(function(ok){if(ok)init();});}
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(entries){
-      visible=entries[0].isIntersecting;
-      if(visible){if(!started){if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:900});else setTimeout(load,250);}else play();}
-      else pause();
-    },{threshold:.12}).observe(stage);
-  }else load();
-  document.addEventListener('visibilitychange',function(){if(document.hidden)pause();else play();});
-})();
-</script>
 <style id="section-nav">
 /* Top section navbar: right-side tabs, click par poora section neeche. */
 header.site{z-index:80}
@@ -6123,13 +5903,13 @@ nav.main a[href="#tools"].active{background:#6d28d9}
 nav.main a[href="#workspace"].active{background:#2563eb}
 nav.main a[href="#career"].active{background:#ea580c}
 nav.main a[href="#faq"].active{background:#db2777}
-section.blk{scroll-margin-top:92px}
+section.blk,.official{scroll-margin-top:92px}
 section.blk .wrap{transition:opacity .55s ease,transform .55s ease}
 .js-reveal section.blk:not(.inview) .wrap{opacity:.18;transform:translateY(26px)}
 @media (max-width:860px){
   nav.main{max-width:none;width:100%;overflow:visible;justify-content:space-between;gap:2px}
   nav.main a{padding:7px 8px;font-size:.86rem}
-  section.blk{scroll-margin-top:122px}
+  section.blk,.official{scroll-margin-top:122px}
 }
 @media (prefers-reduced-motion:reduce){
   nav.main a,section.blk .wrap{transition:none!important}
@@ -6189,62 +5969,15 @@ section.blk .wrap{transition:opacity .55s ease,transform .55s ease}
     document.querySelectorAll('section.blk').forEach(function(s){s.classList.add('inview');});
   }
   if(location.hash){
-    var target=document.querySelector(location.hash);
-    if(target&&sections.indexOf(target)>-1)setTimeout(function(){goTo(target,false);},60);
+    /* querySelector(location.hash) galat hash (#123, #foo:bar) par error
+       deta tha; id se dhoondho. #official/#resources nav mein nahi hain
+       lekin PWA shortcut aur 404 page wahi bhejte hain — unhe bhi
+       header-offset ke saath sahi jagah le jao. */
+    var hashId=location.hash.slice(1);
+    try{hashId=decodeURIComponent(hashId);}catch(e){}
+    var target=hashId?document.getElementById(hashId):null;
+    if(target&&(sections.indexOf(target)>-1||target.matches('section.blk,.official')))setTimeout(function(){goTo(target,false);},60);
   }
-})();
-</script>
-<style id="eco-visual">
-/* Learn / Innovate / Grow visual duniya — photo jaisi feeling, apna original scene. */
-.eco-stage{background:radial-gradient(420px 240px at 50% 88%,rgba(249,115,22,.55),transparent 62%),radial-gradient(360px 220px at 18% 12%,rgba(56,189,248,.42),transparent 60%),radial-gradient(380px 240px at 86% 18%,rgba(168,85,247,.48),transparent 62%),linear-gradient(165deg,#101a5c,#1e1b7a 48%,#3b1470);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -46px 70px -38px rgba(249,115,22,.75)}
-.eco-stage canvas{z-index:2}
-.eco-visual{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.eco-visual .star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 10px #7dd3fc;animation:ecoTwinkle 2.6s ease-in-out infinite}
-.eco-badge{display:none;position:absolute;top:12px;padding:6px 12px;border-radius:9px;color:#fff;font-weight:900;letter-spacing:.08em;font-size:.72rem;box-shadow:0 10px 24px -12px rgba(0,0,0,.7);animation:ecoFloat 4.5s ease-in-out infinite}
-.eco-badge.learn{left:7%;background:linear-gradient(135deg,#0284c7,#2563eb)}
-.eco-badge.innovate{left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#7c3aed,#9333ea);animation-delay:-1.4s}
-.eco-badge.grow{right:7%;background:linear-gradient(135deg,#0891b2,#0d9488);animation-delay:-2.6s}
-.eco-icon{position:absolute;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));animation:ecoFloat 5s ease-in-out infinite}
-.eco-icon.rocket{left:3%;top:17%;width:44px;transform:rotate(18deg)}
-.eco-icon.bulb{right:4%;top:15%;width:42px;animation-delay:-1s}
-.eco-icon.book{right:5%;bottom:13%;width:58px;animation-delay:-2s}
-.eco-icon.brain{left:50%;top:15%;width:92px;transform:translateX(-50%);opacity:.92;animation:ecoBrain 3.6s ease-in-out infinite}
-.eco-planet{position:absolute;border-radius:50%;box-shadow:inset -10px -8px 18px rgba(0,0,0,.28),0 0 24px rgba(251,146,60,.55);animation:ecoFloat 6s ease-in-out infinite}
-.eco-planet::after{content:"";position:absolute;left:-38%;right:-38%;top:50%;height:34%;border:3px solid rgba(125,211,252,.75);border-left-color:transparent;border-right-color:transparent;border-radius:50%;transform:rotate(-14deg)}
-.eco-planet.p1{left:8%;bottom:18%;width:46px;height:46px;background:radial-gradient(circle at 32% 28%,#fde68a,#f97316 62%,#c2410c)}
-.eco-planet.p2{right:13%;top:34%;width:34px;height:34px;background:radial-gradient(circle at 32% 28%,#bae6fd,#38bdf8 58%,#0369a1);animation-delay:-2.2s}
-.eco-formula{position:absolute;left:5%;top:42%;color:#bae6fd;font-weight:800;font-size:.82rem;text-shadow:0 0 14px rgba(56,189,248,.9);animation:ecoFloat 5.4s ease-in-out infinite}
-.eco-formula.f2{left:auto;right:6%;top:56%;color:#fde68a;animation-delay:-1.8s}
-.eco-ground{position:absolute;left:-12%;right:-12%;bottom:-58px;height:128px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(251,191,36,.72),rgba(249,115,22,.28) 46%,transparent 72%);animation:ecoGround 4.8s ease-in-out infinite}
-@keyframes ecoFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
-@keyframes ecoBrain{0%,100%{transform:translateX(-50%) scale(1);filter:drop-shadow(0 0 8px rgba(56,189,248,.75))}50%{transform:translateX(-50%) scale(1.07);filter:drop-shadow(0 0 20px rgba(56,189,248,1))}}
-@keyframes ecoTwinkle{0%,100%{opacity:.25;scale:.7}50%{opacity:1;scale:1.35}}
-@keyframes ecoGround{0%,100%{opacity:.72;scale:1}50%{opacity:1;scale:1.05}}
-.eco-chip{font-size:.76rem;padding:6px 11px;min-height:32px}
-.eco-learn{color:#0284c7;border-color:#7dd3fc}.eco-innovate{color:#db2777;border-color:#f9a8d4}.eco-grow{color:#a16207;border-color:#fde047}
-@media (max-width:600px){.eco-badge{font-size:.62rem;padding:5px 8px}.eco-badge.learn{left:3%}.eco-badge.grow{right:3%}.eco-icon.brain{width:72px;top:17%}.eco-icon.rocket{width:34px}.eco-icon.bulb{width:34px}.eco-icon.book{width:46px}.eco-formula{display:none}}
-@media (prefers-reduced-motion:reduce){.eco-visual *{animation:none!important}}
-</style>
-<script id="eco-visual-js">
-(function(){
-  var stage=document.getElementById('ecoStage');
-  if(!stage||stage.querySelector('.eco-visual'))return;
-  var layer=document.createElement('div');
-  layer.className='eco-visual';layer.setAttribute('aria-hidden','true');
-  var stars='';
-  for(var i=0;i<34;i++){
-    stars+='<span class="star" style="left:'+((i*37)%96+2)+'%;top:'+((i*23)%78+4)+'%;animation-delay:-'+(i%9)*.31+'s"></span>';
-  }
-  layer.innerHTML=stars+
-  '<span class="eco-ground"></span>'+
-  '<span class="eco-badge learn">LEARN</span><span class="eco-badge innovate">INNOVATE</span><span class="eco-badge grow">GROW</span>'+
-  '<svg class="eco-icon brain" viewBox="0 0 100 80" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"><path d="M50 12c-5-7-20-7-25 2-9 1-14 10-10 18-6 7-3 18 5 21 2 9 14 13 22 7 3 2 5 2 8 0 8 6 20 2 22-7 8-3 11-14 5-21 4-8-1-17-10-18-5-9-20-9-25-2Z"/><path d="M50 12v50M34 25c6 5 2 11-4 13M66 25c-6 5-2 11 4 13M35 50c7-3 12 2 10 8M65 50c-7-3-12 2-10 8"/></svg>'+
-  '<svg class="eco-icon rocket" viewBox="0 0 64 64"><path d="M38 4c10 7 14 20 11 34L34 50c-8-2-14-8-16-16L30 19C32 12 35 7 38 4Z" fill="#f8fafc"/><circle cx="37" cy="24" r="6" fill="#38bdf8"/><path d="M20 34 8 44l13 2M42 46l-2 13 11-12" fill="#f97316"/><path d="M24 48c-3 5-3 9 0 13 4-3 7-7 8-12" fill="#fbbf24"/></svg>'+
-  '<svg class="eco-icon bulb" viewBox="0 0 64 64"><circle cx="32" cy="27" r="19" fill="#fbbf24"/><path d="M25 48h14M27 55h10" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/><path d="M25 34c3-8 11-8 14 0M32 17v10" stroke="#fff7ed" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'+
-  '<svg class="eco-icon book" viewBox="0 0 80 56"><path d="M8 10c11-5 22-4 32 3v36c-10-7-21-8-32-3Z" fill="#38bdf8"/><path d="M72 10c-11-5-22-4-32 3v36c10-7 21-8 32-3Z" fill="#f97316"/><path d="M40 13v36" stroke="#fff" stroke-width="3"/></svg>'+
-  '<span class="eco-planet p1"></span><span class="eco-planet p2"></span>'+
-  '<span class="eco-formula">a² + b² = c²</span><span class="eco-formula f2">E = mc²</span>';
-  stage.insertBefore(layer,stage.firstChild);
 })();
 </script>
 
@@ -6452,6 +6185,22 @@ small,.pc-meta,.kick{font-weight:700}
 @media(max-width:340px){
   #bookmarkBtn{display:none}
 }
+/* Dark mode sudhaar: upar ke light exact-match overrides dark vars ke
+   saath milkar safed text safed background par de rahe the (logo, section
+   heading). Dark mein page/hero/section/header ke background dark vars
+   par wapas lao; light design bilkul waisa hi rahega. */
+@media (prefers-color-scheme:dark){
+  body{background:var(--bg)}
+  header.site{background:var(--surface)}
+  nav.main a,nav.main .nav-other{color:var(--ink)}
+  .menu-btn,.hd-actions .iconbtn{color:var(--ink)}
+  .hero,section.blk{background-color:var(--bg2);background-image:none}
+  .hero h1{color:var(--ink)}
+  .hero .sub{color:var(--ink2)}
+  .alertbar{background:var(--surface2)!important}
+  .alert-copy small{color:var(--muted)}
+  .uni-figure{border-color:var(--surface)}
+}
 </style>
 <div class="scrim" id="portalScrim"></div>
 <aside class="drawer" id="otherDrawer" role="dialog" aria-modal="true" aria-label="More menu"><button class="close" data-close aria-label="Band karo">×</button><h3>More</h3><a href="#tools">Tools</a>
@@ -6508,14 +6257,25 @@ small,.pc-meta,.kick{font-weight:700}
       var first=f[0],last=f[f.length-1];
       if(e.shiftKey&&(document.activeElement===first||!panel.contains(document.activeElement))){e.preventDefault();last.focus();}
       else if(!e.shiftKey&&(document.activeElement===last||!panel.contains(document.activeElement))){e.preventDefault();first.focus();}}});
-  function saved(){try{return JSON.parse(localStorage.getItem('ash-bookmarks')||'[]');}catch(e){return[];}}
+  function saved(){try{var v=JSON.parse(localStorage.getItem('ash-bookmarks')||'[]');return Array.isArray(v)?v.filter(function(t){return typeof t==='string';}):[];}catch(e){return[];}}
+  /* Browser storage band/full ho to setItem error deta hai — pehle click
+     wahi ruk jata tha aur button purani state par reh jata tha. Ab fail
+     hone par saaf message aata hai aur UI asal saved state hi dikhata hai. */
+  function storeBookmarks(a){try{localStorage.setItem('ash-bookmarks',JSON.stringify(a));return true;}catch(e){if(typeof toast==='function')toast('Bookmark save nahi hua — browser storage band ya full hai');return false;}}
+  /* Saved bookmark sirf naam nahi, usi section ka link bhi ho — pehle
+     drawer mein naam par click karne se kuch nahi hota tha. Purane/anjaan
+     naam bina link ke rahenge, taaki kharab saved data se galat link na bane. */
+  var bookmarkLinks={'Study Notes':'#open-notes','Previous Year Papers':'#aktu-hub','Syllabus':'#official','Quantum Series':'#aktu-hub'};
+  function syncSaveButtons(){var a=saved();document.querySelectorAll('[data-save]').forEach(function(b){var on=a.indexOf(b.dataset.save)>-1;b.textContent=on?'Saved ✓':'Save karo';b.setAttribute('aria-pressed',on?'true':'false');});}
   function renderBookmarks(){
     var list=document.getElementById('bookmarkList'),items=saved();
     if(!items.length){list.innerHTML='<p style="color:var(--muted)">Abhi kuch save nahi hai. Resources mein “Save karo” dabao.</p>';return;}
-    list.innerHTML=items.map(function(t,i){return '<p><b>'+t+'</b> <button class="save-btn" data-remove="'+i+'">Remove</button></p>';}).join('');
-    list.querySelectorAll('[data-remove]').forEach(function(b){b.addEventListener('click',function(){var a=saved();a.splice(+b.dataset.remove,1);localStorage.setItem('ash-bookmarks',JSON.stringify(a));renderBookmarks();});});
+    list.innerHTML=items.map(function(t,i){var href=bookmarkLinks[t];var name=href?'<a href="'+href+'"><b>'+escHtml(t)+'</b></a>':'<b>'+escHtml(t)+'</b>';return '<p>'+name+' <button class="save-btn" data-remove="'+i+'" aria-label="Bookmark hatao: '+escHtml(t)+'">Remove</button></p>';}).join('');
+    list.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){closeAll(false);});});
+    list.querySelectorAll('[data-remove]').forEach(function(b){b.addEventListener('click',function(){var a=saved();a.splice(+b.dataset.remove,1);storeBookmarks(a);renderBookmarks();syncSaveButtons();});});
   }
-  document.querySelectorAll('[data-save]').forEach(function(b){b.addEventListener('click',function(){var a=saved();if(a.indexOf(b.dataset.save)<0)a.push(b.dataset.save);localStorage.setItem('ash-bookmarks',JSON.stringify(a));b.textContent='Saved ✓';});});
+  document.querySelectorAll('[data-save]').forEach(function(b){b.addEventListener('click',function(){var a=saved(),i=a.indexOf(b.dataset.save);if(i<0)a.push(b.dataset.save);else a.splice(i,1);storeBookmarks(a);syncSaveButtons();});});
+  syncSaveButtons();
   var input=document.getElementById('portalSearchInput'),results=document.getElementById('portalSearchResults');
   var index=[['B.Tech Courses','#courses'],['B.Pharm','#courses'],['MBA','#courses'],['MCA','#courses'],['BCA','#courses'],['Study Notes','#resources'],['DBMS Notes NPTEL','#open-notes'],['DBMS Lecture Notes MIT','#open-notes'],['PYQ Papers','#resources'],['Syllabus','#resources'],['Quantum Series','#resources'],['116 Tools','#tools'],['Calculators','#workspace'],['Career Jobs','#career'],['News Circulars','#updates'],['AKTU Result','#official'],['FAQ','#faq']];
   function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
