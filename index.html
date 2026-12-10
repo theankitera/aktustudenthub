@@ -363,6 +363,9 @@ footer.site{margin-top:64px;background:var(--navy);color:var(--navy-ink)}
 .sheet-hd .qi{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:none}
 .sheet-hd h3{font-size:1.22rem}
 .sheet-hd p{font-size:.82rem;color:var(--muted);font-weight:600}
+.sheet-hd>div{min-width:0}
+.sheet-hd .sharebtn{margin-left:auto;flex:none;height:42px;padding:0 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink2);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.sheet-hd .xbtn{margin-left:0}
 .sheet-bd{padding:22px}
 .xbtn{display:grid;place-items:center;margin-left:auto;width:42px;height:42px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface2);font-size:1.15rem;color:var(--ink2);flex:none}
 textarea.ta{width:100%;background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:.95rem;min-height:110px;resize:vertical}
@@ -409,8 +412,9 @@ input[type="color"]{width:64px;height:44px;border:1.5px solid var(--line);border
 .delbtn{border:0;background:transparent;color:var(--danger);font-weight:800;padding:8px;min-width:38px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;font-size:.92rem;opacity:0;pointer-events:none;transition:.25s;z-index:200;box-shadow:var(--shadow);max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.backtop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;width:48px;height:48px;border-radius:14px;border:0;background:var(--navy);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease}
-.backtop.show{opacity:1;pointer-events:auto;transform:none}
+/* visibility:hidden — chhupa button keyboard Tab se focus bhi nahi hoga (sirf opacity se wo focusable rehta tha) */
+.backtop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;width:48px;height:48px;border-radius:14px;border:0;background:var(--navy);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.backtop.show{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 .backtop:hover{background:var(--brand-deep)}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.backtop{transition:none}}
 
@@ -874,7 +878,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
       <h2>Kya chahiye?</h2>
       <p class="sp-sub">Tool, subject ya kaam ka naam likho — jaise CGPA, DBMS, QR ya resume.</p>
       <div class="searchbox">
-        <input id="uniSearch" type="search" placeholder="Type karo: 'CGPA', 'OS notes', 'JSON', 'attendance', 'resume'…" autocomplete="off" aria-label="Universal search" aria-controls="spResults" aria-expanded="false"/>
+        <input id="uniSearch" type="search" enterkeyhint="search" placeholder="Type karo: 'CGPA', 'OS notes', 'JSON', 'attendance', 'resume'…" autocomplete="off" aria-label="Universal search" aria-controls="spResults" aria-expanded="false"/>
         <button class="btn btn-gold" onclick="runSearch()" aria-label="Search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         </button>
@@ -1204,6 +1208,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
     <div class="sheet-hd">
       <span class="qi" id="sheetIcon"></span>
       <div><h3 id="sheetTitle">Tool</h3><p id="sheetSub"></p></div>
+      <button type="button" class="sharebtn" onclick="copyToolLink()">Link copy</button>
       <button class="xbtn" onclick="closeTool()" aria-label="Tool band karo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
     <div class="sheet-bd" id="sheetBody"></div>
@@ -1229,11 +1234,14 @@ const LIBS={
 };
 const _libP={};
 function loadLib(name){const[url,g]=LIBS[name];if(window[g])return Promise.resolve(true);if(_libP[name])return _libP[name];
- _libP[name]=new Promise(res=>{const sc=document.createElement('script');sc.src=url;
-  sc.onload=()=>res(!!window[g]);
-  sc.onerror=()=>{delete _libP[name];sc.remove();res(false);};
-  document.head.appendChild(sc);});
- return _libP[name];}
+ let resFn;const p=new Promise(r=>resFn=r);_libP[name]=p;
+ const sc=document.createElement('script');sc.src=url;let done=false;
+ const finish=ok=>{if(done)return;done=true;clearTimeout(tm);if(!ok){if(_libP[name]===p)delete _libP[name];sc.remove();}resFn(ok);};
+ const tm=setTimeout(()=>finish(false),15000);
+ sc.onload=()=>finish(!!window[g]);
+ sc.onerror=()=>finish(false);
+ document.head.appendChild(sc);
+ return p;}
 function beep(freq,dur){try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=beep._c||(beep._c=new Ctx());if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq||880;o.type='sine';g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+(dur||.35));o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+(dur||.35));}catch(e){}}
 const ic=(p,s)=>`<svg width="${s||21}" height="${s||21}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const P={
@@ -1618,9 +1626,24 @@ function labelToolFields(root){
   }
  });
 }
+/* Phone par number field dabate hi sahi keypad khule: min>=0 wale
+   field par decimal keypad (dot ke saath, taaki paisa/wazan jaisi
+   decimal value bhi likhi ja sake); step>=1 wale pakke integer field
+   par numeric. Jinka min nahi hai unhe chhua nahi — wahan negative
+   value (jaise temperature) ke liye minus wala default keypad chahiye. */
+function numberKeypads(root){
+ if(!root)return;
+ root.querySelectorAll('input[type="number"]:not([inputmode])').forEach(inp=>{
+  const min=parseFloat(inp.getAttribute('min'));
+  if(isNaN(min)||min<0)return;
+  const step=parseFloat(inp.getAttribute('step'));
+  inp.setAttribute('inputmode',step>=1?'numeric':'decimal');
+ });
+}
 /* SGPA/flashcard jaise tools mein baad mein judne wali rows ke label bhi judo */
-new MutationObserver(()=>labelToolFields($('sheetBody')))
+new MutationObserver(()=>{labelToolFields($('sheetBody'));numberKeypads($('sheetBody'));})
  .observe($('sheetBody'),{childList:true,subtree:true});
+let currentToolId=null;
 function openTool(id){
  const t=TOOLS.find(x=>x.id===id);if(!t)return;
  stopAllTimers();
@@ -1629,11 +1652,24 @@ function openTool(id){
  $('sheetTitle').textContent=t.name;$('sheetSub').textContent=t.desc;
  $('sheetBody').innerHTML='';
  TOOL_FN[id]($('sheetBody'));
- labelToolFields($('sheetBody'));
+ labelToolFields($('sheetBody'));numberKeypads($('sheetBody'));
  $('overlay').classList.add('open');document.body.style.overflow='hidden';
+ currentToolId=id;
+ /* Tool ka shareable link: URL mein #tool=<id> rakho taaki dost ko
+    bhejne par wahi tool khule. replaceState — history mein nayi
+    entry nahi, back button ka purana behaviour waisa hi. */
+ try{history.replaceState(null,'','#tool='+id);}catch(e){}
  const f=$('sheetBody').querySelector('input,textarea,select,button');if(f)setTimeout(()=>f.focus(),60);
 }
-function closeTool(){$('overlay').classList.remove('open');document.body.style.overflow='';stopAllTimers();if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+function closeTool(){
+ $('overlay').classList.remove('open');document.body.style.overflow='';stopAllTimers();currentToolId=null;
+ if(/^#tool=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function copyToolLink(){
+ if(!currentToolId)return;
+ copyText(location.origin+location.pathname+'#tool='+currentToolId,'Tool ka link copy ho gaya — dost ko bhejo, wahi tool khulega ✓');
+}
 function stopAllTimers(){if(window._pmInt){clearInterval(window._pmInt);window._pmInt=null;}if(window._swInt){clearInterval(window._swInt);window._swInt=null;}if(window._tpInt){clearInterval(window._tpInt);window._tpInt=null;}if(window._cdInt){clearInterval(window._cdInt);window._cdInt=null;}if(window._wcInt){clearInterval(window._wcInt);window._wcInt=null;}if('speechSynthesis' in window)speechSynthesis.cancel();}
 document.addEventListener('keydown',e=>{
  if(e.key==='Tab'&&$('overlay').classList.contains('open')){
@@ -5883,7 +5919,7 @@ TOOL_FN.emailwriter=function(el){
  if(greetEl)greetEl.textContent=h<12?'Good Morning, Engineer':h<17?'Good Afternoon, Engineer':'Good Evening, Engineer';
  const tip=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
  $('tipTitle').textContent=tip[0];$('tipBody').textContent=tip[1];
- buildMarquee();renderHub();renderCats();renderTools();
+ buildMarquee();renderHub();renderCats();renderTools();numberKeypads(document);
  heroConvert();wsConvert();wsAttCalc();
  $('uniSearch').addEventListener('input',runSearch);
  $('uniSearch').addEventListener('keydown',e=>{
@@ -5898,6 +5934,15 @@ TOOL_FN.emailwriter=function(el){
  document.addEventListener('click',e=>{
   const panel=document.querySelector('#search .searchpanel');
   if(panel&&!panel.contains(e.target)&&$('spResults').classList.contains('open'))closeSearchResults();
+ });
+ /* Share kiya hua tool link (#tool=cgpa) seedha wahi tool khole.
+    Galat id ho to kuch nahi hota — page normal khulta hai. */
+ const toolFromHash=()=>{const m=/^#tool=([a-z0-9-]+)$/.exec(location.hash);return m?m[1]:null;};
+ const startTool=toolFromHash();if(startTool)openTool(startTool);
+ window.addEventListener('hashchange',()=>{
+  const id=toolFromHash();
+  if(id&&id!==currentToolId)openTool(id);
+  else if(!id&&currentToolId)closeTool();
  });
  const bt=$('backTop'),onScroll=()=>bt.classList.toggle('show',window.scrollY>600);
  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -6236,7 +6281,7 @@ small,.pc-meta,.kick{font-weight:700}
 <button type="button" class="drawer-link-btn" id="drawerBookmarkBtn" aria-haspopup="true" aria-controls="bookmarkDrawer" aria-expanded="false">Saved bookmarks</button>
 <p style="color:var(--muted)">AKTU Student Hub · Made by Ankit Gupta</p></aside>
 <aside class="drawer" id="bookmarkDrawer" role="dialog" aria-modal="true" aria-label="Saved bookmarks"><button class="close" data-close aria-label="Band karo">×</button><h3>Saved</h3><div id="bookmarkList"><p style="color:var(--muted)">Abhi kuch save nahi hai. Resources mein “Save karo” dabao.</p></div></aside>
-<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search"><div class="search-box"><h2>Notes, subjects, tools khojo</h2><input id="portalSearchInput" type="search" placeholder="Search karo… jaise CGPA, DBMS, PYQ" aria-label="Search"><div class="search-results" id="portalSearchResults" aria-live="polite"></div><p><button class="save-btn" data-close>Band karo</button></p></div></div>
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search"><div class="search-box"><h2>Notes, subjects, tools khojo</h2><input id="portalSearchInput" type="search" enterkeyhint="search" placeholder="Search karo… jaise CGPA, DBMS, PYQ" aria-label="Search"><div class="search-results" id="portalSearchResults" aria-live="polite"></div><p><button class="save-btn" data-close>Band karo</button></p></div></div>
 <script id="portal-ng-js">
 (function(){
   var scrim=document.getElementById('portalScrim');
