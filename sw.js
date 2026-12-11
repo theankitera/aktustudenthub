@@ -3,7 +3,7 @@
    latest page when online; the cache is only an offline fallback.
    Cross-origin requests (fonts, lazy tool libraries, official AKTU links)
    are never intercepted. Bump CACHE_VERSION when the shell changes. */
-const CACHE_VERSION = 'aktu-hub-v19';
+const CACHE_VERSION = 'aktu-hub-v28';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
