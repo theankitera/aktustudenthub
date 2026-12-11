@@ -308,6 +308,7 @@ section.blk{padding:56px 0 8px}
 
 /* tools directory */
 .catbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .catbar button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:9px 17px;font-weight:700;font-size:.9rem;min-height:40px}
 .catbar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 @media (prefers-color-scheme: dark){.catbar button.on{background:var(--brand);border-color:var(--brand)}}
@@ -997,6 +998,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
       <p>Har tool browser mein khulta hai. Kuch download ya install nahi karna, aur data browser se bahar nahi jata.</p>
     </div>
     <div class="catbar" id="catBar" role="group" aria-label="Tool category"></div>
+    <p class="sr-only" id="toolCount" role="status"></p>
     <div class="tool-grid" id="toolGrid"></div>
   </div>
 </section>
@@ -1483,8 +1485,15 @@ function buildMarquee(){
  $('mqTrack').innerHTML=half+half;
 }
 function renderHub(){
- const bseg=$('branchSeg');bseg.innerHTML=BRANCHES.map(b=>`<button class="${b===curBranch?'on':''}" onclick="setBranch('${b}')">${b}</button>`).join('');
- const yseg=$('yearSeg');yseg.innerHTML=YEARS.map((y,i)=>`<button class="${i===curYear?'on':''}" onclick="setYear(${i})">${y}</button>`).join('');
+ /* Chips dobara bante hain, isliye click/Enter ke baad focus body par gir
+    jata tha aur keyboard user ko dobara Tab karke wapas aana padta tha.
+    Focus jis group mein tha, wahi chune hue chip par wapas rakho. */
+ const bseg=$('branchSeg'),yseg=$('yearSeg');
+ const bFocus=bseg.contains(document.activeElement),yFocus=yseg.contains(document.activeElement);
+ bseg.innerHTML=BRANCHES.map(b=>`<button class="${b===curBranch?'on':''}" aria-pressed="${b===curBranch}" onclick="setBranch('${b}')">${b}</button>`).join('');
+ yseg.innerHTML=YEARS.map((y,i)=>`<button class="${i===curYear?'on':''}" aria-pressed="${i===curYear}" onclick="setYear(${i})">${y}</button>`).join('');
+ if(bFocus){const el=bseg.querySelector('button.on');if(el)el.focus();}
+ if(yFocus){const el=yseg.querySelector('button.on');if(el)el.focus();}
  const sems=curYear===0?'Sem 1–2':curYear===1?'Sem 3–4':curYear===2?'Sem 5–6':'Sem 7–8';
  $('semLabel').textContent='· '+sems+' · '+curBranch;
  const subs=BRANCH_SUBJECTS[curBranch][curYear+1];
@@ -1511,11 +1520,14 @@ function setYear(i){curYear=i;renderHub();}
 
 let curCat='all';
 function renderCats(){
- $('catBar').innerHTML=CATS.map(([id,label])=>`<button data-cat="${id}" class="${curCat===id?'on':''}" onclick="setCat('${id}')">${label}${id==='all'?' ('+TOOLS.length+')':''}</button>`).join('');
+ const bar=$('catBar'),hadFocus=bar.contains(document.activeElement);
+ bar.innerHTML=CATS.map(([id,label])=>`<button data-cat="${id}" class="${curCat===id?'on':''}" aria-pressed="${curCat===id}" onclick="setCat('${id}')">${label}${id==='all'?' ('+TOOLS.length+')':''}</button>`).join('');
+ if(hadFocus){const el=bar.querySelector('button.on');if(el)el.focus();}
 }
-function setCat(id){curCat=id;renderCats();renderTools();}
-function renderTools(){
+function setCat(id){curCat=id;renderCats();renderTools(true);}
+function renderTools(announce){
  const list=TOOLS.filter(t=>curCat==='all'||t.cat===curCat);
+ if(announce){const c=CATS.find(x=>x[0]===curCat);$('toolCount').textContent=(c?c[1]+': ':'')+list.length+' tools dikh rahe hain';}
  $('toolGrid').innerHTML=list.map(t=>`
   <button class="tool-card" data-cat="${t.cat}" onclick="openTool('${t.id}')">
     <span class="qi ${t.color}">${ic(t.icon,22)}</span>
@@ -1647,7 +1659,16 @@ let currentToolId=null;
 function openTool(id){
  const t=TOOLS.find(x=>x.id===id);if(!t)return;
  stopAllTimers();
- lastFocus=document.activeElement;
+ /* Focus wapas kahan jaye: ek tool ke andar se dusra tool khule to
+    andar wala button sheet badalte hi DOM se hat jata hai, isliye asal
+    opener hi rakho. Search result se khule to result list band karke
+    search box par, drawer/search panel se khule to uske header button
+    par focus wapas jaye — band panel ke chhupe button par nahi. */
+ const ae=document.activeElement;
+ if(ae&&ae.closest&&ae.closest('#overlay')){/* asal opener rakho */}
+ else if(ae&&ae.closest&&ae.closest('#spResults')){lastFocus=$('uniSearch');closeSearchResults();}
+ else if(ae&&ae.closest&&ae.closest('.drawer,.search-overlay')){const panel=ae.closest('.drawer,.search-overlay');lastFocus=document.querySelector('[aria-controls="'+panel.id+'"]')||ae;}
+ else lastFocus=ae;
  $('sheetIcon').className='qi '+t.color;$('sheetIcon').innerHTML=ic(t.icon,22);
  $('sheetTitle').textContent=t.name;$('sheetSub').textContent=t.desc;
  $('sheetBody').innerHTML='';
@@ -1664,7 +1685,7 @@ function openTool(id){
 function closeTool(){
  $('overlay').classList.remove('open');document.body.style.overflow='';stopAllTimers();currentToolId=null;
  if(/^#tool=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
- if(lastFocus&&lastFocus.focus)lastFocus.focus();
+ if(lastFocus&&lastFocus.isConnected&&lastFocus.focus)lastFocus.focus();
 }
 function copyToolLink(){
  if(!currentToolId)return;
@@ -1803,10 +1824,10 @@ TOOL_FN.pomodoro=function(el){
  if(st.run&&st.endAt){left=Math.max(0,Math.round((st.endAt-Date.now())/1000));if(left<=0){expired=true;if(st.focus)sessions++;left=total;}}
  window._pmResume=!!(st.run&&st.endAt&&!expired);const sync=()=>{st.total=total;st.left=left;st.sessions=sessions;st.endAt=endAt;st.run=run;};
  el.innerHTML=`
- <div class="modechips">
-   <button class="on" data-m="25">Focus · 25 min</button>
-   <button data-m="5">Break · 5 min</button>
-   <button data-m="50">Deep · 50 min</button>
+ <div class="modechips" role="group" aria-label="Timer mode chuno">
+   <button class="on" aria-pressed="true" data-m="25">Focus · 25 min</button>
+   <button aria-pressed="false" data-m="5">Break · 5 min</button>
+   <button aria-pressed="false" data-m="50">Deep · 50 min</button>
  </div>
  <div class="big-clock" id="pmClock">25:00</div>
  <p style="text-align:center;color:var(--muted);font-weight:700" id="pmStat">Focus sessions complete: 0</p>
@@ -1824,10 +1845,10 @@ TOOL_FN.pomodoro=function(el){
   window._pmInt=setInterval(()=>{left=Math.max(0,Math.round((endAt-Date.now())/1000));draw();
    if(left<=0){const wasFocus=st.focus;stop();beep(880,.4);setTimeout(()=>beep(1174,.5),420);if(wasFocus)sessions++;toast(wasFocus?'Time up! Focus session complete 🎉':'Break khatam! Ab focus karo');left=total;sync();draw();}
   },250);};
- el.querySelectorAll('.modechips button').forEach(b=>{b.classList.toggle('on',b.dataset.m===st.chip);b.onclick=()=>{el.querySelectorAll('.modechips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');stop();st.chip=b.dataset.m;st.focus=b.dataset.m!=='5';total=left=(+b.dataset.m)*60;sync();draw();};});
+ el.querySelectorAll('.modechips button').forEach(b=>{b.classList.toggle('on',b.dataset.m===st.chip);b.setAttribute('aria-pressed',String(b.dataset.m===st.chip));b.onclick=()=>{el.querySelectorAll('.modechips button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false');});b.classList.add('on');b.setAttribute('aria-pressed','true');stop();st.chip=b.dataset.m;st.focus=b.dataset.m!=='5';total=left=(+b.dataset.m)*60;sync();draw();};});
  $('pmBtn').onclick=()=>{if(run){stop();draw();return;}start();};
  $('pmReset').onclick=()=>{stop();left=total;sync();draw();};
- $('pmSet').onclick=()=>{const v=num($('pmCustom').value);if(v===null||!Number.isInteger(v)||v<1||v>180){toast('Custom minutes 1–180 ke beech poori sankhya daalo');return;}stop();st.chip='';st.focus=true;total=left=v*60;sync();el.querySelectorAll('.modechips button').forEach(x=>x.classList.remove('on'));draw();};
+ $('pmSet').onclick=()=>{const v=num($('pmCustom').value);if(v===null||!Number.isInteger(v)||v<1||v>180){toast('Custom minutes 1–180 ke beech poori sankhya daalo');return;}stop();st.chip='';st.focus=true;total=left=v*60;sync();el.querySelectorAll('.modechips button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false');});draw();};
  sync();draw();
  if(expired)toast(st.focus?'Band rehte samay focus session poora ho gaya 🎉':'Band rehte samay break poora ho gaya');
  else if(st.run===false&&window._pmState&&left<total&&left>0&&st.endAt===0){/* paused state bacha hai */}
@@ -3155,8 +3176,8 @@ TOOL_FN.tutor=function(el){
  let lang='hi';
  el.innerHTML=`
  <div class="modechips" role="group" aria-label="Bhasha chuno">
-   <button class="on" id="tuHi">Hindi mein Samjho</button>
-   <button id="tuEn">English</button>
+   <button class="on" aria-pressed="true" id="tuHi">Hindi mein Samjho</button>
+   <button aria-pressed="false" id="tuEn">English</button>
  </div>
  <p style="color:var(--ink2);font-size:.92rem">Topic chip dabao ya apna sawal likho — jaise "deadlock kya hai", "TCP vs UDP", "normalization samjhao". Tutor isi page ke taiyaar explanations se jawab deta hai; sawal kahin upload nahi hota.</p>
  <div class="tutor-q" id="tuChips"></div>
@@ -3173,8 +3194,8 @@ TOOL_FN.tutor=function(el){
  };
  $('tuChips').innerHTML=KB.map((k,i)=>`<button data-i="${i}">${esc(k.t)}</button>`).join('');
  $('tuChips').querySelectorAll('button').forEach(b=>b.onclick=()=>show(KB[+b.dataset.i]));
- $('tuHi').onclick=()=>{lang='hi';$('tuHi').classList.add('on');$('tuEn').classList.remove('on');if(current)show(current);toast('Ab jawab Hindi mein milenge');};
- $('tuEn').onclick=()=>{lang='en';$('tuEn').classList.add('on');$('tuHi').classList.remove('on');if(current)show(current);toast('Answers will now be in English');};
+ $('tuHi').onclick=()=>{lang='hi';$('tuHi').classList.add('on');$('tuHi').setAttribute('aria-pressed','true');$('tuEn').classList.remove('on');$('tuEn').setAttribute('aria-pressed','false');if(current)show(current);toast('Ab jawab Hindi mein milenge');};
+ $('tuEn').onclick=()=>{lang='en';$('tuEn').classList.add('on');$('tuEn').setAttribute('aria-pressed','true');$('tuHi').classList.remove('on');$('tuHi').setAttribute('aria-pressed','false');if(current)show(current);toast('Answers will now be in English');};
  const matchTopic=q=>{
   const words=q.split(/[^a-z0-9+]+/).filter(Boolean);
   const has=w=>words.some(t=>t===w||t===w+'s'||w===t+'s');
@@ -4606,7 +4627,7 @@ TOOL_FN.viva=function(el){
  };
  let sub='DBMS',idx=0;
  el.innerHTML=`
- <div class="modechips" id="vvSubs"></div>
+ <div class="modechips" id="vvSubs" role="group" aria-label="Viva subject chuno"></div>
  <div style="background:var(--navy);color:#fff;border-radius:18px;padding:24px;text-align:center">
   <span style="font-size:.68rem;letter-spacing:.14em;font-weight:800;text-transform:uppercase;color:var(--gold)">Viva Sawal · <span id="vvSubName">DBMS</span></span>
   <p id="vvQ" style="font-size:1.28rem;font-weight:700;font-family:'Bricolage Grotesque',sans-serif;margin-top:12px;line-height:1.35"></p>
@@ -4620,7 +4641,7 @@ TOOL_FN.viva=function(el){
  </div>
  <p class="note">Tip: Pehle jawab khud bolkar try karo, phir "Jawab Dekho" dabao — viva mein bolne ki practice hi sabse zyada kaam aati hai.</p>`;
  const draw=()=>{
-  $('vvSubs').innerHTML=Object.keys(BANK).map(s=>`<button class="${s===sub?'on':''}" data-s="${s}">${s}</button>`).join('');
+  $('vvSubs').innerHTML=Object.keys(BANK).map(s=>`<button class="${s===sub?'on':''}" aria-pressed="${s===sub}" data-s="${s}">${s}</button>`).join('');
   $('vvSubs').querySelectorAll('button').forEach(b=>b.onclick=()=>{sub=b.dataset.s;idx=0;draw();});
   const qa=BANK[sub][idx];
   $('vvSubName').textContent=sub;
@@ -5237,7 +5258,7 @@ TOOL_FN.aspect=function(el){
   <div class="field"><label for="arW">Width</label><input class="ti" id="arW" type="number" min="1" value="1920"/></div>
   <div class="field"><label for="arH">Height</label><input class="ti" id="arH" type="number" min="1" value="1080"/></div>
  </div>
- <div class="modechips" style="justify-content:flex-start;margin-top:12px" id="arPresets"></div>
+ <div class="modechips" role="group" aria-label="Aspect ratio preset chuno" style="justify-content:flex-start;margin-top:12px" id="arPresets"></div>
  <div class="result" id="arOut" aria-live="polite" style="display:block"></div>
  <div class="frow">
   <div class="field"><label for="arTW">Nayi Width daalo</label><input class="ti" id="arTW" type="number" min="1" value="1280"/></div>
@@ -5245,12 +5266,16 @@ TOOL_FN.aspect=function(el){
  </div>
  <div class="result" id="arOut2" aria-live="polite"></div>`;
  const presets=[[16,9],[4,3],[1,1],[9,16],[21,9],[3,2]];
- $('arPresets').innerHTML=presets.map(p=>`<button data-w="${p[0]}" data-h="${p[1]}">${p[0]}:${p[1]}</button>`).join('');
+ $('arPresets').innerHTML=presets.map(p=>`<button data-w="${p[0]}" data-h="${p[1]}" aria-pressed="false">${p[0]}:${p[1]}</button>`).join('');
+ /* Chuna preset screen reader ko bhi pata chale — sirf rang se nahi.
+    Manual width/height kisi preset ke ratio se mile to wahi pressed dikhe. */
+ function syncPresets(w,h){$('arPresets').querySelectorAll('button').forEach(b=>{const on=w>0&&h>0&&w*(+b.dataset.h)===h*(+b.dataset.w);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
  $('arPresets').querySelectorAll('button').forEach(b=>b.onclick=()=>{const pw=+b.dataset.w,ph=+b.dataset.h;const k=Math.max(1,Math.round(1920/pw));$('arW').value=pw*k;$('arH').value=ph*k;calc();});
  const gcd=(a,b)=>b?gcd(b,a%b):a;
  function calc(){
   const w=num($('arW').value),h=num($('arH').value);
-  if(w===null||h===null||!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1){$('arOut').innerHTML='Width aur height poori sankhya mein 1 ya usse zyada daalo.';$('arOut2').innerHTML='';return;}
+  if(w===null||h===null||!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1){syncPresets(0,0);$('arOut').innerHTML='Width aur height poori sankhya mein 1 ya usse zyada daalo.';$('arOut2').innerHTML='';return;}
+  syncPresets(w,h);
   const g=gcd(w,h);
   const disp=(w*9===h*21)?'21 : 9':(w/g)+' : '+(h/g);
   $('arOut').innerHTML=`Aspect Ratio: <b style="font-size:1.35rem">${disp}</b> <span style="color:var(--muted)">(decimal: ${(w/h).toFixed(3)})</span>`;
@@ -6264,6 +6289,19 @@ small,.pc-meta,.kick{font-weight:700}
   .alert-copy small{color:var(--muted)}
   .uni-figure{border-color:var(--surface)}
 }
+/* Tool inputs par focus par outline band tha, sirf border ka rang badalta
+   tha — keyboard se chalne wale ko focus saaf nahi dikhta tha. Ab inputs
+   aur search box par bhi moti outline dikhti hai. */
+.field input:focus,.field select:focus,textarea.ta:focus,input.ti:focus,select.ti:focus{outline:3px solid var(--brand);outline-offset:1px}
+.searchbox:focus-within,.hero-search:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+/* Windows forced-colors (high-contrast) mode mein background rang hat
+   jata hai, isliye chuna hua chip/filter sirf rang se pehchanna mushkil
+   ho jata tha. Wahan selection aur focus ko outline se dikhao. */
+@media (forced-colors:active){
+  button[aria-pressed="true"],.seg button.on,.catbar button.on,.modechips button.on{outline:3px solid Highlight;outline-offset:-3px}
+  :focus-visible,.field input:focus,.field select:focus,textarea.ta:focus,input.ti:focus,select.ti:focus,.searchbox:focus-within,.hero-search:focus-within{outline:3px solid Highlight;outline-offset:2px}
+  .drawer,.search-box,.toast{border:1px solid CanvasText}
+}
 </style>
 <div class="scrim" id="portalScrim"></div>
 <aside class="drawer" id="otherDrawer" role="dialog" aria-modal="true" aria-label="More menu"><button class="close" data-close aria-label="Band karo">×</button><h3>More</h3><a href="#tools">Tools</a>
@@ -6335,7 +6373,13 @@ small,.pc-meta,.kick{font-weight:700}
     if(!items.length){list.innerHTML='<p style="color:var(--muted)">Abhi kuch save nahi hai. Resources mein “Save karo” dabao.</p>';return;}
     list.innerHTML=items.map(function(t,i){var href=bookmarkLinks[t];var name=href?'<a href="'+href+'"><b>'+escHtml(t)+'</b></a>':'<b>'+escHtml(t)+'</b>';return '<p>'+name+' <button class="save-btn" data-remove="'+i+'" aria-label="Bookmark hatao: '+escHtml(t)+'">Remove</button></p>';}).join('');
     list.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){closeAll(false);});});
-    list.querySelectorAll('[data-remove]').forEach(function(b){b.addEventListener('click',function(){var a=saved();a.splice(+b.dataset.remove,1);storeBookmarks(a);renderBookmarks();syncSaveButtons();});});
+    list.querySelectorAll('[data-remove]').forEach(function(b){b.addEventListener('click',function(){var idx=+b.dataset.remove;var a=saved();a.splice(idx,1);storeBookmarks(a);renderBookmarks();syncSaveButtons();
+      /* Remove dabate hi woh button DOM se gayab ho jata tha, isliye keyboard
+         focus khule drawer se bahar body par gir jata tha. Focus agle Remove
+         par, na ho to pichhle par, list khaali ho to Band karo par rakho. */
+      var btns=list.querySelectorAll('[data-remove]');var target=btns[idx]||btns[idx-1];
+      if(!target){var drawer=document.getElementById('bookmarkDrawer');target=drawer?drawer.querySelector('[data-close]'):null;}
+      if(target)target.focus();});});
   }
   document.querySelectorAll('[data-save]').forEach(function(b){b.addEventListener('click',function(){var a=saved(),i=a.indexOf(b.dataset.save);if(i<0)a.push(b.dataset.save);else a.splice(i,1);storeBookmarks(a);syncSaveButtons();});});
   syncSaveButtons();
@@ -6363,7 +6407,27 @@ small,.pc-meta,.kick{font-weight:700}
     results.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){closeAll(false);});});
     results.querySelectorAll('[data-tool]').forEach(function(b){b.addEventListener('click',function(){closeAll(false);if(typeof openTool==='function')openTool(b.dataset.tool);});});
   }
-  if(input){input.addEventListener('input',renderPortalSearch);renderPortalSearch();}
+  if(input){input.addEventListener('input',renderPortalSearch);renderPortalSearch();
+    /* Header search mein keyboard navigation nahi tha — Enter/ArrowDown
+       dabane par kuch nahi hota tha, jabki neeche wale universal search
+       mein dono chalte hain. Enter pehla result khole (sirf jab kuch
+       likha ho, warna galti se pehla shortcut khul jayega), ArrowDown
+       results mein le jaye, wahan ArrowUp/Down se ghumo aur sabse upar
+       se ArrowUp wapas input par laye. */
+    input.addEventListener('keydown',function(e){
+      var first=results.querySelector('a,button');if(!first)return;
+      if(e.key==='Enter'&&input.value.trim()){e.preventDefault();first.click();}
+      else if(e.key==='ArrowDown'){e.preventDefault();first.focus();}
+    });
+    results.addEventListener('keydown',function(e){
+      if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+      var items=Array.prototype.slice.call(results.querySelectorAll('a,button'));
+      var i=items.indexOf(document.activeElement);if(i<0)return;
+      e.preventDefault();
+      if(e.key==='ArrowDown'&&items[i+1])items[i+1].focus();
+      else if(e.key==='ArrowUp'){if(items[i-1])items[i-1].focus();else input.focus();}
+    });
+  }
 })();
 </script>
 </body>
