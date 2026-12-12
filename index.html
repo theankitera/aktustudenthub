@@ -2121,10 +2121,10 @@ TOOL_FN.wordcounter=function(el){
   <div class="outbox"><span>Reading Time</span><b id="wcR">0 min</b></div>
  </div>
  <div class="btnrow"><button class="btn btn-ghost" onclick="copyText(document.getElementById('wcIn').value,'Text copy ho gaya ✓')">Text Copy Karo</button></div>`;
- const upd=()=>{const t=$('wcIn').value;const words=t.trim()?t.trim().split(/\s+/).length:0;
+ const upd=()=>{const t=$('wcIn').value;const words=t.trim()?t.trim().split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length:0;
   $('wcW').textContent=words;$('wcC').textContent=[...t].length;
   const prot=t.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(?:Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\.|\b[A-Z]\./gi,m=>m.replace(/\./g,'\u0001'));
-  $('wcS').textContent=prot.split(/[.!?]+/).filter(s=>s.trim()).length;
+  $('wcS').textContent=prot.split(/[.!?\u0964\u0965\u2026]+/).filter(s=>/[\p{L}\p{N}]/u.test(s)).length;
   const sec=Math.round(words/200*60);
   $('wcR').textContent=words===0?'0 min':sec<60?sec+' sec':(words/200).toFixed(1)+' min';};
  $('wcIn').addEventListener('input',upd);
@@ -3037,7 +3037,7 @@ TOOL_FN.gradechart=function(el){
 
 /* ---- CALCULATOR ---- */
 TOOL_FN.calculator=function(el){
- let cur='0',prev=null,op=null,fresh=true,lastOp=null,lastB=null;
+ let cur='0',prev=null,op=null,fresh=true,lastOp=null,lastB=null,pct=false;
  el.innerHTML=`
  <div class="mono" id="ccDisp" aria-live="polite" style="background:var(--navy);color:#fff;border-radius:14px;padding:20px;font-size:2rem;text-align:right;font-weight:600;overflow-wrap:anywhere">0</div>
  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px" id="ccGrid"></div>
@@ -3052,15 +3052,15 @@ TOOL_FN.calculator=function(el){
  const ccLbl={'C':'Sab saaf karo','⌫':'Pichhla ank hatao','%':'Percent','÷':'Divide','×':'Multiply','−':'Minus','+':'Plus','±':'Plus minus badlo','=':'Barabar'};
  $('ccGrid').innerHTML=keys.map(k=>`<button class="btn ${k==='='?'btn-brand':'btn-ghost'}" style="justify-content:center;font-size:1.1rem;padding:12px 0" data-k="${k}" aria-label="${ccLbl[k]||k}">${k}</button>`).join('');
  const press=k=>{
-  if(/[0-9]/.test(k)){if(fresh&&prev===null){lastOp=null;lastB=null;}if(fresh||cur==='0'&&k!=='.'){cur=k;fresh=false;}else if(cur.replace('-','').replace('.','').length<14)cur+=k;}
-  else if(k==='.'){if(fresh&&prev===null){lastOp=null;lastB=null;}if(fresh){cur='0.';fresh=false;}else if(!cur.includes('.'))cur+='.';}
-  else if(k==='C'){cur='0';prev=null;op=null;lastOp=null;lastB=null;fresh=true;}
+  if(/[0-9]/.test(k)){pct=false;if(fresh&&prev===null){lastOp=null;lastB=null;}if(fresh||cur==='0'&&k!=='.'){cur=k;fresh=false;}else if(cur.replace('-','').replace('.','').length<14)cur+=k;}
+  else if(k==='.'){pct=false;if(fresh&&prev===null){lastOp=null;lastB=null;}if(fresh){cur='0.';fresh=false;}else if(!cur.includes('.'))cur+='.';}
+  else if(k==='C'){cur='0';prev=null;op=null;lastOp=null;lastB=null;pct=false;fresh=true;}
   else if(k==='⌫'){if(cur==='Error'){cur='0';fresh=true;}else if(!fresh){cur=cur.length<=1||(cur.length===2&&cur[0]==='-')?'0':cur.slice(0,-1);}}
   else if(k==='±'){if(cur!=='Error'&&parseFloat(cur)!==0)cur=cur.startsWith('-')?cur.slice(1):'-'+cur;}
-  else if(k==='%'){if(cur!=='Error'){cur=fmtR(prev!==null&&(op==='+'||op==='−')&&!fresh?parseFloat(prev)*parseFloat(cur)/100:parseFloat(cur)/100);fresh=true;}}
-  else if(k==='='){if(prev!==null&&op){lastOp=op;lastB=cur;cur=fmtR(calc(prev,cur,op));prev=null;op=null;fresh=true;}
+  else if(k==='%'){if(cur!=='Error'){cur=fmtR(prev!==null&&(op==='+'||op==='−')&&!fresh?parseFloat(prev)*parseFloat(cur)/100:parseFloat(cur)/100);fresh=true;pct=true;}}
+  else if(k==='='){if(prev!==null&&op){lastOp=op;lastB=cur;cur=fmtR(calc(prev,cur,op));prev=null;op=null;pct=false;fresh=true;}
    else if(lastOp&&cur!=='Error'){cur=fmtR(calc(cur,lastB,lastOp));fresh=true;}}
-  else{if(cur==='Error'){prev=null;op=null;fresh=true;}else{if(prev!==null&&op&&!fresh){cur=fmtR(calc(prev,cur,op));}if(cur==='Error'){prev=null;op=null;}else{prev=cur;op=k;}fresh=true;}}
+  else{if(cur==='Error'){prev=null;op=null;fresh=true;}else{if(prev!==null&&op&&(!fresh||pct)){cur=fmtR(calc(prev,cur,op));}pct=false;if(cur==='Error'){prev=null;op=null;}else{prev=cur;op=k;}fresh=true;}}
   draw();};
  $('ccGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>press(b.dataset.k));
  if(window._ccKey)document.removeEventListener('keydown',window._ccKey);
@@ -4585,7 +4585,9 @@ TOOL_FN.billsplit=function(el){
   if(tip===null||tip<0||tip>100){$('blOut').innerHTML='Tip 0 se 100% ke beech daalo.';return;}
   if(n===null||n<1||n%1!==0){$('blOut').innerHTML='Logon ki sankhya poori (1 ya zyada) daalo.';return;}
   const tipAmt=t*tip/100,total=t+tipAmt;
-  if(!isFinite(total)){$('blOut').innerHTML='Bill bahut bada hai — chhoti value daalo.';return;}
+  /* total finite hone par bhi total*100 (paise) overflow karke hissa ₹∞ ban
+     jata tha (jaise bill 1e307) — paise ka hisaab sahi rahe isliye seema. */
+  if(!isFinite(total)||total>1e15){$('blOut').innerHTML='Bill bahut bada hai — ₹1,00,00,00,00,00,00,000 (1e15) se chhota bill daalo, warna paise tak ka hisaab sahi nahi baithega.';return;}
   const totalPaise=Math.round(total*100),base=Math.floor(totalPaise/n),rem=totalPaise-base*n;
   const splitLine=rem?`<b>${rem} log ${inrP((base+1)/100)}</b> aur <b>${n-rem} log ${inrP(base/100)}</b> dein — kul jod bilkul ${inrP(totalPaise/100)} hoga.`:`Har ek ko <b style="font-size:1.35rem">${inrP(base/100)}</b> (${n} logon mein)`;
   $('blOut').innerHTML=`Bill: <b>${inrP(t)}</b> + Tip (${tip}%): <b>${inrP(tipAmt)}</b><br/>Kul Dena Hai: <b>${inrP(total)}</b><br/>${splitLine}<br/><span style="color:var(--muted);font-size:.87rem">Hissa paise tak baanta gaya hai taaki sabke hisse jodkar kul bill ke barabar hon — round karne se 1-2 rupaye kam-zyada nahi honge.</span>`;
@@ -4659,12 +4661,15 @@ TOOL_FN.speed=function(el){
    $('spOut').innerHTML=`Speed: <b style="font-size:1.3rem">${fmtNum(v,4)} km/h</b><br/><span style="color:var(--muted);font-size:.87rem">m/s mein: ${fmtNum(v/3.6,4)} m/s (km/h ko m/s karne ke liye 5/18 se guna karo).</span>`;}
   else if(m==='dist'){if(s===null||t===null||s<0||t<0){$('spOut').innerHTML='Speed aur time sahi daalo — negative nahi ho sakte.';return;}
    if(!isFinite(s*t)){$('spOut').innerHTML='Values bahut badi hain — chhoti values daalo.';return;}
-   $('spOut').innerHTML=`Distance: <b style="font-size:1.3rem">${fmtNum(s*t,4)} km</b> (${fmtNum(s*t*1000,2)} metre)`;}
+   const mtr=s*t*1000; /* km finite hone par bhi metre (×1000) overflow karke Infinity ban sakta hai */
+   $('spOut').innerHTML=`Distance: <b style="font-size:1.3rem">${fmtNum(s*t,4)} km</b>`+(isFinite(mtr)?` (${fmtNum(mtr,2)} metre)`:'');}
   else{if(d===null||s===null||d<0||s<=0){$('spOut').innerHTML='Distance aur speed sahi daalo (speed zero se badi).';return;}
    const hrs=d/s;if(!isFinite(hrs)){$('spOut').innerHTML='Values bahut badi/chhoti hain — sahi values daalo.';return;}
-   const totSec=Math.round(hrs*3600),h=Math.floor(totSec/3600),mins=Math.floor(totSec%3600/60),secs=totSec%60;
-   const human=totSec<60?secs+' second':h?h+' ghante '+mins+' minute':mins+' minute'+(secs?' '+secs+' second':'');
-   $('spOut').innerHTML=`Time: <b style="font-size:1.3rem">${fmtNum(hrs,4)} ghante</b> (lagbhag ${human})`;}
+   const totSec=Math.round(hrs*3600); /* hrs finite hone par bhi seconds (×3600) overflow karke Infinity/NaN ban sakta hai */
+   let human='';
+   if(isFinite(totSec)){const h=Math.floor(totSec/3600),mins=Math.floor(totSec%3600/60),secs=totSec%60;
+    human=' (lagbhag '+(totSec<60?secs+' second':h?h+' ghante '+mins+' minute':mins+' minute'+(secs?' '+secs+' second':''))+')';}
+   $('spOut').innerHTML=`Time: <b style="font-size:1.3rem">${fmtNum(hrs,4)} ghante</b>${human}`;}
  };
  ['spMode','spD','spS','spT'].forEach(id=>$(id).addEventListener('input',()=>{$('spOut').innerHTML='Input badal gaya hai — purana hisaab hata diya, "Hisaab Karo" dobara dabao.';}));
  spCalc();
@@ -4684,13 +4689,15 @@ TOOL_FN.randnum=function(el){
  <p class="note">Numbers browser ke crypto-random generator se bante hain — lucky draw, roll-number chunna ya practice set ke sawal chunne ke liye sahi.</p>`;
  window.rnGo=function(){let lo=num($('rnMin').value),hi=num($('rnMax').value);const n=num($('rnN').value);
   if(lo===null||hi===null||n===null||!Number.isInteger(lo)||!Number.isInteger(hi)||!Number.isInteger(n)||n<1||n>100){$('rnOut').innerHTML='Min, Max aur Kitne Numbers — teeno poori sankhya mein daalo (numbers 1–100).';return;}
+  if(!Number.isSafeInteger(lo)||!Number.isSafeInteger(hi)){$('rnOut').innerHTML='Min/Max hadd se bade hain — browser itni badi sankhyaon ko alag-alag sahi nahi rakh pata (unique numbers par tool atak sakta hai). Min aur Max −9007199254740991 se 9007199254740991 ke beech rakho.';return;}
   const swapped=hi<lo;if(swapped)[lo,hi]=[hi,lo];
   const uniq=$('rnU').checked,range=hi-lo+1;
   if(range>4294967296){$('rnOut').innerHTML='Range bahut bada hai — Min aur Max ka antar 4 arab se kam rakho.';return;}
   if(uniq&&n>range){$('rnOut').innerHTML='Range mein sirf '+range+' unique numbers hain — Kitne Numbers '+range+' ya usse kam rakho, ya unique band karo.';return;}
   const draw=()=>{const a=new Uint32Array(1);const lim=Math.floor(4294967296/range)*range;do{crypto.getRandomValues(a);}while(a[0]>=lim);return lo+(a[0]%range);};
   let arr;
-  if(uniq){const out=new Set();while(out.size<n)out.add(draw());arr=[...out];}
+  if(uniq){const out=new Set();let tries=0;while(out.size<n&&tries<n*1000+1000){out.add(draw());tries++;}
+   if(out.size<n){$('rnOut').innerHTML='Numbers banane mein dikkat aayi — "Numbers Banao" dobara dabao.';return;}arr=[...out];}
   else{arr=[];for(let i=0;i<n;i++)arr.push(draw());}
   $('rnOut').innerHTML='<b style="font-size:1.25rem">'+arr.join(', ')+'</b><br/><span style="color:var(--muted);font-size:.87rem">Range: '+lo+' – '+hi+' · '+n+' numbers'+(uniq?' · saare alag':' · dohra sakte hain')+(swapped?' · Min/Max ulta tha, sahi karke banaye hain':'')+'</span>';
  };
@@ -4833,7 +4840,8 @@ DSA</textarea>
  <div id="rvOut" aria-live="polite"></div>`;
  const fmtT=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');};
  window.rvGo=function(){
-  const subs=$('rvSubs').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const seen=new Set(),subs=[];
+  $('rvSubs').value.split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>{const k=s.toLowerCase();if(!seen.has(k)){seen.add(k);subs.push(s);}}); /* ek hi subject do baar (DBMS/dbms) = do block aur ek faltu break nahi */
   const hrs=num($('rvHrs').value);const stv=$('rvStart').value;
   if(!subs.length||hrs===null||hrs<=0||hrs>16||!stv){$('rvOut').innerHTML='<div class="result">Kam se kam ek subject, shuru ka time aur 1–16 ghante ke beech samay daalo.</div>';return false;}
   const st=stv.split(':');let cur=(+st[0])*60+(+st[1]||0);
@@ -4842,14 +4850,15 @@ DSA</textarea>
   const per=Math.floor((totalMin-breakMin)/subs.length/5)*5;
   if(per<10){$('rvOut').innerHTML='<div class="result">Itne samay mein '+subs.length+' subjects nahi samayenge — har subject ko kam se kam 10 minute aur beech mein break chahiye. Subjects kam karo ya ghante badhao.</div>';return false;}
   const tips=['Pehle PYQ ke repeat sawal','Formula aur definitions likhkar','Ek purana paper time par','Galtiyon ki list dubara dekho','Viva one-liners bolkar revise karo','Diagrams bana kar samjho'];
-  let rows='',used=0;
-  subs.forEach((s,i)=>{rows+=`<tr><td class="mono">${fmtT(cur)} – ${fmtT(cur+per)}</td><td><b>${esc(s)}</b></td><td>${tips[i%tips.length]}</td></tr>`;cur+=per;used+=per;
-   if(i<subs.length-1){rows+=`<tr><td class="mono">${fmtT(cur)} – ${fmtT(cur+10)}</td><td colspan="2" style="color:var(--muted)">Break — paani piyo, phone door rakho</td></tr>`;cur+=10;used+=10;}});
+  let rows='',used=0;const lines=['Aaj ka Revision Plan'];
+  subs.forEach((s,i)=>{rows+=`<tr><td class="mono">${fmtT(cur)} – ${fmtT(cur+per)}</td><td><b>${esc(s)}</b></td><td>${tips[i%tips.length]}</td></tr>`;lines.push(fmtT(cur)+' – '+fmtT(cur+per)+'  '+s+' ('+per+' min) — '+tips[i%tips.length]);cur+=per;used+=per;
+   if(i<subs.length-1){rows+=`<tr><td class="mono">${fmtT(cur)} – ${fmtT(cur+10)}</td><td colspan="2" style="color:var(--muted)">Break — paani piyo, phone door rakho</td></tr>`;lines.push(fmtT(cur)+' – '+fmtT(cur+10)+'  Break (10 min)');cur+=10;used+=10;}});
   const left=totalMin-used;
-  if(left>=10){rows+=`<tr><td class="mono">${fmtT(cur)} – ${fmtT(cur+left)}</td><td><b>Final Quick Revision</b></td><td>Sab subjects ki one-page sheets palto</td></tr>`;}
-  $('rvOut').innerHTML=`<table class="mini"><tr><th>Samay</th><th>Subject</th><th>Focus</th></tr>${rows}</table>
+  if(left>=10){rows+=`<tr><td class="mono">${fmtT(cur)} – ${fmtT(cur+left)}</td><td><b>Final Quick Revision</b></td><td>Sab subjects ki one-page sheets palto</td></tr>`;lines.push(fmtT(cur)+' – '+fmtT(cur+left)+'  Final Quick Revision ('+left+' min) — sab subjects ki one-page sheets palto');}
+  else if(left>0)lines.push('Aakhir mein '+left+' min buffer bacha hai.');
+  $('rvOut').innerHTML=`<table class="mini"><tr><th>Samay</th><th>Subject</th><th>Focus</th></tr>${rows}</table>${left>0&&left<10?'<p class="note">Aakhir mein '+left+' minute buffer bacha hai — paani/aram ke liye rakho.</p>':''}
   <div class="btnrow"><button class="btn btn-ghost" onclick="rvDl()">Plan Download Karo (.txt)</button></div>`;
-  window._rvText='Aaj ka Revision Plan\n'+subs.map((s,i)=>s+' — '+per+' min').join('\n')+'\nHar block ke baad 10 min break.';return true;
+  window._rvText=lines.join('\n');return true;
  };
  /* Download hamesha current time/ghante/subjects se fresh plan banata hai — fields badal kar purana plan nahi jayega. */
  window.rvDl=function(){if(rvGo())download('revision-plan.txt',window._rvText);};
@@ -4919,14 +4928,15 @@ TOOL_FN.wordfreq=function(el){
  <div class="result" id="wfOut" aria-live="polite"></div>`;
  window.wfGo=function(){
   const txt=$('wfIn').value||'';
-  const words=(txt.toLowerCase().match(/[a-zA-Z0-9\u0900-\u097F]+(?:'[a-z]+)?/g)||[]);
+  /* Danda (।/॥) shabd ka hissa nahi hai — warna 'गया।' aur 'गया' alag shabd gin liye jate the. */
+  const words=(txt.toLowerCase().match(/[a-zA-Z0-9\u0900-\u0963\u0966-\u097F]+(?:'[a-z]+)?/g)||[]);
   if(!words.length){$('wfOut').innerHTML='Pehle kuch text daalo.';return;}
   const STOP=new Set(['the','is','a','an','of','to','in','and','or','ka','ki','ke','hai','hain','se','mein','ek','ko','aur','par','jo','ye','wo','bhi','ke','liye','hota','hoti','kar','raha','rahe']);
   const freq={};words.forEach(w=>{if(!STOP.has(w)&&w.length>1)freq[w]=(freq[w]||0)+1;});
   const top=Object.entries(freq).sort((x,y)=>y[1]-x[1]).slice(0,10);
   const uniq=new Set(words).size;
   const prot=txt.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(?:Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\.|\b[A-Z]\./gi,m=>m.replace(/\./g,'\u0001'));
-  const sents=prot.split(/[.!?]+/).filter(s=>s.trim()).length||1;
+  const sents=prot.split(/[.!?\u0964\u0965\u2026]+/).filter(s=>/[\p{L}\p{N}]/u.test(s)).length||1;
   const max=top.length?top[0][1]:1;
   const rows=top.length?top.map(([w,c])=>`<tr><td><b>${esc(w)}</b></td><td>${c} baar</td><td style="width:45%"><div style="height:9px;background:var(--brand);border-radius:99px;width:${Math.round(c/max*100)}%"></div></td></tr>`).join(''):'<tr><td colspan="3">Top shabd nahi bane — text mein sirf chhote/common shabd (the, hai, ka…) hain, jo top list se hataye jate hain.</td></tr>';
   $('wfOut').innerHTML=`Kul shabd: <b>${words.length}</b> · Unique shabd: <b>${uniq} (${(uniq/words.length*100).toFixed(1)}%)</b> · Vakya (sentences): <b>${sents}</b> · Avg sentence length: <b>${(words.length/sents).toFixed(1)} shabd</b>
@@ -4949,13 +4959,14 @@ TOOL_FN.summarizer=function(el){
  window.smGo=function(){
   const txt=($('smIn').value||'').replace(/\s+/g,' ').trim();
   const prot=txt.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(?:Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\.|\b[A-Z]\./gi,m=>m.replace(/\./g,'\u0001'));
-  const sents=(prot.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).map(s=>s.replace(/\u0001/g,'.').trim()).filter(s=>s.length>12);
+  /* Hindi danda (।/॥) bhi vaakya ka ant hai — warna poora Hindi paragraph ek hi vaakya bankar summary ruk jati thi. */
+  const sents=(prot.match(/[^.!?\u0964\u0965\u2026]+[.!?\u0964\u0965\u2026]+|[^.!?\u0964\u0965\u2026]+$/g)||[]).map(s=>s.replace(/\u0001/g,'.').trim()).filter(s=>s.length>12);
   const n=parseInt($('smN').value)||3;
   if(sents.length<=n){$('smOut').innerHTML='Text pehle se hi chhota hai — summary ki zarurat nahi.';return false;}
   const STOP=new Set(['the','is','a','an','of','to','in','and','or','ka','ki','ke','hai','hain','se','mein','ek','ko','aur','par','jo','ye','wo','bhi','liye','hota','hoti','karta','karti','karte','bhi']);
   const freq={};
-  (txt.toLowerCase().match(/[a-zA-Z0-9\u0900-\u097F]+/g)||[]).forEach(w=>{if(w.length>2&&!STOP.has(w))freq[w]=(freq[w]||0)+1;});
-  const scored=sents.map((s,i)=>{const ws=s.toLowerCase().match(/[a-zA-Z0-9\u0900-\u097F]+/g)||[];const sc=ws.reduce((a,w)=>a+(freq[w]||0),0)/Math.max(1,ws.length);return{s,i,sc};});
+  (txt.toLowerCase().match(/[a-zA-Z0-9\u0900-\u0963\u0966-\u097F]+/g)||[]).forEach(w=>{if(w.length>2&&!STOP.has(w))freq[w]=(freq[w]||0)+1;});
+  const scored=sents.map((s,i)=>{const ws=s.toLowerCase().match(/[a-zA-Z0-9\u0900-\u0963\u0966-\u097F]+/g)||[];const sc=ws.reduce((a,w)=>a+(freq[w]||0),0)/Math.max(1,ws.length);return{s,i,sc};});
   const picked=scored.slice().sort((a,b)=>b.sc-a.sc).slice(0,n).sort((a,b)=>a.i-b.i);
   const red=Math.round((1-picked.reduce((a,p)=>a+p.s.length,0)/txt.length)*100);
   window._smText=picked.map(p=>p.s).join(' ');
@@ -5013,8 +5024,11 @@ TOOL_FN.discount=function(el){
   if(d1===null||d2===null||d1<0||d1>100||d2<0||d2>100){$('dcOut').innerHTML='Discount 0% se 100% ke beech daalo — extra discount na ho to 0 likho.';return;}
   if(q===null||q<1||q%1!==0){$('dcOut').innerHTML='Quantity poori sankhya (1 ya zyada) daalo.';return;}
   const after1=Math.round(mrp*(1-d1/100)*100)/100,fin=Math.round(after1*(1-d2/100)*100)/100,eff=(1-fin/mrp)*100;
-  if(!isFinite(fin*q)){$('dcOut').innerHTML='Numbers bahut bade hain — sahi price aur quantity daalo.';return;}
-  $('dcOut').innerHTML=`Pehle discount ke baad: <b>${inrP(after1)}</b><br/>Final price (per piece): <b style="font-size:1.3rem">${inrP(fin)}</b><br/>Kul dena hai (${q} piece): <b>${inrP(fin*q)}</b><br/>Kul bachat: <b>${inrP((mrp-fin)*q)}</b> · Asli kul discount: <b>${fmtNum(eff,4)}%</b>`;};
+  /* 100% discount par fin=0 hone se fin*q finite rehta tha, par kul bachat
+     (mrp-fin)*q overflow karke ₹∞ dikhti thi — bachat bhi check karo. */
+  const bach=(mrp-fin)*q;
+  if(!isFinite(fin*q)||!isFinite(bach)){$('dcOut').innerHTML='Numbers bahut bade hain — sahi price aur quantity daalo.';return;}
+  $('dcOut').innerHTML=`Pehle discount ke baad: <b>${inrP(after1)}</b><br/>Final price (per piece): <b style="font-size:1.3rem">${inrP(fin)}</b><br/>Kul dena hai (${q} piece): <b>${inrP(fin*q)}</b><br/>Kul bachat: <b>${inrP(bach)}</b> · Asli kul discount: <b>${fmtNum(eff,4)}%</b>`;};
  dcGo();
  /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
  ['dcMrp', 'dcD1', 'dcD2', 'dcQ'].forEach(id=>{const clear=()=>{$('dcOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Final Price Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
@@ -5033,10 +5047,14 @@ TOOL_FN.budget=function(el){
  <div class="result" id="bgOut" aria-live="polite"></div>
  <p class="note">50/30/20 rule: income ka 50% zaruri cheezon (Needs — khana, rent, travel), 30% shauk (Wants — bahar khana, movies, shopping) aur 20% Savings mein. Student ke liye ye ek disha hai, pabandi nahi.</p>`;
  window.bgGo=function(){const inc=num($('bgInc').value)||0;
+  const actuals=[num($('bgN').value)||0,num($('bgW').value)||0,num($('bgS').value)||0];
   if(inc<=0){$('bgOut').innerHTML='Income daalo.';return;}
-  if((num($('bgN').value)||0)<0||(num($('bgW').value)||0)<0||(num($('bgS').value)||0)<0){$('bgOut').innerHTML='Kharch aur savings negative nahi ho sakte — 0 ya usse zyada daalo.';return;}
+  if(actuals.some(v=>v<0)){$('bgOut').innerHTML='Kharch aur savings negative nahi ho sakte — 0 ya usse zyada daalo.';return;}
+  /* 1e999 jaisi income Infinity ban jati thi aur kul kharch finite rehne par
+     target/bacha ₹∞ dikhta tha — GST/Income Tax jaisi hi seema yaha bhi. */
+  if(!isFinite(inc)||inc>1e15||actuals.some(v=>!isFinite(v)||v>1e15)){$('bgOut').innerHTML='Rakam bahut badi hai — income aur kharch ₹1,00,00,00,00,00,00,000 (1e15) se chhote daalo, warna paise ka hisaab sahi nahi baithega.';return;}
   const incP=Math.round(inc*100)/100,needsT=Math.round(incP*.5*100)/100,wantsT=Math.round(incP*.3*100)/100,savT=Math.round((incP-needsT-wantsT)*100)/100;
-  const rows=[['Needs (zaruri)',needsT,Math.round((num($('bgN').value)||0)*100)/100,false],['Wants (shauk)',wantsT,Math.round((num($('bgW').value)||0)*100)/100,false],['Savings (bachat)',savT,Math.round((num($('bgS').value)||0)*100)/100,true]];
+  const rows=[['Needs (zaruri)',needsT,Math.round(actuals[0]*100)/100,false],['Wants (shauk)',wantsT,Math.round(actuals[1]*100)/100,false],['Savings (bachat)',savT,Math.round(actuals[2]*100)/100,true]];
   const tr=rows.map(([nm,t,a,sav])=>{const d=(Math.round((a-t)*100)/100)||0;let st;
    if(d===0){st='<b style="color:var(--teal)">'+(sav?'Target bilkul pura — badhiya!':'Limit par bilkul barabar')+'</b>';}
    else if(sav){st=d>0?'<b style="color:var(--teal)">Target se '+inrP(d)+' zyada — badhiya!</b>':'<b style="color:var(--danger)">Target se '+inrP(-d)+' kam</b>';}
@@ -5428,13 +5446,13 @@ TOOL_FN.aspect=function(el){
  const gcd=(a,b)=>b?gcd(b,a%b):a;
  function calc(){
   const w=num($('arW').value),h=num($('arH').value);
-  if(w===null||h===null||!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1){syncPresets(0,0);$('arOut').innerHTML='Width aur height poori sankhya mein 1 ya usse zyada daalo.';$('arOut2').innerHTML='';return;}
+  if(w===null||h===null||!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>1e6||h>1e6){syncPresets(0,0);$('arOut').innerHTML='Width aur height poori sankhya mein 1 se 10,00,000 (10 lakh) ke beech daalo — isse badi dimension par hisaab sahi nahi baithega.';$('arOut2').innerHTML='';return;}
   syncPresets(w,h);
   const g=gcd(w,h);
   const disp=(w*9===h*21)?'21 : 9':(w/g)+' : '+(h/g);
   $('arOut').innerHTML=`Aspect Ratio: <b style="font-size:1.35rem">${disp}</b> <span style="color:var(--muted)">(decimal: ${(w/h).toFixed(3)})</span>`;
   const tw=num($('arTW').value),th=num($('arTH').value);
-  if((tw!==null&&(!Number.isInteger(tw)||tw<1))||(th!==null&&(!Number.isInteger(th)||th<1))){$('arOut2').innerHTML='Nayi width/height poori sankhya mein 1 ya usse zyada daalo.';}
+  if((tw!==null&&(!Number.isInteger(tw)||tw<1||tw>1e6))||(th!==null&&(!Number.isInteger(th)||th<1||th>1e6))){$('arOut2').innerHTML='Nayi width/height poori sankhya mein 1 se 10,00,000 (10 lakh) ke beech daalo.';}
   else if(tw){const nh=Math.max(1,Math.round(tw*h/w));$('arOut2').innerHTML=`Width <b>${tw}</b> rakhne par Height = <b style="font-size:1.2rem">${nh}</b>${th?' <span style="color:var(--muted)">(dono bhare hain, isliye width wala hisaab liya gaya; height wala chahiye to nayi width khaali karo)</span>':''}`;}
   else if(th){const nw=Math.max(1,Math.round(th*w/h));$('arOut2').innerHTML=`Height <b>${th}</b> rakhne par Width = <b style="font-size:1.2rem">${nw}</b>`;}
   else $('arOut2').innerHTML='';
