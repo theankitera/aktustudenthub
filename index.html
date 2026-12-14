@@ -1080,7 +1080,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
     <div class="trend-grid" style="margin-top:16px">
       <button class="tcard" onclick="openTool('gst')"><span class="badge">Finance</span><span class="qi c-gold"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg></span><b>GST Calculator</b><p>Amount par GST jodo ya GST-included price se base price nikalo — GST 2.0 ke naye slabs — 0%, 5%, 18% aur 40% special.</p><span class="go">Hisaab Karo →</span></button>
       <button class="tcard" onclick="openTool('calorie')"><span class="badge">Health</span><span class="qi c-teal"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg></span><b>Calorie &amp; TDEE</b><p>BMR aur roz ki calorie zarurat (Mifflin-St Jeor formula) — weight lose/gain ke targets ke saath.</p><span class="go">Calorie Nikalo →</span></button>
-      <button class="tcard" onclick="openTool('timestamp')"><span class="badge">Dev</span><span class="qi c-blue"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><b>Timestamp Converter</b><p>Unix timestamp ↔ date-time, dono taraf — live current timestamp ke saath, seconds/milliseconds auto.</p><span class="go">Convert Karo →</span></button>
+      <button class="tcard" onclick="openTool('timestamp')"><span class="badge">Dev</span><span class="qi c-blue"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><b>Timestamp Converter</b><p>Unix timestamp ↔ date-time, dono taraf — live current timestamp ke saath, seconds/milliseconds/microseconds/nanoseconds auto.</p><span class="go">Convert Karo →</span></button>
       <button class="tcard" onclick="openTool('billsplit')"><span class="badge">Daily</span><span class="qi c-org"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.7-3.2 3-5 6-5s5.3 1.8 6 5M16 5.5a3.5 3.5 0 0 1 0 5.5M17.5 15.3c1.9.6 3.1 2.1 3.5 4.7"/></svg></span><b>Bill Splitter</b><p>Canteen ya trip ka bill doston mein barabar banto — tip ke saath, per-person hisaab turant.</p><span class="go">Bill Banto →</span></button>
     </div>
   </div>
@@ -1380,7 +1380,7 @@ const TOOLS=[
  {id:'period',name:'Period Date Calculator',desc:'Agli period date, ovulation aur fertile window ka estimate',cat:'health',color:'c-org',icon:P.cal,kw:'period date cycle mahila ovulation next mahwari'},
  {id:'steps',name:'Steps → Distance & Calories',desc:'Roz ke steps ko km aur calories mein badlo',cat:'health',color:'c-org',icon:P.gauge,kw:'steps walk chalna distance km calories pedometer fitness'},
  {id:'idealweight',name:'Ideal Weight Calculator',desc:'Height ke hisaab se sahi weight range — BMI band ke saath',cat:'health',color:'c-teal',icon:P.scale,kw:'ideal weight height sahi wazan bmi range healthy'},
- {id:'timestamp',name:'Timestamp Converter',desc:'Unix timestamp ↔ date-time — live clock ke saath',cat:'dev',color:'c-blue',icon:P.clock,kw:'timestamp unix epoch date time convert milliseconds seconds'},
+ {id:'timestamp',name:'Timestamp Converter',desc:'Unix timestamp ↔ date-time — live clock ke saath',cat:'dev',color:'c-blue',icon:P.clock,kw:'timestamp unix epoch date time convert milliseconds microseconds nanoseconds seconds'},
  {id:'slug',name:'Slug Generator',desc:'Title ko URL-friendly slug mein badlo — blog/project ke liye',cat:'dev',color:'c-teal',icon:P.link,kw:'slug url friendly title permalink seo blog'},
  {id:'htmlentity',name:'HTML Entity Tool',desc:'HTML entities encode / decode karo — <, >, & safe banao',cat:'dev',color:'c-gold',icon:P.code,kw:'html entity encode decode escape special characters'},
  {id:'binarytext',name:'Text ↔ Binary',desc:'Text ko binary (0-1) mein aur binary ko text mein badlo',cat:'dev',color:'c-navy',icon:P.braces,kw:'binary text converter 01 bits encode decode dsa'},
@@ -3214,15 +3214,45 @@ TOOL_FN.numconv=function(el){
  <select class="ti" id="nbBase"><option value="10">Decimal (10)</option><option value="2">Binary (2)</option><option value="8">Octal (8)</option><option value="16">Hexadecimal (16)</option></select>
  <div class="btnrow"><button class="btn btn-brand" onclick="nbGo()">Convert Karo</button></div>
  <div class="result" id="nbOut" aria-live="polite"></div>`;
- window.nbGo=function(){const base=+$('nbBase').value;const raw=$('nbIn').value.trim();
+ window.nbGo=function(){const base=+$('nbBase').value;let raw=$('nbIn').value.trim();const out=$('nbOut');
+  const names={2:'Binary',8:'Octal',10:'Decimal',16:'Hexadecimal'};
+  if(!raw){out.innerHTML='Pehle value daalo — khaali value convert nahi hogi.';return;}
+  if(raw.includes('.')){out.innerHTML='Fractional (dashamlav wali) value is tool mein nahi chalti — sirf poori sankhya (integer) daalo, jaise 10 ya Binary mein 1010.';return;}
+  if(base===10&&/^[+-]?\d+[eE][+-]?\d+$/.test(raw)){out.innerHTML='Scientific notation (1e3 jaisi) yaha nahi chalegi — poori sankhya likho, jaise 1e3 ki jagah 1000.';return;}
+  let sign='';if(raw[0]==='-'||raw[0]==='+'){sign=raw[0];raw=raw.slice(1).trim();}
+  if(!raw){out.innerHTML='Sign ke baad digits bhi daalo — sirf "+"/"-" convert nahi hoga.';return;}
+  const pm=raw.match(/^0([xXbBoO])(.*)$/);
+  if(pm){const pBase={x:16,b:2,o:8}[pm[1].toLowerCase()];
+   if(pBase!==base){out.innerHTML='Ye value '+names[pBase]+' lagti hai (0'+pm[1].toLowerCase()+' prefix), lekin Input base '+names[base]+' chuna hai — base '+names[pBase]+' karke dobara Convert karo, ya prefix hata do.';return;}
+   raw=pm[2];
+   if(!raw){out.innerHTML='Prefix ke baad digits bhi daalo — jaise Hex mein 0xFF, Binary mein 0b1010.';return;}}
+  if(/[_,\s]/.test(raw)&&!/^[0-9a-fA-F]+([_,\s][0-9a-fA-F]+)*$/.test(raw)){out.innerHTML='Separator (comma/underscore/space) sirf digits ke beech mein rakho — shuru, aakhir ya lagatar separator nahi chalega.';return;}
+  const cleaned=raw.replace(/[_,\s]/g,'');
+  if(cleaned.length>10000){out.innerHTML='Value bahut lambi hai — is tool mein 10,000 digits tak ki value chalegi.';return;}
   const pat={2:/^[01]+$/,8:/^[0-7]+$/,10:/^\d+$/,16:/^[0-9a-fA-F]+$/}[base];
-  if(!pat.test(raw)){$('nbOut').innerHTML='Is base mein ye value valid nahi hai — sirf is base ke digits daalo (jaise Binary mein sirf 0–1, aadhi value nahi chalegi).';return;}
-  const n=BigInt(base===10?raw:(base===2?'0b':base===8?'0o':'0x')+raw);
-  $('nbOut').innerHTML=`<table class="mini">
+  if(!pat.test(cleaned)){
+   const valid={2:'01',8:'01234567',10:'0123456789',16:'0123456789abcdefABCDEF'}[base];
+   const bad=[...cleaned].find(c=>!valid.includes(c))||'';
+   const badEsc=bad.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+   if(/[0-9]/.test(bad)&&base<10)out.innerHTML='"'+badEsc+'" '+names[base]+' mein nahi hota ('+names[base]+' mein sirf '+valid[0]+'–'+valid[valid.length-1]+' chalte hain) — ye value shayad '+(base===2?'Octal/Decimal':'Decimal/Hexadecimal')+' hai, Input base badal kar dekho.';
+   else if(/[a-fA-F]/.test(bad)&&base!==16)out.innerHTML='"'+badEsc+'" akshar '+names[base]+' mein nahi chalta — ye value shayad Hexadecimal hai (waha A–F chalte hain), Input base Hexadecimal karke dekho.';
+   else out.innerHTML='Is base mein ye value valid nahi hai — sirf '+names[base]+' ke digits daalo'+(bad?' ("'+badEsc+'" nahi chalega)':'')+'.';
+   return;}
+  const mag=BigInt(base===10?cleaned:(base===2?'0b':base===8?'0o':'0x')+cleaned);
+  const neg=sign==='-'&&mag!==0n;const n=neg?-mag:mag;
+  const bits=mag===0n?1:mag.toString(2).length;
+  const grouped=(neg?'-':'')+mag.toString(2).replace(/\B(?=(\d{4})+(?!\d))/g,' ');
+  const notes=[];
+  if(neg)notes.push('Negative value sign-magnitude mein dikhai hai (jaise -101) — ye two\'s complement nahi hai; uske liye bits ki chaudai (8/16/32) pehle tay karni padti hai.');
+  if(sign==='-'&&mag===0n)notes.push('-0 ka jawab 0 hi hota hai.');
+  if(bits>8)notes.push('Binary 4-4 bits ke samooh mein: <b class="mono">'+grouped+'</b>');
+  out.innerHTML=`<table class="mini">
    <tr><td>Decimal</td><td><b class="mono">${n.toString(10)}</b></td></tr>
    <tr><td>Binary</td><td><b class="mono">${n.toString(2)}</b></td></tr>
    <tr><td>Octal</td><td><b class="mono">${n.toString(8)}</b></td></tr>
-   <tr><td>Hexadecimal</td><td><b class="mono">${n.toString(16).toUpperCase()}</b></td></tr></table>`;};
+   <tr><td>Hexadecimal</td><td><b class="mono">${n.toString(16).toUpperCase()}</b></td></tr>
+   <tr><td>Bits</td><td><b class="mono">${bits}</b></td></tr></table>`+
+   (notes.length?'<p class="note">'+notes.join('<br>')+'</p>':'');};
  ['nbIn','nbBase'].forEach(id=>$(id).addEventListener('input',()=>{$('nbOut').innerHTML=$('nbIn').value.trim()?'Value/base badal gaya hai — purana conversion hata diya, "Convert Karo" dobara dabao.':'';}));
  nbGo();
 };
@@ -4427,11 +4457,11 @@ TOOL_FN.timestamp=function(el){
  el.innerHTML=`
  <div class="result" style="display:block;text-align:center">Abhi ka Unix Timestamp<br/><b class="mono" style="font-size:1.6rem" id="tsNow">—</b><br/><span style="color:var(--muted);font-size:.85rem" id="tsNowDate"></span>
  <div class="btnrow" style="justify-content:center"><button class="btn btn-ghost btn-sm" onclick="tsCopyNow()">Copy Karo</button></div></div>
- <label class="lbl" for="tsIn">Timestamp → Date (seconds ya milliseconds)</label>
- <div class="frow"><div class="field"><input class="ti mono" id="tsIn" placeholder="Jaise 1735689600" autocapitalize="off" autocorrect="off" spellcheck="false"/></div><button class="btn btn-brand" onclick="tsToDate()">Date Banao</button></div>
+ <label class="lbl" for="tsIn">Timestamp → Date (seconds / milliseconds / microseconds / nanoseconds — ankon se auto)</label>
+ <div class="frow"><div class="field"><input class="ti mono" id="tsIn" placeholder="Jaise 1735689600 ya 1735689600.5" autocapitalize="off" autocorrect="off" spellcheck="false"/></div><button class="btn btn-brand" onclick="tsToDate()">Date Banao</button></div>
  <div class="result" id="tsOut1" aria-live="polite"></div>
- <label class="lbl" for="tsDate">Date → Timestamp</label>
- <input class="ti" id="tsDate" type="datetime-local"/>
+ <label class="lbl" for="tsDate">Date → Timestamp (tumhare browser ke local time mein)</label>
+ <input class="ti" id="tsDate" type="datetime-local" step="1"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="tsToTs()">Timestamp Banao</button></div>
  <div class="result" id="tsOut2" aria-live="polite"></div>`;
  const tick=()=>{const n=$('tsNow');if(!n){clearInterval(window._tpInt);window._tpInt=null;return;}
@@ -4440,15 +4470,58 @@ TOOL_FN.timestamp=function(el){
  /* Copy dabate hi fresh timestamp banta hai — tab background mein raha ho
     to screen par purana second dikh sakta hai, wahi copy nahi hoga. */
  window.tsCopyNow=function(){tick();const n=$('tsNow');if(n&&/^\d+$/.test(n.textContent))copyText(n.textContent,'Timestamp copy ho gaya ✓');};
- window.tsToDate=function(){const raw=$('tsIn').value.trim();
-  if(!/^-?\d+$/.test(raw)){$('tsOut1').innerHTML='Sahi timestamp daalo — sirf poori sankhya (decimal ya 1e12 jaisi value nahi chalegi).';return;}
-  const v=Number(raw);const isMs=Math.abs(v)>=1e11;
-  const ms=isMs?v:v*1000;const d=new Date(ms);
-  if(isNaN(d.getTime())){$('tsOut1').innerHTML='Ye timestamp valid date nahi bana.';return;}
-  $('tsOut1').innerHTML=`Local: <b>${d.toLocaleString('en-IN')}</b><br/>UTC: <b>${d.toUTCString()}</b><br/><span style="color:var(--muted);font-size:.85rem">${isMs?'Input milliseconds mein mana gaya.':'Input seconds mein mana gaya.'}</span>`;};
+ /* Unit ankon ki sankhya se pehchano: aaj ke samay par seconds 10 ank,
+    milliseconds 13, microseconds 16, nanoseconds 19 ank ke hote hain.
+    Pehle microseconds wala timestamp milliseconds maan liya jata tha aur
+    saal 56971 jaisi galat date aati thi. BigInt isliye, taaki 19-ank wala
+    nanosecond timestamp Number mein round hokar badal na jaye. */
+ window.tsToDate=function(){const out=$('tsOut1');
+  const raw=$('tsIn').value.trim().replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+  if(!raw){out.innerHTML='Pehle timestamp daalo — jaise 1735689600 (seconds) ya 1735689600000 (milliseconds).';return;}
+  if(/^[+-]?[\d.,_]+[eE][+-]?\d+$/.test(raw)){out.innerHTML='Scientific notation (1e12 jaisi) nahi chalegi — poori sankhya likho, jaise 1e12 = 1000000000000.';return;}
+  if(/^[+-]?0[xX]/.test(raw)){out.innerHTML='Hex (0x…) timestamp nahi chalega — decimal sankhya likho.';return;}
+  if(raw.length>32){out.innerHTML='Timestamp bahut lamba hai (32 akshar se zyada) — sahi value check karo.';return;}
+  if(!/^[+-]?\d(?:[\d,_]*\d)?(?:\.\d+)?$/.test(raw)||/[,._]{2}|,\.|_\./.test(raw)){out.innerHTML='Sahi timestamp daalo — sirf ank, chaaho to beech mein comma/underscore aur decimal hissa (jaise 1735689600.5).';return;}
+  const neg=raw[0]==='-';const body=raw.replace(/^[+-]/,'').replace(/[, _]/g,'');
+  const dot=body.indexOf('.');const intPart=dot<0?body:body.slice(0,dot);const fracPart=dot<0?'':body.slice(dot+1);
+  let mag=BigInt(intPart);const sign=neg?-1n:1n;
+  let unit,ms,subNote='';
+  const floorDiv=(a,b)=>{const q=a/b;return (a%b!==0n&&((a<0n)!==(b<0n)))?q-1n:q;};
+  if(mag<100000000000n){unit='seconds';
+   const fracMs=BigInt((fracPart+'000').slice(0,3)||'0');
+   ms=sign*(mag*1000n+fracMs);
+   if(/[1-9]/.test(fracPart.slice(3)))subNote=' Decimal ka millisecond se chhota hissa date mein nahi dikh sakta, isliye chhod diya gaya.';
+  }else if(mag<100000000000000n){unit='milliseconds';ms=sign*mag;
+   if(/[1-9]/.test(fracPart))subNote=' Millisecond se chhota decimal hissa date mein nahi dikh sakta, isliye chhod diya gaya.';
+  }else if(mag<100000000000000000n){unit='microseconds';
+   const signed=sign*mag;ms=floorDiv(signed,1000n);
+   const rem=signed-ms*1000n;
+   if(rem!==0n||/[1-9]/.test(fracPart))subNote=' Millisecond se chhota hissa ('+rem.toString()+' microseconds) date mein nahi dikh sakta, isliye neeche wala millisecond dikhaya hai.';
+  }else{unit='nanoseconds';
+   const signed=sign*mag;ms=floorDiv(signed,1000000n);
+   const rem=signed-ms*1000000n;
+   if(rem!==0n||/[1-9]/.test(fracPart))subNote=' Millisecond se chhota hissa ('+rem.toString()+' nanoseconds) date mein nahi dikh sakta, isliye neeche wala millisecond dikhaya hai.';
+  }
+  if(ms>8640000000000000n||ms<-8640000000000000n){out.innerHTML='Ye timestamp itna '+(ms>0n?'bada':'chhota')+' hai ki browser ki date range (lagbhag saal -271821 se 275760) se bahar hai — value ya unit check karo.';return;}
+  const d=new Date(Number(ms));
+  if(isNaN(d.getTime())){out.innerHTML='Ye timestamp valid date nahi bana.';return;}
+  const secText=((ms<0n&&ms/1000n===0n)?'-0':(ms/1000n).toString())+(ms%1000n!==0n?'.'+(ms<0n?(-(ms%1000n)):ms%1000n).toString().padStart(3,'0').replace(/0+$/,''):'');
+  /* Negative ms par upar wala secText -1.5 ko -1.5 hi rakhta hai kyunki
+     ms/1000n trunc hota hai aur bacha hissa alag joda gaya hai. */
+  const diffSec=Math.round((d.getTime()-Date.now())/1000);const ad=Math.abs(diffSec);
+  let rel;
+  if(ad<60)rel='abhi ke aas-paas';
+  else if(ad<3600)rel='lagbhag '+Math.round(ad/60).toLocaleString('en-IN')+' minute '+(diffSec<0?'pehle':'baad');
+  else if(ad<86400)rel='lagbhag '+(Math.round(ad/360)/10).toLocaleString('en-IN')+' ghante '+(diffSec<0?'pehle':'baad');
+  else if(ad<2592000)rel='lagbhag '+Math.round(ad/86400).toLocaleString('en-IN')+' din '+(diffSec<0?'pehle':'baad');
+  else if(ad<31557600)rel='lagbhag '+(Math.round(ad/262980)/10).toLocaleString('en-IN')+' mahine '+(diffSec<0?'pehle':'baad');
+  else rel='lagbhag '+(Math.round(ad/3155760)/10).toLocaleString('en-IN')+' saal '+(diffSec<0?'pehle':'baad');
+  out.innerHTML=`Local: <b>${d.toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'})}</b><br/>UTC: <b>${d.toUTCString()}</b><br/>ISO 8601: <b class="mono">${d.toISOString()}</b><br/><span style="color:var(--muted);font-size:.85rem">Input ${unit} mein mana gaya · Seconds: <span class="mono">${secText}</span> · Milliseconds: <span class="mono">${ms.toString()}</span> · ${rel}.${subNote}</span>`;};
  window.tsToTs=function(){const v=$('tsDate').value;if(!v){$('tsOut2').innerHTML='Pehle date-time chuno.';return null;}
   const d=new Date(v);if(isNaN(d.getTime())){$('tsOut2').innerHTML='Sahi date-time chuno.';return null;}const sec=Math.floor(d.getTime()/1000);
-  $('tsOut2').innerHTML=`Seconds: <b class="mono">${sec}</b><br/>Milliseconds: <b class="mono">${d.getTime()}</b>
+  const off=-d.getTimezoneOffset();const offText='UTC'+(off<0?'-':'+')+String(Math.floor(Math.abs(off)/60)).padStart(2,'0')+':'+String(Math.abs(off)%60).padStart(2,'0');
+  let tzName='';try{tzName=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  $('tsOut2').innerHTML=`Seconds: <b class="mono">${sec}</b><br/>Milliseconds: <b class="mono">${d.getTime()}</b><br/>ISO 8601 (UTC): <b class="mono">${d.toISOString()}</b><br/><span style="color:var(--muted);font-size:.85rem">Upar chuni date-time tumhare browser ke local time${tzName?' ('+tzName+', '+offText+')':' ('+offText+')'} mein mani gayi hai, UTC mein nahi.</span>
   <div class="btnrow"><button class="btn btn-ghost btn-sm" onclick="tsCopyDate()">Seconds Copy Karo</button></div>`;return sec;};
  /* Date badal kar purane result ka Copy dabao to fresh seconds copy honge,
     galat/khaali date par purana timestamp copy nahi hoga. */
@@ -4468,17 +4541,24 @@ TOOL_FN.slug=function(el){
  <button class="btn btn-ghost" onclick="slugCopy()">Copy Karo</button></div>
  <label class="lbl" for="slugOut">URL Slug</label>
  <input class="ti mono" id="slugOut" readonly placeholder="Result yaha aayega…"/>
- <p class="note">Slug chhota, saaf aur shabdon ko hyphen (-) se juda hona chahiye — yahi links share karne aur SEO dono ke liye best rehta hai. Hindi (Devanagari) akshar slug mein nahi aate — title ko Hinglish (Roman) mein likho, jaise "meri pehli post".</p>`;
+ <p class="note" id="slugInfo"></p>
+ <p class="note">Slug chhota, saaf aur shabdon ko hyphen (-) se juda hona chahiye — yahi links share karne aur SEO dono ke liye best rehta hai. Hindi (Devanagari) akshar slug mein nahi aate — title ko Hinglish (Roman) mein likho, jaise "meri pehli post". Nishan shabdon mein badal jate hain: & = and, @ = at, % = percent, + = plus (C++ = c-plus-plus), akshar ke baad # = sharp (C# = c-sharp); Hindi ank (२०२६) English ank (2026) ban jate hain.</p>`;
  let slugLastIn=null;
  const slugGo=function(){const raw=$('slIn').value;
-  const s=raw.replace(/['\u2019]/g,'').replace(/ß/g,'ss').replace(/Æ/g,'AE').replace(/æ/g,'ae').replace(/Œ/g,'OE').replace(/œ/g,'oe').replace(/Ø/g,'O').replace(/ø/g,'o').replace(/Ð/g,'D').replace(/ð/g,'d').replace(/Þ/g,'TH').replace(/þ/g,'th').replace(/Ł/g,'L').replace(/ł/g,'l').replace(/Đ/g,'D').replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').trim().replace(/[\s_]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
-  if(!s){$('slugOut').value='';slugLastIn=null;toast(raw.trim()?'Slug nahi bana — title English/Hinglish aksharon mein likho':'Pehle title likho');return;}
-  $('slugOut').value=s;slugLastIn=raw;};
+  if(raw.length>10000){$('slugOut').value='';$('slugInfo').innerHTML='';slugLastIn=null;toast('Title bahut lamba hai — 10,000 akshar se chhota rakho');return;}
+  const s=raw.replace(/['\u2019]/g,'').replace(/[०-९]/g,d=>String('०१२३४५६७८९'.indexOf(d))).replace(/ß/g,'ss').replace(/Æ/g,'AE').replace(/æ/g,'ae').replace(/Œ/g,'OE').replace(/œ/g,'oe').replace(/Ø/g,'O').replace(/ø/g,'o').replace(/Ð/g,'D').replace(/ð/g,'d').replace(/Þ/g,'TH').replace(/þ/g,'th').replace(/Ł/g,'L').replace(/ł/g,'l').replace(/Đ/g,'D').replace(/đ/g,'d').replace(/&/g,' and ').replace(/@/g,' at ').replace(/%/g,' percent ').replace(/\+/g,' plus ').replace(/([A-Za-z0-9])#/g,'$1 sharp ').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').trim().replace(/[\s_]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+  if(!s){$('slugOut').value='';$('slugInfo').innerHTML='';slugLastIn=null;toast(raw.trim()?'Slug nahi bana — title English/Hinglish aksharon mein likho':'Pehle title likho');return;}
+  $('slugOut').value=s;slugLastIn=raw;
+  const words=s.split('-').length;
+  let info='Slug: '+s.length+' akshar, '+words+' shabd.';
+  if(s.length>100)info+=' Ye slug kaafi lamba hai — share/SEO ke liye 100 akshar se chhota rakhna behtar rehta hai, title ke khaas shabd hi rakho.';
+  if(/[\u0900-\u097F\u0980-\u09FF\u0A00-\u0A7F\u0A80-\u0AFF\u0B00-\u0B7F\u0B80-\u0BFF\u0C00-\u0C7F\u0C80-\u0CFF\u0D00-\u0D7F\u0400-\u04FF\u0370-\u03FF\u0590-\u05FF\u0600-\u06FF\u0E00-\u0E7F\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF]/.test(raw.replace(/[०-९]/g,'')))info+=' Dhyaan do: title ke kuch akshar (Hindi/Devanagari ya doosri lipi) slug mein nahi aaye — unhe Hinglish (Roman) mein likhne se slug mein aa jayenge.';
+  $('slugInfo').innerHTML=info;};
  window.slGo=slugGo;
  window.slugCopy=function(){if($('slIn').value!==slugLastIn)slugGo();
   if(slugLastIn===null||$('slIn').value!==slugLastIn)return;
   copyText($('slugOut').value,'Slug copy ho gaya ✓');};
- $('slIn').addEventListener('input',()=>{$('slugOut').value='';$('slugOut').placeholder=$('slIn').value.trim()?'Title badal gaya hai — purana slug hata diya, "Slug Banao" dobara dabao.':'Result yaha aayega…';});
+ $('slIn').addEventListener('input',()=>{$('slugOut').value='';$('slugInfo').innerHTML='';$('slugOut').placeholder=$('slIn').value.trim()?'Title badal gaya hai — purana slug hata diya, "Slug Banao" dobara dabao.':'Result yaha aayega…';});
  slugGo();
 };
 
@@ -4529,28 +4609,64 @@ TOOL_FN.binarytext=function(el){
  </div>
  <label class="lbl" for="bnOut">Output</label>
  <textarea class="ta mono" id="bnOut" readonly style="font-size:.85rem" placeholder="Result yaha aayega…"></textarea>
- <p class="note">Har akshar uske byte(s) ke 8-bit binary mein badalta hai — DSA aur Computer Organization ke number-system sawalon ke liye perfect practice.</p>`;
+ <p class="note" id="bnInfo"></p>
+ <p class="note">Har akshar uske byte(s) ke 8-bit binary mein badalta hai — DSA aur Computer Organization ke number-system sawalon ke liye perfect practice. Binary dete waqt space, comma ya 0b prefix chalega, aur 7-bit ASCII group (jaise A = 1000001) bhi chalega.</p>`;
  let bnLastEnc=null,bnLastIn=null;
- const bnGo=function(enc){const v=$('bnIn').value;
+ const bnGo=function(enc){const v=$('bnIn').value;$('bnInfo').textContent='';
   if(enc){if(!v){toast('Pehle text likho');return;}
-   const bytes=new TextEncoder().encode(v);$('bnOut').value=[...bytes].map(b=>b.toString(2).padStart(8,'0')).join(' ');bnLastEnc=enc;bnLastIn=v;}
+   if(v.length>20000){toast('Text bahut lamba hai — is tool mein 20,000 akshar tak chalega');return;}
+   const bytes=new TextEncoder().encode(v);$('bnOut').value=[...bytes].map(b=>b.toString(2).padStart(8,'0')).join(' ');bnLastEnc=enc;bnLastIn=v;
+   const chars=[...v].length;
+   $('bnInfo').textContent=chars.toLocaleString('en-IN')+' akshar · '+bytes.length.toLocaleString('en-IN')+' byte · '+(bytes.length*8).toLocaleString('en-IN')+' bit'+(bytes.length!==chars?' (Hindi/emoji jaise akshar UTF-8 mein 1 se zyada byte lete hain)':'');}
   else{const t=v.trim();
    if(!t){toast('Pehle binary likho');return;}
-   if(/[^01\s]/.test(t)){toast('Binary mein sirf 0, 1 aur space chalenge');return;}
-   let parts=t.split(/\s+/);
-   if(parts.length===1){if(t.length%8!==0){toast('Binary ki lambai 8 ke multiple mein honi chahiye');return;}
-    parts=t.match(/.{8}/g);}
-   else if(parts.some(p=>p.length!==8)){toast('Har binary group poora 8-bit ka hona chahiye');return;}
+   const tokens=t.split(/[\s,;]+/).filter(Boolean);
+   if(!tokens.length){toast('Pehle binary likho — sirf separator se text nahi banega');return;}
+   const parts=[];let shortGroup=false;
+   for(let i=0;i<tokens.length;i++){const tok=tokens[i];
+    const m=/^(?:0[bB])?([01]+)$/.exec(tok);
+    if(!m){
+     if(/^0[xX]/.test(tok)){toast('Group '+(i+1)+' mein "0x" hai — ye hexadecimal lagta hai, binary ka prefix 0b hota hai');return;}
+     const rest=tok.replace(/^0[bB]/,'');
+     const bad=[...rest].find(c=>c!=='0'&&c!=='1')||tok[0];
+     if(/[2-9]/.test(bad))toast('Group '+(i+1)+' mein "'+bad+'" hai — binary mein sirf 0 aur 1 hote hain (ye decimal/octal number to nahi?)');
+     else if(bad==='O'||bad==='o')toast('Group '+(i+1)+' mein akshar "'+bad+'" hai — wahan zero "0" likho');
+     else if(bad==='l'||bad==='I'||bad==='|')toast('Group '+(i+1)+' mein "'+bad+'" hai — wahan one "1" likho');
+     else toast('Group '+(i+1)+' mein "'+bad+'" nahi chalega — binary mein sirf 0, 1, space, comma aur 0b prefix chalte hain');
+     return;}
+    const bits=m[1];
+    if(bits.length<=8){parts.push(bits);if(bits.length<8)shortGroup=true;}
+    else if(bits.length%8===0)parts.push(...bits.match(/.{8}/g));
+    else{toast('Group '+(i+1)+' '+bits.length+'-bit ka hai — har group 8-bit (ya usse chhota, jaise 7-bit ASCII) rakho, ya space dekar 8-8 bit mein baanto');return;}
+   }
+   if(parts.length>20000){toast('Binary bahut lamba hai — is tool mein 20,000 byte tak chalega');return;}
    const bytes=new Uint8Array(parts.map(p=>parseInt(p,2)));
-   try{$('bnOut').value=new TextDecoder('utf-8',{fatal:true}).decode(bytes);bnLastEnc=enc;bnLastIn=v;}
-   catch(e){toast('Ye binary sahi UTF-8 text nahi hai');}
+   try{const out=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+    $('bnOut').value=out;bnLastEnc=enc;bnLastIn=v;
+    const ctrl=[...out].filter(c=>{const cp=c.codePointAt(0);return (cp<32&&cp!==10&&cp!==13&&cp!==9)||cp===127;}).length;
+    $('bnInfo').textContent=bytes.length.toLocaleString('en-IN')+' byte · '+[...out].length.toLocaleString('en-IN')+' akshar'
+     +(shortGroup?' (chhote group ko aage 0 jodkar poora byte maana gaya)':'')
+     +(ctrl?' · dhyaan do: '+ctrl+' control akshar (jaise NUL) output mein dikhai nahi denge':'');}
+   catch(e){
+    let pos=0;
+    while(pos<bytes.length){const b=bytes[pos];
+     if(b<128){pos++;continue;}
+     const need=b>=194&&b<=223?1:b>=224&&b<=239?2:b>=240&&b<=244?3:-1;
+     if(need<0||pos+need>=bytes.length)break;
+     let ok=true;
+     for(let k=1;k<=need;k++)if(bytes[pos+k]<128||bytes[pos+k]>191)ok=false;
+     const b2=bytes[pos+1];
+     if((b===224&&b2<160)||(b===237&&b2>159)||(b===240&&b2<144)||(b===244&&b2>143))ok=false;
+     if(!ok)break;
+     pos+=need+1;}
+    toast('Byte '+(pos+1)+' ('+parts[pos].padStart(8,'0')+') se sahi UTF-8 akshar nahi banta — uske aas-paas ke byte check karo');}
   }
  };
  window.bnGo=bnGo;
  window.bnCopy=function(){if(bnLastEnc===null){toast('Pehle Text ya Binary badlo — copy karne ko kuch nahi hai');return;}
   if($('bnIn').value!==bnLastIn){bnGo(bnLastEnc);if($('bnIn').value!==bnLastIn)return;}
   copyText($('bnOut').value,'Copy ho gaya ✓');};
- $('bnIn').addEventListener('input',()=>{$('bnOut').value='';$('bnOut').placeholder=$('bnIn').value.trim()?'Input badal gaya hai — purana result hata diya, upar wala button dobara dabao.':'Result yaha aayega…';});
+ $('bnIn').addEventListener('input',()=>{$('bnOut').value='';$('bnInfo').textContent='';$('bnOut').placeholder=$('bnIn').value.trim()?'Input badal gaya hai — purana result hata diya, upar wala button dobara dabao.':'Result yaha aayega…';});
  bnGo(true);
 };
 
@@ -4569,28 +4685,55 @@ TOOL_FN.morse=function(el){
  </div>
  <label class="lbl" for="moOut">Output</label>
  <textarea class="ta mono" id="moOut" readonly placeholder="Result yaha aayega…"></textarea>
- <p class="note">Morse mein akshar space se, shabd " / " se alag hote hain. SOS (... --- ...) duniya bhar ka madad ka signal hai. Suno dobara dabane par awaaz shuru se chalegi, tool band karne par ruk jayegi.</p>`;
+ <p class="note" id="moNote" aria-live="polite"></p>
+ <p class="note">Morse mein akshar space se, shabd " / " se alag hote hain. Kahin se copy kiya code jisme dot ki jagah • aur dash ki jagah – ya — ho, woh bhi chalega. SOS (... --- ...) duniya bhar ka madad ka signal hai. Suno dobara dabane par awaaz shuru se chalegi, tool band karne par ruk jayegi.</p>`;
  let lastEnc=true,lastIn=null;
- const moEncode=function(v){const t=v.toUpperCase().replace(/\s+/g,' ').trim();
+ const moNote=function(m){$('moNote').textContent=m||'';};
+ /* Copy kiye Morse mein dot aksar •/· aur dash –/—/− ban jata hai —
+    pehle inhe aam ./- mein badlo, warna sahi code bhi galat lagta tha. */
+ const moNorm=function(v){return v.replace(/[•·●∙]/g,'.').replace(/[–—−_]/g,'-');};
+ const moEncode=function(v){
+  if(v.length>5000){toast('Text bahut lamba hai — 5,000 akshar tak rakho');return null;}
+  /* Hindi ank, accent wale akshar (é = E) aur ghumavdar quote bhi chalein. */
+  const t=v.replace(/[०-९]/g,d=>String('०१२३४५६७८९'.indexOf(d)))
+   .normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...')
+   .toUpperCase().replace(/\s+/g,' ').trim();
   if(!t){toast('Pehle text likho');return null;}
   const bad=[...new Set(t.split('').filter(c=>!MAP[c]))];
   if(bad.length){toast('Morse mein ye akshar nahi chalte: '+bad.join(' '));return null;}
+  const words=t.split(' ').length;
+  moNote(t.replace(/ /g,'').length+' akshar, '+words+' shabd ka Morse bana.');
   return t.split('').map(c=>MAP[c]).join(' ');};
+ const moDecode=function(v){
+  if(v.length>20000){toast('Morse code bahut lamba hai — 20,000 akshar tak rakho');return null;}
+  const t=moNorm(v).trim();
+  if(!t){toast('Pehle Morse code likho');return null;}
+  if(/[A-Za-z]/.test(t)){toast('Ye text lagta hai, Morse nahi — upar "Text → Morse" dabao');return null;}
+  const toks=t.replace(/[\/|]/g,' / ').split(/\s+/).filter(Boolean);
+  const bad=toks.find(tok=>tok!=='/'&&!REV[tok]);
+  if(bad!==undefined){
+   if(/^[.-]+$/.test(bad)&&bad.length>7)toast('Bina space ke code samajh nahi aata — har akshar ke beech space rakho, jaise ... --- ...');
+   else toast('Ye Morse hissa samajh nahi aaya: '+bad);
+   return null;}
+  const out=toks.map(tok=>tok==='/'?' ':REV[tok]).join('').replace(/\s+/g,' ').trim();
+  if(!out){toast('Pehle Morse code likho');return null;}
+  moNote(toks.filter(tok=>tok!=='/').length+' Morse akshar se '+out.split(' ').length+' shabd bane.');
+  return out;};
  window.moGo=function(enc){const v=$('moIn').value;
-  if(enc){const code=moEncode(v);if(code!==null){$('moOut').value=code;lastEnc=true;lastIn=v;}}
-  else{const t=v.trim();
-   if(!t){toast('Pehle Morse code likho');return;}
-   const toks=t.replace(/[\/|]/g,' / ').split(/\s+/).filter(Boolean),bad=toks.find(tok=>tok!=='/'&&!REV[tok]);
-   if(bad!==undefined){toast('Ye Morse hissa samajh nahi aaya: '+bad);return;}
-   $('moOut').value=toks.map(tok=>tok==='/'?' ':REV[tok]).join('').replace(/\s+/g,' ').trim();lastEnc=false;lastIn=v;}
+  const out=enc?moEncode(v):moDecode(v);
+  if(out!==null){$('moOut').value=out;lastEnc=enc;lastIn=v;}
  };
  window.moCopy=function(){if($('moIn').value!==lastIn){moGo(lastEnc);if($('moIn').value!==lastIn)return;}
   copyText($('moOut').value,'Copy ho gaya ✓');};
- window.moPlay=function(){const isMorse=s=>/^[.\-\/\s]+$/.test(s)&&/[.\-]/.test(s);
-  const inp=$('moIn').value.trim();
+ window.moPlay=function(){const isMorse=s=>/^[.\-\/\|\s]+$/.test(s)&&/[.\-]/.test(s);
+  const inp=moNorm($('moIn').value).trim();
   let code;
-  if(isMorse(inp)){const toks=inp.replace(/\//g,' / ').split(/\s+/).filter(Boolean),bad=toks.find(tok=>tok!=='/'&&!REV[tok]);
-   if(bad!==undefined){toast('Ye Morse hissa samajh nahi aaya: '+bad);return;}
+  if(isMorse(inp)){const toks=inp.replace(/[\/|]/g,' / ').split(/\s+/).filter(Boolean),bad=toks.find(tok=>tok!=='/'&&!REV[tok]);
+   if(bad!==undefined){
+    if(/^[.-]+$/.test(bad)&&bad.length>7)toast('Bina space ke code samajh nahi aata — har akshar ke beech space rakho, jaise ... --- ...');
+    else toast('Ye Morse hissa samajh nahi aaya: '+bad);
+    return;}
    code=toks.join(' ');}
   else{code=moEncode(inp);if(code!==null){$('moOut').value=code;lastEnc=true;lastIn=$('moIn').value;}}
   if(!code)return;
@@ -4606,7 +4749,7 @@ TOOL_FN.morse=function(el){
   syms.forEach(s=>{if(s==='.'){window._moTimers.push(setTimeout(()=>beep(700,.12),delay));delay+=220;}
    else if(s==='-'){window._moTimers.push(setTimeout(()=>beep(700,.34),delay));delay+=440;}
    else delay+=160;});};
- $('moIn').addEventListener('input',()=>{$('moOut').value='';$('moOut').placeholder=$('moIn').value.trim()?'Input badal gaya hai — purana result hata diya, upar wala button dobara dabao.':'Result yaha aayega…';});
+ $('moIn').addEventListener('input',()=>{$('moOut').value='';moNote('');$('moOut').placeholder=$('moIn').value.trim()?'Input badal gaya hai — purana result hata diya, upar wala button dobara dabao.':'Result yaha aayega…';});
  moGo(true);
 };
 
@@ -4858,17 +5001,22 @@ TOOL_FN.roman=function(el){
  <p class="note">Roman ank: I=1, V=5, X=10, L=50, C=100, D=500, M=1000. Chhota ank bade se pehle aaye to ghatao (IV=4), baad mein aaye to jodo (VI=6).</p>`;
  const TABLE=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
  const toRoman=n=>{let s='';for(const[v,r] of TABLE){while(n>=v){s+=r;n-=v;}}return s;};
+ const breakdown=n=>{const parts=[];for(const[v,r] of TABLE){while(n>=v){parts.push(r+' = '+v);n-=v;}}return parts.join(' + ');};
  window.rmGo=function(){const raw=$('rmIn').value.trim().toUpperCase();
   if(/^\d+$/.test(raw)){const n=+raw;
    if(n<1||n>3999){$('rmOut').innerHTML='Number 1 se 3999 ke beech hona chahiye.';return;}
-   $('rmOut').innerHTML=`${n} = <b style="font-size:1.4rem">${toRoman(n)}</b>`;return;}
-  if(/^[IVXLCDM]+$/.test(raw)){let total=0,valid=true;
+   $('rmOut').innerHTML=`${n} = <b style="font-size:1.4rem">${toRoman(n)}</b><br><span class="note">${breakdown(n)}</span>`;return;}
+  if(/^[IVXLCDM]+$/.test(raw)){let total=0;
    const vals={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};
    for(let i=0;i<raw.length;i++){const cur=vals[raw[i]],nxt=vals[raw[i+1]]||0;total+=cur<nxt?-cur:cur;}
-   if(total<1||total>3999||toRoman(total)!==raw)valid=false;
-   $('rmOut').innerHTML=valid?`${raw} = <b style="font-size:1.4rem">${total}</b>`:'<span style="color:var(--danger)">Ye sahi Roman numeral nahi hai</span> — likhne ke niyam check karo (jaise 4 = IV hota hai, IIII nahi).';
+   if(total>=1&&total<=3999&&toRoman(total)===raw){
+    $('rmOut').innerHTML=`${raw} = <b style="font-size:1.4rem">${total}</b><br><span class="note">${breakdown(total)}</span>`;return;}
+   const sahi=(total>=1&&total<=3999)?` — ${total} ko sahi tareeke se <b>${toRoman(total)}</b> likhte hain.`:' — likhne ke niyam check karo (jaise 4 = IV hota hai, IIII nahi).';
+   $('rmOut').innerHTML='<span style="color:var(--danger)">Ye sahi Roman numeral nahi hai</span>'+sahi;
    return;}
-  $('rmOut').innerHTML='Number ya Roman numeral (I, V, X, L, C, D, M) likho.';
+  if(/^\d{1,3}(,\d{2,3})+$/.test(raw)){$('rmOut').innerHTML='Number bina comma ke likho (jaise 2026, 2,026 nahi).';return;}
+  if(/^-?\d*[.,]\d+$/.test(raw)||/^-?\d+$/.test(raw)){$('rmOut').innerHTML='Sirf poora number (1 – 3999) chalega — decimal ya negative number ka Roman numeral nahi hota.';return;}
+  $('rmOut').innerHTML='Number ya Roman numeral (I, V, X, L, C, D, M) likho — dono ek saath nahi.';
  };
  $('rmIn').addEventListener('input',()=>{$('rmOut').innerHTML=$('rmIn').value.trim()?'Input badal gaya hai — purana conversion hata diya, "Convert Karo" dobara dabao.':'';});
  rmGo();
@@ -5388,21 +5536,33 @@ TOOL_FN.cron=function(el){
  <input class="ti mono" id="crIn" value="30 9 * * 1-5" autocapitalize="off" autocorrect="off" spellcheck="false"/>
  <div class="btnrow"><button class="btn btn-brand" onclick="crGo()">Samjhao + Agle Runs</button></div>
  <div class="result" id="crOut" aria-live="polite"></div>
- <p class="note">Har hisse mein * (har), */n (har n par), a-b (range) aur a,b,c (list) chalta hai. Range: minute 0–59, hour 0–23, date 1–31, month 1–12, weekday 0–7 (0 aur 7 dono = Sunday/Ravivar). Date aur weekday dono diye hon to standard cron mein koi ek match hone par chalta hai (OR).</p>`;
+ <p class="note">Har hisse mein * (har), */n (har n par), a-b (range) aur a,b,c (list) chalta hai. Range: minute 0–59, hour 0–23, date 1–31, month 1–12, weekday 0–7 (0 aur 7 dono = Sunday/Ravivar). Month mein JAN–DEC aur weekday mein SUN–SAT naam bhi chalte hain — jaise <span class="mono">0 9 * JAN-MAR MON-FRI</span>. Date aur weekday dono diye hon to standard cron mein koi ek match hone par chalta hai (OR).</p>`;
  const MON=['','January','February','March','April','May','June','July','August','September','October','November','December'];
  const DOW=['Sunday (Ravivar)','Monday (Somvar)','Tuesday (Mangalvar)','Wednesday (Budhvar)','Thursday (Guruvar)','Friday (Shukravar)','Saturday (Shanivar)','Sunday (Ravivar)'];
- function parseField(f,minV,maxV,isDow){
-  const out=new Set();
+ /* Standard cron ke 3-akshar naam: month JAN–DEC (1–12), weekday SUN–SAT
+    (0–6). Naam sirf inhi do hisso mein chalte hain; baaki hisse mein naam
+    likhne par valOf null deta hai aur error aata hai. */
+ const NAMES={mon:{JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12},dow:{SUN:0,MON:1,TUE:2,WED:3,THU:4,FRI:5,SAT:6}};
+ function valOf(tok,kind){
+  if(/^\d+$/.test(tok))return +tok;
+  const map=NAMES[kind];
+  return map&&Object.prototype.hasOwnProperty.call(map,tok.toUpperCase())?map[tok.toUpperCase()]:null;
+ }
+ function parseField(f,minV,maxV,kind){
+  const isDow=kind==='dow',out=new Set();
   for(const part of f.split(',')){
-   const m=/^(\*|\d+(?:-\d+)?)(?:\/(\d+))?$/.exec(part);
+   const m=/^(\*|(?:\d+|[A-Za-z]{3})(?:-(?:\d+|[A-Za-z]{3}))?)(?:\/(\d+))?$/.exec(part);
    if(!m)return null;
    const step=m[2]===undefined?1:+m[2];
    if(step<1||step>maxV-minV+1)return null;
    let lo,hi;
    if(m[1]==='*'){lo=minV;hi=maxV;}
-   else if(m[1].includes('-')){const pp=m[1].split('-');lo=+pp[0];hi=+pp[1];}
-   else{lo=+m[1];hi=m[2]===undefined?lo:maxV;}
-   if(lo<minV||hi>maxV||lo>hi)return null;
+   else if(m[1].includes('-')){const pp=m[1].split('-');lo=valOf(pp[0],kind);hi=valOf(pp[1],kind);
+    /* SAT-SUN / 6-0 jaisi range: Sunday range ke aakhir mein 7 maana
+       jata hai, warna lo>hi hokar sahi expression galat bata deta tha. */
+    if(isDow&&hi===0&&lo!==null&&lo>=1&&lo<=6)hi=7;}
+   else{lo=valOf(m[1],kind);hi=m[2]===undefined?lo:maxV;}
+   if(lo===null||hi===null||lo<minV||hi>maxV||lo>hi)return null;
    for(let v=lo;v<=hi;v+=step)out.add(isDow&&v===7?0:v);
   }
   return out.size?out:null;
@@ -5414,18 +5574,18 @@ TOOL_FN.cron=function(el){
   return f.split(',').map(part=>{
    const pp=part.split('/'),base=pp[0],step=pp[1]===undefined?1:+pp[1];
    if(base==='*')return 'har '+step+' '+unit+' par';
-   if(base.includes('-')){const r=base.split('-');return label(+r[0])+' se '+label(+r[1])+' tak'+(step>1?', har '+step+' '+unit+' par':'');}
-   return label(+base)+(step>1?' se har '+step+' '+unit+' par':'');
+   if(base.includes('-')){const r=base.split('-');return label(valOf(r[0],kind))+' se '+label(valOf(r[1],kind))+' tak'+(step>1?', har '+step+' '+unit+' par':'');}
+   return label(valOf(base,kind))+(step>1?' se har '+step+' '+unit+' par':'');
   }).join(', ');
  }
  window.crGo=function(){
   const parts=($('crIn').value||'').trim().split(/\s+/).filter(Boolean);
   if(parts.length!==5){$('crOut').innerHTML='Cron mein <b>5 hisse</b> hone chahiye — jaise: <span class="mono">30 9 * * 1-5</span>';return;}
-  const spec=[['Minute',0,59,'min',false],['Hour',0,23,'hour',false],['Date (mahine ki tareekh)',1,31,'dom',false],['Month',1,12,'mon',false],['Weekday',0,7,'dow',true]];
+  const spec=[['Minute',0,59,'min'],['Hour',0,23,'hour'],['Date (mahine ki tareekh)',1,31,'dom'],['Month',1,12,'mon'],['Weekday',0,7,'dow']];
   const sets=[];
   for(let i=0;i<5;i++){
-   const set=parseField(parts[i],spec[i][1],spec[i][2],spec[i][4]);
-   if(!set){$('crOut').innerHTML='<b>'+spec[i][0]+'</b> hissa galat hai — sahi range '+spec[i][1]+'–'+spec[i][2]+' hai. *, */n (n kam se kam 1), a-b (a, b se bada na ho) ya a,b,c likho.';return;}
+   const set=parseField(parts[i],spec[i][1],spec[i][2],spec[i][3]);
+   if(!set){$('crOut').innerHTML='<b>'+spec[i][0]+'</b> hissa galat hai — sahi range '+spec[i][1]+'–'+spec[i][2]+' hai'+(spec[i][3]==='mon'?' (ya JAN–DEC naam)':spec[i][3]==='dow'?' (ya SUN–SAT naam)':'')+'. *, */n (n kam se kam 1), a-b (a, b se bada na ho) ya a,b,c likho.';return;}
    sets.push(set);
   }
   const[mi,ho,dm,mo,dw]=parts;
@@ -5530,37 +5690,99 @@ TOOL_FN.sqlfmt=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="sqGo()">Format Karo</button></div>
  <label class="lbl" for="sqOut">Formatted SQL</label>
  <textarea class="ta mono" id="sqOut" style="min-height:150px;font-size:.9rem" readonly placeholder="Result yaha aayega…"></textarea>
- <div class="btnrow"><button class="btn btn-ghost" onclick="sqCopy()">Copy Karo</button></div>`;
+ <div class="btnrow"><button class="btn btn-ghost" onclick="sqCopy()">Copy Karo</button></div>
+ <p class="note" id="sqInfo"></p>
+ <p class="note">String ('...'), quoted naam ("...", backtick ya [...] wale) aur comment (-- , # ya /* */ wale) waise ke waise rehte hain — unke andar ke shabd bade nahi hote. Ye sirf format saaf karta hai; query sahi hai ya nahi, ye database hi batayega.</p>`;
  let sqLastIn=null;
- window.sqCopy=function(){if(sqLastIn===null){toast('Pehle SQL format karo — copy karne ko kuch nahi hai');return;}
-  if($('sqIn').value!==sqLastIn){sqGo();if($('sqIn').value!==sqLastIn)return;}
+ window.sqCopy=function(){if($('sqIn').value!==sqLastIn){window.sqGo();if($('sqIn').value!==sqLastIn)return;}
   copyText($('sqOut').value,'SQL copy ho gaya');};
  window.sqGo=function(){
   const rawQ=$('sqIn').value||'';
-  if(!rawQ.trim()){$('sqOut').value='';toast('Pehle SQL likho — khaali input format nahi hoga');return;}
-  const keep=[];
-  let q=rawQ.replace(/'(?:[^']|'')*'|"(?:[^"]|"")*"|`[^`]*`|--[^\n]*|\/\*[\s\S]*?\*\//g,m=>{keep.push(m);return '\u0001'+(keep.length-1)+'\u0002';});
+  const fail=m=>{$('sqOut').value='';$('sqInfo').innerHTML='';sqLastIn=null;toast(m);};
+  if(!rawQ.trim()){fail('Pehle SQL likho — khaali input format nahi hoga');return;}
+  if(rawQ.length>50000){fail('SQL bahut lambi hai — 50,000 akshar se chhoti rakho, ek-ek query format karo');return;}
+  if(/^[\s;]+$/.test(rawQ)){fail('Sirf ; hai — asal SQL query likho, phir format karo');return;}
+  /* String/quoted naam/comment ko pehle alag rakho taaki unke andar ke
+     keyword/comma/operator na badlein. Scanner band na hue string/comment
+     ko pakadta hai — pehle formatter use chup-chaap aadha format kar deta
+     tha aur tooti query sahi lagti thi. MySQL wala \' (O\'Brien) bhi
+     chalta hai: \' ke baad akshar ho to wo string ke andar ka quote hai,
+     warna string wahi band hoti hai (standard SQL wala 'a\' bhi sahi). */
+  const keep=[];let err='';
+  const sent=['\u0001','\uE000','\uE001','\uFFFC'].find(c=>!rawQ.includes(c))||'\u0001';
+  let q='';let i=0;
+  const pushKeep=s=>{keep.push(s);q+=sent+(keep.length-1)+sent;};
+  while(i<rawQ.length&&!err){
+   const c=rawQ[i],c2=rawQ[i+1]||'';
+   if(c==='$'){const m=/^\$[A-Za-z_][A-Za-z0-9_]*\$|^\$\$/.exec(rawQ.slice(i));
+    if(m){const end=rawQ.indexOf(m[0],i+m[0].length);
+     if(end<0){err='SQL mein '+m[0]+' wala hissa band nahi hua — aakhir mein '+m[0]+' lagao, phir format karo';break;}
+     pushKeep(rawQ.slice(i,end+m[0].length));i=end+m[0].length;continue;}}
+   if((c==='E'||c==='e')&&c2==="'"&&!(i>0&&/[A-Za-z0-9_$]/.test(rawQ[i-1]))){
+    let j=i+2,ok=false;
+    while(j<rawQ.length){if(rawQ[j]==='\\'){j+=2;continue;}
+     if(rawQ[j]==="'"){if(rawQ[j+1]==="'"){j+=2;continue;}ok=true;j++;break;}j++;}
+    if(!ok){err="SQL mein ' wala string band nahi hua — closing ' lagao, phir format karo";break;}
+    pushKeep(rawQ.slice(i,j));i=j;continue;}
+   if(c==="'"||c==='"'||c==='`'){
+    let j=i+1,ok=false;
+    while(j<rawQ.length){const ch=rawQ[j];
+     if(ch===c){if(rawQ[j+1]===c){j+=2;continue;}ok=true;j++;break;}
+     if(ch==='\\'&&rawQ[j+1]===c&&/[A-Za-z0-9_]/.test(rawQ[j+2]||'')){j+=2;continue;}j++;}
+    if(!ok){err=c==="'"?"SQL mein ' wala string band nahi hua — closing ' lagao, phir format karo":'SQL mein '+c+' wala quoted naam band nahi hua — closing '+c+' lagao, phir format karo';break;}
+    pushKeep(rawQ.slice(i,j));i=j;continue;}
+   if(c==='['){let j=i+1,ok=false;
+    while(j<rawQ.length){if(rawQ[j]===']'){if(rawQ[j+1]===']'){j+=2;continue;}ok=true;j++;break;}j++;}
+    if(!ok){err='SQL mein [ wala naam band nahi hua — closing ] lagao, phir format karo';break;}
+    pushKeep(rawQ.slice(i,j));i=j;continue;}
+   if(c==='-'&&c2==='-'){let j=rawQ.indexOf('\n',i);if(j<0)j=rawQ.length;pushKeep(rawQ.slice(i,j));i=j;continue;}
+   if(c==='#'&&c2!=='>'&&c2!=='-'){let j=rawQ.indexOf('\n',i);if(j<0)j=rawQ.length;pushKeep(rawQ.slice(i,j));i=j;continue;}
+   if(c==='/'&&c2==='*'){const end=rawQ.indexOf('*/',i+2);
+    if(end<0){err='SQL mein /* wala comment band nahi hua — aakhir mein */ lagao, phir format karo';break;}
+    pushKeep(rawQ.slice(i,end+2));i=end+2;continue;}
+   q+=c;i++;
+  }
+  if(err){fail(err);return;}
   q=q.replace(/\s+/g,' ').trim();
-  const KW=['SELECT','FROM','WHERE','GROUP BY','ORDER BY','HAVING','LIMIT','OFFSET','INNER JOIN','LEFT JOIN','RIGHT JOIN','FULL JOIN','JOIN','ON','UNION ALL','UNION','INSERT INTO','VALUES','UPDATE','SET','DELETE','CREATE TABLE','DROP TABLE','ALTER TABLE','AND','OR','NOT','NULL','AS','IN','BETWEEN','LIKE','DISTINCT','COUNT','SUM','AVG','MAX','MIN','CASE','WHEN','THEN','ELSE','END'];
+  const onlyComments=keep.length>0&&keep.every(k=>k.startsWith('--')||k.startsWith('#')||k.startsWith('/*'))&&q.replace(new RegExp(sent+'\\d+'+sent,'g'),'').replace(/[\s;]/g,'')==='';
+  const stmts=onlyComments?0:q.split(';').filter(s=>/[A-Za-z0-9]/.test(s)||s.includes(sent)).length;
+  const hasKw=/\b(select|insert|update|delete|create|drop|alter|with|grant|revoke|truncate|replace|explain|show|describe)\b/i.test(q);
+  const KW=['LEFT OUTER JOIN','RIGHT OUTER JOIN','FULL OUTER JOIN','INNER JOIN','LEFT JOIN','RIGHT JOIN','FULL JOIN','CROSS JOIN','NATURAL JOIN','JOIN','GROUP BY','ORDER BY','PARTITION BY','INSERT IGNORE INTO','INSERT INTO','REPLACE INTO','ON DUPLICATE KEY UPDATE','CREATE TABLE','DROP TABLE','ALTER TABLE','CREATE INDEX','CREATE VIEW','PRIMARY KEY','FOREIGN KEY','UNION ALL','SELECT','FROM','WHERE','HAVING','LIMIT','OFFSET','UNION','INTERSECT','EXCEPT','VALUES','UPDATE','DELETE','SET','ON','USING','RETURNING','WITH','RECURSIVE','WINDOW','OVER','CASE','WHEN','THEN','ELSEIF','ELSE','END','AND','OR','NOT','NULL','IS','EXISTS','IN','BETWEEN','LIKE','ILIKE','DISTINCT','ALL','AS','ASC','DESC','COUNT','SUM','AVG','MAX','MIN','ROW_NUMBER','DENSE_RANK','RANK','COALESCE','NULLIF','CAST','CONCAT','LENGTH','UPPER','LOWER','TRIM','ROUND','ABS','INTO','REFERENCES','UNIQUE','CHECK','DEFAULT','CONSTRAINT','INDEX','VIEW','TABLE','TABLES','BEGIN','COMMIT','ROLLBACK','TRANSACTION','GRANT','REVOKE','TRUNCATE','EXPLAIN','TRUE','FALSE'];
   KW.forEach(k=>{q=q.replace(new RegExp('\\b'+k.replace(/ /g,'\\s+')+'\\b','gi'),k);});
-  q=q.replace(/\s+(FROM|WHERE|GROUP BY|ORDER BY|HAVING|LIMIT|OFFSET|UNION ALL|UNION|VALUES)\b/g,'\n$1');
-  q=q.replace(/\s+(INNER JOIN|LEFT JOIN|RIGHT JOIN|FULL JOIN|JOIN)\b/g,'\n$1');
+  q=q.replace(/\s*\.\s*/g,'.');
+  q=q.replace(/\s*,\s*/g,', ').replace(/, \)/g,',)').replace(/\(\s+/g,'(').replace(/\s+\)/g,')');
+  /* Operator ke aas-paas space (a=1 → a = 1), lekin ->> , := , => , << ,
+     <=> , @> jaise jude operator na tootein — isliye pehle wala akshar
+     aur baad wala akshar dono jaanchte hain. */
+  q=q.replace(/(^|[^\s\-<>=!:@~?|&^])\s*(<>|!=|>=|<=|=|>|<)\s*(?![<>=@])/g,'$1 $2 ');
+  q=q.replace(/\s+(FROM|WHERE|GROUP BY|ORDER BY|HAVING|LIMIT|OFFSET|UNION ALL|UNION|INTERSECT|EXCEPT|VALUES|RETURNING|WINDOW)\b/g,'\n$1');
+  q=q.replace(/\s+(LEFT OUTER JOIN|RIGHT OUTER JOIN|FULL OUTER JOIN|INNER JOIN|LEFT JOIN|RIGHT JOIN|FULL JOIN|CROSS JOIN|NATURAL JOIN|JOIN)\b/g,'\n$1');
+  q=q.replace(/\b(UNION ALL|UNION|INTERSECT|EXCEPT) SELECT\b/g,'$1\nSELECT');
   q=q.replace(/\s+(AND|OR)\b/g,'\n  $1');
-  /* Line comment (-- ...) ke baad newline zaroori hai: whitespace collapse
+  q=q.replace(/\s+(WHEN|ELSE)\b/g,'\n    $1');
+  q=q.replace(/\)\s+(SELECT|INSERT INTO|UPDATE|DELETE)\b/g,')\n$1');
+  q=q.replace(/\s*;\s*/g,';\n').trim();
+  /* Line comment (-- ya #) ke baad newline zaroori hai: whitespace collapse
      ke baad comment ke peeche wala ON/comma-column usi comment mein ghus
      jata tha aur query toot jati thi. Comment ke baad kuch aur ho aur
      agli line pehle se na ho to newline lagao; block comment/string
      waise ke waise rahen. */
-  q=q.replace(/\u0001(\d+)\u0002( *)/g,(m,i,sp,off,str)=>{
-   const k=keep[+i];
-   if(!k.startsWith('--'))return k+sp;
+  q=q.replace(new RegExp(sent+'(\\d+)'+sent+'( *)','g'),(m,idx,sp,off,str)=>{
+   const k=keep[+idx];
+   if(!(k.startsWith('--')||k.startsWith('#')))return k+sp;
    const rest=str.slice(off+m.length);
    return rest&&!rest.startsWith('\n')?k+'\n':k;
   });
+  q=q.trim();
   $('sqOut').value=q;sqLastIn=$('sqIn').value;
+  if(onlyComments){$('sqInfo').innerHTML='Sirf comment hai — isme koi SQL query nahi hai. Query likhkar format karo.';return;}
+  let info='Formatted SQL: '+q.split('\n').length+' line, '+stmts+' statement.';
+  if(stmts>1)info+=' Har statement alag line se shuru hota hai.';
+  if(!hasKw)info+=' Dhyaan do: koi SQL keyword (SELECT/INSERT/UPDATE jaisa) nahi mila — query check kar lo.';
+  $('sqInfo').innerHTML=info;
  };
- $('sqIn').addEventListener('input',()=>{$('sqOut').value='';sqLastIn=null;$('sqOut').placeholder=$('sqIn').value.trim()?'SQL badal gayi hai — purana formatted SQL hata diya, "Format Karo" dobara dabao.':'Result yaha aayega…';});
- sqGo();
+ $('sqIn').addEventListener('input',()=>{$('sqOut').value='';$('sqInfo').innerHTML='';sqLastIn=null;$('sqOut').placeholder=$('sqIn').value.trim()?'SQL badal gayi hai — purana formatted SQL hata diya, "Format Karo" dobara dabao.':'Result yaha aayega…';});
+ window.sqGo();
 };
 
 /* ---- META TAG GENERATOR ---- */
@@ -5579,6 +5801,7 @@ TOOL_FN.metatag=function(el){
  <div class="btnrow"><button class="btn btn-brand" onclick="mtGo()">Tags Banao</button></div>
  <label class="lbl" for="mtOut">Ready Tags — page ke &lt;head&gt; mein lagao</label>
  <textarea class="ta mono" id="mtOut" style="min-height:190px;font-size:.85rem" readonly placeholder="Result yaha aayega…"></textarea>
+ <p class="note" id="mtInfo" aria-live="polite"></p>
  <div class="btnrow"><button class="btn btn-ghost" onclick="mtCopy()">Tags Copy Karo</button></div>`;
  let mtLastKey=null;
  const mtKey=()=>[$('mtT').value,$('mtU').value,$('mtD').value,$('mtI').value,$('mtTy').value].join('\u0001');
@@ -5586,22 +5809,59 @@ TOOL_FN.metatag=function(el){
   if(mtKey()!==mtLastKey){mtGo();if(mtKey()!==mtLastKey)return;}
   copyText($('mtOut').value,'Meta tags copy ho gaye');};
  window.mtGo=function(){
-  const t=esc($('mtT').value.trim()),d=esc($('mtD').value.trim()),u=esc($('mtU').value.trim()),im=esc($('mtI').value.trim()),ty=esc($('mtTy').value);
-  if(!t&&!d){$('mtOut').value='Pehle Page Title ya Description bharo — phir Tags Banao dabao.';mtLastKey=null;return;}
-  const lines=[`<title>${t}</title>`,
-`<meta name="description" content="${d}" />`,
-`<meta property="og:type" content="${ty}" />`,
-`<meta property="og:title" content="${t}" />`,
-`<meta property="og:description" content="${d}" />`];
+  const clean=v=>v.replace(/\s+/g,' ').trim();
+  const tRaw=clean($('mtT').value),dRaw=clean($('mtD').value);
+  const notes=[];
+  /* URL saaf karo: bina https:// wala domain (example.com/page) pura bane,
+     relative image (/cover.jpg) page URL se jud jaye, aur javascript:/data:
+     jaisa galat scheme og tag mein na jaye — scraper use padh hi nahi sakte. */
+  const normUrl=(raw,base,label)=>{
+   let v=raw.trim();if(!v)return '';
+   if(/^(javascript|data|vbscript|file):/i.test(v)){notes.push(label+' ka scheme sahi nahi hai — woh tag chhod diya, pura https:// wala URL daalo.');return '';}
+   if(v.startsWith('//'))v='https:'+v;
+   else if(!/^[a-z][a-z0-9+.-]*:/i.test(v)){
+    const first=v.split(/[/?#]/)[0];
+    const fileExt=/\.(html?|php|aspx?|jpe?g|png|gif|webp|svg|avif|css|js)$/i.test(first);
+    const isDomain=/^www\./i.test(first)||(!fileExt&&/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(first)&&/\.[a-z]{2,}$/i.test(first));
+    if(isDomain){v='https://'+v;notes.push(label+' mein https:// nahi tha — jod diya hai.');}
+    else if(base){try{v=new URL(v,base).href;notes.push(label+' relative tha — page URL se jodkar pura bana diya hai.');}catch(e){notes.push(label+' samajh nahi aaya — woh tag chhod diya.');return '';}}
+    else{notes.push(label+' relative hai aur page URL bhi pura nahi hai — share tag ke liye pura https:// wala URL chahiye, woh tag chhod diya.');return '';}
+   }
+   try{const url=new URL(v);
+    if(url.protocol!=='http:'&&url.protocol!=='https:'){notes.push(label+' sirf http/https ho sakta hai — woh tag chhod diya.');return '';}
+    return url.href;
+   }catch(e){notes.push(label+' sahi URL nahi lagta — woh tag chhod diya, spelling check karo.');return '';}
+  };
+  if(!tRaw&&!dRaw){$('mtOut').value='Pehle Page Title ya Description bharo — phir Tags Banao dabao.';$('mtInfo').innerHTML='';mtLastKey=null;return;}
+  if(tRaw.length>500||dRaw.length>2000||$('mtU').value.trim().length>2048||$('mtI').value.trim().length>2048){
+   $('mtOut').value='Koi ek field bahut lambi hai (Title 500, Description 2,000, URL 2,048 characters tak rakho) — chhota karke dobara Tags Banao dabao.';
+   $('mtInfo').innerHTML='';mtLastKey=null;return;}
+  const uRaw=normUrl($('mtU').value,'','Page URL');
+  const imRaw=normUrl($('mtI').value,uRaw,'Share Image URL');
+  const t=esc(tRaw),d=esc(dRaw),u=esc(uRaw),im=esc(imRaw),ty=esc($('mtTy').value);
+  const lines=[];
+  if(t)lines.push(`<title>${t}</title>`);
+  if(d)lines.push(`<meta name="description" content="${d}" />`);
+  if(u)lines.push(`<link rel="canonical" href="${u}" />`);
+  lines.push(`<meta property="og:type" content="${ty}" />`);
+  if(t)lines.push(`<meta property="og:title" content="${t}" />`);
+  if(d)lines.push(`<meta property="og:description" content="${d}" />`);
   if(u)lines.push(`<meta property="og:url" content="${u}" />`);
   if(im)lines.push(`<meta property="og:image" content="${im}" />`);
-  lines.push(`<meta name="twitter:card" content="summary_large_image" />`,
-`<meta name="twitter:title" content="${t}" />`,
-`<meta name="twitter:description" content="${d}" />`);
+  lines.push(`<meta name="twitter:card" content="${im?'summary_large_image':'summary'}" />`);
+  if(t)lines.push(`<meta name="twitter:title" content="${t}" />`);
+  if(d)lines.push(`<meta name="twitter:description" content="${d}" />`);
   if(im)lines.push(`<meta name="twitter:image" content="${im}" />`);
   $('mtOut').value=lines.join('\n');mtLastKey=mtKey();
+  const tLen=[...tRaw].length,dLen=[...dRaw].length;
+  let info='Title: '+tLen+' character'+(tLen>60?' — 60 se lamba hai, Google search mein kat sakta hai':tLen&&tLen<10?' — bahut chhota hai, thoda aur saaf likho':'')+'. ';
+  info+='Description: '+dLen+' character'+(!dLen?' — khaali hai, description wala tag nahi bana':dLen>160?' — 160 se lambi hai, search result mein kat sakti hai':dLen<50?' — bahut chhoti hai, 150–160 best rehta hai':'')+'.';
+  if(!tLen)info+=' Title khaali hai — title wala tag nahi bana.';
+  if(!imRaw)info+=' Share image nahi hai, isliye twitter:card "summary" rakha hai (badi photo ke liye image URL daalo).';
+  if(notes.length)info+=' '+notes.join(' ');
+  $('mtInfo').innerHTML=info;
  };
- ['mtT','mtU','mtD','mtI','mtTy'].forEach(id=>$(id).addEventListener('input',()=>{$('mtOut').value='';mtLastKey=null;$('mtOut').placeholder='Detail badal gayi hai — purane tags hata diye, "Tags Banao" dobara dabao.';}));
+ ['mtT','mtU','mtD','mtI','mtTy'].forEach(id=>$(id).addEventListener('input',()=>{$('mtOut').value='';$('mtInfo').innerHTML='';mtLastKey=null;$('mtOut').placeholder='Detail badal gayi hai — purane tags hata diye, "Tags Banao" dobara dabao.';}));
  mtGo();
 };
 
