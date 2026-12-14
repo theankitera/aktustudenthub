@@ -1819,7 +1819,7 @@ $('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeTool()
 const TOOL_FN={};
 const num=v=>{const n=parseFloat(v);return isNaN(n)?null:n;};
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-const inrP=n=>{const paise=Math.round(n*100);return '₹'+(paise/100).toLocaleString('en-IN',{minimumFractionDigits:paise%100?2:0,maximumFractionDigits:2});};
+const inrP=n=>{const paise=Math.round(n*100);if(paise===0)return '₹0';return '₹'+(paise/100).toLocaleString('en-IN',{minimumFractionDigits:paise%100?2:0,maximumFractionDigits:2});};
 const fmtNum=(r,dec=6)=>{if(r===0)return '0';const a=Math.abs(r);
  if(a<Math.pow(10,-(dec-2))){let s=r.toPrecision(4);
   if(s.includes('e')){const e=parseInt(s.split('e')[1],10);
@@ -2222,9 +2222,16 @@ TOOL_FN.emi=function(el){
   if(R>100||n<1||n>600||Math.abs(Y*12-n)>1e-9){$('emOut').innerHTML='Rate 100% se zyada nahi, aur time aisa daalo ki kul mahine poore hon (jaise 0.5, 1, 2.5 saal) aur 50 saal se zyada na ho.';return;}
   const r=R/1200;let emi;
   if(r===0)emi=P/n;else{const f=Math.pow(1+r,n);emi=P*r*f/(f-1);}
-  const emiP=Math.round(emi*100)/100,total=emiP*n;
-  if(!isFinite(emi)||!isFinite(total)){$('emOut').innerHTML='Value bahut badi hai — rakam, rate ya time kam karke dekho.';return;}
-  $('emOut').innerHTML=`Monthly EMI: <b style="font-size:1.25rem">${inrP(emiP)}</b><br/>Total Interest: <b>${inrP(total-P)}</b> · Total Payment: <b>${inrP(total)}</b> · Kul kistein: <b>${n}</b>`;};
+  const emiP=Math.round(emi*100)/100;
+  if(!isFinite(emi)||!isFinite(emiP*n)){$('emOut').innerHTML='Value bahut badi hai — rakam, rate ya time kam karke dekho.';return;}
+  if(emiP===0){$('emOut').innerHTML='EMI ek paise se bhi kam ban rahi hai — loan amount itna chhota hai ki mahine ki kist paise mein banti hi nahi. Badi rakam ya kam time daalo.';return;}
+  /* Kul bhugtan bina-round EMI se nikalo: paise tak round ki hui EMI ko
+     kiston se guna karne par 0% loan par bhi interest negative (₹100,
+     3 mahine → ₹-0.01) ya bina wajah positive (₹100, 50 saal → ₹2)
+     ban jata tha. Asal bank mein aakhri kist adjust hoti hai. */
+  const interest=(Math.round((emi*n-P)*100)/100)||0,total=Math.round((P+interest)*100)/100;
+  const adj=Math.abs(emiP*n-total)>=0.01?`<br/><span style="color:var(--muted);font-size:.87rem">EMI paise tak round hai, isliye aakhri kist mein chhota sa adjustment hoga — kul bhugtan upar wala hi rahega.</span>`:'';
+  $('emOut').innerHTML=`Monthly EMI: <b style="font-size:1.25rem">${inrP(emiP)}</b><br/>Total Interest: <b>${inrP(interest)}</b> · Total Payment: <b>${inrP(total)}</b> · Kul kistein: <b>${n}</b>${adj}`;};
  emCalc();
  /* Input badalte hi purana result saaf — purani EMI naye loan ki na lage. */
  ['emP', 'emR', 'emY'].forEach(id=>{const clear=()=>{$('emOut').innerHTML='Detail badal gayi hai — purana result hata diya, "EMI Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
@@ -2245,8 +2252,9 @@ TOOL_FN.sip=function(el){
   if(P===null||R===null||Y===null||P<=0||R<-50||Y<=0){$('siOut').innerHTML='Monthly SIP aur time 0 se zyada, expected return −50% ya usse zyada daalo (market girne ka andaz bhi dekh sakte ho).';return;}
   const n=Math.round(Y*12);
   if(R>100||n<1||n>600||Math.abs(Y*12-n)>1e-9){$('siOut').innerHTML='Return 100% se zyada nahi, aur time aisa daalo ki kul mahine poore hon (jaise 0.5, 1, 2.5 saal) aur 50 saal se zyada na ho.';return;}
+  if(P<0.01){$('siOut').innerHTML='Monthly SIP ek paise (₹0.01) se bhi kam hai — itni chhoti rakam ka hisaab paise mein banta hi nahi. Badi rakam daalo.';return;}
   const i=R/1200;const inv=P*n;const fvRaw=i===0?inv:P*((Math.pow(1+i,n)-1)/i)*(1+i);const fv=Math.round(fvRaw*100)/100;
-  if(!isFinite(fv)){$('siOut').innerHTML='Value bahut badi hai — rakam, return ya time kam karke dekho.';return;}
+  if(!isFinite(fv)||fv>1e15||inv>1e15){$('siOut').innerHTML='Value bahut badi hai — ₹1,00,00,00,00,00,00,000 (1e15) se chhoti rahe, warna paise ka hisaab sahi nahi baithega. Rakam, return ya time kam karke dekho.';return;}
   $('siOut').innerHTML=`Kul kistein: <b>${n} mahine</b> · Total Invested: <b>${inrP(inv)}</b><br/>Estimated Value: <b style="font-size:1.25rem">${inrP(fv)}</b><br/>${fv>=inv?'Wealth Gain':'Nuksaan ka andaz'}: <b style="color:${fv>=inv?'var(--teal)':'#dc2626'}">${inrP(Math.abs(fv-inv))}</b>`;};
  siCalc();
  /* Input badalte hi purana result saaf — purana estimate nayi SIP ka na lage. */
@@ -2264,10 +2272,15 @@ TOOL_FN.bmi=function(el){
  <div class="result" id="bmOut" aria-live="polite"></div>`;
  window.bmCalc=function(){const w=num($('bmW').value),h=num($('bmH').value);
   if(w===null||h===null||w<2||w>500||h<50||h>250){$('bmOut').innerHTML='Weight 2–500 kg aur height 50–250 cm ke beech sahi daalo.';return;}
-  const bmi=+(w/Math.pow(h/100,2)).toFixed(2);
-  const cat=bmi<18.5?'Underweight':bmi<25?'Normal (Healthy)':bmi<30?'Overweight':'Obese';
+  const bmi=w/Math.pow(h/100,2);
+  const catOf=v=>v<18.5?'Underweight':v<25?'Normal (Healthy)':v<30?'Overweight':'Obese';
+  const cat=catOf(bmi);
+  /* Category asal (bina-round) BMI se banti hai — 24.996 round hokar 25
+     dikhne par Overweight kehna galat tha. Seema ke bahut paas ho to
+     decimal badhakar asal value dikhao, taaki number aur category milein. */
+  let dec=2;while(dec<6&&catOf(+bmi.toFixed(dec))!==cat)dec++;
   const col=bmi>=18.5&&bmi<25?'var(--teal)':'var(--accent)';
-  $('bmOut').innerHTML=`Tumhara BMI: <b style="font-size:1.35rem">${fmtNum(bmi,2)}</b> — Category: <b style="color:${col}">${cat}</b><br/><span style="color:var(--muted);font-size:.88rem">Healthy range: 18.5 – 24.9. BMI ek general indicator hai, medical advice nahi.</span>`;};
+  $('bmOut').innerHTML=`Tumhara BMI: <b style="font-size:1.35rem">${fmtNum(bmi,dec)}</b> — Category: <b style="color:${col}">${cat}</b><br/><span style="color:var(--muted);font-size:.88rem">Healthy range: 18.5 se 25 se kam. BMI ek general indicator hai, medical advice nahi.</span>`;};
  bmCalc();
  /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
  ['bmW', 'bmH'].forEach(id=>{const clear=()=>{$('bmOut').innerHTML='Detail badal gayi hai — purana result hata diya, "BMI Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
@@ -2327,9 +2340,13 @@ TOOL_FN.unit=function(el){
    if(cel<-273.15-1e-9){$('unOut').innerHTML='Temperature absolute zero se neeche nahi ho sakta (-273.15°C / -459.67°F / 0K).';return;}
    r=t==='Celsius'?cel:t==='Fahrenheit'?cel*9/5+32:cel+273.15;}
   else{if(v<0){$('unOut').innerHTML=`${U[c].label} negative nahi ho sakta — 0 ya usse zyada value daalo.`;return;}
-   r=v*U[c].units[f]/U[c].units[t];}
+   /* Ratio pehle nikalo: v*units[f] pehle karne par bahut chhoti value
+      beech mein hi 0 ho jati thi (1e-320 Byte→KB asal mein 1e-323 hai). */
+   r=v*(U[c].units[f]/U[c].units[t]);}
   if(!isFinite(r)){$('unOut').innerHTML='Value bahut badi hai — chhoti value daalo.';return;}
-  $('unOut').innerHTML=`${v} ${f} = <b style="font-size:1.2rem">${fmtNum(r)}</b> ${t}`;};
+  if(r===0&&v!==0&&c!=='temp'){$('unOut').innerHTML=`${fmtNum(v,10)} ${f} itna chhota hai ki ${t} mein 0 se bhi bahut kam hai — browser ki sabse chhoti value se bhi neeche.`;return;}
+  /* Echo fmtNum se — chhoti value '1e-7' jaisi scientific notation mein na dikhe, badi value Indian grouping mein. */
+  $('unOut').innerHTML=`${fmtNum(v,10)} ${f} = <b style="font-size:1.2rem">${fmtNum(r)}</b> ${t}`;};
  $('unCat').addEventListener('change',fill);fill();
  /* Value/From/To badalte hi purana result saaf — purana conversion naye input ka na lage (category badalne par fill() fresh hisaab karta hai). */
  ['unV', 'unF', 'unT'].forEach(id=>{const clear=()=>{$('unOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Convert Karo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
@@ -2349,11 +2366,23 @@ TOOL_FN.percent=function(el){
  window.pcCalc=function(){const a=num($('pcA').value),b=num($('pcB').value),m=$('pcMode').value;
   if(a===null||b===null){$('pcOut').innerHTML='Dono values daalo.';return;}
   if(!isFinite(a)||!isFinite(b)){$('pcOut').innerHTML='Value bahut badi hai — chhoti value daalo.';return;}
-  if(m==='of'){const r=a/100*b;if(!isFinite(r)){$('pcOut').innerHTML='Value bahut badi hai — chhoti value daalo.';return;}$('pcOut').innerHTML=`${a}% of ${b} = <b style="font-size:1.25rem">${fmtNum(r,4)}</b>`;}
-  else if(m==='is'){if(b===0){$('pcOut').innerHTML='Kul value (Y) zero nahi ho sakti.';return;}const r=a/b*100;if(!isFinite(r)){$('pcOut').innerHTML='Value bahut badi hai — chhoti value daalo.';return;}$('pcOut').innerHTML=`${a}, ${b} ka <b style="font-size:1.25rem">${fmtNum(r,2)}%</b> hai`;}
+  /* Echo fmtNum se — chhoti value '1e-7%' jaisi scientific notation mein na dikhe, badi value Indian grouping mein. */
+  if(m==='of'){let r=a/100*b;
+   /* Bahut chhota % × bahut badi value: a/100 pehle 0 ho jata tha (5e-324% of 1e308 = 0 dikhta, asal ~5e-18) — doosre kram se dobara hisaab. */
+   if(r===0&&a!==0&&b!==0)r=a*b/100;
+   if(!isFinite(r)){const r2=a*(b/100);if(isFinite(r2))r=r2;}
+   if(!isFinite(r)){$('pcOut').innerHTML='Value bahut badi hai — chhoti value daalo.';return;}
+   if(r===0&&a!==0&&b!==0){$('pcOut').innerHTML=`${fmtNum(a,10)}% of ${fmtNum(b,10)} itna chhota hai ki 0 se bhi bahut kam hai — browser ki sabse chhoti value se bhi neeche.`;return;}
+   $('pcOut').innerHTML=`${fmtNum(a,10)}% of ${fmtNum(b,10)} = <b style="font-size:1.25rem">${fmtNum(r,4)}</b>`;}
+  else if(m==='is'){if(b===0){$('pcOut').innerHTML='Kul value (Y) zero nahi ho sakti.';return;}const r=a/b*100;if(!isFinite(r)){$('pcOut').innerHTML='Value bahut badi hai — chhoti value daalo.';return;}
+   if(r===0&&a!==0){$('pcOut').innerHTML=`${fmtNum(a,10)}, ${fmtNum(b,10)} ka 0% se bhi bahut kam hissa hai — itna chhota ki browser ki sabse chhoti value se bhi neeche.`;return;}
+   $('pcOut').innerHTML=`${fmtNum(a,10)}, ${fmtNum(b,10)} ka <b style="font-size:1.25rem">${fmtNum(r,2)}%</b> hai`;}
   else{if(a===0){$('pcOut').innerHTML='Purani value zero nahi ho sakti.';return;}
    if(a<0){$('pcOut').innerHTML='Purani value negative ho to % badlav saaf nahi hota — purani value positive rakho.';return;}
-   const ch=(b-a)/a*100;if(!isFinite(ch)){$('pcOut').innerHTML='Value bahut badi hai — chhoti value daalo.';return;}
+   let ch=(b-a)/a*100;
+   /* Purani bahut badi, nayi bahut badi negative: b-a Infinity ban jata tha aur 'value bahut badi' aata, jabki asal badlav -200% jaisa saaf hai. */
+   if(!isFinite(ch))ch=(b/a-1)*100;
+   if(!isFinite(ch)){$('pcOut').innerHTML='Value bahut badi hai — chhoti value daalo.';return;}
    $('pcOut').innerHTML=`Badlav: <b style="font-size:1.25rem">${ch>0?'+':''}${fmtNum(ch,2)}%</b> (${ch>0?'increase':ch<0?'decrease':'koi badlav nahi'})`;}
  };
  const pcLabels={of:['X (%)','Y (kul value)'],is:['X (hissa)','Y (kul value)'],chg:['Purani value','Nayi value']};
@@ -4035,13 +4064,21 @@ TOOL_FN.gst=function(el){
  window.gsCalc=function(){const amtRaw=num($('gsAmt').value),r=num($('gsRate').value)||0;
   if(amtRaw===null||amtRaw<0){$('gsOut').innerHTML='Sahi amount daalo.';return;}
   if(!isFinite(amtRaw)||amtRaw>1e15){$('gsOut').innerHTML='Amount bahut bada hai — ₹1,00,00,00,00,00,00,000 (1e15) se chhoti rakam daalo, warna paise ka hisaab sahi nahi baithega.';return;}
+  if(amtRaw>0&&amtRaw<0.01){$('gsOut').innerHTML='Amount ek paise (₹0.01) se kam hai — itni chhoti rakam par GST paise tak round hokar ₹0.00 dikhega, isliye kam se kam ₹0.01 daalo.';return;}
   const amt=Math.round(amtRaw*100)/100;
   const paise=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
   const split=g=>{const cg=Math.round(g*50)/100;return[cg,Math.round((g-cg)*100)/100];};
-  if($('gsMode').value==='add'){const g=Math.round(amt*r)/100;const[cg,sg]=split(g);
-   $('gsOut').innerHTML=`Base Amount: <b>${paise(amt)}</b><br/>GST (${r}%): <b>${paise(g)}</b> &nbsp;·&nbsp; CGST ${paise(cg)} + SGST ${paise(sg)}<br/>Kul Price: <b style="font-size:1.3rem">${paise(Math.round((amt+g)*100)/100)}</b>`;
-  }else{const base=Math.round(amt/(1+r/100)*100)/100,g=Math.round((amt-base)*100)/100;const[cg,sg]=split(g);
-   $('gsOut').innerHTML=`GST-Included Price: <b>${paise(amt)}</b><br/>Base Amount (bina GST): <b style="font-size:1.2rem">${paise(base)}</b><br/>GST (${r}%): <b>${paise(g)}</b> &nbsp;·&nbsp; CGST ${paise(cg)} + SGST ${paise(sg)}`;}
+  /* GST aadhe paise se kam ho to paise-round ₹0.00 asal tax nahi hai —
+     tab GST, CGST/SGST aur kul/base poori (bina-round) value mein dikhao,
+     warna ₹0.01 par 5% GST ₹0 dikhkar tax gayab lagta tha. */
+  const tiny=gA=>gA>0&&Math.round(gA*100)===0;
+  const full=n=>'₹'+fmtNum(n,6);
+  if($('gsMode').value==='add'){const gA=amt*r/100,g=Math.round(amt*r)/100;const[cg,sg]=split(g);
+   if(tiny(gA)){$('gsOut').innerHTML=`Base Amount: <b>${paise(amt)}</b><br/>GST (${r}%): <b>${full(gA)}</b> &nbsp;·&nbsp; CGST ${full(gA/2)} + SGST ${full(gA/2)}<br/>Kul Price: <b style="font-size:1.3rem">${full(amt+gA)}</b><br/><span style="color:var(--muted);font-size:.87rem">GST ek paise se bhi kam hai, isliye paise tak round karne par ₹0.00 banta — upar asal bina-round hisaab dikhaya hai.</span>`;}
+   else $('gsOut').innerHTML=`Base Amount: <b>${paise(amt)}</b><br/>GST (${r}%): <b>${paise(g)}</b> &nbsp;·&nbsp; CGST ${paise(cg)} + SGST ${paise(sg)}<br/>Kul Price: <b style="font-size:1.3rem">${paise(Math.round((amt+g)*100)/100)}</b>`+(g===0.01?`<br/><span style="color:var(--muted);font-size:.87rem">Kul GST sirf ek paisa hai — ek paisa aadha-aadha nahi bant sakta, isliye CGST mein ₹0.01 aur SGST paise mein ₹0.00 dikha hai.</span>`:'');
+  }else{const baseA=amt/(1+r/100),gA=amt-baseA,base=Math.round(baseA*100)/100,g=Math.round((amt-base)*100)/100;const[cg,sg]=split(g);
+   if(tiny(gA)){$('gsOut').innerHTML=`GST-Included Price: <b>${paise(amt)}</b><br/>Base Amount (bina GST): <b style="font-size:1.2rem">${full(baseA)}</b><br/>GST (${r}%): <b>${full(gA)}</b> &nbsp;·&nbsp; CGST ${full(gA/2)} + SGST ${full(gA/2)}<br/><span style="color:var(--muted);font-size:.87rem">GST ek paise se bhi kam hai, isliye paise tak round karne par base poori price ke barabar aur GST ₹0.00 dikhta — upar asal bina-round hisaab dikhaya hai.</span>`;}
+   else $('gsOut').innerHTML=`GST-Included Price: <b>${paise(amt)}</b><br/>Base Amount (bina GST): <b style="font-size:1.2rem">${paise(base)}</b><br/>GST (${r}%): <b>${paise(g)}</b> &nbsp;·&nbsp; CGST ${paise(cg)} + SGST ${paise(sg)}`+(g===0.01?`<br/><span style="color:var(--muted);font-size:.87rem">Kul GST sirf ek paisa hai — ek paisa aadha-aadha nahi bant sakta, isliye CGST mein ₹0.01 aur SGST paise mein ₹0.00 dikha hai.</span>`:'');}
  };
  gsCalc();
  /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
@@ -4070,13 +4107,14 @@ TOOL_FN.incometax=function(el){
  <p class="note">FY 2026-27, naya regime: standard deduction ₹75,000, 87A rebate (taxable ₹12L tak tax ₹0; salary par gross ₹12.75L tak) aur marginal relief included. Surcharge (₹50L+ income), special-rate income (capital gains) aur dusri deductions is estimate mein nahi hain — return bharne se pehle official portal ya CA se confirm karo.</p>`;
  window.itCalc=function(){const gross=num($('itInc').value);
   if(gross===null||gross<0){$('itOut').innerHTML='Sahi income daalo.';return;}
+  if(gross>0&&gross<0.5){$('itOut').innerHTML='Income aadhe rupaye (₹0.50) se bhi kam hai — tax ka hisaab poore rupaye mein hota hai, isliye gross aur in-hand ₹0 round hokar dikhenge, jo asal income nahi hai. Asal saalana income daalo (income hi na ho to 0 rakho).';return;}
   if(!isFinite(gross)||gross>1e15){$('itOut').innerHTML='Income bahut badi hai — ₹1,00,00,00,00,00,00,000 (1e15) se chhoti rakam daalo, warna hisaab sahi nahi baithega.';return;}
   const r=taxFY2627(gross);
   const slabRows=r.rows.filter(x=>x[4]>0).map(x=>`<tr><td>${inr(x[0])} – ${x[1]===Infinity?'upar':inr(x[1])}</td><td>${x[2]*100}%</td><td>${inr(x[4])}</td></tr>`).join('');
   $('itOut').innerHTML=`Gross Income: <b>${inr(gross)}</b> − Standard Deduction ${inr(r.stdDed)}<br/>Taxable Income: <b style="font-size:1.2rem">${inr(r.taxable)}</b>
   ${slabRows?`<table class="mini"><tr><th>Slab</th><th>Rate</th><th>Tax</th></tr>${slabRows}</table>`:'<br/><b style="color:var(--teal)">Koi slab tax nahi bana.</b>'}
   ${r.rebate?`<br/>87A Rebate: <b style="color:var(--teal)">−${inr(r.rebate)}</b> (taxable ₹12L tak poora slab tax maaf)`:''}${r.relief?`<br/>Marginal Relief: <b style="color:var(--teal)">−${inr(r.relief)}</b> (tax, ₹12L se upar wali income se zyada nahi)`:''}
-  <br/>Tax (rebate/relief ke baad): <b>${inr(r.tax)}</b> + Cess (4%): <b>${inr(r.cess)}</b><br/>Kul Tax: <b style="font-size:1.3rem">${inr(r.total)}</b> ${r.total===0?'🎉':''}<br/>Andaz In-Hand: <b>${inr(gross-r.total)}</b>/saal · <b>${inr(r.inHand/12)}</b>/mahina<br/><span style="color:var(--muted);font-size:.87rem">Effective tax rate: ${gross?(r.total/gross*100).toFixed(1):0}% — ye estimate hai, asal tax tumhari dusri income aur deductions par nirbhar karega.</span>`;
+  <br/>Tax (rebate/relief ke baad): <b>${inr(r.tax)}</b> + Cess (4%): <b>${inr(r.cess)}</b><br/>Kul Tax: <b style="font-size:1.3rem">${inr(r.total)}</b> ${r.total===0?'🎉':''}<br/>Andaz In-Hand: <b>${inr(gross-r.total)}</b>/saal · <b>${inr(r.inHand/12)}</b>/mahina${r.inHand>0&&r.inHand/12<0.5?' (mahine ka hissa aadhe rupaye se kam hai, isliye poore rupaye round mein ₹0 dikh raha hai — asal in-hand 0 nahi hai)':''}<br/><span style="color:var(--muted);font-size:.87rem">Effective tax rate: ${gross?(r.total/gross*100).toFixed(1):0}% — ye estimate hai, asal tax tumhari dusri income aur deductions par nirbhar karega.</span>`;
  };
  itCalc();
  /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
@@ -4098,8 +4136,9 @@ TOOL_FN.fd=function(el){
  window.fdCalc=function(){const P=num($('fdP').value),R=num($('fdR').value),Y=num($('fdY').value),n=+$('fdN').value;
   if(P===null||R===null||Y===null||P<=0||R<0||Y<=0){$('fdOut').innerHTML='Jama rakam aur samay 0 se zyada, interest rate 0 ya usse zyada daalo.';return;}
   if(R>100||Y>50){$('fdOut').innerHTML='Rate 100% se zyada aur samay 50 saal se zyada nahi daalo.';return;}
+  if(P<0.01){$('fdOut').innerHTML='Jama rakam ek paise (₹0.01) se bhi kam hai — itni chhoti rakam ka FD hisaab paise mein banta hi nahi. Badi rakam daalo.';return;}
   const A=Math.round(P*Math.pow(1+R/(100*n),n*Y)*100)/100;
-  if(!isFinite(A)){$('fdOut').innerHTML='Value bahut badi hai — rakam, rate ya samay kam karke dekho.';return;}
+  if(!isFinite(A)||A>1e15){$('fdOut').innerHTML='Maturity value bahut badi hai — ₹1,00,00,00,00,00,00,000 (1e15) se chhoti rahe, warna paise ka hisaab sahi nahi baithega. Rakam, rate ya samay kam karke dekho.';return;}
   $('fdOut').innerHTML=`Jama: <b>${inrP(P)}</b><br/>Maturity Value: <b style="font-size:1.3rem">${inrP(A)}</b><br/>Kul Interest: <b style="color:var(--teal)">${inrP(A-P)}</b>`;
  };
  fdCalc();
@@ -4122,8 +4161,9 @@ TOOL_FN.rd=function(el){
   if(P===null||R===null||Y===null||P<=0||R<0||Y<=0){$('rdOut').innerHTML='Mahine ki jama aur samay 0 se zyada, interest rate 0 ya usse zyada daalo.';return;}
   const months=Math.round(Y*12);
   if(R>100||months<1||months>600||Math.abs(Y*12-months)>1e-9){$('rdOut').innerHTML='Rate 100% se zyada nahi, aur samay aisa daalo ki kul mahine poore hon (jaise 0.5, 1, 2.5 saal) aur 50 saal se zyada na ho.';return;}
+  if(P<0.01){$('rdOut').innerHTML='Mahine ki jama ek paise (₹0.01) se bhi kam hai — itni chhoti rakam ka RD hisaab paise mein banta hi nahi. Badi rakam daalo.';return;}
   const i=R/400,n=months/3;const dep=P*months;const A=Math.round((i===0?dep:P*(Math.pow(1+i,n)-1)/(1-Math.pow(1+i,-1/3)))*100)/100;
-  if(!isFinite(A)){$('rdOut').innerHTML='Value bahut badi hai — rakam, rate ya samay kam karke dekho.';return;}
+  if(!isFinite(A)||A>1e15||dep>1e15){$('rdOut').innerHTML='Maturity value bahut badi hai — ₹1,00,00,00,00,00,00,000 (1e15) se chhoti rahe, warna paise ka hisaab sahi nahi baithega. Rakam, rate ya samay kam karke dekho.';return;}
   $('rdOut').innerHTML=`Kul Jama: <b>${inrP(dep)}</b><br/>Maturity Value: <b style="font-size:1.3rem">${inrP(A)}</b><br/>Kul Interest: <b style="color:var(--teal)">${inrP(A-dep)}</b>`;
  };
  rdCalc();
@@ -4144,10 +4184,11 @@ TOOL_FN.ppf=function(el){
  <p class="note">PPF ka rate sarkar har 3 mahine review karti hai — upar wala rate sirf default hai, jama karne se pehle current rate official source se confirm karke yaha badal do. Ek saal mein zyada se zyada ₹1.5 lakh jama hota hai, aur interest poori tarah tax-free hota hai. Hisaab maanta hai ki jama saal ki shuruaat mein hoti hai.</p>`;
  window.ppCalc=function(){const D=num($('ppD').value),R=num($('ppR').value),Yv=num($('ppY').value),Y=Math.round(Yv||0);
   if(D===null||R===null||Yv===null||D<=0||R<0||R>100||Y<1||Y>50||Math.abs(Yv-Y)>1e-9){$('ppOut').innerHTML='Saalana jama 0 se zyada, interest rate 0–100% aur samay poora 1–50 saal daalo.';return;}
+  if(D<0.01){$('ppOut').innerHTML='Saalana jama ek paise (₹0.01) se bhi kam hai — itni chhoti rakam ka PPF hisaab paise mein banta hi nahi. Badi rakam daalo.';return;}
   const capped=D>150000,perYear=Math.min(D,150000);
   let bal=0;for(let y=0;y<Y;y++)bal=(bal+perYear)*(1+R/100);
   const dep=perYear*Y;bal=Math.round(bal*100)/100;
-  if(!isFinite(bal)){$('ppOut').innerHTML='Value bahut badi hai — rate ya samay kam karke dekho.';return;}
+  if(!isFinite(bal)||bal>1e15){$('ppOut').innerHTML='Maturity value bahut badi hai — ₹1,00,00,00,00,00,00,000 (1e15) se chhoti rahe, warna paise ka hisaab sahi nahi baithega. Rate ya samay kam karke dekho.';return;}
   $('ppOut').innerHTML=`${capped?'<b>Note:</b> PPF mein ek saal mein zyada se zyada ₹1,50,000 jama hota hai — hisaab usi seema se hai.<br/>':''}Kul Jama: <b>${inrP(dep)}</b><br/>Maturity Value (${Y} saal): <b style="font-size:1.3rem">${inrP(bal)}</b><br/>Kul Interest (tax-free): <b style="color:var(--teal)">${inrP(bal-dep)}</b>`;
  };
  ppCalc();
@@ -4170,8 +4211,9 @@ TOOL_FN.compound=function(el){
  window.ciCalc=function(){const P=num($('ciP').value),R=num($('ciR').value),Y=num($('ciY').value),n=+$('ciN').value;
   if(P===null||R===null||Y===null||P<=0||R<0||Y<=0){$('ciOut').innerHTML='Rakam aur samay 0 se zyada, rate 0 ya usse zyada daalo.';return;}
   if(R>100||Y>50){$('ciOut').innerHTML='Rate 100% se zyada aur samay 50 saal se zyada nahi daalo.';return;}
+  if(P<0.01){$('ciOut').innerHTML='Rakam ek paise (₹0.01) se bhi kam hai — itni chhoti rakam ka hisaab paise mein banta hi nahi. Badi rakam daalo.';return;}
   const A=Math.round(P*Math.pow(1+R/(100*n),n*Y)*100)/100,si=Math.round(P*R*Y)/100;
-  if(!isFinite(A)||!isFinite(si)){$('ciOut').innerHTML='Value bahut badi hai — rakam, rate ya samay kam karke dekho.';return;}
+  if(!isFinite(A)||!isFinite(si)||A>1e15||P+si>1e15){$('ciOut').innerHTML='Value bahut badi hai — ₹1,00,00,00,00,00,00,000 (1e15) se chhoti rahe, warna paise ka hisaab sahi nahi baithega. Rakam, rate ya samay kam karke dekho.';return;}
   $('ciOut').innerHTML=`<table class="mini"><tr><th></th><th>Final Amount</th><th>Interest</th></tr>
   <tr><td><b>Compound</b></td><td><b>${inrP(A)}</b></td><td>${inrP(A-P)}</td></tr>
   <tr><td><b>Simple</b></td><td><b>${inrP(P+si)}</b></td><td>${inrP(si)}</td></tr></table>
@@ -4213,13 +4255,13 @@ TOOL_FN.calorie=function(el){
   const tdee=bmr*(+$('clAct').value);
   const floor=$('clG').value==='m'?1500:1200;
   const lose=Math.max(tdee-500,floor);
-  const loseTxt=lose>=tdee?'Maintain se kam nahi — doctor ki salah lo':'<b>'+Math.round(lose)+'</b>'+(tdee-500<floor?' (floor '+floor+' se neeche nahi dikhaya)':'');
-  $('calOut').innerHTML=`BMR (bina activity ke jalne wali): <b>${Math.round(bmr)} kcal/din</b><br/>TDEE (roz ki asal zarurat): <b style="font-size:1.3rem">${Math.round(tdee)} kcal/din</b>
+  const loseTxt=lose>=tdee?'Maintain se kam nahi — doctor ki salah lo':'<b>'+Math.round(lose).toLocaleString('en-IN')+'</b>'+(tdee-500<floor?' (floor '+floor.toLocaleString('en-IN')+' se neeche nahi dikhaya)':'');
+  $('calOut').innerHTML=`BMR (bina activity ke jalne wali): <b>${Math.round(bmr).toLocaleString('en-IN')} kcal/din</b><br/>TDEE (roz ki asal zarurat): <b style="font-size:1.3rem">${Math.round(tdee).toLocaleString('en-IN')} kcal/din</b>
   <table class="mini"><tr><th>Lakshya</th><th>Roz ki Calories</th></tr>
-  <tr><td>Weight maintain</td><td><b>${Math.round(tdee)}</b></td></tr>
+  <tr><td>Weight maintain</td><td><b>${Math.round(tdee).toLocaleString('en-IN')}</b></td></tr>
   <tr><td>Halka weight lose (~0.5 kg/hafte)</td><td>${loseTxt}</td></tr>
-  <tr><td>Halka weight gain (~0.25 kg/hafte)</td><td><b>${Math.round(tdee+300)}</b></td></tr></table>
-  <span style="color:var(--muted);font-size:.87rem">1200 (mahila) / 1500 (purush) kcal se neeche bina doctor ki salah ke mat jao.</span>`;
+  <tr><td>Halka weight gain (~0.25 kg/hafte)</td><td><b>${Math.round(tdee+300).toLocaleString('en-IN')}</b></td></tr></table>
+  <span style="color:var(--muted);font-size:.87rem">1,200 (mahila) / 1,500 (purush) kcal se neeche bina doctor ki salah ke mat jao.</span>`;
  };
  clCalc();
  /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
@@ -4240,7 +4282,13 @@ TOOL_FN.water=function(el){
   if(w===null||w<10||w>500||e===null||e<0||e>1440){$('waOut').innerHTML='Weight 10–500 kg aur exercise 0–1440 minute daalo (exercise na ho to 0 likho).';return;}
   const ex=e;
   const ml=w*35+ex*12;
-  $('waOut').innerHTML=`Roz ka target: <b style="font-size:1.35rem">${(ml/1000).toFixed(2)} litre</b> (${Math.round(ml)} ml)<br/>Lagbhag <b>${fmtNum(ml/250,2)} glass</b> (250 ml wale) ya <b>${fmtNum(ml/1000,2)} bottle</b> (1 litre wali).<br/><span style="color:var(--muted);font-size:.87rem">Ek saath gut-gut mat piyo — din bhar ghut-ghut karke poora karo. Hostel ki bottle par nishan laga lo, hisaab aasan rahega.</span>`;
+  /* Bahut zyada weight/exercise par formula 5 litre se kahin zyada
+     (hadd par 34.78 litre) de deta tha, bina kisi chetaavni ke. */
+  const warn=ml>5000?`<br/><span style="color:var(--muted);font-size:.87rem"><b>Dhyaan do:</b> ye target 5 litre se zyada aa raha hai — weight aur exercise dobara check karo. Itna paani bina doctor ki salah ke peene ka target mat rakho.</span>`:'';
+  /* 2,635 ml ka litre float mein 2.635 se thoda kam hokar 2.63 dikhta tha —
+     ml se half-up round karke 2.64 dikhao, bottle bhi wahi value. */
+  const litreTxt=(Math.round(ml/10)/100).toFixed(2);
+  $('waOut').innerHTML=`Roz ka target: <b style="font-size:1.35rem">${litreTxt} litre</b> (${Math.round(ml).toLocaleString('en-IN')} ml)<br/>Lagbhag <b>${fmtNum(ml/250,2)} glass</b> (250 ml wale) ya <b>${litreTxt} bottle</b> (1 litre wali).<br/><span style="color:var(--muted);font-size:.87rem">Ek saath gut-gut mat piyo — din bhar ghut-ghut karke poora karo. Hostel ki bottle par nishan laga lo, hisaab aasan rahega.</span>${warn}`;
  };
  waCalc();
  /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
@@ -4333,7 +4381,10 @@ TOOL_FN.steps=function(el){
  window.stCalc=function(){const n=num($('stN').value),stride=num($('stStride').value),w=num($('stW').value);
   if(n===null||!Number.isInteger(n)||n<0||n>300000||stride===null||stride<20||stride>200||w===null||w<10||w>500){$('stOut').innerHTML='Steps poori sankhya mein 0–3,00,000, kadam ki lambai 20–200 cm aur weight 10–500 kg daalo.';return;}
   const km=n*stride/100000,cal=km*w*.75,calTxt=cal>0&&cal<1?String(Number(cal.toPrecision(2))):Math.round(cal).toLocaleString('en-IN');
-  $('stOut').innerHTML=`Distance: <b style="font-size:1.3rem">${fmtNum(km,km<1?4:2)} km</b>${km>0&&km<1?' ('+fmtNum(km*1000,km*1000<10?1:0)+' metre)':''}<br/>Calories burn (andaz): <b>${calTxt} kcal</b><br/><span style="color:var(--muted);font-size:.87rem">${n>=10000?'10,000 steps ka mashhoor target paar — badhaai! Roz yahi raftaar = dil aur wazan dono khush.':n>=7000?'Acchi raftaar hai — 10,000 tak pahunchne ke liye aur '+(10000-n).toLocaleString('en-IN')+' steps, matlab lagbhag '+fmtNum((10000-n)*stride/100000,2)+' km aur.':'Shuruaat ke liye theek hai — roz 500 steps badhane ka target rakho, ek mahine mein bada farak dikhega.'}</span>`;
+  /* 9,999 steps par bacha 1 kadam 0.00 km dikhta tha — 1 km se kam
+     bacha faasla metre mein dikhao. */
+  const remKm=(10000-n)*stride/100000,remTxt=remKm<1?fmtNum(remKm*1000,remKm*1000<10?1:0)+' metre':fmtNum(remKm,2)+' km';
+  $('stOut').innerHTML=`Distance: <b style="font-size:1.3rem">${fmtNum(km,km<1?4:2)} km</b>${km>0&&km<1?' ('+fmtNum(km*1000,km*1000<10?1:0)+' metre)':''}<br/>Calories burn (andaz): <b>${calTxt} kcal</b><br/><span style="color:var(--muted);font-size:.87rem">${n>=10000?'10,000 steps ka mashhoor target paar — badhaai! Roz yahi raftaar = dil aur wazan dono khush.':n>=7000?'Acchi raftaar hai — 10,000 tak pahunchne ke liye aur '+(10000-n).toLocaleString('en-IN')+' steps, matlab lagbhag '+remTxt+' aur.':'Shuruaat ke liye theek hai — roz 500 steps badhane ka target rakho, ek mahine mein bada farak dikhega.'}</span>`;
  };
  stCalc();
  /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
@@ -4349,13 +4400,19 @@ TOOL_FN.idealweight=function(el){
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="iwCalc()">Ideal Weight Nikalo</button></div>
  <div class="result" id="iwOut" aria-live="polite"></div>
- <p class="note">Do hisaab diye gaye hain: BMI healthy range (18.5–24.9) aur Devine formula. Dono estimates hain — muscle wale sharir par BMI zyada dikh sakta hai, isiliye ek number nahi, ek range dekho.</p>`;
+ <p class="note">Do hisaab diye gaye hain: BMI healthy range (18.5 se 25 se kam) aur Devine formula. Dono estimates hain — muscle wale sharir par BMI zyada dikh sakta hai, isiliye ek number nahi, ek range dekho.</p>`;
  window.iwCalc=function(){const h=num($('iwH').value);
-  if(!h||h<100||h>250){$('iwOut').innerHTML='Height sahi daalo (100–250 cm).';return;}
-  const m=h/100,lo=18.5*m*m,hi=24.9*m*m;
+  if(h===null||h<100||h>250){$('iwOut').innerHTML='Height sahi daalo (100–250 cm).';return;}
+  /* Upper seema 24.9 nahi, 25 se kam hai (BMI tool jaisi hi) — pehle
+     170 cm par 72.1 kg (BMI 24.95, Normal) range se bahar dikhta tha. */
+  const m=h/100,lo=18.5*m*m,hi=25*m*m;
   const inches=h/2.54,over=inches-60;
   const devine=($('iwG').value==='m'?50:45.5)+2.3*over;
-  $('iwOut').innerHTML=`${h} cm height ke liye:<br/>BMI Healthy Range: <b style="font-size:1.25rem">${lo.toFixed(1)} – ${hi.toFixed(1)} kg</b><br/>${h>=140?`Devine Formula ka point estimate: <b>${devine.toFixed(1)} kg</b>`:'Devine Formula 140 cm se kam height par reliable nahi hai — BMI range hi dekho.'}<br/><span style="color:var(--muted);font-size:.87rem">Apna weight is range ke aas-paas hai to aam taur par chinta ki baat nahi. Range se bahut bahar ho aur thakan/saans ki takleef ho to doctor se milna sahi rahega.</span>`;
+  /* Chhoti height par Devine point BMI range se bahar aa sakta hai
+     (jaise 140 cm female: 34.3 kg, range 36.3 se shuru) — bina note ke
+     dono hisaab ek-doosre ko kaatte lagte the. */
+  const devNote=devine<lo||devine>=hi?' <span style="color:var(--muted);font-size:.87rem">(ye point BMI range se bahar hai — chhoti height par Devine ka andaz kam bharosemand hai, BMI range ko pehle dekho)</span>':'';
+  $('iwOut').innerHTML=`${fmtNum(h,2)} cm height ke liye:<br/>BMI Healthy Range: <b style="font-size:1.25rem">${fmtNum(lo,1)} kg se ${fmtNum(hi,1)} kg se kam</b><br/>${h>=140?`Devine Formula ka point estimate: <b>${fmtNum(devine,1)} kg</b>${devNote}`:'Devine Formula 140 cm se kam height par reliable nahi hai — BMI range hi dekho.'}<br/><span style="color:var(--muted);font-size:.87rem">Apna weight is range ke aas-paas hai to aam taur par chinta ki baat nahi. Range se bahut bahar ho aur thakan/saans ki takleef ho to doctor se milna sahi rahega.</span>`;
  };
  iwCalc();
  /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
@@ -4651,13 +4708,20 @@ TOOL_FN.billsplit=function(el){
   if(t===null||t<0){$('blOut').innerHTML='Sahi bill amount daalo.';return;}
   if(tip===null||tip<0||tip>100){$('blOut').innerHTML='Tip 0 se 100% ke beech daalo.';return;}
   if(n===null||n<1||n%1!==0){$('blOut').innerHTML='Logon ki sankhya poori (1 ya zyada) daalo.';return;}
+  if(t>0&&t<0.01){$('blOut').innerHTML='Bill ek paise (₹0.01) se kam hai — paise tak round hokar kul aur har hissa ₹0 dikhega, isliye kam se kam ₹0.01 daalo (bill hi na ho to 0 rakho).';return;}
   const tipAmt=t*tip/100,total=t+tipAmt;
   /* total finite hone par bhi total*100 (paise) overflow karke hissa ₹∞ ban
      jata tha (jaise bill 1e307) — paise ka hisaab sahi rahe isliye seema. */
   if(!isFinite(total)||total>1e15){$('blOut').innerHTML='Bill bahut bada hai — ₹1,00,00,00,00,00,00,000 (1e15) se chhota bill daalo, warna paise tak ka hisaab sahi nahi baithega.';return;}
   const totalPaise=Math.round(total*100),base=Math.floor(totalPaise/n),rem=totalPaise-base*n;
+  /* Tip aadhe paise se kam ho to inrP use ₹0 dikhata tha, jabki tip asal mein
+     hai — poori value dikhao. Kul bill logon se itna chhota ho ki har ek ko
+     ek paisa bhi na pade (jaise ₹0.01, 100 log) to 99 logon ka ₹0 hissa
+     galti na lage — asal barabar hissa aur wajah saaf batao. */
+  const tipTxt=(tipAmt>0&&tipAmt<0.005)?'₹'+fmtNum(tipAmt,6)+' (ek paise se bhi kam)':inrP(tipAmt);
+  const tinyNote=(base===0&&totalPaise>0)?`<br/><span style="color:var(--muted);font-size:.87rem">Asal barabar hissa per person ₹${fmtNum(total/n,6)} hai — ek paise se bhi kam, aur paisa isse chhota baanta nahi ja sakta, isliye sirf ${rem} ${rem===1?'aadmi':'log'} ₹0.01 ${rem===1?'dega':'denge'}, baaki ka hissa ₹0 rahega.</span>`:'';
   const splitLine=rem?`<b>${rem} log ${inrP((base+1)/100)}</b> aur <b>${n-rem} log ${inrP(base/100)}</b> dein — kul jod bilkul ${inrP(totalPaise/100)} hoga.`:`Har ek ko <b style="font-size:1.35rem">${inrP(base/100)}</b> (${n} logon mein)`;
-  $('blOut').innerHTML=`Bill: <b>${inrP(t)}</b> + Tip (${tip}%): <b>${inrP(tipAmt)}</b><br/>Kul Dena Hai: <b>${inrP(total)}</b><br/>${splitLine}<br/><span style="color:var(--muted);font-size:.87rem">Hissa paise tak baanta gaya hai taaki sabke hisse jodkar kul bill ke barabar hon — round karne se 1-2 rupaye kam-zyada nahi honge.</span>`;
+  $('blOut').innerHTML=`Bill: <b>${inrP(t)}</b> + Tip (${tip}%): <b>${tipTxt}</b><br/>Kul Dena Hai: <b>${inrP(total)}</b><br/>${splitLine}${tinyNote}<br/><span style="color:var(--muted);font-size:.87rem">Hissa paise tak baanta gaya hai taaki sabke hisse jodkar kul bill ke barabar hon — round karne se 1-2 rupaye kam-zyada nahi honge.</span>`;
  };
  blCalc();
  /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
@@ -4680,7 +4744,10 @@ TOOL_FN.fuel=function(el){
   if(d===null||m===null||p===null||d<=0||m<=0||p<0){$('fuOut').innerHTML='Saari values sahi daalo — distance aur mileage zero se bade, price negative nahi.';return;}
   const dist=$('fuR').checked?d*2:d,litres=dist/m,cost=litres*p;
   if(!isFinite(cost)||!isFinite(litres)){$('fuOut').innerHTML='Values bahut badi hain — chhoti values daalo.';return;}
-  $('fuOut').innerHTML=`Kul Distance: <b>${fmtNum(dist,2)} km</b><br/>Fuel Lagega: <b>${fmtNum(litres,3)} litre</b><br/>Kul Kharcha: <b style="font-size:1.35rem">${inrP(cost)}</b><br/><span style="color:var(--muted);font-size:.87rem">Per km kharcha: ${inrP(cost/dist)} — doston ke saath ja rahe ho to Bill Splitter se hissa banto.</span>`;
+  if(cost>1e15){$('fuOut').innerHTML='Kul kharcha bahut bada hai — ₹1,00,00,00,00,00,00,000 (1e15) se chhota rakho, warna paise ka hisaab sahi nahi baithega. Distance, mileage aur price dobara check karo.';return;}
+  if(cost>0&&cost<0.005){$('fuOut').innerHTML='Kul kharcha aadhe paise se bhi kam ban raha hai — paise tak round hokar ₹0 dikhega, jo asal kharcha nahi hai. Distance ya fuel price dobara check karo.';return;}
+  const perKm=cost/dist,perKmTxt=(perKm>0&&perKm<0.005)?'₹'+fmtNum(perKm,6)+' (ek paise se bhi kam)':inrP(perKm);
+  $('fuOut').innerHTML=`Kul Distance: <b>${fmtNum(dist,2)} km</b><br/>Fuel Lagega: <b>${fmtNum(litres,3)} litre</b><br/>Kul Kharcha: <b style="font-size:1.35rem">${inrP(cost)}</b><br/><span style="color:var(--muted);font-size:.87rem">Per km kharcha: ${perKmTxt} — doston ke saath ja rahe ho to Bill Splitter se hissa banto.</span>`;
  };
  fuCalc();
  /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
@@ -4702,7 +4769,10 @@ TOOL_FN.electricity=function(el){
   if(u===null||r===null||f===null||u<0||r<0||f<0){$('elOut').innerHTML='Units, rate aur fixed charge sahi daalo — negative nahi ho sakte.';return;}
   const energy=u*r,total=energy+f;
   if(!isFinite(total)){$('elOut').innerHTML='Values bahut badi hain — chhoti values daalo.';return;}
-  $('elOut').innerHTML=`Energy Charge (${fmtNum(u,2)} units × ${inrP(r)}): <b>${inrP(energy)}</b><br/>Fixed Charge: <b>${inrP(f)}</b><br/>Andaz Kul Bill: <b style="font-size:1.35rem">${inrP(total)}</b><br/><span style="color:var(--muted);font-size:.87rem">Roz ka andaz kharcha: ${inrP(total/30)} — AC (1.5 ton) 1 ghanta ≈ 1.2–1.5 unit khata hai; hostel/PG ka hisaab rakhne ke liye ye kaafi hai.</span>`;
+  if(total>1e15){$('elOut').innerHTML='Kul bill bahut bada hai — ₹1,00,00,00,00,00,00,000 (1e15) se chhota rakho, warna paise ka hisaab sahi nahi baithega. Units, rate aur fixed charge dobara check karo.';return;}
+  if(total>0&&total<0.005){$('elOut').innerHTML='Kul bill aadhe paise se bhi kam ban raha hai — paise tak round hokar ₹0 dikhega, jo asal bill nahi hai. Units ya rate dobara check karo.';return;}
+  const mp=v=>(v>0&&v<0.005)?'₹'+fmtNum(v,6):inrP(v);
+  $('elOut').innerHTML=`Energy Charge (${fmtNum(u,2)} units × ${mp(r)}): <b>${mp(energy)}</b><br/>Fixed Charge: <b>${mp(f)}</b><br/>Andaz Kul Bill: <b style="font-size:1.35rem">${inrP(total)}</b><br/><span style="color:var(--muted);font-size:.87rem">Roz ka andaz kharcha: ${mp(total/30)}${total>0&&total/30<0.005?' (ek paise se bhi kam)':''} — AC (1.5 ton) 1 ghanta ≈ 1.2–1.5 unit khata hai; hostel/PG ka hisaab rakhne ke liye ye kaafi hai.</span>`;
  };
  elCalc();
  /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
@@ -4725,17 +4795,23 @@ TOOL_FN.speed=function(el){
  window.spCalc=function(){const d=num($('spD').value),s=num($('spS').value),t=num($('spT').value),m=$('spMode').value;
   if(m==='speed'){if(d===null||t===null||d<0||t<=0){$('spOut').innerHTML='Distance aur time sahi daalo (time zero se bada).';return;}
    const v=d/t;if(!isFinite(v)){$('spOut').innerHTML='Values bahut badi/chhoti hain — sahi values daalo.';return;}
+   if(v===0&&d>0){$('spOut').innerHTML='Speed itni chhoti ban rahi hai ki aam number mein 0 dikhegi — distance/time ki values dobara check karo.';return;}
    $('spOut').innerHTML=`Speed: <b style="font-size:1.3rem">${fmtNum(v,4)} km/h</b><br/><span style="color:var(--muted);font-size:.87rem">m/s mein: ${fmtNum(v/3.6,4)} m/s (km/h ko m/s karne ke liye 5/18 se guna karo).</span>`;}
   else if(m==='dist'){if(s===null||t===null||s<0||t<0){$('spOut').innerHTML='Speed aur time sahi daalo — negative nahi ho sakte.';return;}
    if(!isFinite(s*t)){$('spOut').innerHTML='Values bahut badi hain — chhoti values daalo.';return;}
+   if(s*t===0&&s>0&&t>0){$('spOut').innerHTML='Distance itni chhoti ban rahi hai ki aam number mein 0 dikhegi — speed/time ki values dobara check karo.';return;}
    const mtr=s*t*1000; /* km finite hone par bhi metre (×1000) overflow karke Infinity ban sakta hai */
    $('spOut').innerHTML=`Distance: <b style="font-size:1.3rem">${fmtNum(s*t,4)} km</b>`+(isFinite(mtr)?` (${fmtNum(mtr,2)} metre)`:'');}
   else{if(d===null||s===null||d<0||s<=0){$('spOut').innerHTML='Distance aur speed sahi daalo (speed zero se badi).';return;}
    const hrs=d/s;if(!isFinite(hrs)){$('spOut').innerHTML='Values bahut badi/chhoti hain — sahi values daalo.';return;}
+   if(hrs===0&&d>0){$('spOut').innerHTML='Time itna chhota ban raha hai ki aam number mein 0 dikhega — distance/speed ki values dobara check karo.';return;}
    const totSec=Math.round(hrs*3600); /* hrs finite hone par bhi seconds (×3600) overflow karke Infinity/NaN ban sakta hai */
    let human='';
-   if(isFinite(totSec)){const h=Math.floor(totSec/3600),mins=Math.floor(totSec%3600/60),secs=totSec%60;
-    human=' (lagbhag '+(totSec<60?secs+' second':h?h+' ghante '+mins+' minute':mins+' minute'+(secs?' '+secs+' second':''))+')';}
+   /* Aadhe second se kam time round hokar '0 second' dikhta tha, jabki asal
+      time zero nahi hai — tab asal seconds poori value mein dikhao. */
+   if(hrs>0&&totSec===0)human=' (lagbhag '+fmtNum(hrs*3600,6)+' second — ek second se bhi kam)';
+   else if(isFinite(totSec)){const h=Math.floor(totSec/3600),mins=Math.floor(totSec%3600/60),secs=totSec%60;
+    human=' (lagbhag '+(totSec<60?secs+' second':h?fmtNum(h,2)+' ghante '+mins+' minute':mins+' minute'+(secs?' '+secs+' second':''))+')';}
    $('spOut').innerHTML=`Time: <b style="font-size:1.3rem">${fmtNum(hrs,4)} ghante</b>${human}`;}
  };
  ['spMode','spD','spS','spT'].forEach(id=>$(id).addEventListener('input',()=>{$('spOut').innerHTML='Input badal gaya hai — purana hisaab hata diya, "Hisaab Karo" dobara dabao.';}));
@@ -4884,9 +4960,12 @@ TOOL_FN.markscgpa=function(el){
  window.mcGo=function(){const ob=num($('mcOb').value),mx=num($('mcMx').value);
   if(ob===null||mx===null||!isFinite(ob)||!isFinite(mx)||mx<=0||ob<0||ob>mx){$('mcOut').innerHTML='Sahi numbers daalo — obtained marks max se zyada nahi ho sakte, aur hadd se badi sankhya (jaise 1e999) nahi chalegi.';return;}
   const pct=ob/mx*100;const cgRaw=pct/9.5;const cg=Math.min(10,cgRaw);
+  if(ob>0&&pct===0){$('mcOut').innerHTML='Percentage 0% se bhi bahut kam hai — obtained marks max ke muqable itne chhote hain ki browser ki sabse chhoti value se bhi neeche chale gaye.';return;}
   const cgShown=Math.round(cg*100)/100;
   const div=cgShown>=7.5?'First Division with Honours':cgShown>=6.5?'First Division':cgShown>=5?'Second Division':'Second se neeche — agle sem mein cover karo';
-  $('mcOut').innerHTML=`Percentage: <b style="font-size:1.3rem">${fmtNum(pct,2)}%</b> (${fmtNum(ob,2)} / ${fmtNum(mx,2)})<br/>Estimated CGPA: <b style="font-size:1.3rem">${cg>0&&cg<0.01?'0.01 se kam':fmtNum(cg,2)}</b> / 10<br/>Division (andaz): <b>${div}</b>`+(cgRaw>10?'<br/><span style="color:var(--muted);font-size:.87rem">95% se upar ye formula 10 se zyada CGPA deta hai, isliye 10 par roka gaya hai — asli CGPA grade points se hi banta hai.</span>':'');};
+  /* 99.999% round hokar '100%' na dikhe jab full marks mile hi nahi — zyada decimal dikhao, phir bhi 100 bane to '100 se kam' saaf bolo. */
+  let pctTxt=fmtNum(pct,2);if(pct<100&&pctTxt==='100'){pctTxt=fmtNum(pct,6);if(pctTxt==='100')pctTxt='100 se kam (lagbhag 100)';}
+  $('mcOut').innerHTML=`Percentage: <b style="font-size:1.3rem">${pctTxt}%</b> (${fmtNum(ob,2)} / ${fmtNum(mx,2)})<br/>Estimated CGPA: <b style="font-size:1.3rem">${cg>0&&cg<0.01?'0.01 se kam':fmtNum(cg,2)}</b> / 10<br/>Division (andaz): <b>${div}</b>`+(cgRaw>10?'<br/><span style="color:var(--muted);font-size:.87rem">95% se upar ye formula 10 se zyada CGPA deta hai, isliye 10 par roka gaya hai — asli CGPA grade points se hi banta hai.</span>':'');};
  ['mcOb','mcMx'].forEach(id=>$(id).addEventListener('input',()=>{if($('mcOut').innerHTML)$('mcOut').innerHTML='Marks badal gaye hain — purana estimate hata diya, "Estimate Nikalo" dobara dabao.';}));
  mcGo();
 };
@@ -5062,13 +5141,24 @@ TOOL_FN.salary=function(el){
  window.slGo=function(){const ctc=num($('slCtc').value)||0,pf=num($('slPf').value)||0,pt=num($('slPt').value)||0,ot=num($('slOt').value)||0,tx=num($('slTx').value)||0;
   if(ctc<=0){$('salOut').innerHTML='Pehle CTC daalo.';return;}
   if(pf<0||pt<0||ot<0||tx<0){$('salOut').innerHTML='Katauti negative nahi ho sakti — PF, tax aur dusri katauti 0 ya usse zyada daalo.';return;}
-  const gross=Math.round(ctc/12*100)/100,ded=Math.round((pf+pt+ot+tx/12)*100)/100,inh=Math.round((gross-ded)*100)/100;
+  const grossRaw=ctc/12,dedRaw=pf+pt+ot+tx/12,inhRaw=grossRaw-dedRaw;
+  const gross=Math.round(grossRaw*100)/100,ded=Math.round(dedRaw*100)/100,inh=Math.round((gross-ded)*100)/100;
   if(!isFinite(gross)||!isFinite(ded)||!isFinite(inh)){$('salOut').innerHTML='Numbers bahut bade hain — sahi CTC aur katauti daalo.';return;}
+  if(gross===0){$('salOut').innerHTML='CTC itna chhota hai ki mahine ka gross ek paise se kam hokar ₹0 round ho jayega — asal saalana CTC daalo.';return;}
+  if(gross>1e15||ded>1e15||Math.abs(inh*12)>1e15){$('salOut').innerHTML='Numbers bahut bade hain — gross, katauti aur saalana in-hand ₹1,00,00,00,00,00,00,000 (1e15) se chhote rakho, warna paise ka hisaab sahi nahi baithega.';return;}
+  /* Katauti ya in-hand aadhe paise se kam ho to paise-round mein ₹0 dikhta
+     tha — katauti gayab, ya in-hand asal mein hote hue bhi ₹0, aur katauti
+     gross se thodi zyada ho to negative chetaavni bhi nahi aati thi. Aise
+     mein poori value dikhao aur chetaavni asal (bina-round) hisaab se do. */
+  const dedTxt=(dedRaw>0&&ded===0)?'₹'+fmtNum(dedRaw,6):inrP(ded);
+  const inhTxt=(inhRaw!==0&&inh===0)?'₹'+fmtNum(inhRaw,6):inrP(inh);
+  const yrTxt=(inhRaw!==0&&inh===0)?'₹'+fmtNum(inhRaw*12,6):inrP(inh*12);
+  const tinyNote=((dedRaw>0&&ded===0)||(inhRaw!==0&&inh===0))?'<br/><span style="color:var(--muted);font-size:.87rem">Note: katauti/in-hand ek paise se bhi kam hai, isliye paise tak round karke ₹0 dikhane ki jagah poori value dikhai hai — asal bhugtan paise mein round hoga.</span>':'';
   $('salOut').innerHTML=`<table class="mini">
   <tr><td>Monthly Gross (CTC ÷ 12)</td><td><b>${inrP(gross)}</b></td></tr>
-  <tr><td>Kul Katauti / Mahina (PF + PT + dusri + tax)</td><td><b>− ${inrP(ded)}</b></td></tr>
-  <tr><td>Estimated In-Hand / Mahina</td><td><b style="font-size:1.2rem">${inrP(inh)}</b></td></tr>
-  <tr><td>Estimated In-Hand / Saal</td><td><b>${inrP(inh*12)}</b></td></tr></table>${inh<0?'<br/><b style="color:var(--danger)">Katauti gross se zyada hai — numbers dobara check karo, in-hand negative nahi hota.</b>':''}`;};
+  <tr><td>Kul Katauti / Mahina (PF + PT + dusri + tax)</td><td><b>− ${dedTxt}</b></td></tr>
+  <tr><td>Estimated In-Hand / Mahina</td><td><b style="font-size:1.2rem">${inhTxt}</b></td></tr>
+  <tr><td>Estimated In-Hand / Saal</td><td><b>${yrTxt}</b></td></tr></table>${tinyNote}${inhRaw<0?'<br/><b style="color:var(--danger)">Katauti gross se zyada hai — numbers dobara check karo, in-hand negative nahi hota.</b>':''}`;};
  slGo();
  /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
  ['slCtc', 'slPf', 'slPt', 'slOt', 'slTx'].forEach(id=>{const clear=()=>{$('salOut').innerHTML='Detail badal gayi hai — purana result hata diya, "In-Hand Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
@@ -5088,14 +5178,20 @@ TOOL_FN.discount=function(el){
  <p class="note">Extra discount hamesha pehle discount ke baad bachi price par lagta hai — isliye 40% + 10% ka matlab 50% off nahi, 46% off hota hai. Sale ke jhoothe numbers yahi pakde jate hain.</p>`;
  window.dcGo=function(){const mrp=num($('dcMrp').value),d1=num($('dcD1').value),d2=num($('dcD2').value),q=num($('dcQ').value);
   if(mrp===null||mrp<=0){$('dcOut').innerHTML='MRP daalo.';return;}
+  if(mrp<0.01){$('dcOut').innerHTML='MRP ek paise (₹0.01) se kam hai — itni chhoti price paise tak round hokar ₹0 dikhegi aur discount 100% jaisa galat lagega, isliye kam se kam ₹0.01 daalo.';return;}
   if(d1===null||d2===null||d1<0||d1>100||d2<0||d2>100){$('dcOut').innerHTML='Discount 0% se 100% ke beech daalo — extra discount na ho to 0 likho.';return;}
   if(q===null||q<1||q%1!==0){$('dcOut').innerHTML='Quantity poori sankhya (1 ya zyada) daalo.';return;}
-  const after1=Math.round(mrp*(1-d1/100)*100)/100,fin=Math.round(after1*(1-d2/100)*100)/100,eff=(1-fin/mrp)*100;
+  const after1=Math.round(mrp*(1-d1/100)*100)/100,fin=Math.round(after1*(1-d2/100)*100)/100;
+  /* Asli kul discount dono % se banta hai — paise tak round hue final price
+     se nikaalne par ₹0.01 MRP par 40%+10% bhi 0% aur bahut chhoti MRP par
+     100% jaisa galat dikhta tha. */
+  const eff=(1-(1-d1/100)*(1-d2/100))*100;
   /* 100% discount par fin=0 hone se fin*q finite rehta tha, par kul bachat
      (mrp-fin)*q overflow karke ₹∞ dikhti thi — bachat bhi check karo. */
   const bach=(mrp-fin)*q;
-  if(!isFinite(fin*q)||!isFinite(bach)){$('dcOut').innerHTML='Numbers bahut bade hain — sahi price aur quantity daalo.';return;}
-  $('dcOut').innerHTML=`Pehle discount ke baad: <b>${inrP(after1)}</b><br/>Final price (per piece): <b style="font-size:1.3rem">${inrP(fin)}</b><br/>Kul dena hai (${q} piece): <b>${inrP(fin*q)}</b><br/>Kul bachat: <b>${inrP(bach)}</b> · Asli kul discount: <b>${fmtNum(eff,4)}%</b>`;};
+  if(!isFinite(fin*q)||!isFinite(bach)||fin*q>1e15||bach>1e15){$('dcOut').innerHTML='Numbers bahut bade hain — kul dena/bachat ₹1,00,00,00,00,00,00,000 (1e15) se chhota rakho, warna paise ka hisaab sahi nahi baithega.';return;}
+  const roundNote=((fin===0&&eff<100)||(Math.round(bach*100)===0&&eff>0))?'<br/><span style="color:var(--muted);font-size:.87rem">Note: price paise tak round hoti hai, isliye itni chhoti MRP par final price/bachat round hokar dikh rahi hai — asli kul discount upar wala % hi hai.</span>':'';
+  $('dcOut').innerHTML=`Pehle discount ke baad: <b>${inrP(after1)}</b><br/>Final price (per piece): <b style="font-size:1.3rem">${inrP(fin)}</b><br/>Kul dena hai (${q} piece): <b>${inrP(fin*q)}</b><br/>Kul bachat: <b>${inrP(bach)}</b> · Asli kul discount: <b>${fmtNum(eff,4)}%</b>${roundNote}`;};
  dcGo();
  /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
  ['dcMrp', 'dcD1', 'dcD2', 'dcQ'].forEach(id=>{const clear=()=>{$('dcOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Final Price Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
@@ -5116,6 +5212,7 @@ TOOL_FN.budget=function(el){
  window.bgGo=function(){const inc=num($('bgInc').value)||0;
   const actuals=[num($('bgN').value)||0,num($('bgW').value)||0,num($('bgS').value)||0];
   if(inc<=0){$('bgOut').innerHTML='Income daalo.';return;}
+  if(inc<0.01){$('bgOut').innerHTML='Income ek paise (₹0.01) se bhi kam hai — Needs/Wants/Savings ke target paise tak round hokar ₹0 dikhenge, jo asal bantwara nahi hai. Asal mahine ki income daalo.';return;}
   if(actuals.some(v=>v<0)){$('bgOut').innerHTML='Kharch aur savings negative nahi ho sakte — 0 ya usse zyada daalo.';return;}
   /* 1e999 jaisi income Infinity ban jati thi aur kul kharch finite rehne par
      target/bacha ₹∞ dikhta tha — GST/Income Tax jaisi hi seema yaha bhi. */
@@ -5129,7 +5226,8 @@ TOOL_FN.budget=function(el){
    return `<tr><td>${nm}</td><td>${inrP(t)}</td><td>${inrP(a)}</td><td>${st}</td></tr>`;}).join('');
   const kul=Math.round(rows.reduce((x,r)=>x+r[2],0)*100)/100,bacha=Math.round((incP-kul)*100)/100;
   if(!isFinite(kul)){$('bgOut').innerHTML='Numbers bahut bade hain — sahi income aur kharch daalo.';return;}
-  $('bgOut').innerHTML=`<table class="mini"><tr><th>Category</th><th>Target</th><th>Tumhara</th><th>Status</th></tr>${tr}</table><br/>Kul kharch + savings: <b>${inrP(kul)}</b> · ${bacha>=0?'Income se <b style="color:var(--teal)">'+inrP(bacha)+' bacha</b> — savings mein daal sakte ho.':'Income se <b style="color:var(--danger)">'+inrP(-bacha)+' zyada</b> kharch ho raha hai — kuch kam karna padega.'}`;};
+  const tinyNote=(rows.some(r=>r[1]===0)||actuals.some(v=>v>0&&v<0.005))?'<br/><span style="color:var(--muted);font-size:.87rem">Note: income/kharch itna chhota hai ki kuch target ya kharch itna chhota hai ki paise-round mein ₹0 dikh raha hai — asal rakam 0 nahi hai.</span>':'';
+  $('bgOut').innerHTML=`<table class="mini"><tr><th>Category</th><th>Target</th><th>Tumhara</th><th>Status</th></tr>${tr}</table><br/>Kul kharch + savings: <b>${inrP(kul)}</b> · ${bacha>=0?'Income se <b style="color:var(--teal)">'+inrP(bacha)+' bacha</b> — savings mein daal sakte ho.':'Income se <b style="color:var(--danger)">'+inrP(-bacha)+' zyada</b> kharch ho raha hai — kuch kam karna padega.'}${tinyNote}`;};
  bgGo();
  /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
  ['bgInc', 'bgN', 'bgW', 'bgS'].forEach(id=>{const clear=()=>{$('bgOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Budget Check Karo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
@@ -5153,12 +5251,13 @@ TOOL_FN.rentcost=function(el){
   if(parts.some(v=>v<0)){$('rcOut').innerHTML='Kharcha negative nahi ho sakta — har kharcha 0 ya usse zyada daalo.';return;}
   const mo=num($('rcM').value);
   if(mo===null||mo<1||mo>12||mo%1!==0){$('rcOut').innerHTML='Semester ke mahine poori sankhya mein 1 se 12 ke beech daalo.';return;}
-  const m=Math.round(parts.reduce((a,v)=>a+v,0)*100)/100;
+  const raw=parts.reduce((a,v)=>a+v,0),m=Math.round(raw*100)/100;
+  if(raw>0&&m===0){$('rcOut').innerHTML='Kul mahine ka kharcha aadhe paise se bhi kam hai — paise tak round hokar ₹0 dikhega, jo asal kharcha nahi hai. Kharcha dobara check karo.';return;}
   if(m<=0){$('rcOut').innerHTML='Kam se kam ek kharcha daalo.';return;}
-  if(!isFinite(m*12)){$('rcOut').innerHTML='Numbers bahut bade hain — sahi kharcha daalo.';return;}
+  if(!isFinite(m*12)||m*12>1e15){$('rcOut').innerHTML='Numbers bahut bade hain — saalana kul kharcha ₹1,00,00,00,00,00,00,000 (1e15) se chhota rakho, warna paise ka hisaab sahi nahi baithega.';return;}
   $('rcOut').innerHTML=`<div class="outrow" style="margin-top:0">
    <div class="outbox"><span>Per Mahina</span><b class="bl">${inrP(m)}</b></div>
-   <div class="outbox"><span>Per Din (andaz)</span><b class="or">${inrP(m/30)}</b></div>
+   <div class="outbox"><span>Per Din (andaz)</span><b class="or">${m/30<0.005?'₹'+fmtNum(m/30,6):inrP(m/30)}</b></div>
    <div class="outbox"><span>Semester (${mo} mahine)</span><b class="gr">${inrP(m*mo)}</b></div>
    <div class="outbox"><span>Poora Saal</span><b>${inrP(m*12)}</b></div></div>`;};
  rcGo();
@@ -5218,8 +5317,13 @@ TOOL_FN.bodyfat=function(el){
   else{bf=495/(1.29579-0.35004*L(W+Hp-N)+0.22100*L(H))-450;}
   if(!(bf>0&&bf<70)){$('bfOut').innerHTML='Naap dobara check karo — result ajeeb aa raha hai.';return;}
   const cats=g==='m'?[[5,'Essential fat'],[13,'Athlete'],[17,'Fitness'],[24,'Average'],[1e9,'Obese — dhyaan do']]:[[13,'Essential fat'],[20,'Athlete'],[24,'Fitness'],[31,'Average'],[1e9,'Obese — dhyaan do']];
-  const cat=cats.find(c=>bf<=c[0])[1];
-  $('bfOut').innerHTML=`Estimated Body Fat: <b style="font-size:1.4rem">${fmtNum(bf,2)}%</b><br/>Category: <b>${cat}</b>`;};
+  const catOf=v=>cats.find(c=>v<=c[0])[1];
+  const cat=catOf(bf);
+  /* Seema ke paas round hua number category se mel nahi khata tha
+     (13.004% par "13%" ke saath Fitness) — decimal badhakar asal
+     value dikhao, BMI tool jaisa hi. */
+  let dec=2;while(dec<6&&catOf(+bf.toFixed(dec))!==cat)dec++;
+  $('bfOut').innerHTML=`Estimated Body Fat: <b style="font-size:1.4rem">${fmtNum(bf,dec)}%</b><br/>Category: <b>${cat}</b>`;};
  bfGo();
  /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
  ['bfG', 'bfH', 'bfW', 'bfN', 'bfHip'].forEach(id=>{const clear=()=>{$('bfOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Body Fat Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
@@ -5242,8 +5346,12 @@ TOOL_FN.heartrate=function(el){
   const zones=[[50,60,'Zone 1 · Recovery','Halki walk, warm-up'],[60,70,'Zone 2 · Fat Burn','Lambe samay tak aaram se — baat kar sakte ho'],[70,80,'Zone 3 · Aerobic','Stamina badhta hai, saans tez'],[80,90,'Zone 4 · Hard','Fast running — baat karna mushkil'],[90,100,'Zone 5 · Peak','Sirf chhote bursts ke liye']];
   const bound=p=>rest?Math.round((mx-rest)*p/100+rest):Math.round(mx*p/100);
   const rows=zones.map(([a,b,nm,d],i)=>{const lo=bound(a);let hi=b>=100?mx:bound(b)-1;if(hi<lo)hi=lo;
-   return `<tr><td><b>${nm}</b><br/><span style="color:var(--muted);font-size:.84rem">${d}</span></td><td><b>${lo}–${hi}</b> bpm</td></tr>`;}).join('');
-  $('hrOut').innerHTML=`Estimated Max HR: <b style="font-size:1.25rem">${mx} bpm</b>${rest?' · Method: Karvonen (resting HR ke saath)':' · Method: Max HR ka %'}<table class="mini"><tr><th>Zone</th><th>Range</th></tr>${rows}</table>`;};
+   return `<tr><td><b>${nm}</b><br/><span style="color:var(--muted);font-size:.84rem">${d}</span></td><td>${a}–${b}%</td><td><b>${lo}–${hi}</b> bpm</td></tr>`;}).join('');
+  /* % column saaf karta hai ki range kis par based hai — resting HR ho to
+     ye heart-rate reserve (max − resting) ka % hai, seedha max HR ka nahi;
+     bina resting ke wahi % max HR par lagta hai. Bina iske dono method ke
+     number ek jaise lagte the aur Karvonen range zyada kyun hai, samajh nahi aata tha. */
+  $('hrOut').innerHTML=`Estimated Max HR: <b style="font-size:1.25rem">${mx} bpm</b>${rest?' · Method: Karvonen (resting HR ke saath)':' · Method: Max HR ka %'}<table class="mini"><tr><th>Zone</th><th>${rest?'Reserve ka %':'Max HR ka %'}</th><th>Range</th></tr>${rows}</table>`;};
  hrGo();
  /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
  ['hrAge', 'hrRest'].forEach(id=>{const clear=()=>{$('hrOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Zones Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
@@ -5260,12 +5368,14 @@ TOOL_FN.onerm=function(el){
  <div class="result" id="rm1Out" aria-live="polite"></div>
  <p class="note">Epley aur Brzycki — dono mashhoor formulas ka average diya gaya hai. Ye andaz hai; asal 1RM try karte samay hamesha spotter saath rakho aur form pehle, weight baad mein.</p>`;
  window.rm1Go=function(){const w=num($('rm1W').value),r=num($('rm1R').value);
-  if(w===null||w<=0||w>1000||r===null||!Number.isInteger(r)||r<1||r>12){$('rm1Out').innerHTML='Weight (0 se zyada) aur reps poori sankhya mein 1–12 ke beech sahi daalo.';return;}
+  if(w===null||w<=0||w>1000||r===null||!Number.isInteger(r)||r<1||r>12){$('rm1Out').innerHTML='Weight 0 se zyada aur 1,000 kg tak, aur reps poori sankhya mein 1–12 ke beech sahi daalo.';return;}
   const epley=r===1?w:w*(1+r/30),brz=w*36/(37-r),avg=(epley+brz)/2;
   const pcts=[[95,'~2 reps'],[90,'~4 reps'],[85,'~6 reps'],[80,'~8 reps'],[75,'~10 reps'],[70,'~12 reps'],[65,'~15 reps'],[60,'~20 reps']];
   const kg=v=>fmtNum(v,v<10?2:1);
   const rows=pcts.map(([p,d])=>`<tr><td>${p}%</td><td><b>${kg(avg*p/100)} kg</b></td><td>${d}</td></tr>`).join('');
-  $('rm1Out').innerHTML=`Estimated 1RM: <b style="font-size:1.4rem">${kg(avg)} kg</b> <span style="color:var(--muted)">(Epley ${kg(epley)} · Brzycki ${kg(brz)})</span><table class="mini"><tr><th>% of 1RM</th><th>Weight</th><th>Andaz Reps</th></tr>${rows}</table>`;};
+  /* Input echo: kaunsa weight × reps parse hua, result ke saath dikhe —
+     lambi decimal (60.123456789) par bhi asal value 2 decimal tak saaf rahe. */
+  $('rm1Out').innerHTML=`<span style="color:var(--muted)">${fmtNum(w,2)} kg × ${r} reps par</span><br/>Estimated 1RM: <b style="font-size:1.4rem">${kg(avg)} kg</b> <span style="color:var(--muted)">(Epley ${kg(epley)} · Brzycki ${kg(brz)})</span><table class="mini"><tr><th>% of 1RM</th><th>Weight</th><th>Andaz Reps</th></tr>${rows}</table>`;};
  rm1Go();
  /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
  ['rm1W', 'rm1R'].forEach(id=>{const clear=()=>{$('rm1Out').innerHTML='Detail badal gayi hai — purana result hata diya, "1RM Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
@@ -5522,11 +5632,14 @@ TOOL_FN.aspect=function(el){
   syncPresets(w,h);
   const g=gcd(w,h);
   const disp=(w*9===h*21)?'21 : 9':(w/g)+' : '+(h/g);
-  $('arOut').innerHTML=`Aspect Ratio: <b style="font-size:1.35rem">${disp}</b> <span style="color:var(--muted)">(decimal: ${(w/h).toFixed(3)})</span>`;
+  /* Decimal fmtNum se: 1×10,00,000 jaisi patli image par toFixed(3) '0.000' dikhata tha, jabki asal ratio 0.000001 hai. */
+  $('arOut').innerHTML=`Aspect Ratio: <b style="font-size:1.35rem">${disp}</b> <span style="color:var(--muted)">(decimal: ${fmtNum(w/h,3)})</span>`;
   const tw=num($('arTW').value),th=num($('arTH').value);
+  /* Round ki hui dimension ke saath asal hisaab bhi: asal 0.000001px ko chup-chaap 1px dikhane se ratio exact lagta tha, jabki hai nahi. */
+  const exactNote=(exact,rounded)=>exact===rounded?'':` <span style="color:var(--muted)">(asal hisaab ${fmtNum(exact,4)}px hai${exact<1?' — 1px se kam hai, isliye sabse chhota 1 dikhaya hai aur ratio exact nahi rahega':', round karke dikhaya hai'})</span>`;
   if((tw!==null&&(!Number.isInteger(tw)||tw<1||tw>1e6))||(th!==null&&(!Number.isInteger(th)||th<1||th>1e6))){$('arOut2').innerHTML='Nayi width/height poori sankhya mein 1 se 10,00,000 (10 lakh) ke beech daalo.';}
-  else if(tw){const nh=Math.max(1,Math.round(tw*h/w));$('arOut2').innerHTML=`Width <b>${tw}</b> rakhne par Height = <b style="font-size:1.2rem">${nh}</b>${th?' <span style="color:var(--muted)">(dono bhare hain, isliye width wala hisaab liya gaya; height wala chahiye to nayi width khaali karo)</span>':''}`;}
-  else if(th){const nw=Math.max(1,Math.round(th*w/h));$('arOut2').innerHTML=`Height <b>${th}</b> rakhne par Width = <b style="font-size:1.2rem">${nw}</b>`;}
+  else if(tw){const exact=tw*h/w,nh=Math.max(1,Math.round(exact));$('arOut2').innerHTML=`Width <b>${tw}</b> rakhne par Height = <b style="font-size:1.2rem">${nh}</b>${exactNote(exact,nh)}${th?' <span style="color:var(--muted)">(dono bhare hain, isliye width wala hisaab liya gaya; height wala chahiye to nayi width khaali karo)</span>':''}`;}
+  else if(th){const exact=th*w/h,nw=Math.max(1,Math.round(exact));$('arOut2').innerHTML=`Height <b>${th}</b> rakhne par Width = <b style="font-size:1.2rem">${nw}</b>${exactNote(exact,nw)}`;}
   else $('arOut2').innerHTML='';
  }
  ['arW','arH','arTW','arTH'].forEach(id=>$(id).addEventListener('input',calc));
