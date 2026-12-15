@@ -1327,7 +1327,7 @@ const TOOLS=[
  {id:'age',name:'Age Calculator',desc:'Exact age — saal, mahine, din aur agla birthday',cat:'calc',color:'c-org',icon:P.cake,kw:'age calculator birthday date dob'},
  {id:'unit',name:'Unit Converter',desc:'Length, weight, temperature aur data convert karo',cat:'calc',color:'c-blue',icon:P.swap,kw:'unit converter km miles kg temperature data mb gb'},
  {id:'percent',name:'Percentage Calculator',desc:'X% of Y, increase/decrease — sab percentage hisaab',cat:'calc',color:'c-blue',icon:P.pct,kw:'percentage calculator marks percent of'},
- {id:'json',name:'JSON Formatter',desc:'JSON format, validate aur minify — error location ke saath',cat:'dev',color:'c-gold',icon:P.braces,kw:'json formatter validator beautify minify dev'},
+ {id:'json',name:'JSON Formatter',desc:'JSON format, validate aur minify — indent, key sort, download aur error hint ke saath',cat:'dev',color:'c-gold',icon:P.braces,kw:'json formatter validator beautify minify sort keys indent download dev'},
  {id:'base64',name:'Base64 Tool',desc:'Text ↔ Base64 — URL-safe, data-URI paste aur Hindi/emoji (UTF-8) ke saath',cat:'dev',color:'c-blue',icon:P.code,kw:'base64 encode decode dev url safe data uri utf8'},
  {id:'urltool',name:'URL Encoder',desc:'URL encode / decode — links aur query strings ke liye',cat:'dev',color:'c-blue',icon:P.link,kw:'url encode decode link percent'},
  {id:'casetool',name:'Case Converter',desc:'UPPER, lower, Title, camelCase, snake_case — sab',cat:'dev',color:'c-teal',icon:P.caseI,kw:'case converter uppercase title camel snake text'},
@@ -1351,9 +1351,9 @@ const TOOLS=[
  {id:'datediff',name:'Date Difference',desc:'Do dates ke beech kitne din, mahine, saal',cat:'calc',color:'c-blue',icon:P.cal,kw:'date difference days between calculator gap'},
  {id:'linetools',name:'Line Tools',desc:'Lines sort karo, duplicates hatao, reverse karo',cat:'dev',color:'c-teal',icon:P.check,kw:'sort lines remove duplicates text list reverse'},
  {id:'numconv',name:'Number Base Converter',desc:'Decimal ↔ Binary ↔ Octal ↔ Hex — DSA ke liye',cat:'dev',color:'c-gold',icon:P.swap,kw:'binary decimal hex octal base converter number system'},
- {id:'hash',name:'SHA-256 Hash',desc:'Text ka SHA-256 hash — browser mein hi generate',cat:'dev',color:'c-navy',icon:P.shield,kw:'hash sha256 generator text secure'},
+ {id:'hash',name:'Hash Generator (SHA)',desc:'SHA-1/256/384/512 hash banao aur mila hua checksum verify karo',cat:'dev',color:'c-navy',icon:P.shield,kw:'hash sha256 sha512 sha1 generator checksum verify compare text secure'},
  {id:'dice',name:'Dice & Coin Flip',desc:'Random dice roll aur coin flip — decision ke liye',cat:'study',color:'c-org',icon:P.pct,kw:'dice coin flip random toss decision'},
- {id:'lorem',name:'Lorem Ipsum Generator',desc:'Design aur projects ke liye dummy text',cat:'dev',color:'c-blue',icon:P.text,kw:'lorem ipsum dummy text placeholder generator'},
+ {id:'lorem',name:'Lorem Ipsum Generator',desc:'Paragraph, sentence ya shabd gin kar dummy text — HTML <p> roop aur download ke saath',cat:'dev',color:'c-blue',icon:P.text,kw:'lorem ipsum dummy text placeholder generator paragraph sentence words html'},
  {id:'tutor',name:'Offline Concept Tutor',desc:'DBMS, OS, CN, DSA ke taiyaar explanations — Hindi + English, viva line ke saath (online AI nahi)',cat:'smart',color:'c-blue',icon:P.bot,kw:'ai tutor samjhao explain concept hindi english dbms os viva doubt'},
  {id:'ocr',name:'Photo → Text (OCR)',desc:'Notes ya book page ki photo se text nikalo — English + Hindi',cat:'smart',color:'c-org',icon:P.scan,kw:'ocr photo se text image to text notes scan extract'},
  {id:'bgremove',name:'Background Remover',desc:'Solid background transparent banao — PNG download',cat:'media',color:'c-teal',icon:P.layers,kw:'background remover transparent png photo bg remove'},
@@ -1410,11 +1410,11 @@ const TOOLS=[
  {id:'onerm',name:'1RM Calculator (Gym)',desc:'Uthaye gaye weight aur reps se one-rep max — % loads ke saath',cat:'health',color:'c-navy',icon:P.gauge,kw:'1rm one rep max gym weight lifting bench squat deadlift strength'},
  {id:'cron',name:'Cron Expression Explainer',desc:'Cron schedule ko simple bhasha mein samjho + agle 5 run times',cat:'dev',color:'c-navy',icon:P.clock,kw:'cron expression schedule crontab explainer job timing linux'},
  {id:'subnet',name:'Subnet Calculator',desc:'IP + CIDR se network, broadcast, host range aur usable hosts',cat:'dev',color:'c-blue',icon:P.hashI,kw:'subnet calculator ip cidr network broadcast host mask networking'},
- {id:'chmod',name:'chmod Calculator',desc:'Read/Write/Execute permissions se octal number aur command ready',cat:'dev',color:'c-org',icon:P.lock,kw:'chmod calculator permissions linux octal 755 rwx file'},
+ {id:'chmod',name:'chmod Calculator',desc:'755, rwxr-xr-x ya u+x — permission se octal, symbolic aur command, ulta hisaab bhi',cat:'dev',color:'c-org',icon:P.lock,kw:'chmod calculator permissions linux octal 755 644 600 777 rwx symbolic setuid setgid sticky u+x ls -l file folder'},
  {id:'sqlfmt',name:'SQL Formatter',desc:'Gandi SQL query ko saaf format mein — keywords bade aksharon mein',cat:'dev',color:'c-teal',icon:P.braces,kw:'sql formatter beautify query format database select'},
  {id:'metatag',name:'Meta Tag Generator',desc:'Website ke title/description se SEO + Open Graph tags ready',cat:'dev',color:'c-gold',icon:P.code,kw:'meta tag generator seo open graph og twitter card website'},
  {id:'aspect',name:'Aspect Ratio Calculator',desc:'Video/image ka ratio nikalo aur ratio rakhkar resize hisaab karo',cat:'dev',color:'c-blue',icon:P.img,kw:'aspect ratio calculator 16:9 resize video image dimensions'},
- {id:'keycode',name:'Keycode Finder',desc:'Keyboard ki koi key dabao — key, code aur keyCode turant dekho',cat:'dev',color:'c-teal',icon:P.kb,kw:'keycode finder keyboard key code event javascript press'},
+ {id:'keycode',name:'Keycode Finder',desc:'Keyboard ki key dabao ya lookup karo — e.key, e.code, keyCode, shortcut aur JS snippet',cat:'dev',color:'c-teal',icon:P.kb,kw:'keycode finder keyboard key code event.key event.code shortcut javascript press lookup enter escape'},
  {id:'httpcodes',name:'HTTP Status Code Guide',desc:'200, 404, 500… har status code ka matlab — search ke saath',cat:'dev',color:'c-gold',icon:P.search,kw:'http status code guide 404 500 200 301 error meaning'},
  {id:'pdfmerge',name:'PDF Merger',desc:'2 ya zyada PDF files ko ek PDF mein jodo — bina upload, bina watermark',cat:'media',color:'c-org',icon:P.pdf,kw:'pdf merger merge jodo combine files assignment pages'},
  {id:'imgconvert',name:'Image Format Converter',desc:'Photo ko PNG, JPG ya WebP mein badlo — quality control ke saath',cat:'media',color:'c-blue',icon:P.img,kw:'image format converter png jpg webp photo convert'},
@@ -2397,31 +2397,65 @@ TOOL_FN.percent=function(el){
 TOOL_FN.json=function(el){
  el.innerHTML=`
  <label class="lbl" for="jsIn">Apna JSON paste karo</label>
- <textarea class="ta" id="jsIn" style="min-height:140px" placeholder='{"name":"AKTU","tools":30}' autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+ <textarea class="ta mono" id="jsIn" style="min-height:140px;font-size:.9rem" placeholder='{"name":"AKTU","tools":30}' autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+ <div class="frow">
+  <div class="field"><label for="jsIndent">Indent (format mein)</label><select class="ti" id="jsIndent"><option value="2" selected>2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select></div>
+  <div class="field"><label class="chk" for="jsSort" style="margin-top:26px"><input type="checkbox" id="jsSort"/> Keys A–Z sort karo (har level par)</label></div>
+ </div>
  <div class="btnrow">
   <button class="btn btn-brand" onclick="jsFmt(2)">Format Karo</button>
   <button class="btn btn-ghost" onclick="jsFmt(0)">Minify Karo</button>
   <button class="btn btn-ghost" onclick="jsCopy()">Output Copy Karo</button>
+  <button class="btn btn-ghost" onclick="jsDl()">.json Download Karo</button>
  </div>
  <label class="lbl" for="jsOut">Output</label>
- <textarea class="ta" id="jsOut" style="min-height:140px" readonly placeholder="Result yaha aayega…"></textarea>
- <div class="result" id="jsMsg" aria-live="polite"></div>`;
- let jsLastSp=null,jsLastIn=null;
- window.jsCopy=function(){if(jsLastSp===null){toast('Pehle JSON format karo — copy karne ko kuch nahi hai');return;}
-  if($('jsIn').value!==jsLastIn){jsFmt(jsLastSp);if($('jsIn').value!==jsLastIn)return;}
-  copyText($('jsOut').value,'JSON copy ho gaya ✓');};
- window.jsFmt=function(sp){const raw=$('jsIn').value.trim();
-  if(!raw){$('jsOut').value='';jsLastIn=null;$('jsMsg').innerHTML='Pehle JSON paste karo.';return;}
+ <textarea class="ta mono" id="jsOut" style="min-height:140px;font-size:.9rem" readonly placeholder="Result yaha aayega…"></textarea>
+ <div class="result" id="jsMsg" aria-live="polite"></div>
+ <p class="note">Sort sirf keys ka order badalta hai, values nahi; array ka order waise hi rehta hai. Sirf number wali keys ("2", "10") JavaScript ke niyam se pehle number order mein aati hain. JSON yahi browser mein check hota hai, kahin upload nahi hota.</p>`;
+ let jsLastSp=null,jsLastIn=null,jsLastCfg=null;
+ const cfg=()=>$('jsIndent').value+'|'+($('jsSort').checked?'sort':'nosort');
+ const fresh=()=>{ /* Copy/Download hamesha current input + current setting ka output de */
+  if(jsLastSp===null){toast('Pehle JSON format karo — copy/download karne ko kuch nahi hai');return false;}
+  if($('jsIn').value!==jsLastIn||cfg()!==jsLastCfg){jsFmt(jsLastSp);
+   if($('jsIn').value!==jsLastIn||cfg()!==jsLastCfg)return false;}
+  return true;};
+ window.jsCopy=function(){if(fresh())copyText($('jsOut').value,'JSON copy ho gaya ✓');};
+ window.jsDl=function(){if(fresh()){download('formatted.json',$('jsOut').value,'application/json');toast('formatted.json download ho gaya ✓');}};
+ window.jsFmt=function(sp){const rawIn=$('jsIn').value,raw=rawIn.trim();
+  const fail=m=>{$('jsOut').value='';jsLastIn=null;jsLastCfg=null;$('jsMsg').innerHTML=m;};
+  if(!raw){fail('Pehle JSON paste karo.');return;}
+  if(rawIn.length>500000){fail('<span style="color:var(--danger)">JSON bahut bada hai ('+rawIn.length.toLocaleString('en-IN')+' akshar) — is tool ki hadd 5,00,000 akshar hai, phone par page atak sakta hai. Chhota hissa daalo.</span>');return;}
   let obj;
   try{obj=JSON.parse(raw);}
   catch(e){let loc='';const m=/position (\d+)/.exec(e.message||'');
    if(m){const pos=+m[1],before=raw.slice(0,pos);
     loc=' (line '+before.split('\n').length+', column '+(pos-before.lastIndexOf('\n'))+')';}
-   $('jsOut').value='';jsLastIn=null;$('jsMsg').innerHTML='<span style="color:var(--danger)">✗ Invalid JSON'+loc+':</span> '+esc(e.message);return;}
-  $('jsOut').value=sp?JSON.stringify(obj,null,sp):JSON.stringify(obj);jsLastSp=sp;jsLastIn=$('jsIn').value;
+   /* Aam galtiyon par Hindi hint — ye andaz hai, asal jagah upar line/column mein hai */
+   const hints=[];
+   if(/,\s*[}\]]/.test(raw))hints.push('aakhir mein extra comma (trailing comma) lagta hai — } ya ] se pehle wala comma hatao');
+   if(/[{,]\s*[A-Za-z_$][\w$]*\s*:/.test(raw))hints.push('key par double quotes nahi lage lagte hain — {name: ...} ki jagah {"name": ...} likho');
+   if(/'[^'\n]*'\s*:|:\s*'/.test(raw))hints.push("single quote (') lagta hai — JSON mein sirf double quote (\") chalta hai");
+   if(/\/\/|\/\*/.test(raw))hints.push('comment (// ya /* */) lagta hai — JSON mein comment nahi hota, use hatao');
+   if(/:\s*(NaN|Infinity|-Infinity|undefined)\b/.test(raw))hints.push('NaN/Infinity/undefined JSON mein nahi chalta — uski jagah null ya number likho');
+   if(/[“”‘’]/.test(raw))hints.push('tedhe (smart) quotes lagte hain — seedha double quote (") use karo');
+   fail('<span style="color:var(--danger)">✗ Invalid JSON'+loc+':</span> '+esc(e.message)+
+    (hints.length?'<br/>Hint: '+esc(hints.join('; '))+'.':''));return;}
+  const sortDeep=v=>{if(Array.isArray(v))return v.map(sortDeep);
+   if(v&&typeof v==='object'){const o={};Object.keys(v).sort().forEach(k=>{o[k]=sortDeep(v[k]);});return o;}
+   return v;};
+  const shown=$('jsSort').checked?sortDeep(obj):obj;
+  const indent=$('jsIndent').value==='tab'?'\t':+$('jsIndent').value;
+  $('jsOut').value=sp?JSON.stringify(shown,null,indent):JSON.stringify(shown);
+  jsLastSp=sp;jsLastIn=rawIn;jsLastCfg=cfg();
   const kind=Array.isArray(obj)?'Array — '+obj.length+' items':obj===null?'null value':
    typeof obj==='object'?'Object — '+Object.keys(obj).length+' top-level keys':
    typeof obj==='string'?'String value':typeof obj==='number'?'Number value':'Boolean value';
+  /* Gehrai + kul keys ginna — bade nested JSON mein bhi stack na phate, isliye loop se */
+  let depth=0,totalKeys=0;const stack=[[obj,1]];
+  while(stack.length){const cur=stack.pop(),v=cur[0],d=cur[1];
+   if(v&&typeof v==='object'){if(d>depth)depth=d;
+    if(Array.isArray(v))v.forEach(x=>stack.push([x,d+1]));
+    else{const ks=Object.keys(v);totalKeys+=ks.length;ks.forEach(k=>stack.push([v[k],d+1]));}}}
   /* duplicate key aur bahut bade number par chetaavni — JSON.parse dono chup-chaap badal deta hai */
   const warns=[];let i=0;const n=raw.length;
   const ws=()=>{while(i<n&&/\s/.test(raw[i]))i++;};
@@ -2437,7 +2471,7 @@ TOOL_FN.json=function(el){
    if(c==='['){i++;ws();if(raw[i]===']'){i++;return;}
     while(i<n){val();ws();if(raw[i]===','){i++;continue;}if(raw[i]===']'){i++;break;}}return;}
    if(c==='"'){str();return;}
-   let j=i;while(j<n&&!/[,\]}]/.test(raw[j]))j++;const t=raw.slice(i,j).trim();i=j;
+   let j=i;while(j<n&&!/[,}\]]/.test(raw[j]))j++;const t=raw.slice(i,j).trim();i=j;
    if(/^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/.test(t)){const num=Number(t);
     const add=(key,msg)=>{if(!warns.some(w=>w.indexOf(key)===0))warns.push(msg);};
     /* 1e999 jaisa number Infinity bankar output mein null ho jata hai, 1e-999 zero — dono chup-chaap value kha jate hain */
@@ -2447,11 +2481,20 @@ TOOL_FN.json=function(el){
      if(sig>15&&Math.abs(num)>Number.MAX_SAFE_INTEGER)
       add('Bahut bada number','Bahut bada number ('+t+') — JavaScript mein iski exact value badal sakti hai, output check kar lo.');}}};
   try{val();}catch(e){}
-  $('jsMsg').innerHTML='✓ Valid JSON hai. <b>'+kind+'</b>'+
+  const out=$('jsOut').value;
+  $('jsMsg').innerHTML='✓ Valid JSON hai. <b>'+kind+'</b> · kul '+totalKeys.toLocaleString('en-IN')+' keys · gehrai '+depth+
+   ' · output '+out.length.toLocaleString('en-IN')+' akshar, '+out.split('\n').length.toLocaleString('en-IN')+' line'+
+   ($('jsSort').checked?' · keys A–Z sort ho gayi hain':'')+
    (warns.length?'<br/><span style="color:var(--danger)">⚠ '+warns.map(esc).join('<br/>⚠ ')+'</span>':'');
  };
- /* Input badalte hi purana output saaf — purana JSON naye input ka na lage; Copy phir bhi current input se fresh banayega. */
- $('jsIn').addEventListener('input',()=>{if(jsLastIn!==null&&$('jsIn').value!==jsLastIn){$('jsOut').value='';jsLastIn=null;$('jsMsg').innerHTML='Input badal gaya hai — purana output hata diya, Format ya Minify dobara dabao.';}});
+ /* Input ya setting badalte hi purana output saaf — purana JSON naye input/setting ka na lage;
+    Copy/Download phir bhi current input+setting se fresh banayega. */
+ const stale=()=>{if(jsLastIn!==null&&($('jsIn').value!==jsLastIn||cfg()!==jsLastCfg)){
+  $('jsOut').value='';jsLastIn=null;jsLastCfg=null;
+  $('jsMsg').innerHTML='Input/setting badal gayi hai — purana output hata diya, Format ya Minify dobara dabao.';}};
+ $('jsIn').addEventListener('input',stale);
+ $('jsIndent').addEventListener('change',stale);
+ $('jsSort').addEventListener('change',stale);
 };
 
 /* ---- BASE64 ---- */
@@ -2643,43 +2686,63 @@ TOOL_FN.casetool=function(el){
 /* ---- PASSWORD ---- */
 TOOL_FN.password=function(el){
  el.innerHTML=`
- <label class="lbl" for="pwLen">Length: <span id="pwLenVal">16</span> characters</label>
- <input type="range" id="pwLen" min="6" max="64" value="16"/>
+ <div class="frow">
+  <div class="field" style="flex:2"><label for="pwLen">Length: <span id="pwLenVal">16</span> characters</label>
+  <input type="range" id="pwLen" min="6" max="64" value="16"/></div>
+  <div class="field"><label for="pwLenNum">Exact length (6–64)</label>
+  <input class="ti" id="pwLenNum" type="text" inputmode="numeric" maxlength="3" value="16" autocomplete="off"/></div>
+ </div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
   <label class="chk" for="pwUp"><input type="checkbox" id="pwUp" checked/> ABC</label>
   <label class="chk" for="pwLo"><input type="checkbox" id="pwLo" checked/> abc</label>
   <label class="chk" for="pwNum"><input type="checkbox" id="pwNum" checked/> 123</label>
-  <label class="chk" for="pwSym"><input type="checkbox" id="pwSym" checked/> #$&</label>
+  <label class="chk" for="pwSym"><input type="checkbox" id="pwSym" checked/> #$&amp;</label>
+  <label class="chk" for="pwSymSimple"><input type="checkbox" id="pwSymSimple"/> Sirf aam symbol (!@#$%^&amp;*?)</label>
  </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="pwGo()">Naya Password Banao</button>
  <button class="btn btn-ghost" onclick="pwCopy()">Copy Karo</button></div>
  <label class="lbl" for="pwOut">Tumhara password</label>
- <input class="ti mono" id="pwOut" readonly style="font-size:1.05rem"/>
+ <input class="ti mono" id="pwOut" readonly autocomplete="off" spellcheck="false" style="font-size:1.05rem"/>
  <div class="result" id="pwMsg" aria-live="polite"></div>
- <p class="note">Password tumhare browser mein hi banta hai — kahin save ya send nahi hota. Har chune hue type (ABC / abc / 123 / #$&) se kam se kam ek character pakka aayega. Har site ke liye alag password rakho.</p>`;
- const upd=()=>{$('pwLenVal').textContent=$('pwLen').value;};
- $('pwLen').addEventListener('input',upd);
+ <p class="note">Password tumhare browser mein hi banta hai — kahin save ya send nahi hota. Har chune hue type (ABC / abc / 123 / #$&amp;) se kam se kam ek character pakka aayega. Padhne mein galti na ho isliye milte-julte akshar I, O, l, o, 1, 0 istemal nahi hote. Kuch site []{} jaise symbol nahi leti — wahan "Sirf aam symbol" tick karo. Har site ke liye alag password rakho, ho sake to password manager mein save karo.</p>`;
  let pwLast=null;
- const pwSettings=()=>[$('pwLen').value,$('pwUp').checked,$('pwLo').checked,$('pwNum').checked,$('pwSym').checked].join('|');
+ /* Length box mein Hindi ank (१६) bhi chalein; 6–64 ke bahar ya akshar wala length saaf rokein, chup-chaap clamp nahi. */
+ const pwParseLen=()=>{const raw=$('pwLenNum').value.trim().replace(/[०-९]/g,d=>String('०१२३४५६७८९'.indexOf(d)));
+  if(!/^\d+$/.test(raw))return null;const n=+raw;return n>=6&&n<=64?n:null;};
+ const pwSettings=()=>[$('pwLenNum').value.trim(),$('pwUp').checked,$('pwLo').checked,$('pwNum').checked,$('pwSym').checked,$('pwSym').checked&&$('pwSymSimple').checked].join('|');
  window.pwGo=function(){
-  const sets=[];if($('pwUp').checked)sets.push('ABCDEFGHJKLMNPQRSTUVWXYZ');if($('pwLo').checked)sets.push('abcdefghijkmnpqrstuvwxyz');if($('pwNum').checked)sets.push('23456789');if($('pwSym').checked)sets.push('!@#$%^&*()-_=+[]{}');
-  if(!sets.length){toast('Kam se kam ek option chuno');return false;}
+  const len=pwParseLen();
+  if(len===null){$('pwOut').value='';pwLast=null;$('pwMsg').innerHTML='<span style="color:var(--danger)">Length 6 se 64 ke beech ka poora number rakho (jaise 16) — akshar ya dashamlav nahi chalega.</span>';return false;}
+  const sets=[];if($('pwUp').checked)sets.push('ABCDEFGHJKLMNPQRSTUVWXYZ');if($('pwLo').checked)sets.push('abcdefghijkmnpqrstuvwxyz');if($('pwNum').checked)sets.push('23456789');if($('pwSym').checked)sets.push($('pwSymSimple').checked?'!@#$%^&*?':'!@#$%^&*()-_=+[]{}');
+  if(!sets.length){$('pwOut').value='';pwLast=null;toast('Kam se kam ek option chuno');$('pwMsg').innerHTML='<span style="color:var(--danger)">Kam se kam ek type (ABC / abc / 123 / #$&amp;) chuno.</span>';return false;}
   if(!(window.crypto&&crypto.getRandomValues)){toast('Is browser mein secure random uplabdh nahi hai — password nahi ban sakta');return false;}
-  const len=+$('pwLen').value;const all=sets.join('');
+  const all=sets.join('');
   const randInt=n=>{const lim=Math.floor(4294967296/n)*n;const a=new Uint32Array(1);do{crypto.getRandomValues(a);}while(a[0]>=lim);return a[0]%n;};
   const pick=s=>s[randInt(s.length)];
   const chars=sets.map(pick);
   while(chars.length<len)chars.push(pick(all));
   for(let i=chars.length-1;i>0;i--){const j=randInt(i+1);const t=chars[i];chars[i]=chars[j];chars[j]=t;}
-  $('pwOut').value=chars.join('');pwLast=pwSettings();$('pwMsg').innerHTML='';return true;
+  $('pwOut').value=chars.join('');pwLast=pwSettings();
+  /* Entropy sirf andaz hai (pool^length par) — har type se ek pakka wala niyam asal taakat thodi kam kar sakta hai. */
+  const bits=Math.floor(len*Math.log2(all.length));
+  const grade=bits<50?'Kamzor':bits<70?'Theek-thaak':bits<90?'Strong':'Bahut strong';
+  const warns=[];
+  if(len<12)warns.push('12 se kam length kamzor hai aur kai site itna chhota password leti bhi nahi — 14–16 rakho');
+  if(sets.length===1&&$('pwNum').checked)warns.push('sirf number wala password PIN jaisa hai — asal account ke liye ABC/abc bhi milao');
+  else if(sets.length===1)warns.push('sirf ek type chuna hai — doosra type milane se password zyada strong hoga');
+  $('pwMsg').innerHTML='<b>'+len+' akshar · '+all.length+' aksharon ka pool · andaz ~'+bits+' bits entropy — '+grade+'.</b>'+
+   (warns.length?'<br/><span style="color:var(--danger)">⚠ '+warns.join('; ')+'.</span>':'');
+  return true;
  };
  /* Copy hamesha current length/options ka password deta hai — settings badal kar purana password copy nahi hoga; settings wahi hon to dikh raha password hi copy hoga. */
  window.pwCopy=function(){if(pwSettings()!==pwLast&&!pwGo())return;
+  if(!$('pwOut').value){toast('Copy karne ko password nahi hai');return;}
   copyText($('pwOut').value,'Password copy ho gaya ✓');};
  /* Settings badalte hi purana password saaf — purani length/options ka password nayi setting ka na lage; Copy current settings se fresh banayega. */
  const pwStale=()=>{if(pwLast!==null&&pwSettings()!==pwLast){$('pwOut').value='';pwLast=null;$('pwMsg').innerHTML='Settings badal gayi hain — purana password hata diya, "Naya Password Banao" dabao.';}};
- $('pwLen').addEventListener('input',pwStale);
- ['pwUp','pwLo','pwNum','pwSym'].forEach(id=>$(id).addEventListener('change',pwStale));
+ $('pwLen').addEventListener('input',()=>{$('pwLenNum').value=$('pwLen').value;$('pwLenVal').textContent=$('pwLen').value;pwStale();});
+ $('pwLenNum').addEventListener('input',()=>{const n=pwParseLen();if(n!==null){$('pwLen').value=n;$('pwLenVal').textContent=n;}pwStale();});
+ ['pwUp','pwLo','pwNum','pwSym','pwSymSimple'].forEach(id=>$(id).addEventListener('change',pwStale));
  pwGo();
 };
 
@@ -3568,27 +3631,69 @@ TOOL_FN.numconv=function(el){
 TOOL_FN.hash=function(el){
  el.innerHTML=`
  <label class="lbl" for="hsIn">Text daalo</label>
- <textarea class="ta" id="hsIn" placeholder="Koi bhi text — uska SHA-256 hash banega" autocapitalize="off" autocorrect="off" spellcheck="false">AKTU Student Hub</textarea>
+ <textarea class="ta" id="hsIn" placeholder="Koi bhi text — uska hash banega (khaali text ka bhi hash hota hai)" autocapitalize="off" autocorrect="off" spellcheck="false">AKTU Student Hub</textarea>
+ <div class="frow">
+  <div class="field"><label for="hsAlgo">Algorithm</label><select class="ti" id="hsAlgo"><option value="SHA-1">SHA-1 (purana — sirf purane checksum ke liye)</option><option value="SHA-256" selected>SHA-256 (aam istemal)</option><option value="SHA-384">SHA-384</option><option value="SHA-512">SHA-512 (sabse lamba)</option></select></div>
+  <div class="field"><label class="chk" for="hsUpper" style="margin-top:26px"><input type="checkbox" id="hsUpper"/> Bade akshar (ABC…) mein dikhao</label></div>
+ </div>
  <div class="btnrow"><button class="btn btn-brand" onclick="hsGo()">Hash Banao</button>
  <button class="btn btn-ghost" onclick="hsCopy()">Copy Karo</button></div>
- <label class="lbl" for="hsOut">SHA-256 Hash</label>
+ <label class="lbl" for="hsOut" id="hsOutLbl">SHA-256 Hash</label>
  <textarea class="ta mono" id="hsOut" readonly placeholder="Result yaha aayega…" style="font-size:.85rem;min-height:80px"></textarea>
- <p class="note">Hash browser ke andar hi banta hai (Web Crypto) — text kahin jata nahi. Ek akshar badalne se poora hash badal jata hai.</p>`;
- let hsLastIn=null;
+ <label class="lbl" for="hsChk">Hash milaan (verify) — kahin se mila hash yaha paste karo</label>
+ <textarea class="ta mono" id="hsChk" placeholder="Jaise download page par diya SHA-256 checksum — bade akshar, space, 0x ya quotes ke saath bhi chalega" autocapitalize="off" autocorrect="off" spellcheck="false" style="font-size:.85rem;min-height:64px"></textarea>
+ <div class="result" id="hsMsg" aria-live="polite"></div>
+ <p class="note">Hash browser ke andar hi banta hai (Web Crypto) — text kahin jata nahi. Ek akshar badalne se poora hash badal jata hai. Hash encryption nahi hai — isse asal text wapas nahi milta; aur password surakshit rakhne ke liye SHA-256 sahi nahi hai (bahut tez hai), uske liye bcrypt/Argon2 jaise dheere hash use hote hain. SHA-1 purana hai, usmein takraav (collision) mil chuka hai — naye kaam ke liye SHA-256 ya upar wala chuno.</p>`;
+ const HS_LEN={'SHA-1':40,'SHA-256':64,'SHA-384':96,'SHA-512':128};
+ let hsLastIn=null,hsLastCfg=null,hsHex='';
+ const cfg=()=>$('hsAlgo').value+'|'+($('hsUpper').checked?'up':'low');
+ const stale=()=>{$('hsOut').value='';hsHex='';
+  $('hsOut').placeholder='Text ya setting badal gayi hai — purana hash hata diya, "Hash Banao" dobara dabao.';
+  $('hsMsg').innerHTML=$('hsChk').value.trim()?'Text/setting badal gayi hai — milaan ke liye "Hash Banao" dobara dabao.':'';};
+ const normChk=raw=>{let s=String(raw).trim();
+  if(/^["'`].*["'`]$/.test(s)&&s.length>1)s=s.slice(1,-1).trim();
+  s=s.replace(/[\s:_-]+/g,'');
+  if(/^0x/i.test(s))s=s.slice(2);
+  return s.toLowerCase();};
+ const verify=()=>{const raw=$('hsChk').value;
+  if(!raw.trim())return '';
+  const algo=$('hsAlgo').value,want=HS_LEN[algo],got=normChk(raw);
+  if(!got)return '<span style="color:var(--danger)">✗ Milaan wala hash khaali hai — asal hash paste karo.</span>';
+  const bad=/[^0-9a-f]/.exec(got);
+  if(bad)return '<span style="color:var(--danger)">✗ Milaan wale hash mein "'+esc(bad[0])+'" hai — hash mein sirf 0–9 aur a–f akshar hote hain. Shayad poora checksum line (file naam ke saath) paste ho gayi hai, sirf hash wala hissa rakho.</span>';
+  if(got.length!==want){const other=Object.keys(HS_LEN).find(a=>HS_LEN[a]===got.length);
+   return '<span style="color:var(--danger)">✗ Lambai galat hai:</span> '+algo+' hash '+want+' akshar ka hota hai, tumhara wala '+got.length+' akshar ka hai.'+
+    (other?' Ye lambai '+other+' ki hai — upar Algorithm mein '+other+' chuno, phir milaan karo.':' Poora hash paste karo, beech se kata lagta hai.');}
+  if(got===hsHex)return '<span style="color:var(--ok,#1a7f37)">✓ Milaan ho gaya — dono hash ekdum ek jaise hain, text bilkul wahi hai.</span>';
+  let i=0;while(i<want&&got[i]===hsHex[i])i++;
+  return '<span style="color:var(--danger)">✗ Milaan nahi hua — hash alag hai</span> (pehla farq '+(i+1)+'ve akshar par). Text mein kuch alag hai — aakhir ki space/nayi line, bade-chhote akshar, ya algorithm check karo.';};
+ window.hsGo=async function(){const txt=$('hsIn').value,algo=$('hsAlgo').value,c=cfg();
+  const fail=m=>{$('hsOut').value='';hsHex='';hsLastIn=null;hsLastCfg=null;$('hsMsg').innerHTML=m;};
+  if(txt.length>100000){fail('<span style="color:var(--danger)">Text bahut bada hai ('+txt.length.toLocaleString('en-IN')+' akshar) — is tool ki hadd 1,00,000 akshar hai.</span>');return;}
+  if(!window.crypto||!crypto.subtle){fail('Is browser mein Web Crypto uplabdh nahi — hash nahi ban paya.');return;}
+  try{const bytes=new TextEncoder().encode(txt);
+   const buf=await crypto.subtle.digest(algo,bytes);
+   if($('hsIn').value!==txt||cfg()!==c){stale();return;}
+   hsHex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+   $('hsOutLbl').textContent=algo+' Hash';
+   $('hsOut').value=$('hsUpper').checked?hsHex.toUpperCase():hsHex;
+   hsLastIn=txt;hsLastCfg=c;
+   const bits=HS_LEN[algo]*4;
+   let msg=algo+' · '+bits+'-bit · '+HS_LEN[algo]+' hex akshar · text '+txt.length.toLocaleString('en-IN')+' akshar ('+bytes.length.toLocaleString('en-IN')+' UTF-8 byte)';
+   if(!txt)msg+='<br/>Ye khaali text ka hash hai — har algorithm ka khaali-hash fix hota hai, isiliye milaan mein kaam aata hai.';
+   if(algo==='SHA-1')msg+='<br/>⚠ SHA-1 purana hai — sirf purane checksum milaan ke liye theek hai, naye kaam ke liye SHA-256 chuno.';
+   const v=verify();if(v)msg+='<br/>'+v;
+   $('hsMsg').innerHTML=msg;}
+  catch(e){fail('Hash nahi ban paya — dobara koshish karo.');}};
  window.hsCopy=async function(){if(hsLastIn===null){toast('Pehle hash banao — copy karne ke liye kuch nahi hai');return;}
-  if($('hsIn').value!==hsLastIn){await hsGo();if($('hsIn').value!==hsLastIn)return;}
+  if($('hsIn').value!==hsLastIn||cfg()!==hsLastCfg){await hsGo();if($('hsIn').value!==hsLastIn||cfg()!==hsLastCfg)return;}
   copyText($('hsOut').value,'Hash copy ho gaya ✓');};
- window.hsGo=async function(){const txt=$('hsIn').value;
-  if(!txt){toast('Pehle text daalo — khaali text ka hash nahi banaya');return;}
-  if(!window.crypto||!crypto.subtle){toast('Is browser mein Web Crypto uplabdh nahi — hash nahi ban paya');return;}
-  try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));
-   if($('hsIn').value!==txt){$('hsOut').value='';$('hsOut').placeholder='Text badal gaya hai — purana hash hata diya, "Hash Banao" dobara dabao.';return;}
-   $('hsOut').value=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');hsLastIn=txt;}
-  catch(e){toast('Hash nahi ban paya — dobara koshish karo');}};
- $('hsIn').addEventListener('input',()=>{$('hsOut').value='';$('hsOut').placeholder=$('hsIn').value?'Text badal gaya hai — purana hash hata diya, "Hash Banao" dobara dabao.':'Result yaha aayega…';});
+ $('hsIn').addEventListener('input',stale);
+ $('hsAlgo').addEventListener('change',stale);
+ $('hsUpper').addEventListener('change',stale);
+ $('hsChk').addEventListener('input',()=>{if(hsHex&&$('hsIn').value===hsLastIn&&cfg()===hsLastCfg)$('hsMsg').innerHTML=verify()||'Milaan wala hash hata diya — upar wala hash waise ka waisa hai.';});
  hsGo();
 };
-
 /* ---- DICE & COIN ---- */
 TOOL_FN.dice=function(el){
  el.innerHTML=`
@@ -3618,24 +3723,58 @@ TOOL_FN.dice=function(el){
 /* ---- LOREM ---- */
 TOOL_FN.lorem=function(el){
  el.innerHTML=`
- <label class="lbl" for="loN">Kitne paragraphs?</label>
- <input class="ti" id="loN" type="number" min="1" max="10" value="3"/>
+ <label class="lbl" for="loMode">Kya chahiye?</label>
+ <select class="ti" id="loMode"><option value="para">Paragraphs</option><option value="sent">Sentences (vakya)</option><option value="words">Words (shabd)</option></select>
+ <label class="lbl" for="loN">Kitne? (paragraph 1–20 · sentence 1–100 · shabd 1–500, Hindi ank ३ bhi chalega)</label>
+ <input class="ti" id="loN" type="text" inputmode="numeric" value="3"/>
+ <label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="loStart" checked/> "Lorem ipsum dolor sit amet…" se shuru karo</label>
+ <label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="loHtml"/> HTML roop (&lt;p&gt;…&lt;/p&gt;) — website mein seedha chipkane ke liye</label>
  <div class="btnrow"><button class="btn btn-brand" onclick="loGo()">Generate Karo</button>
- <button class="btn btn-ghost" onclick="loCopy()">Copy Karo</button></div>
+ <button class="btn btn-ghost" onclick="loCopy()">Copy Karo</button>
+ <button class="btn btn-ghost" onclick="loDl()">Download</button></div>
+ <p id="loStats" aria-live="polite" style="font-weight:600;margin:8px 0"></p>
  <label class="lbl" for="loOut">Output</label>
- <textarea class="ta" id="loOut" style="min-height:170px" readonly placeholder="Result yaha aayega…"></textarea>`;
- const S=['Lorem ipsum dolor sit amet, consectetur adipiscing elit.','Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.','Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.','Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.','Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.','Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.','Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.','Quis autem vel eum iure reprehenderit qui in ea voluptate velit.'];
- let loLast=null;
- window.loGo=function(){const raw=$('loN').value.trim();const n=+raw;
-  if(!raw||!Number.isInteger(n)||n<1||n>10){toast('Paragraphs 1 se 10 ke beech poori sankhya likho');return false;}
-  const paras=[];
-  for(let p=0;p<n;p++){const c=4+Math.floor(Math.random()*3);const s=[];for(let i=0;i<c;i++)s.push(S[Math.floor(Math.random()*S.length)]);paras.push(s.join(' '));}
-  $('loOut').value=paras.join('\n\n');loLast=n;return true;};
- /* Copy hamesha current paragraphs ka text deta hai — sankhya badal kar purana text copy nahi hoga; sankhya wahi ho to dikh raha text hi copy hoga. */
- window.loCopy=function(){const raw=$('loN').value.trim();if((!raw||+raw!==loLast||!$('loOut').value.trim())&&!loGo())return;
-  copyText($('loOut').value,'Dummy text copy ho gaya ✓');};
- /* loLast bhi reset karo: sankhya badal kar wapas wahi karne (3→4→3) par output khaali tha lekin loLast purana 3 rehne se Copy dobara generate nahi karta tha aur khaali text par atak jata tha. */
- $('loN').addEventListener('input',()=>{loLast=null;$('loOut').value='';$('loOut').placeholder='Sankhya badal gayi hai — purana text hata diya, "Generate Karo" dobara dabao.';});
+ <textarea class="ta" id="loOut" style="min-height:170px" readonly placeholder="Result yaha aayega…"></textarea>
+ <p style="opacity:.8">Ye sirf dummy/placeholder text hai — design aur layout test karne ke liye, asal content nahi. Har baar Generate dabane par naya random text banta hai.</p>`;
+ const S=['Lorem ipsum dolor sit amet, consectetur adipiscing elit.','Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.','Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.','Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.','Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.','Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.','Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.','Quis autem vel eum iure reprehenderit qui in ea voluptate velit.','At vero eos et accusamus et iusto odio dignissimos ducimus.','Et harum quidem rerum facilis est et expedita distinctio.'];
+ const W=[...new Set(S.join(' ').toLowerCase().replace(/[^a-z ]/g,'').split(/\s+/).filter(Boolean))];
+ const LIM={para:20,sent:100,words:500};
+ let loKey=null,lastIdx=-1;
+ const pick=()=>{let i;do{i=Math.floor(Math.random()*S.length);}while(i===lastIdx);lastIdx=i;return S[i];};
+ const key=()=>[$('loMode').value,$('loN').value.trim(),$('loStart').checked,$('loHtml').checked].join('|');
+ window.loGo=function(){
+  const mode=$('loMode').value;
+  const raw=$('loN').value.trim().replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d));
+  if(!/^\d+$/.test(raw)){toast('Sankhya poori likho — jaise 3 ya ३ (dashamlav ya akshar nahi chalega)');return false;}
+  const n=+raw;
+  if(n<1||n>LIM[mode]){toast((mode==='para'?'Paragraphs 1 se 20':mode==='sent'?'Sentences 1 se 100':'Shabd 1 se 500')+' ke beech likho');return false;}
+  lastIdx=-1;let paras=[];
+  if(mode==='words'){
+   const ws=[];let lw='';
+   if($('loStart').checked){ws.push('Lorem');if(n>1)ws.push('ipsum');lw='ipsum';}
+   while(ws.length<n){const w=W[Math.floor(Math.random()*W.length)];if(w===lw)continue;ws.push(w);lw=w;}
+   if(!$('loStart').checked&&ws.length)ws[0]=ws[0][0].toUpperCase()+ws[0].slice(1);
+   paras=[ws.join(' ')+'.'];
+  }else if(mode==='sent'){
+   const ss=[];if($('loStart').checked){ss.push(S[0]);lastIdx=0;}
+   while(ss.length<n)ss.push(pick());
+   paras=[ss.join(' ')];
+  }else{
+   for(let p=0;p<n;p++){const c=4+Math.floor(Math.random()*3);const ss=[];
+    if(p===0&&$('loStart').checked){ss.push(S[0]);lastIdx=0;}
+    while(ss.length<c)ss.push(pick());
+    paras.push(ss.join(' '));}
+  }
+  const out=$('loHtml').checked?paras.map(t=>'<p>'+t+'</p>').join('\n'):paras.join('\n\n');
+  $('loOut').value=out;loKey=key();
+  const plain=paras.join(' ');
+  $('loStats').textContent='Kul shabd: '+plain.split(/\s+/).filter(Boolean).length+' · Akshar: '+plain.length+(mode==='para'?' · Paragraph: '+n:mode==='sent'?' · Sentence: '+n:'');
+  return true;};
+ /* Copy/Download hamesha current setting ka text dete hain — setting badal kar purana text nahi jayega. */
+ const fresh=()=>{if(loKey!==key()||!$('loOut').value.trim())return loGo();return true;};
+ window.loCopy=function(){if(fresh())copyText($('loOut').value,'Dummy text copy ho gaya ✓');};
+ window.loDl=function(){if(fresh())download($('loHtml').checked?'lorem-ipsum.html':'lorem-ipsum.txt',$('loOut').value+'\n',$('loHtml').checked?'text/html':'text/plain');};
+ ['loMode','loN','loStart','loHtml'].forEach(id=>$(id).addEventListener('input',()=>{loKey=null;$('loOut').value='';$('loStats').textContent='';$('loOut').placeholder='Setting badal gayi hai — purana text hata diya, "Generate Karo" dobara dabao.';}));
  loGo();
 };
 </script>
@@ -6154,27 +6293,196 @@ TOOL_FN.subnet=function(el){
 /* ---- CHMOD CALCULATOR ---- */
 TOOL_FN.chmod=function(el){
  const st={Owner:{r:1,w:1,x:1},Group:{r:1,w:0,x:1},Others:{r:1,w:0,x:1}};
+ const sp={setuid:0,setgid:0,sticky:0};
  el.innerHTML=`
+ <label class="lbl" for="chIn" style="margin-top:0">Octal ya symbolic permission daalo (ulta hisaab)</label>
+ <div class="frow">
+  <div class="field" style="flex:2"><input class="ti mono" id="chIn" value="755" placeholder="755, 4755, rwxr-xr-x, -rw-r--r--, u=rwx,g=rx,o=rx, u+x" autocapitalize="off" autocorrect="off" spellcheck="false"/></div>
+  <div class="field"><button class="btn btn-brand" style="width:100%" onclick="chApply()">Lagao</button></div>
+ </div>
+ <div class="result" id="chMsg" aria-live="polite" style="display:block"></div>
+ <div class="lbl">Aam istemal wale preset</div>
+ <div class="modechips" role="group" aria-label="chmod preset" style="justify-content:flex-start;margin-bottom:6px">
+  <button onclick="chPreset('644')">644 · Aam file</button>
+  <button onclick="chPreset('755')">755 · Program / Folder</button>
+  <button onclick="chPreset('600')">600 · Private file (SSH key)</button>
+  <button onclick="chPreset('700')">700 · Private folder</button>
+  <button onclick="chPreset('777')">777 · Sabko sab (khatra)</button>
+ </div>
  <div id="chGroups"></div>
- <div class="result" id="chOut" style="display:block" aria-live="polite"></div>`;
+ <div class="lbl" id="chLblSpecial">Special bits (pehla octal ank)</div>
+ <div id="chSpecial"></div>
+ <div class="frow">
+  <div class="field" style="flex:2"><label for="chFile">File / folder ka naam ya path</label><input class="ti mono" id="chFile" value="file.txt" placeholder="file.txt, script.sh, /home/user/app" autocapitalize="off" autocorrect="off" spellcheck="false"/></div>
+  <div class="field"><label for="chType">Ye kya hai?</label><select class="ti" id="chType"><option value="file" selected>File</option><option value="folder">Folder</option></select></div>
+ </div>
+ <label class="chk" for="chRec"><input type="checkbox" id="chRec"/> Folder ke andar sab par bhi lagao (-R)</label>
+ <div class="result" id="chOut" style="display:block" aria-live="polite"></div>
+ <p class="note">4 = read, 2 = write, 1 = execute — teeno ka jod hi har group ka octal ank banta hai. Special bits ka pehla ank: 4 = setuid, 2 = setgid, 1 = sticky. Folder mein execute ka matlab hai andar jana aur andar ki file kholna, read ka matlab hai andar ki list dekhna, aur write ka matlab hai andar file banana ya mitana — koi file mitana us file ki nahi, uske folder ki write permission se hota hai. Upar octal (755), symbolic (rwxr-xr-x), poori <span class="mono">ls -l</span> wali line ya <span class="mono">chmod 755 script.sh</span> jaisi command paste karke bhi ulta hisaab kar sakte ho.</p>`;
  const sym={r:'Read',w:'Write',x:'Execute'};
- const draw=()=>{
+ const spDef=[['setuid','Setuid (4)'],['setgid','Setgid (2)'],['sticky','Sticky (1)']];
+ const octOf=()=>{const d=Object.values(st).map(g=>g.r*4+g.w*2+g.x*1).join('');
+  const s=sp.setuid*4+sp.setgid*2+sp.sticky*1;return s?s+d:d;};
+ const strOf=()=>{const g=Object.values(st);
+  const xc=(grp,special,ch)=>special?(grp.x?ch:ch.toUpperCase()):(grp.x?'x':'-');
+  return [g[0],g[1],g[2]].map((grp,i)=>(grp.r?'r':'-')+(grp.w?'w':'-')+
+   xc(grp,i===0?sp.setuid:i===1?sp.setgid:sp.sticky,i===2?'t':'s')).join('');};
+ const quoteName=name=>{
+  if(/^[A-Za-z0-9_@%+=:,.\/-]+$/.test(name)&&!name.startsWith('-')&&!name.startsWith('~'))return name;
+  if(/^[A-Za-z0-9_@%+=:,.\/-]+$/.test(name)&&name.startsWith('-'))return '-- '+name;
+  return "'"+name.replace(/'/g,"'\\''")+"'";};
+ const draw=syncIn=>{
   /* Chips dobara bante hain — permission dabane par keyboard focus body par
      gir jata tha. Jo chip dabayi thi, focus wahi wapas rakho. */
-  const ae=document.activeElement,inChips=$('chGroups').contains(ae),fg=inChips&&ae.dataset?ae.dataset.g:null,fk=inChips&&ae.dataset?ae.dataset.k:null;
+  const ae=document.activeElement;
+  const inChips=$('chGroups').contains(ae)||$('chSpecial').contains(ae);
+  const fg=inChips&&ae.dataset?ae.dataset.g:null,fk=inChips&&ae.dataset?ae.dataset.k:null,
+        fs=inChips&&ae.dataset?ae.dataset.sp:null;
   $('chGroups').innerHTML=Object.keys(st).map(g=>`
    <div class="lbl" id="chLbl${g}">${g}</div>
    <div class="modechips" role="group" aria-labelledby="chLbl${g}" style="justify-content:flex-start;margin-bottom:6px">${['r','w','x'].map(k=>`<button class="${st[g][k]?'on':''}" aria-pressed="${st[g][k]?'true':'false'}" data-g="${g}" data-k="${k}">${sym[k]} (${k})</button>`).join('')}</div>`).join('');
-  $('chGroups').querySelectorAll('button').forEach(b=>b.onclick=()=>{st[b.dataset.g][b.dataset.k]=st[b.dataset.g][b.dataset.k]?0:1;draw();});
+  $('chGroups').querySelectorAll('button').forEach(b=>b.onclick=()=>{st[b.dataset.g][b.dataset.k]=st[b.dataset.g][b.dataset.k]?0:1;$('chMsg').innerHTML='';draw(true);});
+  $('chSpecial').innerHTML=`<div class="modechips" role="group" aria-labelledby="chLblSpecial" style="justify-content:flex-start;margin-bottom:6px">${spDef.map(([k,label])=>`<button class="${sp[k]?'on':''}" aria-pressed="${sp[k]?'true':'false'}" data-sp="${k}">${label}</button>`).join('')}</div>`;
+  $('chSpecial').querySelectorAll('button').forEach(b=>b.onclick=()=>{sp[b.dataset.sp]=sp[b.dataset.sp]?0:1;$('chMsg').innerHTML='';draw(true);});
   if(fg&&fk){const b=$('chGroups').querySelector(`button[data-g="${fg}"][data-k="${fk}"]`);if(b)b.focus();}
-  const oct=Object.values(st).map(g=>g.r*4+g.w*2+g.x*1).join('');
-  const str=Object.values(st).map(g=>(g.r?'r':'-')+(g.w?'w':'-')+(g.x?'x':'-')).join('');
-  window._chCmd='chmod '+oct+' file.txt';
-  $('chOut').innerHTML=`Octal: <b style="font-size:1.5rem">${oct}</b> · Symbolic: <b class="mono">${str}</b><br/><span class="mono" style="font-size:1.02rem">${window._chCmd}</span>
-  <div class="btnrow"><button class="btn btn-ghost" onclick="copyText(window._chCmd,'Command copy ho gaya')">Command Copy Karo</button></div>
-  ${st.Others.w?'<br/><span style="color:var(--danger)"><b>Warning:</b> Others ko Write permission hai — koi bhi is file ko badal sakta hai. Aam taur par ye band rakho.</span>':''}<br/><span style="color:var(--muted);font-size:.87rem">Upar ke buttons dabakar permission on/off karo — 4 = read, 2 = write, 1 = execute; teeno ka jod hi octal ank banta hai.</span>`;
+  if(fs){const b=$('chSpecial').querySelector(`button[data-sp="${fs}"]`);if(b)b.focus();}
+  const oct=octOf(),str=strOf(),folder=$('chType').value==='folder',rec=$('chRec').checked;
+  const rawName=$('chFile').value.trim(),name=rawName||'file.txt';
+  const badName=/[\n\r\0]/.test(rawName);
+  const clause=['u','g','o'].map((w,i)=>{const g=Object.values(st)[i];
+   return w+'='+(g.r?'r':'')+(g.w?'w':'')+(g.x?'x':'');}).join(',')+
+   ',u'+(sp.setuid?'+s':'-s')+',g'+(sp.setgid?'+s':'-s')+',o'+(sp.sticky?'+t':'-t');
+  window._chCmd=badName?'':'chmod '+(rec?'-R ':'')+oct+' '+quoteName(name);
+  window._chSymCmd=badName?'':'chmod '+(rec?'-R ':'')+clause+' '+quoteName(name);
+  if(syncIn)$('chIn').value=oct;
+  const warn=[];
+  if(badName)warn.push('File ke naam mein nayi line hai — command nahi bani. Naam ek hi line mein likho.');
+  if(!rawName)warn.push('File ka naam khaali hai, isliye command mein file.txt rakha hai — asal naam likh do.');
+  if(st.Others.w)warn.push('<b>Warning:</b> Others ko Write permission hai — system ka koi bhi user is '+(folder?'folder':'file')+' ko badal sakta hai. Aam taur par ye band rakho.');
+  if(oct.endsWith('777'))warn.push('<b>777 khatarnak hai</b> — sabko padhna, likhna aur chalana mil gaya. Website/folder ki dikkat ka hal 777 nahi hota; pehle owner/group sahi karo, phir 755 (folder) ya 644 (file) rakho.');
+  if(sp.setuid)warn.push('<b>Setuid:</b> ye program chalane wale ki jagah file ke owner ke adhikar se chalega — sirf bharosemand program par lagao. Aam shell script par Linux mein setuid ka asar nahi hota.');
+  if(sp.setgid)warn.push('<b>Setgid:</b> '+(folder?'is folder mein bani nayi file ko folder wala group milega (team folder mein kaam ka hai).':'ye program group ke adhikar se chalega — sirf bharosemand program par lagao.'));
+  if(sp.sticky)warn.push('<b>Sticky:</b> '+(folder?'is folder mein har user sirf apni file mita payega, doosre ki nahi (jaise /tmp).':'aam file par sticky ka aajkal koi asar nahi hota — ye folder ke liye hai (jaise /tmp).'));
+  if(!st.Owner.r&&!st.Owner.w)warn.push('Owner ko khud bhi padhne/likhne ki permission nahi hai — file khulegi nahi, haan owner chmod karke permission wapas de sakta hai.');
+  if(folder)Object.keys(st).forEach(g=>{if((st[g].r||st[g].w)&&!st[g].x)warn.push(g+' ko folder mein execute nahi hai — '+(st[g].r?'andar ki list dikhegi, par andar ki file nahi khulegi.':'andar nayi file nahi ban payegi.'));});
+  if(rec)warn.push('<b>-R:</b> yehi permission folder ke andar ki har file aur folder par lagegi. Aam taur par file 644 aur folder 755 alag-alag hote hain — -R 755 se andar ki aam file bhi execute ho jayegi, soch kar chalao.');
+  const matlab=g=>{const p=[];
+   if(st[g].r)p.push(folder?'andar ki list dekh sakta hai':'padh sakta hai');
+   if(st[g].w)p.push(folder?'andar file bana/mita sakta hai':'likh/badal sakta hai');
+   if(st[g].x)p.push(folder?'andar ja sakta hai':'chala sakta hai');
+   return p.length?p.join(', '):'koi permission nahi';};
+  const aam={'644':'Aam file ke liye sahi hai.','755':'Program ya folder ke liye aam hai.','600':'Private file (jaise SSH key) ke liye sahi hai — SSH 600 se zyada khuli key ko mana kar deta hai.','700':'Private folder ke liye sahi hai.','640':'Group ke saath padhne wali file ke liye theek hai.','664':'Group ke saath milkar kaam wali file ke liye theek hai.'}[oct];
+  $('chOut').innerHTML=`Octal: <b style="font-size:1.5rem">${oct}</b>${oct.length===3?' <span style="color:var(--muted)">(4-ank mein 0'+oct+')</span>':''} · Symbolic: <b class="mono">${str}</b> · <span class="mono">${folder?'d':'-'}${str}</span> <span style="color:var(--muted)">(ls -l jaisa)</span><br/>
+  <span class="mono" style="font-size:1.02rem">${badName?'—':esc(window._chCmd)}</span><br/>
+  <span class="mono" style="color:var(--muted)">${badName?'':esc(window._chSymCmd)}</span>
+  <div class="btnrow"><button class="btn btn-ghost" onclick="chCopyOct()">Octal Command Copy Karo</button>
+  <button class="btn btn-ghost" onclick="chCopySym()">Symbolic Command Copy Karo</button></div>
+  <table class="mini"><tr><td>Owner</td><td>${matlab('Owner')}</td></tr>
+  <tr><td>Group</td><td>${matlab('Group')}</td></tr>
+  <tr><td>Others</td><td>${matlab('Others')}</td></tr></table>
+  ${aam?'<br/><span style="color:var(--muted)">'+aam+'</span>':''}
+  ${warn.length?'<br/><span style="color:var(--danger)">'+warn.join('<br/>')+'</span>':''}`;
  };
- draw();
+ window.chCopyOct=function(){if(!window._chCmd){toast('Pehle file ka naam sahi karo — command bani hi nahi');return;}
+  copyText(window._chCmd,'Command copy ho gaya');};
+ window.chCopySym=function(){if(!window._chSymCmd){toast('Pehle file ka naam sahi karo — command bani hi nahi');return;}
+  copyText(window._chSymCmd,'Symbolic command copy ho gaya');};
+ window.chPreset=function(oct){
+  const d=oct.split('').map(Number);
+  ['Owner','Group','Others'].forEach((g,i)=>{st[g].r=d[i]&4?1:0;st[g].w=d[i]&2?1:0;st[g].x=d[i]&1?1:0;});
+  sp.setuid=sp.setgid=sp.sticky=0;$('chMsg').innerHTML='';draw(true);};
+ const fail=m=>{$('chMsg').innerHTML='<span style="color:var(--danger)">'+m+'</span>';};
+ window.chApply=function(){
+  let raw=$('chIn').value.trim().replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+  if(!raw){fail('Pehle permission daalo — jaise 755, rwxr-xr-x ya u=rwx,g=rx,o=rx.');return;}
+  let mode=raw,note='';
+  const cmdM=/^chmod\s+(.+)$/s.exec(raw);
+  if(cmdM){let rest=cmdM[1].trim();
+   if(/^(-R|--recursive)\s+/.test(rest)){$('chRec').checked=true;rest=rest.replace(/^(-R|--recursive)\s+/,'');note='-R bhi lag gaya hai. ';}
+   const spAt=rest.search(/\s/);
+   if(spAt<0)mode=rest;
+   else{mode=rest.slice(0,spAt);let fn=rest.slice(spAt).trim();
+    if(/^'.*'$/.test(fn)||/^".*"$/.test(fn))fn=fn.slice(1,-1);
+    if(fn&&fn!=='--'){$('chFile').value=fn;note+='File ka naam command se le liya. ';}}
+  }else if(/\s/.test(raw)){
+   const toks=raw.split(/\s+/);
+   if(/^[dlbcps-][rwxstST-]{9}[.+@]?$/.test(toks[0])&&toks.length>=9){
+    mode=toks[0];$('chFile').value=toks[toks.length-1];
+    note='ls -l wali line se permission aur file ka naam le liya. ';
+    if(toks[0][0]==='l')note+='Ye symlink hai — chmod ka asar asal file par padta hai, link par nahi. ';
+    if(/[.+@]$/.test(toks[0]))note+='Aakhir ka nishan ACL/SELinux batata hai, wo yaha nahi dikhaya gaya. ';
+   }else if(/^[0-7]{1,4}$/.test(toks[0])||/^[rwxstST-]{9}$/.test(toks[0])||/^[ugoa]+[=+-]/.test(toks[0])){
+    mode=toks[0];$('chFile').value=toks.slice(1).join(' ');note='File ka naam saath se le liya. ';
+   }else{fail('Samajh nahi aaya — sirf permission daalo (755 / rwxr-xr-x / u+x), ya poori ls -l line, ya chmod wali command paste karo.');return;}
+  }
+  const setFromDigits=(spD,d)=>{sp.setuid=spD&4?1:0;sp.setgid=spD&2?1:0;sp.sticky=spD&1?1:0;
+   ['Owner','Group','Others'].forEach((g,i)=>{st[g].r=d[i]&4?1:0;st[g].w=d[i]&2?1:0;st[g].x=d[i]&1?1:0;});};
+  if(/^\d+$/.test(mode)){
+   if(/[89]/.test(mode)){fail('Octal mein sirf 0–7 chalte hain, 8/9 nahi — har ank 4 (read) + 2 (write) + 1 (execute) ka jod hai, isliye 7 se bada ank ban hi nahi sakta.');return;}
+   if(mode.length>4){fail('Octal permission 3 ya 4 ank ki hoti hai (jaise 644, 755, 4755) — tumne '+mode.length+' ank diye hain.');return;}
+   const padded=mode.padStart(4,'0');
+   if(mode.length<3)note+='Dhyaan do: chmod '+mode+' ka asal matlab '+padded.slice(1)+' hota hai (aage ke ank 0 maane jate hain) — wahi lagaya hai. ';
+   setFromDigits(+padded[0],padded.slice(1).split('').map(Number));
+  }else if(/^[dlbcps-]?[rwxstST-]{9}$/.test(mode)){
+   let s=mode;
+   if(s.length===10){$('chType').value=s[0]==='d'?'folder':'file';s=s.slice(1);}
+   const groups=['Owner','Group','Others'],want=[['r','w','x-s-S'],['r','w','x-s-S'],['r','w','x-t-T']];
+   for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+    const c=s[i*3+j],ok=j<2?(c===want[i][j][0]||c==='-'):(want[i][j].includes(c)||c==='-');
+    if(!ok){fail(groups[i]+' ke '+(j+1)+'ve sthan par "'+esc(c)+'" nahi chalega — waha '+(j===0?'r ya -':j===1?'w ya -':i===2?'x, t, T ya -':'x, s, S ya -')+' hota hai. Poora roop aisa hota hai: rwxr-xr-x (har group ke 3 akshar).');return;}}
+   ['Owner','Group','Others'].forEach((g,i)=>{st[g].r=s[i*3]==='r'?1:0;st[g].w=s[i*3+1]==='w'?1:0;
+    st[g].x='xst'.includes(s[i*3+2])?1:0;});
+   sp.setuid='sS'.includes(s[2])?1:0;sp.setgid='sS'.includes(s[5])?1:0;sp.sticky='tT'.includes(s[8])?1:0;
+   if(/[ST]/.test(s))note+='Bada S/T matlab special bit on hai par execute off hai — aam taur par ye galti ki nishani hai, check kar lo. ';
+  }else if(/^[ugoa]*[=+-]/.test(mode)){
+   const clauses=mode.split(',');
+   /* Pehle poori jaanch, phir lagao — aadha clause lag kar baaki galat
+      nikle to permission aadhi badli reh jati. */
+   const parsed=[];
+   for(const cl of clauses){
+    const m=/^([ugoa]*)(.*)$/.exec(cl);
+    if(!m[1]){fail('"'+esc(cl)+'" mein u/g/o/a nahi hai — bina iske asal chmod par umask ka asar padta hai, pakka jawab nahi milta. u (owner), g (group), o (others) ya a (sab) likho, jaise u+x ya a-w.');return;}
+    if(!m[2]){fail('"'+esc(cl)+'" adhoora hai — u/g/o/a ke baad +, - ya = aur permission likho, jaise u+x.');return;}
+    let rest=m[2];const segs=[];
+    while(rest){const sm=/^([=+-])([rwxXst]*)(.*)$/.exec(rest);
+     if(!sm){fail('"'+esc(cl)+'" samajh nahi aaya — roop aisa hota hai: u+x, g-w, o=rx, a=r. Permission sirf r, w, x, X, s, t hote hain.');return;}
+     segs.push([sm[1],sm[2]]);rest=sm[3];}
+    for(const [op,perms] of segs){
+     if(perms.includes('s')&&m[1]==='o'){fail('o+s nahi hota — setuid/setgid sirf u (owner) aur g (group) ke saath lagta hai, jaise u+s.');return;}
+     if(perms.includes('t')&&!/^[oa]+$/.test(m[1])){fail('Sticky bit sirf o ya a ke saath lagta hai, jaise o+t — u+t/g+t nahi hota.');return;}}
+    parsed.push([m[1],segs]);}
+   const hadX=st.Owner.x||st.Group.x||st.Others.x,folder=$('chType').value==='folder';
+   for(const [who,segs] of parsed){
+    const gs=who.includes('a')?['Owner','Group','Others']:
+     [...new Set(who.split(''))].map(c=>({u:'Owner',g:'Group',o:'Others'}[c]));
+    for(const [op,perms] of segs){
+     const val={r:perms.includes('r'),w:perms.includes('w'),
+      x:perms.includes('x')||(perms.includes('X')&&(folder||hadX))};
+     gs.forEach(g=>{['r','w','x'].forEach(k=>{
+      if(op==='=')st[g][k]=val[k]?1:0;
+      else if(op==='+'){if(val[k])st[g][k]=1;}
+      else if(val[k])st[g][k]=0;});});
+     const spFor={u:'setuid',g:'setgid',o:'sticky'};
+     [...new Set(who.includes('a')?['u','g','o']:who.split(''))].forEach(c=>{
+      if(op==='='){if(c==='o')sp.sticky=perms.includes('t')?1:0;
+       else sp[spFor[c]]=perms.includes('s')?1:0;}
+      else if(op==='+'){if(c==='o'&&perms.includes('t'))sp.sticky=1;
+       if(c!=='o'&&perms.includes('s'))sp[spFor[c]]=1;}
+      else{if(c==='o'&&perms.includes('t'))sp.sticky=0;
+       if(c!=='o'&&perms.includes('s'))sp[spFor[c]]=0;}});}}
+   if(mode.includes('X'))note+='Bada X matlab: execute sirf tab, jab folder ho ya kisi ke paas pehle se execute ho — usi hisaab se lagaya hai. ';
+   note+='Symbolic clause maujooda permission par lagaya hai. ';
+  }else{
+   fail('Ye permission samajh nahi aayi — octal (755, 4755), symbolic (rwxr-xr-x, -rw-r--r--) ya clause (u=rwx,g=rx,o=rx / u+x) daalo.');return;}
+  draw(false);
+  $('chIn').value=mode;
+  $('chMsg').innerHTML=note+'Lag gaya: <b class="mono">'+octOf()+'</b> · <b class="mono">'+strOf()+'</b>';
+ };
+ $('chIn').addEventListener('keydown',e=>{if(e.key==='Enter')window.chApply();});
+ $('chFile').addEventListener('input',()=>draw(false));
+ $('chType').addEventListener('change',()=>draw(false));
+ $('chRec').addEventListener('change',()=>draw(false));
+ draw(true);
 };
 </script>
 
@@ -6368,75 +6676,277 @@ TOOL_FN.metatag=function(el){
 TOOL_FN.aspect=function(el){
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label for="arW">Width</label><input class="ti" id="arW" type="number" min="1" value="1920"/></div>
-  <div class="field"><label for="arH">Height</label><input class="ti" id="arH" type="number" min="1" value="1080"/></div>
+  <div class="field"><label for="arW">Width</label><input class="ti" id="arW" type="text" inputmode="numeric" autocomplete="off" value="1920"/></div>
+  <div class="field"><label for="arH">Height</label><input class="ti" id="arH" type="text" inputmode="numeric" autocomplete="off" value="1080"/></div>
  </div>
+ <p class="note">Poora size ek saath bhi paste kar sakte ho — jaise <b>1920x1080</b>, <b>1080×1920</b>, <b>16:9</b> ya <b>1080p</b> — Width wale box mein daalo, dono bhar jayenge. Hindi ank (१९२०) aur comma (1,920) bhi chalte hain.</p>
  <div class="modechips" role="group" aria-label="Aspect ratio preset chuno" style="justify-content:flex-start;margin-top:12px" id="arPresets"></div>
+ <div class="btnrow">
+  <button class="btn btn-ghost" id="arSwap" type="button">Width ↔ Height Ulta Karo</button>
+  <button class="btn btn-ghost" id="arCopy" type="button">Hisaab Copy Karo</button>
+  <button class="btn btn-ghost" id="arCss" type="button">CSS aspect-ratio Copy</button>
+ </div>
  <div class="result" id="arOut" aria-live="polite" style="display:block"></div>
  <div class="frow">
-  <div class="field"><label for="arTW">Nayi Width daalo</label><input class="ti" id="arTW" type="number" min="1" value="1280"/></div>
-  <div class="field"><label for="arTH">Ya Nayi Height daalo</label><input class="ti" id="arTH" type="number" min="1" placeholder="Khali chhodo"/></div>
+  <div class="field"><label for="arTW">Nayi Width daalo</label><input class="ti" id="arTW" type="text" inputmode="numeric" autocomplete="off" value="1280"/></div>
+  <div class="field"><label for="arTH">Ya Nayi Height daalo</label><input class="ti" id="arTH" type="text" inputmode="numeric" autocomplete="off" placeholder="Khali chhodo"/></div>
  </div>
+ <p class="note">Dono nayi width aur height bhar doge to <b>fit</b> (poori photo andar, khaali jagah ke saath) aur <b>fill</b> (box bhar jayega, kinare crop honge) — dono hisaab dikhenge. Thumbnail/poster ke liye yahi kaam aata hai.</p>
  <div class="result" id="arOut2" aria-live="polite"></div>`;
- const presets=[[16,9],[4,3],[1,1],[9,16],[21,9],[3,2]];
- $('arPresets').innerHTML=presets.map(p=>`<button data-w="${p[0]}" data-h="${p[1]}" aria-pressed="false">${p[0]}:${p[1]}</button>`).join('');
+ /* Preset par asal mashhoor dimension rakho — pehle 21:9 par 1911×819 jaisa
+    ajeeb size ban jata tha, 1:1 par 1920×1920. */
+ const presets=[[16,9,1920,1080],[9,16,1080,1920],[1,1,1080,1080],[4,5,1080,1350],[4,3,1600,1200],[3,4,1200,1600],[3,2,1800,1200],[2,3,1200,1800],[21,9,2520,1080]];
+ $('arPresets').innerHTML=presets.map(p=>`<button data-w="${p[0]}" data-h="${p[1]}" data-dw="${p[2]}" data-dh="${p[3]}" aria-pressed="false">${p[0]}:${p[1]}</button>`).join('');
  /* Chuna preset screen reader ko bhi pata chale — sirf rang se nahi.
     Manual width/height kisi preset ke ratio se mile to wahi pressed dikhe. */
  function syncPresets(w,h){$('arPresets').querySelectorAll('button').forEach(b=>{const on=w>0&&h>0&&w*(+b.dataset.h)===h*(+b.dataset.w);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
- $('arPresets').querySelectorAll('button').forEach(b=>b.onclick=()=>{const pw=+b.dataset.w,ph=+b.dataset.h;const k=Math.max(1,Math.round(1920/pw));$('arW').value=pw*k;$('arH').value=ph*k;calc();});
+ $('arPresets').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('arW').value=b.dataset.dw;$('arH').value=b.dataset.dh;calc();});
  const gcd=(a,b)=>b?gcd(b,a%b):a;
+ const KNOWN={'640x480':'VGA','800x600':'SVGA','1024x768':'XGA','1280x720':'HD (720p)','1366x768':'aam laptop screen','1600x900':'HD+','1920x1080':'Full HD (1080p)','2560x1440':'QHD (1440p)','3840x2160':'4K UHD','7680x4320':'8K UHD','2048x1080':'DCI 2K','4096x2160':'DCI 4K','720x1280':'vertical HD — Reels/Shorts','1080x1920':'vertical Full HD — Reels/Shorts','1080x1080':'square post (1:1)','1080x1350':'4:5 portrait post','1200x628':'link-share preview size'};
+ const P_MAP={'720p':[1280,720],'1080p':[1920,1080],'1440p':[2560,1440],'2160p':[3840,2160],'4320p':[7680,4320],'4k':[3840,2160],'8k':[7680,4320]};
+ let arSummary=null,arCssTxt=null;
+ /* Ek box ki value samjho: akela number, joda (1920x1080 / 16:9), ya 1080p/4K.
+    Galat value par chup-chaap aadha number (1920abc → 1920) kabhi mat lo. */
+ function parseDim(raw){
+  let s=String(raw).replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).trim().toLowerCase();
+  if(!s)return{empty:true};
+  if(P_MAP[s])return{pair:P_MAP[s],named:s.toUpperCase()};
+  const pair=s.match(/^([\d,]+)\s*(?:x|×|\*|by|:|\/)\s*([\d,]+)\s*(?:px)?$/);
+  if(pair){
+   const a=+pair[1].replace(/,/g,''),b=+pair[2].replace(/,/g,'');
+   if(a<1||b<1||a>1e6||b>1e6)return{err:'Size 1 se 10,00,000 (10 lakh) ke beech rakho.'};
+   return{pair:[a,b]};
+  }
+  s=s.replace(/\s*px$/,'').replace(/,/g,'');
+  if(/^\d+\.0+$/.test(s))s=s.split('.')[0];
+  if(/^\d+\.\d+$/.test(s))return{err:'Dimension poori sankhya (bina dashamlav) mein daalo — jaise 1920, 1920.5 nahi.'};
+  if(/^-\d+$/.test(s))return{err:'Dimension negative nahi ho sakti — 1 ya usse badi sankhya daalo.'};
+  if(!/^\d+$/.test(s))return{err:'Sirf number daalo, ya poora size ek saath — jaise 1920x1080, 16:9 ya 1080p.'};
+  const v=+s;
+  if(v<1||v>1e6)return{err:'Dimension 1 se 10,00,000 (10 lakh) ke beech daalo — isse badi dimension par hisaab sahi nahi baithega.'};
+  return{v};
+ }
  function calc(){
-  const w=num($('arW').value),h=num($('arH').value);
-  if(w===null||h===null||!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>1e6||h>1e6){syncPresets(0,0);$('arOut').innerHTML='Width aur height poori sankhya mein 1 se 10,00,000 (10 lakh) ke beech daalo — isse badi dimension par hisaab sahi nahi baithega.';$('arOut2').innerHTML='';return;}
+  arSummary=null;arCssTxt=null;
+  const pw=parseDim($('arW').value),ph=parseDim($('arH').value);
+  let w,h,pairNote='';
+  if(pw.pair){[w,h]=pw.pair;pairNote=' (poora size ek box se liya gaya hai)';}
+  else if(ph.pair){[w,h]=ph.pair;pairNote=' (poora size ek box se liya gaya hai)';}
+  else if(pw.err||ph.err||pw.empty||ph.empty){
+   syncPresets(0,0);
+   $('arOut').innerHTML=(pw.err||ph.err)||'Width aur height dono daalo — ya ek box mein poora size likho, jaise 1920x1080.';
+   $('arOut2').innerHTML='';return;
+  }else{w=pw.v;h=ph.v;}
   syncPresets(w,h);
-  const g=gcd(w,h);
-  const disp=(w*9===h*21)?'21 : 9':(w/g)+' : '+(h/g);
+  const g=gcd(w,h),rw=w/g,rh=h/g;
+  const disp=(w*9===h*21)?'21 : 9':rw+' : '+rh;
+  const orient=w>h?'Landscape (chaudi)':w<h?'Portrait (khadi)':'Square (barabar)';
+  const known=KNOWN[w+'x'+h];
   /* Decimal fmtNum se: 1×10,00,000 jaisi patli image par toFixed(3) '0.000' dikhata tha, jabki asal ratio 0.000001 hai. */
-  $('arOut').innerHTML=`Aspect Ratio: <b style="font-size:1.35rem">${disp}</b> <span style="color:var(--muted)">(decimal: ${fmtNum(w/h,3)})</span>`;
-  const tw=num($('arTW').value),th=num($('arTH').value);
+  let html=`Aspect Ratio: <b style="font-size:1.35rem">${disp}</b> <span style="color:var(--muted)">(decimal: ${fmtNum(w/h,3)})</span>${pairNote}<br/>`+
+   `${w.toLocaleString('en-IN')} × ${h.toLocaleString('en-IN')} · ${orient} · ${fmtNum(w*h/1e6,2)} megapixel`+
+   (known?` · <b>${known}</b>`:'');
+  /* 1366×768 ka exact ratio 683:384 hai — student ko "lagbhag 16:9" hi kaam ka hai.
+     Chhota approx (32 tak ke ank) 1% ke andar mile to farq ke saath batao. */
+  if(rw>32||rh>32){
+   let best=null;
+   for(let p=1;p<=32;p++)for(let q=1;q<=32;q++){
+    const err=Math.abs(w/h-p/q)/(w/h);
+    if(!best||err<best.err)best={p,q,err};
+   }
+   if(best&&best.err>0&&best.err<0.01)html+=`<br/><span style="color:var(--muted)">Lagbhag <b>${best.p} : ${best.q}</b> hai (sirf ${fmtNum(best.err*100,2)}% ka farq) — exact ratio upar wala hi hai.</span>`;
+  }
+  if(w%2||h%2)html+=`<br/><span style="color:var(--muted)">Dhyaan do: ${w%2?'width':'height'} odd hai — kai video encoder (H.264) even dimension maangte hain, to video ke liye ${w%2?w+1:w} × ${h%2?h+1:h} rakho.</span>`;
+  $('arOut').innerHTML=html;
+  arCssTxt=`aspect-ratio: ${rw} / ${rh};`;
+  arSummary=`${w} × ${h} — Aspect Ratio ${disp.replace(/ /g,'')} (decimal ${fmtNum(w/h,3)}), ${orient}, ${fmtNum(w*h/1e6,2)} megapixel`+(known?`, ${known}`:'');
+  /* Nayi size: ek box mein joda aaye to wohi box (fit/fill) ban jata hai. */
+  const ptw=parseDim($('arTW').value),pth=parseDim($('arTH').value);
+  let tw=null,th=null;
+  if(ptw.pair){[tw,th]=ptw.pair;}
+  else if(pth.pair){[tw,th]=pth.pair;}
+  else{
+   if(ptw.err||pth.err){$('arOut2').innerHTML=ptw.err||pth.err;return;}
+   tw=ptw.empty?null:ptw.v;th=pth.empty?null:pth.v;
+  }
   /* Round ki hui dimension ke saath asal hisaab bhi: asal 0.000001px ko chup-chaap 1px dikhane se ratio exact lagta tha, jabki hai nahi. */
   const exactNote=(exact,rounded)=>exact===rounded?'':` <span style="color:var(--muted)">(asal hisaab ${fmtNum(exact,4)}px hai${exact<1?' — 1px se kam hai, isliye sabse chhota 1 dikhaya hai aur ratio exact nahi rahega':', round karke dikhaya hai'})</span>`;
-  if((tw!==null&&(!Number.isInteger(tw)||tw<1||tw>1e6))||(th!==null&&(!Number.isInteger(th)||th<1||th>1e6))){$('arOut2').innerHTML='Nayi width/height poori sankhya mein 1 se 10,00,000 (10 lakh) ke beech daalo.';}
-  else if(tw){const exact=tw*h/w,nh=Math.max(1,Math.round(exact));$('arOut2').innerHTML=`Width <b>${tw}</b> rakhne par Height = <b style="font-size:1.2rem">${nh}</b>${exactNote(exact,nh)}${th?' <span style="color:var(--muted)">(dono bhare hain, isliye width wala hisaab liya gaya; height wala chahiye to nayi width khaali karo)</span>':''}`;}
-  else if(th){const exact=th*w/h,nw=Math.max(1,Math.round(exact));$('arOut2').innerHTML=`Height <b>${th}</b> rakhne par Width = <b style="font-size:1.2rem">${nw}</b>${exactNote(exact,nw)}`;}
+  const scaleNote=scale=>scale>1?' <span style="color:var(--muted)">(asal se bada kar rahe ho — size badhega, quality nahi)</span>':'';
+  if(tw&&th){
+   if(tw*h===th*w){
+    $('arOut2').innerHTML=`Naya size <b>${tw} × ${th}</b> — ratio bilkul wahi hai, na crop hoga na khaali jagah bachegi.${scaleNote(tw/w)}`;
+    arSummary+=` | Naya size ${tw} × ${th} (ratio wahi)`;
+   }else{
+    const fitS=Math.min(tw/w,th/h),fillS=Math.max(tw/w,th/h);
+    const fitW=Math.max(1,Math.min(tw,Math.round(w*fitS))),fitH=Math.max(1,Math.min(th,Math.round(h*fitS)));
+    const fillW=Math.max(tw,Math.round(w*fillS)),fillH=Math.max(th,Math.round(h*fillS));
+    const crop=(1-(tw*th)/(w*fillS*h*fillS))*100;
+    $('arOut2').innerHTML=
+     `Box <b>${tw} × ${th}</b> ke liye:<br/>`+
+     `<b>Fit</b> (poori photo andar): <b>${fitW} × ${fitH}</b> — ${tw-fitW>0?'side mein '+(tw-fitW)+'px':''}${tw-fitW>0&&th-fitH>0?' aur ':''}${th-fitH>0?'upar-neeche '+(th-fitH)+'px':''} khaali jagah bachegi.<br/>`+
+     `<b>Fill</b> (box poora bharega): <b>${fillW} × ${fillH}</b> bana kar beech se crop karo — lagbhag <b>${fmtNum(crop,1)}%</b> hissa katega.${scaleNote(fillS)}`;
+    arSummary+=` | Box ${tw} × ${th}: Fit ${fitW} × ${fitH}, Fill ${fillW} × ${fillH} (crop ~${fmtNum(crop,1)}%)`;
+   }
+  }
+  else if(tw){const exact=tw*h/w,nh=Math.max(1,Math.round(exact));$('arOut2').innerHTML=`Width <b>${tw}</b> rakhne par Height = <b style="font-size:1.2rem">${nh}</b>${exactNote(exact,nh)}${scaleNote(tw/w)}`;arSummary+=` | Width ${tw} par Height ${nh}`;}
+  else if(th){const exact=th*w/h,nw=Math.max(1,Math.round(exact));$('arOut2').innerHTML=`Height <b>${th}</b> rakhne par Width = <b style="font-size:1.2rem">${nw}</b>${exactNote(exact,nw)}${scaleNote(th/h)}`;arSummary+=` | Height ${th} par Width ${nw}`;}
   else $('arOut2').innerHTML='';
  }
+ /* Joda likhne par box turant mat badlo (1920x1 type karte hi height 1 ho jati) —
+    hisaab upar live dikhta hai; box se bahar jaane par dono box bhar do. */
+ function normalizePair(idA,idB){
+  const p=parseDim($(idA).value);
+  if(p.pair){$(idA).value=p.pair[0];$(idB).value=p.pair[1];calc();}
+ }
+ $('arW').addEventListener('change',()=>normalizePair('arW','arH'));
+ $('arH').addEventListener('change',()=>normalizePair('arH','arW'));
+ $('arTW').addEventListener('change',()=>normalizePair('arTW','arTH'));
+ $('arTH').addEventListener('change',()=>normalizePair('arTH','arTW'));
+ $('arSwap').onclick=()=>{
+  const pw=parseDim($('arW').value),ph=parseDim($('arH').value);
+  if(pw.pair){$('arW').value=pw.pair[1];$('arH').value=pw.pair[0];}
+  else{const t=$('arW').value;$('arW').value=$('arH').value;$('arH').value=t;}
+  calc();
+ };
+ $('arCopy').onclick=()=>{if(arSummary)copyText(arSummary,'Hisaab copy ho gaya ✓');else toast('Pehle sahi width/height daalo — copy karne ko hisaab nahi hai');};
+ $('arCss').onclick=()=>{if(arCssTxt)copyText(arCssTxt,'CSS copy ho gaya ✓');else toast('Pehle sahi width/height daalo — copy karne ko CSS nahi hai');};
  ['arW','arH','arTW','arTH'].forEach(id=>$(id).addEventListener('input',calc));
  calc();
 };
 
 /* ---- KEYCODE FINDER ---- */
 TOOL_FN.keycode=function(el){
+ const NAMED=[
+  ['Escape','Escape',27,'esc'],['Tab','Tab',9,''],['Backspace','Backspace',8,'bksp'],['Enter','Enter',13,'return'],
+  ['Shift (left)','ShiftLeft',16,'shift'],['Shift (right)','ShiftRight',16,'shift'],['Ctrl (left)','ControlLeft',17,'ctrl control'],['Ctrl (right)','ControlRight',17,'ctrl control'],
+  ['Alt (left)','AltLeft',18,'alt'],['Alt (right)','AltRight',18,'alt altgraph'],['Pause','Pause',19,'break'],['CapsLock','CapsLock',20,'caps'],
+  ['Space','Space',32,'spacebar khali'],['PageUp','PageUp',33,'pgup'],['PageDown','PageDown',34,'pgdn'],['End','End',35,''],['Home','Home',36,''],
+  ['ArrowLeft','ArrowLeft',37,'left arrow baayein'],['ArrowUp','ArrowUp',38,'up arrow upar'],['ArrowRight','ArrowRight',39,'right arrow daayein'],['ArrowDown','ArrowDown',40,'down arrow neeche'],
+  ['Insert','Insert',45,'ins'],['Delete','Delete',46,'del'],['Meta / Windows (left)','MetaLeft',91,'windows command cmd meta'],['Meta / Windows (right)','MetaRight',92,'windows command cmd meta'],['ContextMenu','ContextMenu',93,'menu'],
+  ['NumLock','NumLock',144,'num'],['ScrollLock','ScrollLock',145,'scroll'],
+  ['; / :','Semicolon',186,'semicolon'],['= / +','Equal',187,'equal plus'],[', / <','Comma',188,'comma'],['- / _','Minus',189,'minus dash hyphen'],['. / >','Period',190,'period dot'],['/ / ?','Slash',191,'slash'],['` / ~','Backquote',192,'backtick tilde'],
+  ['[ / {','BracketLeft',219,'bracket'],['\\ / |','Backslash',220,'backslash'],['] / }','BracketRight',221,'bracket'],["' / \"",'Quote',222,'quote apostrophe'],
+  ['Numpad *','NumpadMultiply',106,'numpad multiply guna'],['Numpad +','NumpadAdd',107,'numpad add jod'],['Numpad -','NumpadSubtract',109,'numpad subtract ghata'],['Numpad .','NumpadDecimal',110,'numpad decimal dot'],['Numpad /','NumpadDivide',111,'numpad divide bhaag'],['Numpad Enter','NumpadEnter',13,'numpad return']
+ ];
+ const DB=NAMED.map(a=>({key:a[0].length===1?a[0]:a[0].split(' ')[0],label:a[0],code:a[1],keyCode:a[2],alias:a[3],loc:a[1].endsWith('Left')?1:a[1].endsWith('Right')?2:a[1].startsWith('Numpad')?3:0}));
+ for(let i=0;i<26;i++){const L=String.fromCharCode(65+i);DB.push({key:L.toLowerCase(),label:L+' (letter)',code:'Key'+L,keyCode:65+i,alias:'letter '+L.toLowerCase(),loc:0});}
+ for(let i=0;i<=9;i++){DB.push({key:String(i),label:i+' (upar wali row)',code:'Digit'+i,keyCode:48+i,alias:'digit number '+i,loc:0});DB.push({key:String(i),label:'Numpad '+i,code:'Numpad'+i,keyCode:96+i,alias:'numpad digit number '+i,loc:3});}
+ for(let i=1;i<=12;i++)DB.push({key:'F'+i,label:'F'+i+' (function key)',code:'F'+i,keyCode:111+i,alias:'function f'+i,loc:0});
  el.innerHTML=`
  <div id="kcBox" tabindex="0" aria-label="Keycode box — click karke keyboard ki key dabao" style="background:var(--navy);color:#fff;border-radius:18px;padding:30px 22px;text-align:center;cursor:pointer">
   <p id="kcState" style="color:var(--navy-muted);font-weight:700;font-size:.88rem">Is box par click karo, phir keyboard ki koi bhi key dabao</p>
   <p id="kcKey" style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.6rem,9vw,3rem);font-weight:800;margin-top:8px;line-height:1.1;overflow-wrap:anywhere">⌨️</p>
+  <p id="kcShortcut" style="font-weight:800;margin-top:6px;min-height:1.2em"></p>
  </div>
- <div class="result" id="kcOut" style="display:block" aria-live="polite">JavaScript keyboard events ke liye: <b>e.key</b> (asli character), <b>e.code</b> (physical key ki jagah) aur purana <b>e.keyCode</b> — teeno yaha live dikhenge.</div>
- <p class="note">Tab dabane par focus box se bahar chala jayega (ye keyboard navigation ke liye zaroori hai), aur Ctrl+W jaise browser shortcut page tak aate hi nahi — isliye ye dono yaha sahi se nahi dikhenge.</p>`;
- const box=$('kcBox');
+ <label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px"><input type="checkbox" id="kcTrap" style="margin-top:3px"> <span><b>Tab / F1 jaise key bhi yahi pakdo</b> — tick karne par box ke andar Tab se focus bahar nahi jayega. Kaam ho jaye to tick hata do, warna keyboard navigation rukegi.</span></label>
+ <div class="result" id="kcOut" style="display:block" aria-live="polite">JavaScript keyboard events ke liye: <b>e.key</b> (asli character), <b>e.code</b> (physical key ki jagah) aur purana <b>e.keyCode</b> — teeno yaha live dikhenge. Phone par physical keyboard nahi hai to neeche lookup se koi bhi key dhoondh sakte ho.</div>
+ <div class="btnrow"><button class="btn btn-ghost" id="kcCopyShortcut">Shortcut Copy</button><button class="btn btn-ghost" id="kcCopySnippet">JS Snippet Copy</button><button class="btn btn-ghost" id="kcCopyDetails">Poori Detail Copy</button><button class="btn btn-ghost" id="kcClear">Saaf Karo</button></div>
+ <p class="note" id="kcHist">History: abhi koi key nahi dabayi.</p>
+ <label class="fld">Key lookup — naam, code ya keyCode likho (jaise enter, १३, KeyA, 27)<input id="kcSearch" type="text" placeholder="enter / 13 / KeyA / arrow / ctrl" autocomplete="off"></label>
+ <div id="kcResults" aria-live="polite"></div>
+ <p class="note">Dhyaan do: <b>e.key</b> keyboard layout aur Shift/CapsLock se badalta hai (Shift+1 par <b>!</b>), jabki <b>e.code</b> physical jagah batata hai — game ke WASD jaise control ke liye code, typing ke liye key. <b>e.keyCode</b> purana (deprecated) hai, naye code mein use mat karo. Ctrl+W jaise kuch browser shortcut page tak aate hi nahi, isliye yaha nahi dikhenge. Phone ke on-screen keyboard par aksar <b>Unidentified</b> ya keyCode <b>229</b> aata hai — ye browser ki seema hai, tumhari galti nahi.</p>`;
+ const box=$('kcBox');let cur=null;const hist=[];let shown=[];
+ const LOC=['aam (standard)','left side','right side','numpad'];
+ const dispKey=k=>k===' '?'Space':k;
+ const isMod=k=>['Shift','Control','Alt','Meta'].includes(k);
+ function shortcutOf(e){
+  const parts=[];
+  if(e.ctrlKey&&e.key!=='Control')parts.push('Ctrl');
+  if(e.altKey&&e.key!=='Alt')parts.push('Alt');
+  if(e.shiftKey&&e.key!=='Shift')parts.push('Shift');
+  if(e.metaKey&&e.key!=='Meta')parts.push('Meta');
+  parts.push(dispKey(e.key)==='Control'?'Ctrl':dispKey(e.key));
+  return parts.join(' + ');
+ }
+ function typeOf(e){
+  if(isMod(e.key)||e.key==='CapsLock'||e.key==='NumLock')return 'modifier / lock key';
+  if(/^F\d{1,2}$/.test(e.key))return 'function key';
+  if(e.key.startsWith('Arrow'))return 'arrow / navigation key';
+  if(['Enter','Tab','Escape','Backspace','Delete','Insert','Home','End','PageUp','PageDown'].includes(e.key))return 'control / navigation key';
+  if(e.key.length===1&&/[a-z]/i.test(e.key))return 'letter';
+  if(e.key.length===1&&/[0-9]/.test(e.key))return 'digit';
+  if(e.key.length===1)return 'symbol / printable character';
+  return 'special key';
+ }
+ function snippetOf(e){
+  const cond=[`e.code === '${String(e.code).replace(/'/g,"\\'")}'`];
+  if(e.ctrlKey)cond.push('e.ctrlKey');if(e.altKey)cond.push('e.altKey');if(e.shiftKey)cond.push('e.shiftKey');if(e.metaKey)cond.push('e.metaKey');
+  return `document.addEventListener('keydown', (e) => {\n  if (${cond.join(' && ')}) {\n    // ${shortcutOf(e)} dabayi gayi\n  }\n});`;
+ }
+ function render(e,source){
+  cur=e;
+  const sc=shortcutOf(e);
+  $('kcKey').textContent=dispKey(e.key);
+  $('kcShortcut').textContent=sc;
+  const cp=e.key.length===1?'U+'+e.key.codePointAt(0).toString(16).toUpperCase().padStart(4,'0'):'—';
+  let extra='';
+  if(e.key==='Dead')extra='<br>Ye <b>Dead key</b> hai — ye akeli character nahi banati, agle akshar par accent lagati hai (jaise ´ + e = é).';
+  if(e.key==='Unidentified'||e.keyCode===229)extra='<br>Browser asal key pehchan nahi paya (<b>Unidentified / 229</b>) — phone ke on-screen keyboard aur IME typing mein ye aam hai. Asal character chahiye to input event / e.data dekho.';
+  if(e.isComposing)extra+='<br>IME composition chal raha hai (jaise Hindi/Chinese typing) — final character composition khatam hone par milega.';
+  $('kcOut').innerHTML=`<p style="margin:0 0 8px"><b>${esc(source)}</b> · Shortcut: <b class="mono">${esc(sc)}</b> · Prakar: <b>${esc(typeOf(e))}</b></p><table class="mini">
+  <tr><td>e.key</td><td><b class="mono">${esc(e.key===' '?'Space (khali)':e.key)}</b></td></tr>
+  <tr><td>e.code</td><td><b class="mono">${esc(e.code||'—')}</b></td></tr>
+  <tr><td>e.keyCode (purana)</td><td><b>${e.keyCode}</b> · e.which bhi <b>${e.which!=null?e.which:e.keyCode}</b></td></tr>
+  <tr><td>e.location</td><td><b>${e.location||0}</b> (${LOC[e.location||0]||'?'}) — left/right Shift aur numpad Enter yahi se alag hote hain</td></tr>
+  <tr><td>Modifiers</td><td>Ctrl: <b>${!!e.ctrlKey}</b> · Shift: <b>${!!e.shiftKey}</b> · Alt: <b>${!!e.altKey}</b> · Meta: <b>${!!e.metaKey}</b>${e.caps!=null?' · CapsLock: <b>'+e.caps+'</b>':''}${e.num!=null?' · NumLock: <b>'+e.num+'</b>':''}</td></tr>
+  <tr><td>Repeat / composing</td><td>Key dabaye rakhne par repeat: <b>${!!e.repeat}</b> · IME composing: <b>${!!e.isComposing}</b></td></tr>
+  <tr><td>Unicode</td><td><b class="mono">${cp}</b>${e.key.length===1?' (character code '+e.key.codePointAt(0)+')':''}</td></tr></table>${extra}`;
+ }
+ function drawHist(){
+  $('kcHist').textContent=hist.length?'History (nayi pehle): '+hist.join('  ·  '):'History: abhi koi key nahi dabayi.';
+ }
  box.addEventListener('focus',()=>{$('kcState').textContent='Box active hai — ab keyboard ki koi bhi key dabao';box.style.boxShadow='0 0 0 3px var(--accent)';});
  box.addEventListener('blur',()=>{$('kcState').textContent='Box active nahi hai — key dekhne ke liye pehle is box par click karo';box.style.boxShadow='';});
- const kcPrevent=e=>!e.ctrlKey&&!e.metaKey&&!e.altKey&&[' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageUp','PageDown','Home','End'].includes(e.key);
+ const trapKeys=[' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageUp','PageDown','Home','End','Backspace','/'];
  box.addEventListener('keydown',e=>{
-  if(kcPrevent(e))e.preventDefault();
-  $('kcKey').textContent=e.key===' '?'Space':e.key;
-  $('kcOut').innerHTML=`<table class="mini">
-  <tr><td>e.key</td><td><b class="mono">${esc(e.key===' '?'Space (khali)':e.key)}</b></td></tr>
-  <tr><td>e.code</td><td><b class="mono">${esc(e.code)}</b></td></tr>
-  <tr><td>e.keyCode (purana)</td><td><b>${e.keyCode}</b></td></tr>
-  <tr><td>Modifiers</td><td>Ctrl: <b>${e.ctrlKey}</b> · Shift: <b>${e.shiftKey}</b> · Alt: <b>${e.altKey}</b> · Meta: <b>${e.metaKey}</b></td></tr></table>`;
+  const trap=$('kcTrap').checked;
+  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&(trapKeys.includes(e.key)||(trap&&(e.key==='Tab'||/^F\d{1,2}$/.test(e.key)))))e.preventDefault();
+  let caps=null,num=null;
+  try{if(e.getModifierState){caps=e.getModifierState('CapsLock');num=e.getModifierState('NumLock');}}catch(_){}
+  const ev={key:e.key,code:e.code,keyCode:e.keyCode,which:e.which,location:e.location,ctrlKey:e.ctrlKey,shiftKey:e.shiftKey,altKey:e.altKey,metaKey:e.metaKey,repeat:e.repeat,isComposing:e.isComposing,caps,num};
+  render(ev,'Asal keyboard event');
+  if(!e.repeat){hist.unshift(shortcutOf(ev));if(hist.length>10)hist.pop();drawHist();}
  });
+ box.addEventListener('keyup',e=>{if(document.activeElement===box)$('kcState').textContent='Chhodi gayi key: '+dispKey(e.key)+' — agli key dabao';});
+ const need=()=>{if(cur)return true;toast('Pehle koi key dabao ya lookup se chuno — copy karne ko kuch nahi hai');return false;};
+ $('kcCopyShortcut').onclick=()=>{if(need())copyText(shortcutOf(cur),'Shortcut copy ho gaya ✓');};
+ $('kcCopySnippet').onclick=()=>{if(need())copyText(snippetOf(cur),'JS snippet copy ho gaya ✓');};
+ $('kcCopyDetails').onclick=()=>{if(need())copyText('key: '+cur.key+'\ncode: '+cur.code+'\nkeyCode: '+cur.keyCode+'\nlocation: '+(cur.location||0)+' ('+(LOC[cur.location||0]||'?')+')\nshortcut: '+shortcutOf(cur)+'\nctrl: '+!!cur.ctrlKey+', shift: '+!!cur.shiftKey+', alt: '+!!cur.altKey+', meta: '+!!cur.metaKey,'Poori detail copy ho gayi ✓');};
+ $('kcClear').onclick=()=>{cur=null;hist.length=0;drawHist();$('kcKey').textContent='⌨️';$('kcShortcut').textContent='';$('kcOut').innerHTML='Saaf ho gaya — box par click karke phir key dabao, ya neeche lookup se chuno.';};
+ window.kcPick=i=>{const d=shown[i];if(!d)return;render({key:d.key==='Space'?' ':d.key,code:d.code,keyCode:d.keyCode,which:d.keyCode,location:d.loc,ctrlKey:false,shiftKey:false,altKey:false,metaKey:false,repeat:false,isComposing:false,caps:null,num:null},'Lookup se chuni key (asal event nahi) — '+d.label);};
+ function search(){
+  const raw=$('kcSearch').value.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c)).trim().toLowerCase();
+  if(!raw){shown=DB.filter(d=>['Enter','Escape','Space','Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(d.code));$('kcResults').innerHTML='<p class="note">Aam keys — kisi par click karo, ya upar naam/code/keyCode likhkar dhoondho:</p>'+'<div class="modechips" style="justify-content:flex-start">'+shown.map((d,i)=>`<button onclick="kcPick(${i})">${esc(d.label)} · ${d.keyCode}</button>`).join('')+'</div>';return;}
+  const toks=raw.split(/\s+/);
+  const score=d=>{const fields=[d.key.toLowerCase(),d.code.toLowerCase(),String(d.keyCode),d.label.toLowerCase()];let sc=0;for(const t of toks){if(fields.includes(t))sc+=4;else if(fields.some(f=>f.startsWith(t)))sc+=2;else if((' '+d.alias+' ').includes(' '+t+' '))sc+=1;}return sc;};
+  const hits=DB.filter(d=>{const hay=(d.label+' '+d.key+' '+d.code+' '+d.keyCode+' '+d.alias).toLowerCase();return toks.every(t=>hay.includes(t));}).sort((a,b)=>score(b)-score(a));
+  shown=hits.slice(0,12);
+  if(!hits.length){$('kcResults').innerHTML='<p class="note">Koi key nahi mili — naam (enter, escape, arrow), code (KeyA, Digit1, NumpadEnter) ya keyCode number (13, 27, 65) likhkar dekho. Dhyaan do, keyCode purana system hai; kuch khaas/media keys ka code har keyboard par alag ho sakta hai.</p>';return;}
+  $('kcResults').innerHTML=`<p class="note">${hits.length} key mili${hits.length>12?' — pehli 12 dikh rahi hain, khoj aur saaf karo':''}:</p>`+'<div class="modechips" style="justify-content:flex-start">'+shown.map((d,i)=>`<button onclick="kcPick(${i})">${esc(d.label)} · ${esc(d.code)} · ${d.keyCode}</button>`).join('')+'</div>';
+ }
+ $('kcSearch').addEventListener('input',search);
+ search();
  setTimeout(()=>box.focus(),80);
 };
 
 /* ---- HTTP STATUS CODE GUIDE ---- */
 TOOL_FN.httpcodes=function(el){
  const CODES=[
+  [100,'Continue','Server ne request ka pehla hissa le liya — bachi hui body bhejo.'],
+  [101,'Switching Protocols','Protocol badal raha hai — jaise HTTP se WebSocket par jaana.'],
+  [102,'Processing','Request mil gayi, server abhi kaam kar raha hai (WebDAV).'],
+  [103,'Early Hints','Asli jawab se pehle kuch headers bhej diye — page jaldi load karne ke liye.'],
   [200,'OK','Request safal — jo manga tha wo mil gaya.'],
   [201,'Created','Naya resource ban gaya (jaise naya account ya post).'],
+  [202,'Accepted','Request le li gayi hai, par kaam abhi pura nahi hua — baad mein hoga.'],
+  [203,'Non-Authoritative Information','Jawab mila, par beech wale proxy ne use badal diya hai.'],
   [204,'No Content','Request safal, par jawab mein koi content nahi hai.'],
+  [205,'Reset Content','Request safal — form ko khaali karke dobara dikhao.'],
   [206,'Partial Content','Range request par file ka sirf manga hua hissa bheja gaya.'],
+  [207,'Multi-Status','Ek saath kai resources ka alag-alag status (WebDAV).'],
+  [208,'Already Reported','Ye resource pehle hi bataya ja chuka hai (WebDAV).'],
+  [226,'IM Used','Server ne instance-manipulation ke saath jawab bheja hai.'],
+  [300,'Multiple Choices','Kai options hain — ek chuno, server khud nahi chun raha.'],
   [301,'Moved Permanently','Page hamesha ke liye naye address par chala gaya.'],
   [302,'Found','Abhi ke liye dusre address par bheja gaya hai.'],
   [303,'See Other','Jawab dusre address par GET se dekho — form submit ke baad wala redirect.'],
@@ -6445,39 +6955,117 @@ TOOL_FN.httpcodes=function(el){
   [308,'Permanent Redirect','Sthayi redirect — method aur body waisi ki waisi rehti hai.'],
   [400,'Bad Request','Request galat bani hai — server samajh hi nahi paya.'],
   [401,'Unauthorized','Login chahiye ya pehchan (token) nahi mili.'],
+  [402,'Payment Required','Payment chahiye — aam taur par kuch API isse quota/plan ke liye istemal karti hain.'],
   [403,'Forbidden','Permission nahi hai — login ke baad bhi mana hai.'],
   [404,'Not Found','Page ya resource mila hi nahi — sabse mashhoor error.'],
   [405,'Method Not Allowed','Ye HTTP method (GET/POST aadi) yaha allowed nahi.'],
+  [406,'Not Acceptable','Jo format manga (Accept header), server wo de nahi sakta.'],
+  [407,'Proxy Authentication Required','Pehle proxy se login/pehchan karni hogi.'],
   [408,'Request Timeout','Request aane mein bahut der lag gayi.'],
   [409,'Conflict','Data takra gaya — jaise duplicate entry.'],
   [410,'Gone','Resource hamesha ke liye hat gaya hai — not-found se zyada pakki baat.'],
+  [411,'Length Required','Content-Length header chahiye, wo bheja hi nahi.'],
+  [412,'Precondition Failed','Header mein di shart (jaise If-Match) puri nahi hui.'],
   [413,'Payload Too Large','Bheja gaya data server ki seema se bada hai.'],
+  [414,'URI Too Long','URL bahut lamba hai — server lene ko taiyaar nahi.'],
   [415,'Unsupported Media Type','File ya format ka type server support nahi karta.'],
+  [416,'Range Not Satisfiable','Manga hua file-hissa (range) file ke size se bahar hai.'],
+  [417,'Expectation Failed','Expect header wali ummeed server puri nahi kar sakta.'],
+  [418,"I'm a teapot",'Mazak wala code (April Fools RFC) — kuch server jaan-boojh kar dete hain, asal error nahi.'],
+  [421,'Misdirected Request','Request galat server par aa gayi — dusre connection par phir bhejo.'],
   [422,'Unprocessable Entity','Data mila, par validation fail ho gaya.'],
+  [423,'Locked','Resource lock hai — abhi badla nahi ja sakta (WebDAV).'],
+  [424,'Failed Dependency','Pehli request fail hui, isliye ye bhi nahi chali (WebDAV).'],
+  [425,'Too Early','Request bahut jaldi bhej di — replay ke risk ki wajah se roki gayi.'],
   [426,'Upgrade Required','Pehle protocol upgrade karo — jaise HTTPS/TLS par aao.'],
+  [428,'Precondition Required','Shart wala header (jaise If-Match) bhejna zaroori hai.'],
   [429,'Too Many Requests','Bahut zyada requests bhej di — thoda ruko, phir try karo.'],
+  [431,'Request Header Fields Too Large','Headers bahut bade ho gaye — cookies/header size kam karo.'],
   [451,'Unavailable For Legal Reasons','Kanooni wajah se ye content uplabdh nahi hai.'],
   [500,'Internal Server Error','Server ke andar gadbad — galti server ki hai, tumhari nahi.'],
   [501,'Not Implemented','Server ye feature ya method support hi nahi karta.'],
   [502,'Bad Gateway','Gateway ko upar wale server se galat jawab mila.'],
   [503,'Service Unavailable','Server abhi down hai ya overload hai.'],
   [504,'Gateway Timeout','Gateway ko samay par jawab nahi mila.'],
+  [505,'HTTP Version Not Supported','Request wala HTTP version server support nahi karta.'],
+  [506,'Variant Also Negotiates','Server ki content-negotiation setting mein gol chakkar hai.'],
+  [507,'Insufficient Storage','Server par jagah khatam — data rakha nahi ja saka (WebDAV).'],
+  [508,'Loop Detected','Server ko apni hi setting mein infinite loop mila (WebDAV).'],
+  [510,'Not Extended','Request ko aur extension chahiye, jo server ke paas nahi.'],
   [511,'Network Authentication Required','Network login chahiye — jaise public Wi-Fi ka captive portal.']];
+ const CLS={1:['1xx · Suchna','var(--brand)','Request mili, kaam jaari hai — ye aakhri jawab nahi hota.'],
+  2:['2xx · Safal','var(--teal)','Kaam ho gaya.'],
+  3:['3xx · Redirect','var(--brand)','Jawab dusri jagah hai ya cache wala hi chalega — Location header dekho.'],
+  4:['4xx · Client galti','#b26a00','Request mein hi kuch galat hai — URL, login, data ya permission check karo.'],
+  5:['5xx · Server galti','var(--danger)','Galti server ki taraf hai — thodi der baad phir try karo, apna code pehle mat todo.']};
+ const ACT={301:'Purana link/bookmark naye address se badal do — ye sthayi hai.',308:'Purana link naye address se badal do — method bhi waisa hi rahega.',
+  302:'Asthayi hai — purana address hi asal rakho.',307:'Asthayi hai, aur POST body bhi naye address par waisi hi jayegi.',
+  304:'Kuch galat nahi — browser cache wala version istemal karega.',
+  400:'Request body/JSON aur zaroori fields check karo.',401:'Login karo ya token bhejo — pehchan hi nahi mili hai.',
+  403:'Login ke baad bhi permission nahi — role/access maango, baar-baar login se nahi hoga.',
+  404:'URL ki spelling aur id check karo — cheez waha hai hi nahi.',405:'Sahi method istemal karo — Allow header batata hai kaun sa chalega.',
+  408:'Network dheema tha — phir try karo.',409:'Pehle se maujood data se takraav hai — duplicate check karo.',
+  410:'Link hata do — ye wapas nahi aayega (404 se zyada pakka).',413:'File/data chhota karo ya server ki limit badhao.',
+  415:'Content-Type sahi bhejo — jaise JSON ke liye application/json.',422:'Fields ki validation dekho — jawab mein aam taur par kaun sa field galat hai, likha hota hai.',
+  429:'Retry-After header dekho, utna ruk kar phir bhejo — turant retry se rok aur badhegi.',
+  500:'Server ke logs dekho — browser se kuch theek nahi hoga.',502:'Upar wala server/app band ya crash hai — use check karo.',
+  503:'Retry-After dekho, thodi der baad try karo — maintenance ya overload ho sakta hai.',
+  504:'Upar wala server dheema hai — uski speed/timeout check karo.'};
+ /* Non-standard code jo asal mein dikhte hain — standard list mein daal kar
+    jhootha 'official' nahi bolna, isliye alag se pehchan ke saath. */
+ const NONSTD={444:'nginx ka apna code — server ne bina jawab diye connection band kar diya.',
+  499:'nginx ka apna code — client (browser) ne jawab aane se pehle connection band kar diya.',
+  509:'Kuch hosting (cPanel) ka code — bandwidth limit khatam.'};
+ const hcNorm=s=>String(s||'').replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).toLowerCase().replace(/[-_/]+/g,' ').replace(/\s+/g,' ').trim();
+ const CLASSWORD={informational:1,suchna:1,success:2,successful:2,safal:2,redirect:3,redirection:3,client:4,server:5};
+ let cls=0;
  el.innerHTML=`
  <label class="lbl" for="hcQ">Status code search karo</label>
- <input class="ti" id="hcQ" placeholder="Code ya naam search karo — jaise 404, 4xx ya timeout…"/>
- <div id="hcList" style="margin-top:14px"></div>`;
- const hcMatch=(c,q)=>{if(!q)return true;const m=q.match(/^([1-5])xx$/);if(m)return Math.floor(c[0]/100)===+m[1];
-  return String(c[0]).includes(q)||c[1].toLowerCase().includes(q)||c[2].toLowerCase().includes(q);};
- const draw=q=>{
-  const list=CODES.filter(c=>hcMatch(c,q));
-  $('hcList').innerHTML=list.length?list.map(c=>`<div style="display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px">
-   <b class="mono" style="font-size:1.2rem;color:${c[0]<300?'var(--teal)':c[0]<400?'var(--brand)':c[0]<500?'#b26a00':'var(--danger)'};min-width:52px">${c[0]}</b>
-   <span><b>${c[1]}</b><br/><span style="color:var(--ink2);font-size:.9rem">${c[2]}</span></span></div>`).join('')
-  :'<p style="color:var(--muted);font-weight:700">Is search par koi code nahi mila.</p>';
- };
- $('hcQ').addEventListener('input',()=>draw($('hcQ').value.trim().toLowerCase()));
- draw('');
+ <input class="ti" id="hcQ" placeholder="Code ya naam search karo — jaise 404, ४०४, 4xx, 40x, redirect ya timeout…" autocomplete="off" spellcheck="false" autocapitalize="off"/>
+ <div class="modechips" id="hcCls" role="group" aria-label="Code ki class chuno" style="justify-content:flex-start;margin-top:12px"></div>
+ <p id="hcCount" aria-live="polite" style="color:var(--muted);font-weight:700;margin-top:10px"></p>
+ <div id="hcList" style="margin-top:8px"></div>
+ <p class="note"><b>Ulajhne wale jode:</b> 401 = pehchan hi nahi mili (login karo), 403 = pehchan mili par permission nahi. 301/308 = hamesha ke liye naya address, 302/307 = abhi ke liye. 404 = mila nahi (shayad baad mein ho), 410 = hamesha ke liye gaya. 500 = server ke andar gadbad, 502/504 = beech wale gateway ko upar se jawab nahi/galat mila, 503 = server abhi band ya bhara hua.</p>`;
+ const chips=$('hcCls');
+ const drawChips=()=>{chips.innerHTML=[[0,'Sab ('+CODES.length+')'],[1,'1xx Suchna'],[2,'2xx Safal'],[3,'3xx Redirect'],[4,'4xx Client'],[5,'5xx Server']]
+  .map(([v,l])=>`<button type="button" data-cls="${v}" class="${cls===v?'on':''}" aria-pressed="${cls===v}">${l}</button>`).join('');
+  chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{cls=+b.dataset.cls;drawChips();draw();});};
+ const tokenOk=(c,t)=>{
+  if(/^[1-5]xx$/.test(t))return Math.floor(c[0]/100)===+t[0];
+  if(/^[0-9x]{3}$/.test(t)&&t.includes('x')){const re=new RegExp('^'+t.replace(/x/g,'.')+'$');return re.test(String(c[0]));}
+  if(CLASSWORD[t])return Math.floor(c[0]/100)===CLASSWORD[t];
+  if(/^\d+$/.test(t))return String(c[0]).startsWith(t);
+  const hay=hcNorm(c[0]+' '+c[1]+' '+c[2]+' '+CLS[Math.floor(c[0]/100)][0]);
+  return hay.includes(t);};
+ const card=c=>{const k=Math.floor(c[0]/100);
+  return `<div style="display:flex;gap:13px;align-items:flex-start;flex-wrap:wrap;background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px">
+   <b class="mono" style="font-size:1.2rem;color:${CLS[k][1]};min-width:52px">${c[0]}</b>
+   <span style="flex:1;min-width:180px"><b>${esc(c[1])}</b> <span style="color:var(--muted);font-size:.8rem;font-weight:700">${CLS[k][0]}</span><br/>
+   <span style="color:var(--ink2);font-size:.9rem">${esc(c[2])}</span>
+   ${ACT[c[0]]?`<br/><span style="font-size:.88rem"><b>Kya karo:</b> ${esc(ACT[c[0]])}</span>`:''}</span>
+   <button type="button" class="btn btn-ghost" data-copy="${c[0]} ${esc(c[1])}" aria-label="${c[0]} ${esc(c[1])} copy karo" style="padding:6px 12px">Copy</button></div>`;};
+ function draw(){
+  const q=hcNorm($('hcQ').value);
+  const toks=q?q.split(' '):[];
+  let list=CODES.filter(c=>(!cls||Math.floor(c[0]/100)===cls)&&toks.every(t=>tokenOk(c,t)));
+  /* Exact code khoja ho to wahi sabse upar (404 khojne par 404 hi pehle). */
+  if(/^\d{3}$/.test(q))list=list.slice().sort((a,b)=>(b[0]===+q)-(a[0]===+q)||a[0]-b[0]);
+  let extra='';
+  if(!list.length&&/^\d+$/.test(q)){
+   const n=+q;
+   const known=CODES.find(c=>c[0]===n);
+   if(known)extra=`<p style="font-weight:700"><b>${n} ${esc(known[1])}</b> list mein hai, par chuni hui ${cls}xx class mein nahi aata — upar 'Sab' chip dabao ya search saaf karo.</p>`;
+   else if(n<100||n>599)extra=`<p style="font-weight:700">HTTP status code 100 se 599 ke beech hote hain — <b>${n}</b> is seema ke bahar hai, ye HTTP code nahi ho sakta. Kahin aur ka error number hoga.</p>`;
+   else if(NONSTD[n]||(n>=520&&n<=530))extra=`<div style="background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px"><b class="mono" style="font-size:1.2rem">${n}</b> <b>Non-standard code</b><br/><span style="color:var(--ink2);font-size:.9rem">${esc(NONSTD[n]||'Cloudflare ka apna code (520–530) — asal server (origin) se sahi jawab nahi mila; server/hosting check karo, browser ki galti nahi hai.')}</span></div>`;
+   else{const k=Math.floor(n/100);extra=`<div style="background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px"><b class="mono" style="font-size:1.2rem;color:${CLS[k][1]}">${n}</b> <b>${CLS[k][0]}</b><br/><span style="color:var(--ink2);font-size:.9rem">Ye code standard list mein nahi hai — kisi server/framework ka apna (non-standard) code ho sakta hai. Class se itna pakka hai: ${esc(CLS[k][2])}</span></div>`;}
+  }
+  $('hcCount').textContent=list.length?list.length+' code dikh rahe hain'+(cls?' ('+cls+'xx class)':'')+(q?' — search: '+$('hcQ').value.trim():''):'';
+  $('hcList').innerHTML=list.length?list.map(card).join('')
+   :(extra||'<p style="color:var(--muted);font-weight:700">Is search par koi code nahi mila. Code (404), class (4xx), ya shabd (timeout, redirect, login) likh kar dekho.</p>');
+  $('hcList').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText(b.dataset.copy,b.dataset.copy+' copy ho gaya ✓'));
+ }
+ $('hcQ').addEventListener('input',draw);
+ drawChips();draw();
 };
 
 /* ---- PDF MERGER ---- */
