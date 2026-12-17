@@ -1079,7 +1079,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
     </div>
     <div class="trend-grid" style="margin-top:16px">
       <button class="tcard" onclick="openTool('gst')"><span class="badge">Finance</span><span class="qi c-gold"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg></span><b>GST Calculator</b><p>Amount par GST jodo ya GST-included price se base price nikalo — GST 2.0 ke naye slabs — 0%, 5%, 18% aur 40% special.</p><span class="go">Hisaab Karo →</span></button>
-      <button class="tcard" onclick="openTool('calorie')"><span class="badge">Health</span><span class="qi c-teal"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg></span><b>Calorie &amp; TDEE</b><p>BMR aur roz ki calorie zarurat (Mifflin-St Jeor formula) — weight lose/gain ke targets ke saath.</p><span class="go">Calorie Nikalo →</span></button>
+      <button class="tcard" onclick="openTool('calorie')"><span class="badge">Health</span><span class="qi c-teal"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg></span><b>Calorie &amp; TDEE</b><p>BMR/TDEE (Mifflin-St Jeor), activity table, lose/gain target, macro aur goal weight tak ka samay.</p><span class="go">Calorie Nikalo →</span></button>
       <button class="tcard" onclick="openTool('timestamp')"><span class="badge">Dev</span><span class="qi c-blue"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><b>Timestamp Converter</b><p>Unix timestamp ↔ date-time, dono taraf — live current timestamp ke saath, seconds/milliseconds/microseconds/nanoseconds auto.</p><span class="go">Convert Karo →</span></button>
       <button class="tcard" onclick="openTool('billsplit')"><span class="badge">Daily</span><span class="qi c-org"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.7-3.2 3-5 6-5s5.3 1.8 6 5M16 5.5a3.5 3.5 0 0 1 0 5.5M17.5 15.3c1.9.6 3.1 2.1 3.5 4.7"/></svg></span><b>Bill Splitter</b><p>Canteen ya trip ka bill doston mein barabar banto — tip ke saath, per-person hisaab turant.</p><span class="go">Bill Banto →</span></button>
     </div>
@@ -1374,9 +1374,9 @@ const TOOLS=[
  {id:'rd',name:'RD Calculator',desc:'Har mahine ki RD kist — maturity, goal ke liye kist, tax ke baad aur beech mein band karne ka hisaab',cat:'finance',color:'c-teal',icon:P.cal,kw:'rd recurring deposit monthly savings bank maturity goal senior citizen premature penalty'},
  {id:'ppf',name:'PPF Calculator',desc:'Public Provident Fund — 15 saal + extension, April-jama ka fayda, tax-free interest, FD tulna aur goal hisaab',cat:'finance',color:'c-blue',icon:P.shield,kw:'ppf public provident fund long term savings tax free 15 saal 1.5 lakh 80c extension april jama'},
  {id:'compound',name:'Compound Interest',desc:'CI vs SI, effective rate, dugna hone ka samay, har mahine jama aur goal ke liye shuru ki rakam',cat:'finance',color:'c-gold',icon:P.chart,kw:'compound interest simple interest ci si growth paisa double rule of 72 effective rate monthly jama goal'},
- {id:'calorie',name:'Calorie & TDEE Calculator',desc:'BMR aur roz ki calorie zarurat — lose/gain targets ke saath',cat:'health',color:'c-teal',icon:P.pulse,kw:'calorie tdee bmr diet weight lose gain khana fitness'},
- {id:'water',name:'Water Intake Calculator',desc:'Roz kitna paani pina chahiye — weight aur activity ke hisaab se',cat:'health',color:'c-blue',icon:P.drop,kw:'water intake paani hydration roz kitna litre glass'},
- {id:'sleep',name:'Sleep Cycle Calculator',desc:'90-minute sleep cycles — sahi time par so, fresh utho',cat:'health',color:'c-navy',icon:P.moon,kw:'sleep cycle neend uthna bedtime fresh 90 minute'},
+ {id:'calorie',name:'Calorie & TDEE Calculator',desc:'BMR/TDEE, activity table, lose/gain target, macro (protein/fat/carbs) aur goal weight tak ka samay',cat:'health',color:'c-teal',icon:P.pulse,kw:'calorie tdee bmr diet weight lose gain khana fitness protein macro goal weight katch mcardle body fat'},
+ {id:'water',name:'Water Intake Calculator',desc:'Roz kitna paani — weight, exercise aur garmi par range target, pehle piya hua aur bottle plan',cat:'health',color:'c-blue',icon:P.drop,kw:'water intake paani hydration roz kitna litre glass bottle garmi pasina exercise dehydration'},
+ {id:'sleep',name:'Sleep Cycle Calculator',desc:'Uthne/sone ke time se 90-minute cycles, taiyaari ka time, umar ke hisaab se neend aur pichli raat ka karz',cat:'health',color:'c-navy',icon:P.moon,kw:'sleep cycle neend uthna sona bedtime fresh 90 minute alarm jhapki nap'},
  {id:'period',name:'Period Date Calculator',desc:'Agli period date, ovulation aur fertile window ka estimate',cat:'health',color:'c-org',icon:P.cal,kw:'period date cycle mahila ovulation next mahwari'},
  {id:'steps',name:'Steps → Distance & Calories',desc:'Roz ke steps ko km aur calories mein badlo',cat:'health',color:'c-org',icon:P.gauge,kw:'steps walk chalna distance km calories pedometer fitness'},
  {id:'idealweight',name:'Ideal Weight Calculator',desc:'Height ke hisaab se sahi weight range — BMI band ke saath',cat:'health',color:'c-teal',icon:P.scale,kw:'ideal weight height sahi wazan bmi range healthy'},
@@ -1402,12 +1402,12 @@ const TOOLS=[
  {id:'summarizer',name:'Text Summarizer',desc:'Lamba text chhota karo — 1–10 lines ya 10–50% lambai, paragraph/bullet/numbered roop, keywords aur har-paragraph coverage ke saath; extractive hai, asal lines hi chunti hai, AI nahi',cat:'smart',color:'c-teal',icon:P.doc,kw:'summarizer summary chhota karo notes extractive text short bullet keywords paragraph hindi'},
  {id:'salary',name:'Salary In-Hand Estimator',desc:'CTC se mahine ki in-hand salary — PF, tax aur deductions ke saath',cat:'finance',color:'c-gold',icon:P.rupee,kw:'salary in hand ctc pf tax monthly take home package'},
  {id:'discount',name:'Discount Calculator',desc:'MRP par % + extra % + coupon, delivery/GST ke saath final price — seller ke daam se asal off bhi jaancho',cat:'finance',color:'c-org',icon:P.pct,kw:'discount offer sale mrp price bachat percent off shopping coupon delivery gst asal off double discount'},
- {id:'budget',name:'Budget Planner (50/30/20)',desc:'Income ko Needs, Wants aur Savings mein banto — kharch ka status bhi',cat:'finance',color:'c-teal',icon:P.piggy,kw:'budget 50 30 20 planner kharcha income savings pocket money'},
- {id:'rentcost',name:'Hostel / Rent Cost Calculator',desc:'Rent + khana + travel — mahine, semester aur saal ka kul kharcha',cat:'finance',color:'c-blue',icon:P.home,kw:'hostel rent pg kharcha mess food travel semester cost room'},
- {id:'currency',name:'Currency Converter (Apni Rate)',desc:'Apni live rate daalo — dollar, euro, pound ko ₹ mein badlo',cat:'finance',color:'c-gold',icon:P.swap,kw:'currency converter dollar euro pound rupee exchange rate usd'},
- {id:'bodyfat',name:'Body Fat % Estimator',desc:'Navy method — kamar, gardan aur height se body fat ka andaz',cat:'health',color:'c-teal',icon:P.scale,kw:'body fat percentage navy method kamar waist fitness charbi'},
- {id:'heartrate',name:'Heart Rate Zones',desc:'Umar ke hisaab se max HR aur fat-burn se peak tak training zones',cat:'health',color:'c-org',icon:P.pulse,kw:'heart rate zones max hr bpm training fat burn cardio dil'},
- {id:'onerm',name:'1RM Calculator (Gym)',desc:'Uthaye gaye weight aur reps se one-rep max — % loads ke saath',cat:'health',color:'c-navy',icon:P.gauge,kw:'1rm one rep max gym weight lifting bench squat deadlift strength'},
+ {id:'budget',name:'Budget Planner (50/30/20)',desc:'Income ko Needs/Wants/Savings mein banto — apna % hissa, asal kharch status, bachat goal tak mahine',cat:'finance',color:'c-teal',icon:P.piggy,kw:'budget 50 30 20 planner kharcha income savings pocket money hostel rent goal emergency fund'},
+ {id:'rentcost',name:'Hostel / Rent Cost Calculator',desc:'Rent bantwara, deposit, khana/travel — mahina, semester, saal aur 4 saal ka kharcha, dusre PG se tulna',cat:'finance',color:'c-blue',icon:P.home,kw:'hostel rent pg kharcha mess food travel semester cost room deposit roommate sharing compare'},
+ {id:'currency',name:'Currency Converter (Apni Rate)',desc:'Aaj ki apni rate daalo — dollar/euro/pound badlo, bank margin/fee ke baad asal rakam, dusri rate se tulna, abroad mahina kharcha',cat:'finance',color:'c-gold',icon:P.swap,kw:'currency converter dollar euro pound dirham yen rupee exchange rate usd margin fee abroad fees bhejna'},
+ {id:'bodyfat',name:'Body Fat % Estimator',desc:'Navy method — kamar/gardan/height (cm ya inch) se body fat, fat/lean mass, kamar-height ratio aur target hisaab',cat:'health',color:'c-teal',icon:P.scale,kw:'body fat percentage navy method kamar waist neck hip fitness charbi lean mass fat mass deurenberg target waist height ratio'},
+ {id:'heartrate',name:'Heart Rate Zones',desc:'Tanaka max HR, Karvonen zones, abhi ka HR kis zone mein, 10-second pulse ginti aur hafte ke 150 minute guideline',cat:'health',color:'c-org',icon:P.pulse,kw:'heart rate zones max hr bpm training fat burn cardio dil karvonen resting pulse zone 2'},
+ {id:'onerm',name:'1RM Calculator (Gym)',desc:'Weight (kg/lb) × reps + RIR se one-rep max, chaar formulas ki range, % table, plate loading aur warm-up ramp',cat:'health',color:'c-navy',icon:P.gauge,kw:'1rm one rep max gym weight lifting bench squat deadlift strength rir plates warm up percentage load'},
  {id:'cron',name:'Cron Expression Explainer',desc:'Cron schedule ko simple bhasha mein samjho + agle 5 run times',cat:'dev',color:'c-navy',icon:P.clock,kw:'cron expression schedule crontab explainer job timing linux'},
  {id:'subnet',name:'Subnet Calculator',desc:'IP + CIDR se network, broadcast, host range aur usable hosts',cat:'dev',color:'c-blue',icon:P.hashI,kw:'subnet calculator ip cidr network broadcast host mask networking'},
  {id:'chmod',name:'chmod Calculator',desc:'755, rwxr-xr-x ya u+x — permission se octal, symbolic aur command, ulta hisaab bhi',cat:'dev',color:'c-org',icon:P.lock,kw:'chmod calculator permissions linux octal 755 644 600 777 rwx symbolic setuid setgid sticky u+x ls -l file folder'},
@@ -7026,104 +7026,661 @@ TOOL_FN.compound=function(el){
 /* ================= PHASE 3 TOOLS — HEALTH ================= */
 /* ---- CALORIE / TDEE ---- */
 TOOL_FN.calorie=function(el){
+ const st=window._clState||(window._clState={g:'m',a:'21',w:'65',h:'170',act:'1.55',goal:'',weeks:'',fat:'',prot:''});
  el.innerHTML=`
+ <div class="btnrow" style="flex-wrap:wrap;margin-bottom:4px">
+  <button class="btn btn-ghost" type="button" data-clpreset="m|21|65|170|1.55||||">Student: 21 saal, 65 kg, 170 cm</button>
+  <button class="btn btn-ghost" type="button" data-clpreset="f|21|55|160|1.375||||">Female student: 55 kg, 160 cm</button>
+  <button class="btn btn-ghost" type="button" data-clpreset="m|25|90|165|1.375|75|20||">Weight lose: 90 → 75 kg, 20 hafte</button>
+  <button class="btn btn-ghost" type="button" data-clpreset="m|21|50|170|1.55|60|16||">Weight gain: 50 → 60 kg</button>
+  <button class="btn btn-ghost" type="button" data-clpreset="m|24|75|178|1.9|||12|2">Athlete: body fat 12%, protein 2 g/kg</button>
+ </div>
  <div class="frow">
-  <div class="field"><label for="clG">Gender</label><select class="ti" id="clG"><option value="m">Male</option><option value="f">Female</option></select></div>
-  <div class="field"><label for="clA">Umar (saal)</label><input class="ti" id="clA" type="number" value="21"/></div>
+  <div class="field"><label for="clG">Gender (formula ke liye)</label><select class="ti" id="clG"><option value="m" ${st.g==='m'?'selected':''}>Male</option><option value="f" ${st.g==='f'?'selected':''}>Female</option></select></div>
+  <div class="field"><label for="clA">Umar (saal — 21 ya २१)</label><input class="ti" id="clA" value="${esc(st.a)}" autocomplete="off" inputmode="numeric"/></div>
+  <div class="field"><label for="clW">Weight (65, 65kg, 143 lb sab chalega)</label><input class="ti" id="clW" value="${esc(st.w)}" autocomplete="off" inputmode="decimal"/></div>
+  <div class="field"><label for="clH">Height (170, 1.7 m, 5'7" sab chalega)</label><input class="ti" id="clH" value="${esc(st.h)}" autocomplete="off" inputmode="decimal"/></div>
  </div>
- <div class="frow" style="margin-top:10px">
-  <div class="field"><label for="clW">Weight (kg)</label><input class="ti" id="clW" type="number" step="0.1" value="65"/></div>
-  <div class="field"><label for="clH">Height (cm)</label><input class="ti" id="clH" type="number" value="170"/></div>
- </div>
- <label class="lbl" for="clAct">Activity Level</label>
+ <label class="lbl" for="clAct">Activity Level (roz ka chalna + exercise milakar)</label>
  <select class="ti" id="clAct">
-  <option value="1.2">Baitha kaam — padhai/desk, bahut kam chalna</option>
-  <option value="1.375">Halki activity — hafte mein 1–3 din exercise</option>
-  <option value="1.55" selected>Moderate — hafte mein 3–5 din exercise</option>
-  <option value="1.725">Heavy — hafte mein 6–7 din hard exercise</option>
-  <option value="1.9">Athlete / physical kaam — roz 2x training</option>
+  <option value="1.2" ${st.act==='1.2'?'selected':''}>Baitha kaam — padhai/desk, bahut kam chalna (×1.2)</option>
+  <option value="1.375" ${st.act==='1.375'?'selected':''}>Halki activity — hafte mein 1–3 din exercise (×1.375)</option>
+  <option value="1.55" ${st.act==='1.55'?'selected':''}>Moderate — hafte mein 3–5 din exercise (×1.55)</option>
+  <option value="1.725" ${st.act==='1.725'?'selected':''}>Heavy — hafte mein 6–7 din hard exercise (×1.725)</option>
+  <option value="1.9" ${st.act==='1.9'?'selected':''}>Athlete / physical kaam — roz 2x training (×1.9)</option>
  </select>
- <div class="btnrow"><button class="btn btn-brand" onclick="clCalc()">Calorie Nikalo</button></div>
- <div class="result" id="calOut" aria-live="polite"></div>
- <p class="note">Formula: Mifflin-St Jeor — aaj ka sabse bharosemand estimate. Ye general jaankari hai, medical ya diet prescription nahi.</p>`;
- window.clCalc=function(){const w=num($('clW').value),h=num($('clH').value),a=num($('clA').value);
-  if(w===null||h===null||a===null||w<10||w>500||h<100||h>250||a<5||a>120){$('calOut').innerHTML='Saari values sahi daalo — weight 10–500 kg, height 100–250 cm, umar 5–120 saal.';return;}
-  let bmr=10*w+6.25*h-5*a+($('clG').value==='m'?5:-161);
-  if(bmr<=0){$('calOut').innerHTML='In values par BMR ka hisaab bharosemand nahi banta — weight, height aur umar dobara check karo.';return;}
-  const tdee=bmr*(+$('clAct').value);
-  const floor=$('clG').value==='m'?1500:1200;
-  const lose=Math.max(tdee-500,floor);
-  const loseTxt=lose>=tdee?'Maintain se kam nahi — doctor ki salah lo':'<b>'+Math.round(lose).toLocaleString('en-IN')+'</b>'+(tdee-500<floor?' (floor '+floor.toLocaleString('en-IN')+' se neeche nahi dikhaya)':'');
-  $('calOut').innerHTML=`BMR (bina activity ke jalne wali): <b>${Math.round(bmr).toLocaleString('en-IN')} kcal/din</b><br/>TDEE (roz ki asal zarurat): <b style="font-size:1.3rem">${Math.round(tdee).toLocaleString('en-IN')} kcal/din</b>
-  <table class="mini"><tr><th>Lakshya</th><th>Roz ki Calories</th></tr>
-  <tr><td>Weight maintain</td><td><b>${Math.round(tdee).toLocaleString('en-IN')}</b></td></tr>
-  <tr><td>Halka weight lose (~0.5 kg/hafte)</td><td>${loseTxt}</td></tr>
-  <tr><td>Halka weight gain (~0.25 kg/hafte)</td><td><b>${Math.round(tdee+300).toLocaleString('en-IN')}</b></td></tr></table>
-  <span style="color:var(--muted);font-size:.87rem">1,200 (mahila) / 1,500 (purush) kcal se neeche bina doctor ki salah ke mat jao.</span>`;
- };
- clCalc();
- /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
- ['clG', 'clA', 'clW', 'clH', 'clAct'].forEach(id=>{const clear=()=>{$('calOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Calorie Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
+ <div class="frow">
+  <div class="field"><label for="clGoal">Goal weight (optional — 60, 60kg, 132 lb)</label><input class="ti" id="clGoal" value="${esc(st.goal)}" autocomplete="off" inputmode="decimal" placeholder="jaise 60"/></div>
+  <div class="field"><label for="clWeeks">Kitne hafte mein? (optional)</label><input class="ti" id="clWeeks" value="${esc(st.weeks)}" autocomplete="off" inputmode="decimal" placeholder="jaise 12 hafte"/></div>
+  <div class="field"><label for="clFat">Body fat % (optional — Katch-McArdle jaanch)</label><input class="ti" id="clFat" value="${esc(st.fat)}" autocomplete="off" inputmode="decimal" placeholder="jaise 18"/></div>
+  <div class="field"><label for="clProt">Protein g/kg (optional — khaali = 1.6)</label><input class="ti" id="clProt" value="${esc(st.prot)}" autocomplete="off" inputmode="decimal" placeholder="jaise 1.6"/></div>
+ </div>
+ <div class="btnrow"><button class="btn btn-brand" id="clGo" type="button">Calorie Nikalo</button><button class="btn btn-ghost" id="clCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="clClear" type="button">Saaf Karo</button></div>
+ <div class="result" id="calOut" aria-live="polite" style="display:block"></div>
+ <p class="note">Formula: <b>Mifflin-St Jeor</b> (BMR = 10×weight + 6.25×height − 5×umar + 5 male / −161 female), phir activity se guna karke TDEE. Body fat diya ho to <b>Katch-McArdle</b> (lean body mass par based) se dusra andaz bhi dikhta hai — dono estimate hain, asal kharcha har shareer ka alag hota hai; 2–3 hafte wazan dekh kar apna asal TDEE samjho. 1 kg wazan ≈ 7,700 kcal ka aam andaz hai, isliye hafte ka rate bhi andaz hi hai — paani/muscle se wazan tez bhi badal sakta hai. 1,200 (female) / 1,500 (male) kcal se neeche bina doctor ki salah ke mat jao. Ye general jaankari hai, medical ya diet prescription nahi; pregnancy, bimari ya 18 saal se kam umar mein doctor/dietitian ki salah hi sahi hai.</p>`;
+ const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+ function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim().replace(/^["“”]+|["“”]+$/g,'').trim();}
+ function parsePlain(s,label){
+  let t=s.replace(/[,_]/g,'').replace(/\s+/g,'');
+  if(!t)return{error:label+' mein sirf nishan hai, number nahi — value daalo.'};
+  if(/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)){const v=Number(t);return Number.isFinite(v)?{v}:{error:label+' bahut bada hai — sahi value daalo.'};}
+  if((t.match(/\./g)||[]).length>1)return{error:label+' mein ek se zyada decimal point hai — sahi number likho, jaise 65.5.'};
+  if(/^[+-]?[\d.]+[eE][+-]?\d+$/.test(t))return{error:label+' mein 6.5e1 jaisa scientific roop mat likho — poora number likho, jaise 65.'};
+  return{error:label+' sahi number nahi lagta ("'+t+'") — jaise 65 ya 65.5 likho.'};
+ }
+ function parseWeight(raw,label,optional){
+  const s=clean(raw);
+  if(!s)return optional?{v:null}:{error:label+' khaali hai — weight daalo, jaise 65 ya 65 kg.'};
+  const um=s.match(/^([+-]?[\d.,]+)\s*([A-Za-z]+)?$/);
+  if(!um){
+   if(/^[+-]?[\d.,]+[eE]/.test(s))return{error:label+' mein 6.5e1 jaisa scientific roop mat likho — poora number likho, jaise 65.'};
+   return{error:label+' samajh nahi aaya ("'+s+'") — jaise 65, 65 kg ya 143 lb likho.'};
+  }
+  const a=parsePlain(um[1],label);if(a.error)return a;
+  const unit=(um[2]||'kg').toLowerCase();
+  const F={kg:1,kgs:1,kilogram:1,kilograms:1,g:.001,gm:.001,gms:.001,gram:.001,grams:.001,lb:.45359237,lbs:.45359237,pound:.45359237,pounds:.45359237};
+  if(!(unit in F))return{error:'"'+um[2]+'" weight ki unit pehchan mein nahi aayi — kg, g ya lb likho, jaise 65 kg ya 143 lb.'};
+  const kg=a.v*F[unit];
+  if(kg===0)return{error:label+' zero nahi ho sakta — asal wazan daalo, jaise 65 kg.'};
+  if(kg<0)return{error:label+' negative nahi ho sakta — sahi wazan daalo, jaise 65 kg.'};
+  if(kg<2)return{error:label+' '+fmtNum(kg,3)+' kg bahut kam hai — gram mein hai to unit saath likho, jaise 65000 g; warna kg mein daalo, jaise 65.'};
+  if(kg>500)return{error:label+' '+fmtNum(kg,1)+' kg bahut zyada hai — gram wala number hai to unit saath likho, jaise 65000 g (= 65 kg).'};
+  return{v:kg};
+ }
+ function checkCm(cm){
+  if(cm===0)return{error:'Height zero nahi ho sakti — apni asal height daalo, jaise 170 cm ya 5\'7".'};
+  if(cm<0)return{error:'Height negative nahi ho sakti — sahi height daalo, jaise 170 cm.'};
+  if(cm<50)return{error:'Height '+fmtNum(cm,1)+' cm bahut chhoti hai — unit check karo: 170 cm, 1.7 m ya 5\'7" jaisa likho.'};
+  if(cm>250)return{error:'Height '+fmtNum(cm,1)+' cm bahut zyada hai — unit check karo: cm mein 170, metre mein 1.7 m likho (170 m nahi).'};
+  return{v:cm};
+ }
+ function parseHeight(raw){
+  const s=clean(raw);
+  if(!s)return{error:'Height khaali hai — height daalo, jaise 170, 1.7 m ya 5\'7".'};
+  const fi=s.match(/^([+-]?[\d.,]+)\s*(?:'|′|ft|feet|foot)\s*([\d.,]+)?\s*(?:"|″|in|inch|inches)?$/i);
+  if(fi&&(/['′"]/.test(s)||/ft|feet|foot/i.test(s))){
+   const a=parsePlain(fi[1],'Height');if(a.error)return a;
+   let inch=0;
+   if(fi[2]!==undefined&&fi[2]!==''){const b=parsePlain(fi[2],'Height');if(b.error)return b;inch=b.v;}
+   if(a.v<0||inch<0)return{error:'Height negative nahi ho sakti — sahi height daalo, jaise 5\'7".'};
+   if(inch>=12)return{error:'Inch wala hissa 12 ya zyada hai — 12 inch = 1 foot, isliye sahi roop likho, jaise 5\'7" (5\'13" nahi).'};
+   if(inch>0&&!Number.isInteger(a.v))return{error:'Feet decimal mein aur inch alag, dono ek saath mat likho — ya 5.5 ft likho ya 5\'6" likho.'};
+   return checkCm((a.v*12+inch)*2.54);
+  }
+  const um=s.match(/^([+-]?[\d.,]+)\s*([A-Za-z]+)?$/);
+  if(!um){
+   if(/^[+-]?[\d.,]+[eE]/.test(s))return{error:'Height mein 1.7e2 jaisa scientific roop mat likho — poora number likho, jaise 170.'};
+   return{error:'Height samajh nahi aayi ("'+s+'") — jaise 170, 170 cm, 1.7 m ya 5\'7" likho.'};
+  }
+  const a=parsePlain(um[1],'Height');if(a.error)return a;
+  const unit=(um[2]||'').toLowerCase();
+  const F={cm:1,cms:1,centimeter:1,centimetre:1,centimeters:1,centimetres:1,m:100,meter:100,metre:100,meters:100,metres:100,mm:.1,in:2.54,inch:2.54,inches:2.54};
+  if(unit&&!(unit in F))return{error:'"'+um[2]+'" height ki unit pehchan mein nahi aayi — cm, m ya inch likho, jaise 170 cm ya 1.7 m; feet-inch ke liye 5\'7" likho.'};
+  if(!unit){
+   if(a.v>0&&a.v<3)return{error:'Height '+fmtNum(a.v,2)+' cm bahut chhoti hai — metre mein hai to unit saath likho, jaise 1.7 m; cm mein hai to 170 likho.'};
+   if(a.v>=3&&a.v<50)return{error:'Height '+fmtNum(a.v,2)+' cm bahut chhoti hai — feet-inch mein hai to 5\'7" jaisa likho, metre mein hai to 1.7 m, cm mein hai to 170.'};
+   if(a.v>250&&a.v<=3000)return{error:'Height '+fmtNum(a.v,0)+' cm bahut zyada hai — mm wala number hai to unit saath likho, jaise 1700 mm (= 170 cm); cm mein 170 likho.'};
+  }
+  return checkCm(a.v*(unit?F[unit]:1));
+ }
+ function parseAge(raw){
+  const s=clean(raw).replace(/\s*(saal|sal|years?|yrs?|साल)\s*$/i,'');
+  if(!s)return{error:'Umar khaali hai — umar daalo, jaise 21.'};
+  if(!/^[+-]?[\d.,]+$/.test(s)){
+   if(/^[+-]?[\d.,]+[eE]/.test(s))return{error:'Umar mein 2.1e1 jaisa scientific roop mat likho — seedha likho, jaise 21.'};
+   return{error:'Umar samajh nahi aayi ("'+s+'") — sirf saal likho, jaise 21.'};
+  }
+  const a=parsePlain(s,'Umar');if(a.error)return a;
+  if(a.v<=0)return{error:'Umar zero ya negative nahi ho sakti — sahi umar daalo, jaise 21.'};
+  if(!Number.isInteger(a.v))return{error:'Umar poore saal mein likho — jaise 21 (21.5 nahi); formula poori umar par chalta hai.'};
+  if(a.v<5||a.v>120)return{error:'Umar '+fmtNum(a.v,0)+' saal sahi nahi lagti — 5 se 120 ke beech ki asal umar daalo.'};
+  return{v:a.v};
+ }
+ function parseOptNum(raw,label,unitRe){
+  let s=clean(raw);
+  if(unitRe)s=s.replace(unitRe,'');
+  if(!s)return{v:null};
+  if(!/^[+-]?[\d.,]+$/.test(s)){
+   if(/^[+-]?[\d.,]+[eE]/.test(s))return{error:label+' mein scientific roop mat likho — seedha number likho.'};
+   return{error:label+' samajh nahi aaya ("'+s+'") — sirf number likho.'};
+  }
+  return parsePlain(s,label);
+ }
+ let lastText='';
+ function fail(html){lastText='';$('calOut').innerHTML=html;return false;}
+ const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
+ const kc=n=>Math.round(n).toLocaleString('en-IN');
+ function calc(){
+  st.g=$('clG').value;st.a=$('clA').value;st.w=$('clW').value;st.h=$('clH').value;st.act=$('clAct').value;
+  st.goal=$('clGoal').value;st.weeks=$('clWeeks').value;st.fat=$('clFat').value;st.prot=$('clProt').value;
+  const ap=parseAge(st.a);if(ap.error)return fail('<span style="color:var(--danger)">'+esc(ap.error)+'</span>');
+  const wp=parseWeight(st.w,'Weight',false);if(wp.error)return fail('<span style="color:var(--danger)">'+esc(wp.error)+'</span>');
+  const hp=parseHeight(st.h);if(hp.error)return fail('<span style="color:var(--danger)">'+esc(hp.error)+'</span>');
+  const gp=parseWeight(st.goal,'Goal weight',true);if(gp.error)return fail('<span style="color:var(--danger)">'+esc(gp.error)+'</span>');
+  const wk=parseOptNum(st.weeks,'Hafte',/\s*(hafte|hafta|weeks?|wks?|हफ्ते|हफ्ता)\s*$/i);if(wk.error)return fail('<span style="color:var(--danger)">'+esc(wk.error)+'</span>');
+  if(wk.v!==null&&(wk.v<=0||wk.v>260))return fail('<span style="color:var(--danger)">Hafte 1 se 260 (5 saal) ke beech rakho — jaise 12 hafte.</span>');
+  if(wk.v!==null&&gp.v===null)return fail('<span style="color:var(--danger)">Hafte diye hain par goal weight khaali hai — pehle goal weight daalo, tabhi roz ki calorie niklegi.</span>');
+  const bf=parseOptNum(st.fat,'Body fat',/\s*(%|percent)\s*$/i);if(bf.error)return fail('<span style="color:var(--danger)">'+esc(bf.error)+'</span>');
+  if(bf.v!==null&&bf.v>0&&bf.v<3)return fail('<span style="color:var(--danger)">Body fat '+fmtNum(bf.v,2)+'% bahut kam hai — kahin 18% ko 0.18 to nahi likh diya? 18% ke liye sirf 18 likho.</span>');
+  if(bf.v!==null&&(bf.v<=0||bf.v>60))return fail('<span style="color:var(--danger)">Body fat 3% se 60% ke beech rakho — sahi andaz daalo, jaise 18.</span>');
+  const pr=parseOptNum(st.prot,'Protein',/\s*(g\/kg|g|gram)\s*$/i);if(pr.error)return fail('<span style="color:var(--danger)">'+esc(pr.error)+'</span>');
+  if(pr.v!==null&&(pr.v<0.5||pr.v>3.5))return fail('<span style="color:var(--danger)">Protein '+fmtNum(pr.v,2)+' g/kg sahi nahi lagta — aam taur par 1.2–2.2 g/kg rakha jata hai (khaali chhodo to 1.6).</span>');
+  const age=ap.v,w=wp.v,cm=hp.v,act=+st.act,male=st.g==='m';
+  const bmr=10*w+6.25*cm-5*age+(male?5:-161);
+  if(bmr<=0)return fail('<span style="color:var(--danger)">In values par BMR ka hisaab bharosemand nahi banta — weight, height aur umar dobara check karo.</span>');
+  const tdee=bmr*act;
+  const floor=male?1500:1200;
+  const teen=age<18;
+  const mtr=cm/100,bmi=w/(mtr*mtr);
+  const bmiCat=bmi<18.5?'Underweight':bmi<23?'Normal (Asian cutoff se bhi)':bmi<25?'Asian cutoff se Overweight (23+)':bmi<27.5?'Overweight':'Obese (Asian cutoff 27.5+)';
+  const healthyLo=18.5*mtr*mtr,healthyHi=25*mtr*mtr;
+  const lines=[];
+  lines.push((male?'Male':'Female')+' · Umar '+age+' saal · Weight '+fmtNum(w,1)+' kg · Height '+fmtNum(cm,1)+' cm · BMI '+fmtNum(bmi,1)+' ('+bmiCat+') · Is height par healthy range '+fmtNum(healthyLo,1)+'–'+fmtNum(healthyHi,1)+' kg se kam');
+  if(teen)lines.push('<b>Umar 18 se kam hai</b> — ye formula adult ke liye bana hai aur badhte shareer ki zarurat isse zyada ho sakti hai. Neeche sirf maintain ka andaz hai, weight-lose target nahi dikhaya; khane ka plan doctor/dietitian se banao.');
+  if(age>=65)lines.push('65+ umar mein muscle aur sehat ki wajah se calorie ki zarurat alag ho sakti hai — ye andaz doctor ki salah ka badal nahi hai.');
+  /* Activity table: har level par TDEE, apni row nishan ke saath */
+  const acts=[[1.2,'Baitha kaam'],[1.375,'Halki activity'],[1.55,'Moderate'],[1.725,'Heavy'],[1.9,'Athlete/physical']];
+  const actTable='<table class="mini"><tr><th>Activity level</th><th>TDEE (kcal/din)</th></tr>'
+   +acts.map(x=>'<tr><td>'+(x[0]===act?'▶ ':'')+x[1]+' (×'+x[0]+')</td><td>'+(x[0]===act?'<b>'+kc(bmr*x[0])+'</b>':kc(bmr*x[0]))+'</td></tr>').join('')+'</table>';
+  lines.push('Activity ek level upar-neeche galat chunne se TDEE mein lagbhag '+kc(bmr*0.175)+' kcal ka farq pad jata hai — hostel/desk wala student aam taur par 1.2–1.375 par hota hai, roz gym jaane par bhi baaki din baitha ho to 1.55 zyada ho sakta hai.');
+  /* Targets */
+  const loseTarget=d=>Math.max(tdee-d,floor);
+  const rateOf=deficit=>fmtNum(deficit*7/7700,2);
+  let targetTable='<table class="mini"><tr><th>Lakshya</th><th>Roz ki Calories</th><th>Andaz rate</th></tr>'
+   +'<tr><td>Weight maintain</td><td><b>'+kc(tdee)+'</b></td><td>—</td></tr>';
+  if(!teen){
+   [[250,'Halka lose (−250)'],[500,'Lose (−500)']].forEach(x=>{
+    const t=loseTarget(x[0]),actual=tdee-t;
+    targetTable+='<tr><td>'+x[1]+'</td><td><b>'+kc(t)+'</b>'+(tdee-x[0]<floor?' (floor '+kc(floor)+' se neeche nahi)':'')+'</td><td>'+(actual>0?'~'+rateOf(actual)+' kg/hafte kam':'maintain se kam nahi — doctor ki salah lo')+'</td></tr>';
+   });
+  }
+  [[250,'Halka gain (+250)'],[500,'Gain (+500)']].forEach(x=>{
+   targetTable+='<tr><td>'+x[1]+'</td><td><b>'+kc(tdee+x[0])+'</b></td><td>~'+rateOf(x[0])+' kg/hafte (muscle dheere banta hai, zyada surplus charbi ban sakta hai)</td></tr>';
+  });
+  targetTable+='</table>';
+  /* Macros: protein g/kg, fat 25% kcal, baaki carbs */
+  const protPerKg=pr.v!==null?pr.v:1.6;
+  const macroRow=(label,kcal)=>{
+   const protG=protPerKg*w,fatG=kcal*0.25/9,carbKcal=kcal-protG*4-fatG*9,carbG=carbKcal/4;
+   return '<tr><td>'+label+' ('+kc(kcal)+' kcal)</td><td>'+fmtNum(protG,0)+' g</td><td>'+fmtNum(fatG,0)+' g</td><td>'+(carbG>=0?fmtNum(carbG,0)+' g':'<b>protein+fat hi calorie se zyada hai — protein kam ya calorie zyada karo</b>')+'</td></tr>';
+  };
+  const macroTable='<table class="mini"><tr><th>Target</th><th>Protein ('+fmtNum(protPerKg,2)+' g/kg)</th><th>Fat (25% kcal)</th><th>Carbs (baaki)</th></tr>'
+   +macroRow('Maintain',tdee)
+   +(teen?'':macroRow('Lose −500',loseTarget(500)))
+   +macroRow('Gain +300',tdee+300)+'</table>';
+  lines.push('Macro andaz: protein '+fmtNum(protPerKg,2)+' g/kg (aam range 1.2–2.2; weight-lose mein protein zyada rakhne se muscle bachta hai), fat kul calorie ka 25%, baaki carbs. Protein 4, carbs 4 aur fat 9 kcal/g deta hai.');
+  /* Body fat / Katch-McArdle */
+  let fatLine='';
+  if(bf.v!==null){
+   const lbm=w*(1-bf.v/100),fatMass=w-lbm;
+   const katch=370+21.6*lbm,katchTdee=katch*act;
+   fatLine='Body fat '+fmtNum(bf.v,1)+'% par lean body mass '+fmtNum(lbm,1)+' kg aur fat mass '+fmtNum(fatMass,1)+' kg hai. Katch-McArdle BMR <b>'+kc(katch)+' kcal</b> (TDEE '+kc(katchTdee)+') — Mifflin se '+kc(Math.abs(katch-bmr))+' kcal '+(katch>=bmr?'zyada':'kam')+'. Body fat ka andaz galat ho to ye hisaab bhi utna hi galat hoga.';
+  }
+  /* Goal weight */
+  let goalLine='';
+  if(gp.v!==null){
+   const goal=gp.v,diff=goal-w,goalBmi=goal/(mtr*mtr);
+   const dateAfter=weeks=>new Date(Date.now()+weeks*7*864e5).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+   if(Math.abs(diff)<0.05){
+    goalLine='Goal weight '+fmtNum(goal,1)+' kg tumhare abhi ke wazan ke barabar hai — maintain wali '+kc(tdee)+' kcal hi lakshya hai.';
+   }else if(diff<0){
+    const kg=-diff;
+    if(teen){
+     goalLine='Goal '+fmtNum(goal,1)+' kg ('+fmtNum(kg,1)+' kg kam, goal BMI '+fmtNum(goalBmi,1)+') — 18 se kam umar mein weight-lose ka calorie target yahan nahi diya jata; doctor/dietitian se plan banao.';
+    }else{
+     const d500=tdee-loseTarget(500),d250=tdee-loseTarget(250);
+     goalLine='Goal '+fmtNum(goal,1)+' kg — '+fmtNum(kg,1)+' kg kam karna hai (goal BMI '+fmtNum(goalBmi,1)+'). '
+      +(d500>0?'−500 wale target ('+kc(loseTarget(500))+' kcal) par andaz <b>'+fmtNum(kg*7700/(d500*7),1)+' hafte</b> (lagbhag '+dateAfter(kg*7700/(d500*7))+'), −250 par '+fmtNum(kg*7700/(Math.max(d250,1)*7),1)+' hafte.':'Maintain hi floor ('+kc(floor)+') ke paas hai — isse kam khana surakshit nahi, doctor ki salah lo.');
+     if(wk.v!==null&&d500>0){
+      const req=kg*7700/(wk.v*7),daily=tdee-req;
+      goalLine+=' '+fmtNum(wk.v,1)+' hafte mein karna ho to roz lagbhag '+kc(req)+' kcal kam ('+kc(daily)+' kcal/din) chahiye'
+       +(daily<floor||req>750?' — <b>ye bahut tez/surakshit seema se neeche hai</b>; kam se kam '+fmtNum(kg*7700/(Math.min(d500,750)*7),1)+' hafte ka samay rakho.':req>500?' — ye −500 se tez hai, bhookh/thakaan zyada hogi; dheere wala raasta zyada tikta hai.':'.');
+     }
+     if(goal<healthyLo)goalLine+=' Dhyaan do: goal healthy range ('+fmtNum(healthyLo,1)+' kg) se bhi neeche hai — itna kam wazan sehat ke liye theek nahi ho sakta, doctor se baat karo.';
+    }
+   }else{
+    const kg=diff;
+    goalLine='Goal '+fmtNum(goal,1)+' kg — '+fmtNum(kg,1)+' kg badhana hai (goal BMI '+fmtNum(goalBmi,1)+'). +300 kcal ('+kc(tdee+300)+' kcal/din) par andaz <b>'+fmtNum(kg*7700/(300*7),1)+' hafte</b> (lagbhag '+dateAfter(kg*7700/(300*7))+'), +500 par '+fmtNum(kg*7700/(500*7),1)+' hafte — par muscle isse dheere banta hai, bahut zyada surplus se charbi badhegi, isliye training + protein ('+fmtNum(protPerKg*w,0)+' g/din) saath rakho.';
+    if(wk.v!==null){
+     const req=kg*7700/(wk.v*7);
+     goalLine+=' '+fmtNum(wk.v,1)+' hafte mein karna ho to roz lagbhag +'+kc(req)+' kcal ('+kc(tdee+req)+' kcal/din) chahiye'+(req>500?' — <b>+500 se zyada surplus aam taur par charbi hi badhata hai</b>, samay badhao.':'.');
+    }
+   }
+  }
+  let html='BMR (bina activity ke jalne wali): <b>'+kc(bmr)+' kcal/din</b><br/>TDEE (roz ki asal zarurat, maintain): <b style="font-size:1.3rem">'+kc(tdee)+' kcal/din</b>'
+   +targetTable+actTable+macroTable
+   +(fatLine?note(fatLine):'')+(goalLine?note(goalLine):'')
+   +lines.map(note).join('');
+  lastText='Calorie hisaab: '+(male?'Male':'Female')+', '+age+' saal, '+fmtNum(w,1)+' kg, '+fmtNum(cm,1)+' cm, activity ×'+act+' — BMR '+kc(bmr)+' kcal/din, TDEE (maintain) '+kc(tdee)+' kcal/din'
+   +(teen?'. 18 se kam umar — lose target nahi, doctor ki salah lo.':', lose (−500) '+kc(loseTarget(500))+' kcal/din, gain (+300) '+kc(tdee+300)+' kcal/din.')
+   +' Protein andaz '+fmtNum(protPerKg*w,0)+' g/din ('+fmtNum(protPerKg,2)+' g/kg). Ye estimate hai, medical/diet prescription nahi.'
+   +(goalLine?' '+goalLine.replace(/<[^>]+>/g,''):'');
+  $('calOut').innerHTML=html;
+  return true;
+ }
+ el.querySelectorAll('[data-clpreset]').forEach(b=>b.onclick=()=>{
+  const p=b.dataset.clpreset.split('|');
+  st.g=p[0];st.a=p[1];st.w=p[2];st.h=p[3];st.act=p[4];st.goal=p[5]||'';st.weeks=p[6]||'';st.fat=p[7]||'';st.prot=p[8]||'';
+  $('clG').value=st.g;$('clA').value=st.a;$('clW').value=st.w;$('clH').value=st.h;$('clAct').value=st.act;
+  $('clGoal').value=st.goal;$('clWeeks').value=st.weeks;$('clFat').value=st.fat;$('clProt').value=st.prot;
+  calc();
+ });
+ ['clG','clA','clW','clH','clAct','clGoal','clWeeks','clFat','clProt'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ $('clGo').onclick=calc;
+ $('clCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi umar/weight/height daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
+ $('clClear').onclick=()=>{st.a='';st.w='';st.h='';st.goal='';st.weeks='';st.fat='';st.prot='';
+  ['clA','clW','clH','clGoal','clWeeks','clFat','clProt'].forEach(id=>$(id).value='');
+  lastText='';
+  $('calOut').innerHTML='Saaf kar diya — umar, weight aur height daalo, jaise 21 saal, 65 kg, 170 cm; BMR/TDEE turant banta jayega.';};
+ calc();
 };
 
 /* ---- WATER INTAKE ---- */
 TOOL_FN.water=function(el){
+ const st=window._waState||(window._waState={w:'65',e:'30',clim:'0',done:'',bottle:'1000 ml',wake:'16'});
  el.innerHTML=`
- <div class="frow">
-  <div class="field"><label for="waW">Weight (kg)</label><input class="ti" id="waW" type="number" step="0.1" value="65"/></div>
-  <div class="field"><label for="waE">Roz Exercise (minutes)</label><input class="ti" id="waE" type="number" min="0" value="30"/></div>
+ <div class="btnrow" style="flex-wrap:wrap;margin-bottom:4px">
+  <button class="btn btn-ghost" type="button" data-wapreset="65|30|0||1000 ml|16">Student: 65 kg, 30 min exercise</button>
+  <button class="btn btn-ghost" type="button" data-wapreset="55|0|0||750 ml|16">55 kg, exercise nahi</button>
+  <button class="btn btn-ghost" type="button" data-wapreset="75|90|500|1 litre|1000 ml|16">Gym + garmi: 75 kg, 90 min, 1 litre ho gaya</button>
+  <button class="btn btn-ghost" type="button" data-wapreset="80|3 ghante|1000|2 glass|1000 ml|17">Athlete: 80 kg, 3 ghante, bahut garmi</button>
+  <button class="btn btn-ghost" type="button" data-wapreset="143 lb|1 ghanta 30 minute|0|500 ml|1 litre|16">143 lb, 1 ghanta 30 minute</button>
  </div>
- <div class="btnrow"><button class="btn btn-brand" onclick="waCalc()">Paani Nikalo</button></div>
- <div class="result" id="waOut" aria-live="polite"></div>
- <p class="note">Aam niyam: har kg weight par lagbhag 35 ml paani, exercise par extra. Garmi aur zyada pasina ho to aur badha lo — peshab ka rang halka peela rehna chahiye, yahi sabse aasan signal hai.</p>`;
- window.waCalc=function(){const w=num($('waW').value),e=num($('waE').value);
-  if(w===null||w<10||w>500||e===null||e<0||e>1440){$('waOut').innerHTML='Weight 10–500 kg aur exercise 0–1440 minute daalo (exercise na ho to 0 likho).';return;}
-  const ex=e;
-  const ml=w*35+ex*12;
-  /* Bahut zyada weight/exercise par formula 5 litre se kahin zyada
-     (hadd par 34.78 litre) de deta tha, bina kisi chetaavni ke. */
-  const warn=ml>5000?`<br/><span style="color:var(--muted);font-size:.87rem"><b>Dhyaan do:</b> ye target 5 litre se zyada aa raha hai — weight aur exercise dobara check karo. Itna paani bina doctor ki salah ke peene ka target mat rakho.</span>`:'';
-  /* 2,635 ml ka litre float mein 2.635 se thoda kam hokar 2.63 dikhta tha —
-     ml se half-up round karke 2.64 dikhao, bottle bhi wahi value. */
-  const litreTxt=(Math.round(ml/10)/100).toFixed(2);
-  $('waOut').innerHTML=`Roz ka target: <b style="font-size:1.35rem">${litreTxt} litre</b> (${Math.round(ml).toLocaleString('en-IN')} ml)<br/>Lagbhag <b>${fmtNum(ml/250,2)} glass</b> (250 ml wale) ya <b>${litreTxt} bottle</b> (1 litre wali).<br/><span style="color:var(--muted);font-size:.87rem">Ek saath gut-gut mat piyo — din bhar ghut-ghut karke poora karo. Hostel ki bottle par nishan laga lo, hisaab aasan rahega.</span>${warn}`;
- };
- waCalc();
- /* Input badalte hi purana result saaf — purana hisaab naye input ka result na lage. */
- ['waW', 'waE'].forEach(id=>{const clear=()=>{$('waOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Paani Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
+ <div class="frow">
+  <div class="field"><label for="waW">Weight (65, 65kg, 143 lb sab chalega)</label><input class="ti" id="waW" value="${esc(st.w)}" autocomplete="off" inputmode="decimal"/></div>
+  <div class="field"><label for="waE">Roz Exercise (30, 30 min, 1.5 ghanta, 1:30 sab chalega)</label><input class="ti" id="waE" value="${esc(st.e)}" autocomplete="off" inputmode="decimal"/></div>
+  <div class="field"><label for="waClim">Mausam / Pasina</label><select class="ti" id="waClim">
+   <option value="0" ${st.clim==='0'?'selected':''}>Aam mausam, kam pasina (+0)</option>
+   <option value="500" ${st.clim==='500'?'selected':''}>Garmi / zyada pasina (+500 ml andaz)</option>
+   <option value="1000" ${st.clim==='1000'?'selected':''}>Bahut garmi, bahar ka kaam/khel (+1 litre andaz)</option>
+  </select></div>
+ </div>
+ <div class="frow">
+  <div class="field"><label for="waDone">Aaj ab tak piya (optional — 500 ml, 1 litre, 2 glass)</label><input class="ti" id="waDone" value="${esc(st.done)}" autocomplete="off" inputmode="decimal" placeholder="jaise 1 litre"/></div>
+  <div class="field"><label for="waBottle">Tumhari bottle (750 ml ya 1 litre)</label><input class="ti" id="waBottle" value="${esc(st.bottle)}" autocomplete="off" inputmode="decimal"/></div>
+  <div class="field"><label for="waWake">Jaagne ke ghante (optional — ghante-wise plan ke liye)</label><input class="ti" id="waWake" value="${esc(st.wake)}" autocomplete="off" inputmode="decimal" placeholder="jaise 16"/></div>
+ </div>
+ <div class="btnrow"><button class="btn btn-brand" id="waGo" type="button">Paani Nikalo</button><button class="btn btn-ghost" id="waCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="waClear" type="button">Saaf Karo</button></div>
+ <div class="result" id="waOut" aria-live="polite" style="display:block"></div>
+ <p class="note">Hisaab: weight ke har kg par <b>30–35 ml</b> ki range, exercise ke har ghante par lagbhag <b>720 ml</b> extra (12 ml/minute — asal pasina vyakti aur mausam se bahut badalta hai), aur garmi ka andaz upar se. Ye ek <b>range</b> hai, ek pakka number nahi — khane (dal, sabzi, phal, doodh) se bhi paani milta hai, isliye pyaas aur peshab ka rang (halka peela) bhi signal hai; rang bahut gehra ho to paani kam hai, bilkul saaf ho to zarurat se zyada bhi ho sakta hai. Ek saath 1 litre gut-gut mat piyo — din bhar ghut-ghut karke poora karo. Kidney/heart ki bimari, pregnancy, ulti-dast ya bukhaar mein ye andaz mat lagao, doctor ki salah hi sahi hai. Ye general jaankari hai, medical prescription nahi.</p>`;
+ const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+ function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim().replace(/^["“”]+|["“”]+$/g,'').trim();}
+ function parsePlain(s,label){
+  let t=s.replace(/[,_]/g,'').replace(/\s+/g,'');
+  if(!t)return{error:label+' mein sirf nishan hai, number nahi — value daalo.'};
+  if(/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)){const v=Number(t);return Number.isFinite(v)?{v}:{error:label+' bahut bada hai — sahi value daalo.'};}
+  if((t.match(/\./g)||[]).length>1)return{error:label+' mein ek se zyada decimal point hai — sahi number likho, jaise 65.5.'};
+  if(/^[+-]?[\d.]+[eE][+-]?\d+$/.test(t))return{error:label+' mein 6.5e1 jaisa scientific roop mat likho — poora number likho, jaise 65.'};
+  return{error:label+' sahi number nahi lagta ("'+t+'") — jaise 65 ya 65.5 likho.'};
+ }
+ function parseWeight(raw){
+  const s=clean(raw);
+  if(!s)return{error:'Weight khaali hai — weight daalo, jaise 65 ya 65 kg.'};
+  const um=s.match(/^([+-]?[\d.,]+)\s*([A-Za-z]+)?$/);
+  if(!um){
+   if(/^[+-]?[\d.,]+[eE]/.test(s))return{error:'Weight mein 6.5e1 jaisa scientific roop mat likho — poora number likho, jaise 65.'};
+   return{error:'Weight samajh nahi aaya ("'+s+'") — jaise 65, 65 kg ya 143 lb likho.'};
+  }
+  const a=parsePlain(um[1],'Weight');if(a.error)return a;
+  const unit=(um[2]||'kg').toLowerCase();
+  const F={kg:1,kgs:1,kilogram:1,kilograms:1,g:.001,gm:.001,gms:.001,gram:.001,grams:.001,lb:.45359237,lbs:.45359237,pound:.45359237,pounds:.45359237};
+  if(!(unit in F))return{error:'"'+um[2]+'" weight ki unit pehchan mein nahi aayi — kg, g ya lb likho, jaise 65 kg ya 143 lb.'};
+  const kg=a.v*F[unit];
+  if(kg===0)return{error:'Weight zero nahi ho sakta — asal wazan daalo, jaise 65 kg.'};
+  if(kg<0)return{error:'Weight negative nahi ho sakta — sahi wazan daalo, jaise 65 kg.'};
+  if(kg<10)return{error:'Weight '+fmtNum(kg,3)+' kg bahut kam hai — gram mein hai to unit saath likho, jaise 65000 g; warna kg mein daalo, jaise 65.'};
+  if(kg>500)return{error:'Weight '+fmtNum(kg,1)+' kg bahut zyada hai — gram wala number hai to unit saath likho, jaise 65000 g (= 65 kg).'};
+  return{v:kg};
+ }
+ function parseExercise(raw){
+  const s=clean(raw).toLowerCase();
+  if(!s)return{error:'Exercise khaali hai — exercise na ho to 0 likho, ho to jaise 30 min ya 1 ghanta likho.'};
+  if(/^[+-]?[\d.,]+[eE]/.test(s))return{error:'Exercise mein 3e1 jaisa scientific roop mat likho — seedha likho, jaise 30 min.'};
+  let mins=null;
+  const hm=s.match(/^(\d+):(\d{1,2})$/);
+  const comp=s.match(/^([+-]?[\d.,]+)\s*(ghante|ghanta|hours?|hrs?|h)\s+([+-]?[\d.,]+)\s*(minutes?|mins?|mint|min|m)$/);
+  const one=s.match(/^([+-]?[\d.,]+)\s*(ghante|ghanta|hours?|hrs?|h|minutes?|mins?|mint|min|m)?$/);
+  if(hm){
+   if(+hm[2]>=60)return{error:'Exercise ke time mein minute wala hissa 60 ya zyada hai — 60 minute = 1 ghanta, isliye sahi roop likho, jaise 1:30 (1:90 nahi).'};
+   mins=+hm[1]*60+(+hm[2]);
+  }else if(comp){
+   const a=parsePlain(comp[1],'Exercise');if(a.error)return a;
+   const b=parsePlain(comp[3],'Exercise');if(b.error)return b;
+   if(b.v>=60)return{error:'Exercise mein minute wala hissa 60 ya zyada hai — 60 minute = 1 ghanta, isliye jaise 1 ghanta 30 minute likho (1 ghanta 90 minute nahi).'};
+   if(!Number.isInteger(b.v))return{error:'Exercise ke minute poori sankhya mein likho — jaise 1 ghanta 30 minute.'};
+   mins=a.v*60+b.v;
+  }else if(one){
+   const a=parsePlain(one[1],'Exercise');if(a.error)return a;
+   const unit=one[2]||'min';
+   mins=/^(ghante|ghanta|hours?|hrs?|h)$/.test(unit)?a.v*60:a.v;
+   if(!one[2]&&a.v>0&&a.v<=5)return{error:'Exercise sirf '+fmtNum(a.v,2)+' likha hai — ye minute hai ya ghanta? Unit saath likho, jaise 30 min ya 1.5 ghanta (bina unit ke minute maana jata hai).'};
+  }else{
+   return{error:'Exercise samajh nahi aaya ("'+s+'") — jaise 30, 30 min, 1.5 ghanta, 1 ghanta 30 minute ya 1:30 likho.'};
+  }
+  if(mins<0)return{error:'Exercise negative nahi ho sakta — sahi samay daalo, exercise na ho to 0.'};
+  if(mins>1440)return{error:'Exercise '+fmtNum(mins,0)+' minute (24 ghante se zyada) sahi nahi lagta — ek din ka asal exercise likho, jaise 90 min.'};
+  if(!Number.isInteger(mins))return{error:'Exercise poore minute mein banna chahiye — jaise 30 min ya 1.5 ghanta (= 90 minute) likho.'};
+  return{v:mins};
+ }
+ function parseVolume(raw,label,optional,isBottle){
+  const s=clean(raw).toLowerCase();
+  if(!s)return optional?{v:null}:{error:label+' khaali hai — jaise 750 ml ya 1 litre likho.'};
+  if(/^[+-]?[\d.,]+[eE]/.test(s))return{error:label+' mein scientific roop mat likho — seedha likho, jaise 500 ml ya 1 litre.'};
+  const um=s.match(/^([+-]?[\d.,]+)\s*([a-z]+)?$/);
+  if(!um)return{error:label+' samajh nahi aaya ("'+s+'") — jaise 500 ml, 1 litre'+(isBottle?'':' ya 2 glass')+' likho.'};
+  const a=parsePlain(um[1],label);if(a.error)return a;
+  const unit=um[2]||'';
+  const F={ml:1,millilitre:1,milliliter:1,millilitres:1,milliliters:1,l:1000,litre:1000,liter:1000,litres:1000,liters:1000,glass:250,glasses:250};
+  if(unit&&!(unit in F))return{error:'"'+um[2]+'" '+label.toLowerCase()+' ki unit pehchan mein nahi aayi — ml, litre'+(isBottle?'':' ya glass')+' likho.'};
+  if(isBottle&&unit==='glass')return{error:'Bottle glass mein nahi napti — bottle ka size ml ya litre mein likho, jaise 750 ml.'};
+  let ml;
+  if(unit)ml=a.v*F[unit];
+  else if(isBottle){
+   if(a.v>0&&a.v<=3)ml=a.v*1000;
+   else if(a.v>=100)ml=a.v;
+   else return{error:'Bottle ka size sirf '+fmtNum(a.v,2)+' likha hai — unit saath likho, jaise 750 ml ya 1 litre, taaki ml/litre ka confusion na ho.'};
+  }else{
+   if(a.v>=20)ml=a.v;
+   else return{error:label+' sirf '+fmtNum(a.v,2)+' likha hai — ye litre hai, glass hai ya ml? Unit saath likho, jaise 1 litre, 2 glass ya 500 ml.'};
+  }
+  if(ml<0)return{error:label+' negative nahi ho sakta — sahi value daalo.'};
+  if(isBottle&&(ml<100||ml>3000))return{error:'Bottle '+fmtNum(ml,0)+' ml sahi nahi lagti — 100 ml se 3 litre ke beech ki asal bottle likho, jaise 750 ml.'};
+  if(!isBottle&&ml>10000)return{error:label+' '+fmtNum(ml/1000,2)+' litre bahut zyada hai — unit check karo, jaise 1 litre ya 1000 ml likho (10000 ml nahi).'};
+  return{v:ml};
+ }
+ function parseWake(raw){
+  let s=clean(raw).toLowerCase().replace(/\s*(ghante|ghanta|hours?|hrs?|h)\s*$/,'');
+  if(!s)return{v:null};
+  if(!/^[+-]?[\d.,]+$/.test(s)){
+   if(/^[+-]?[\d.,]+[eE]/.test(s))return{error:'Jaagne ke ghante mein scientific roop mat likho — seedha likho, jaise 16.'};
+   return{error:'Jaagne ke ghante samajh nahi aaye ("'+s+'") — sirf ghante likho, jaise 16.'};
+  }
+  const a=parsePlain(s,'Jaagne ke ghante');if(a.error)return a;
+  if(a.v<4||a.v>24)return{error:'Jaagne ke ghante '+fmtNum(a.v,1)+' sahi nahi lagte — 4 se 24 ke beech rakho, aam taur par 16 (subah 7 se raat 11).'};
+  return{v:a.v};
+ }
+ let lastText='';
+ function fail(html){lastText='';$('waOut').innerHTML=html;return false;}
+ const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
+ const lit=ml=>(Math.round(ml/10)/100).toFixed(2);
+ const mlTxt=ml=>Math.round(ml).toLocaleString('en-IN')+' ml';
+ function calc(){
+  st.w=$('waW').value;st.e=$('waE').value;st.clim=$('waClim').value;
+  st.done=$('waDone').value;st.bottle=$('waBottle').value;st.wake=$('waWake').value;
+  const wp=parseWeight(st.w);if(wp.error)return fail('<span style="color:var(--danger)">'+esc(wp.error)+'</span>');
+  const ep=parseExercise(st.e);if(ep.error)return fail('<span style="color:var(--danger)">'+esc(ep.error)+'</span>');
+  const dp=parseVolume(st.done,'Aaj ab tak piya',true,false);if(dp.error)return fail('<span style="color:var(--danger)">'+esc(dp.error)+'</span>');
+  const bp=parseVolume(st.bottle,'Bottle',false,true);if(bp.error)return fail('<span style="color:var(--danger)">'+esc(bp.error)+'</span>');
+  const wk=parseWake(st.wake);if(wk.error)return fail('<span style="color:var(--danger)">'+esc(wk.error)+'</span>');
+  const w=wp.v,exMin=ep.v,clim=+st.clim,bottle=bp.v;
+  const baseLo=w*30,baseHi=w*35,exMl=exMin*12;
+  const lo=baseLo+exMl+clim,hi=baseHi+exMl+clim,mid=(lo+hi)/2;
+  const lines=[];
+  lines.push('Weight '+fmtNum(w,1)+' kg · Exercise '+fmtNum(exMin,0)+' minute · '+(clim===0?'Aam mausam':clim===500?'Garmi/zyada pasina (+500 ml)':'Bahut garmi (+1 litre)'));
+  let table='<table class="mini"><tr><th>Hissa</th><th>Kitna</th></tr>'
+   +'<tr><td>Weight par base (30–35 ml/kg)</td><td>'+lit(baseLo)+'–'+lit(baseHi)+' litre</td></tr>'
+   +'<tr><td>Exercise extra ('+fmtNum(exMin,0)+' min × 12 ml)</td><td>'+mlTxt(exMl)+'</td></tr>'
+   +(clim?'<tr><td>Garmi/pasina andaz</td><td>+'+mlTxt(clim)+'</td></tr>':'')
+   +'<tr><td><b>Kul roz ka target (range)</b></td><td><b>'+lit(lo)+'–'+lit(hi)+' litre</b></td></tr></table>';
+  lines.push('Glass (250 ml) mein lagbhag <b>'+fmtNum(lo/250,1)+'–'+fmtNum(hi/250,1)+' glass</b>, tumhari '+mlTxt(bottle)+' wali bottle se <b>'+fmtNum(lo/bottle,2)+'–'+fmtNum(hi/bottle,2)+' bottle</b> — bottle par nishan laga lo, hisaab aasan rahega.');
+  let doneLine='';
+  if(dp.v!==null){
+   const remLo=Math.max(0,lo-dp.v),remHi=Math.max(0,hi-dp.v),pct=mid>0?dp.v/mid*100:0;
+   if(dp.v>=hi){
+    doneLine='Aaj ab tak <b>'+lit(dp.v)+' litre</b> ho gaya — ye target range ke upar wale hisse ('+lit(hi)+' litre) tak pahunch gaya hai. Ab zabardasti aur mat piyo; pyaas lage tabhi ghut-ghut piyo.';
+   }else{
+    doneLine='Aaj ab tak <b>'+lit(dp.v)+' litre</b> ho gaya (beech wale andaz '+lit(mid)+' litre ka lagbhag '+fmtNum(pct,0)+'%). Baaki lagbhag <b>'+lit(remLo)+'–'+lit(remHi)+' litre</b> aur — matlab '+fmtNum(remLo/250,1)+'–'+fmtNum(remHi/250,1)+' glass ya '+fmtNum(remLo/bottle,2)+'–'+fmtNum(remHi/bottle,2)+' bottle.';
+   }
+  }
+  let planLine='';
+  if(wk.v!==null){
+   planLine='Jaagne ke '+fmtNum(wk.v,1)+' ghante mein barabar baanto to har ghante lagbhag <b>'+mlTxt(mid/wk.v)+'</b> (har aadhe ghante '+mlTxt(mid/wk.v/2)+') — ye sirf yaad dilane wala andaz hai, ghadi dekh kar zabardasti peene ki zarurat nahi. Exercise wala hissa ('+mlTxt(exMl)+') exercise ke dauraan aur turant baad ghut-ghut karke lena zyada sahi hai.';
+  }
+  if(exMin>=90)lines.push('Exercise 90 minute ya zyada hai — lambe pasine mein sirf paani nahi, namak (electrolyte) bhi nikalta hai. Khane ke saath namak aam taur par kaafi hota hai; chakkar, ulti ya bahut kamzori ho to ruk kar doctor ko dikhao.');
+  if(w>=100)lines.push('Weight 100 kg ya zyada par 30–35 ml/kg wala formula target zyada de sakta hai (charbi mein paani ki zarurat muscle jitni nahi hoti) — range ke neeche wale hisse se shuru karo aur pyaas/peshab ke rang se samjho.');
+  if(hi>5000)lines.push('<b>Dhyaan do:</b> target ka upar wala hissa 5 litre se zyada aa raha hai — weight, exercise aur mausam dobara check karo. Itna paani bina doctor ki salah ke peene ka target mat rakho; zyada paani bhi nuksaan kar sakta hai.');
+  else if(hi>4000)lines.push('<b>Dhyaan do:</b> target 4 litre se upar ja raha hai — ye sirf bahut exercise/garmi wale din ke liye ho sakta hai, roz ka aam target nahi. Pyaas na ho to zabardasti poora mat karo.');
+  let html='Roz ka paani target: <b style="font-size:1.3rem">'+lit(lo)+'–'+lit(hi)+' litre</b> ('+mlTxt(lo)+'–'+mlTxt(hi)+')'
+   +table
+   +(doneLine?note(doneLine):'')+(planLine?note(planLine):'')
+   +lines.map(note).join('');
+  lastText='Paani hisaab: weight '+fmtNum(w,1)+' kg, exercise '+fmtNum(exMin,0)+' minute'+(clim?', garmi andaz +'+mlTxt(clim):'')+' — roz ka target '+lit(lo)+'–'+lit(hi)+' litre ('+fmtNum(lo/250,1)+'–'+fmtNum(hi/250,1)+' glass, '+fmtNum(lo/bottle,2)+'–'+fmtNum(hi/bottle,2)+' bottle '+mlTxt(bottle)+' wali).'
+   +(doneLine?' '+doneLine.replace(/<[^>]+>/g,''):'')
+   +' Ye range-andaz hai, medical prescription nahi; pyaas aur peshab ka halka peela rang bhi signal hai.';
+  $('waOut').innerHTML=html;
+  return true;
+ }
+ el.querySelectorAll('[data-wapreset]').forEach(b=>b.onclick=()=>{
+  const p=b.dataset.wapreset.split('|');
+  st.w=p[0];st.e=p[1];st.clim=p[2];st.done=p[3]||'';st.bottle=p[4]||'1000 ml';st.wake=p[5]||'';
+  $('waW').value=st.w;$('waE').value=st.e;$('waClim').value=st.clim;
+  $('waDone').value=st.done;$('waBottle').value=st.bottle;$('waWake').value=st.wake;
+  calc();
+ });
+ ['waW','waE','waClim','waDone','waBottle','waWake'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ $('waGo').onclick=calc;
+ $('waCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi weight/exercise daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
+ $('waClear').onclick=()=>{st.w='';st.e='';st.done='';st.wake='';
+  ['waW','waE','waDone','waWake'].forEach(id=>$(id).value='');
+  lastText='';
+  $('waOut').innerHTML='Saaf kar diya — weight aur exercise daalo, jaise 65 kg aur 30 min; paani ka target turant banta jayega.';};
+ calc();
 };
 
 /* ---- SLEEP CYCLE ---- */
 TOOL_FN.sleep=function(el){
+ const st=window._slState||(window._slState={mode:'wake',time:'06:30',ready:'30',latency:'15',cycle:'90',age:'adult',last:''});
  el.innerHTML=`
- <p style="color:var(--ink2);font-size:.93rem">Neend 90-minute ke cycles mein chalti hai. Cycle ke beech mein uthne se din bhar susti rehti hai — cycle poora karke utho to fresh lagta hai. Neend aane ke ~15 minute bhi jode gaye hain.</p>
- <label class="lbl" for="slWake">Mujhe is time uthna hai</label>
- <input class="ti" id="slWake" type="time" value="06:30"/>
- <div class="btnrow"><button class="btn btn-brand" onclick="slCalc()">Kab Soun? Nikalo</button>
- <button class="btn btn-ghost" onclick="slNow()">Abhi Soun To Kab Uthun?</button></div>
- <div class="result" id="slOut" aria-live="polite"></div>`;
+ <div class="btnrow" style="flex-wrap:wrap;margin-bottom:4px">
+  <button class="btn btn-ghost" type="button" data-slpreset="wake|06:30|30|15|90|adult|">College: 6:30 uthna, 30 min taiyaari</button>
+  <button class="btn btn-ghost" type="button" data-slpreset="wake|5 baje subah|45|15|90|adult|6 ghante">Exam: 5 baje uthna, kal 6 ghante soye</button>
+  <button class="btn btn-ghost" type="button" data-slpreset="bed|11 baje raat|0|15|90|adult|">Raat 11 baje sona hai</button>
+  <button class="btn btn-ghost" type="button" data-slpreset="now||0|15|90|adult|">Abhi so jaoon to?</button>
+  <button class="btn btn-ghost" type="button" data-slpreset="wake|7 baje subah|30|20|90|teen|">School/Teen: 7 baje uthna</button>
+ </div>
+ <div class="frow">
+  <div class="field"><label for="slMode">Kya nikalna hai?</label><select class="ti" id="slMode">
+   <option value="wake" ${st.mode==='wake'?'selected':''}>Uthne ka time pakka hai — kab soun?</option>
+   <option value="bed" ${st.mode==='bed'?'selected':''}>Sone ka time pakka hai — kab uthun?</option>
+   <option value="now" ${st.mode==='now'?'selected':''}>Abhi so raha/rahi hoon — kab uthun?</option>
+  </select></div>
+  <div class="field"><label for="slTime">Time (6:30, 6:30 AM, 18:30, 11 baje raat — sab chalega)</label><input class="ti" id="slTime" value="${esc(st.time)}" autocomplete="off" inputmode="decimal" placeholder="jaise 06:30"/></div>
+  <div class="field"><label for="slAge">Umar ka group (neend ki zarurat ke liye)</label><select class="ti" id="slAge">
+   <option value="teen" ${st.age==='teen'?'selected':''}>13–17 saal (8–10 ghante)</option>
+   <option value="adult" ${st.age==='adult'?'selected':''}>18–64 saal (7–9 ghante)</option>
+   <option value="older" ${st.age==='older'?'selected':''}>65+ saal (7–8 ghante)</option>
+  </select></div>
+ </div>
+ <div class="frow">
+  <div class="field"><label for="slReady">Uthke taiyaar hone ke minute (sirf uthne wale mode mein — 30, 45 min)</label><input class="ti" id="slReady" value="${esc(st.ready)}" autocomplete="off" inputmode="decimal" placeholder="jaise 30"/></div>
+  <div class="field"><label for="slLatency">Neend aane mein kitne minute lagte hain (aam 10–20)</label><input class="ti" id="slLatency" value="${esc(st.latency)}" autocomplete="off" inputmode="decimal"/></div>
+  <div class="field"><label for="slCycle">Ek cycle kitne minute ka maanoon (aam 90)</label><input class="ti" id="slCycle" value="${esc(st.cycle)}" autocomplete="off" inputmode="decimal"/></div>
+  <div class="field"><label for="slLast">Pichli raat kitni neend hui (optional — 7 ghante, 6:30, 7.5)</label><input class="ti" id="slLast" value="${esc(st.last)}" autocomplete="off" inputmode="decimal" placeholder="jaise 6 ghante"/></div>
+ </div>
+ <div class="btnrow"><button class="btn btn-brand" id="slGo" type="button">Neend ka Plan Nikalo</button><button class="btn btn-ghost" id="slCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="slClear" type="button">Saaf Karo</button></div>
+ <div class="result" id="slOut" aria-live="polite" style="display:block"></div>
+ <p class="note">Neend lagbhag <b>90-minute ke cycles</b> mein chalti hai, lekin asal cycle har vyakti mein <b>80–110 minute</b> tak ho sakta hai aur raat bhar badalta bhi hai — isliye ye time <b>andaz</b> hain, fresh uthne ki guarantee nahi. Cycle se zyada important <b>kul neend</b> hai: 4.5 ghante cycle-poori neend, 7 ghante ki tooti neend se behtar nahi hoti. Roz ek hi time sona-uthna body clock ke liye sabse accha hai. Din mein lagatar neend aaye, zor ke kharrate ya saans rukne jaisa lage to doctor ko dikhao — ye tool medical salah nahi hai.</p>`;
+ const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+ function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim().replace(/^["“”]+|["“”]+$/g,'').trim();}
+ function parsePlain(s,label){
+  let t=s.replace(/[,_]/g,'').replace(/\s+/g,'');
+  if(!t)return{error:label+' mein sirf nishan hai, number nahi — value daalo.'};
+  if(/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)){const v=Number(t);return Number.isFinite(v)?{v}:{error:label+' bahut bada hai — sahi value daalo.'};}
+  if((t.match(/\./g)||[]).length>1)return{error:label+' mein ek se zyada decimal point hai — sahi number likho.'};
+  if(/^[+-]?[\d.]+[eE][+-]?\d+$/.test(t))return{error:label+' mein scientific roop mat likho — poora number likho.'};
+  return{error:label+' sahi number nahi lagta ("'+t+'") — seedha number likho.'};
+ }
+ /* Ghadi ka time: 6:30 / 6:30 AM / 18:30 / 11 baje raat / 7 baje subah.
+    Bina AM-PM ke 1–12 wala time mode se samjha jata hai aur result mein
+    saaf bataya jata hai ki kya maana gaya. */
+ function parseClock(raw,mode){
+  let s=clean(raw).toLowerCase();
+  if(!s)return{error:'Time khaali hai — time daalo, jaise 06:30 ya 11 baje raat.'};
+  let mer=null;
+  const merM=s.match(/\b(am|pm|subah|dopahar|shaam|sham|raat)\b/);
+  if(merM){mer=merM[1];s=s.replace(merM[0],' ').trim();}
+  s=s.replace(/\bbaje\b/g,' ').replace(/\s+/g,' ').trim();
+  if(/^\d{1,2}\.\d{2}$/.test(s))return{error:'Time mein dot mat lagao — "'+s+'" ki jagah colon likho, jaise '+s.replace('.',':')+'.'};
+  const m=s.match(/^(\d{1,2})(?::(\d{1,2}))?$/);
+  if(!m)return{error:'Time samajh nahi aaya ("'+clean(raw)+'") — jaise 06:30, 6:30 AM, 18:30 ya 11 baje raat likho.'};
+  let h=+m[1];const min=m[2]===undefined?0:+m[2];
+  if(min>=60)return{error:'Time ke minute 60 ya zyada hain — 60 minute = 1 ghanta, sahi time likho, jaise 6:30 (6:90 nahi).'};
+  if(h>23)return{error:'Ghanta '+h+' sahi nahi hai — ghadi mein 0–23 (24-ghante) ya 1–12 AM/PM hota hai.'};
+  let assumed='';
+  if(mer){
+   if(h===0||h>12)return{error:'"'+mer+'" ke saath ghanta 1–12 hona chahiye — 24-ghante wala time hai to AM/PM/subah/raat hata do, jaise 18:30.'};
+   if(mer==='am'||mer==='subah')h=h%12;
+   else if(mer==='pm'||mer==='dopahar')h=h%12+12;
+   else if(mer==='shaam'||mer==='sham')h=h===12?12:h+12;
+   else if(mer==='raat')h=h===12?0:(h>=6?h+12:h);
+  }else if(h>=1&&h<=12){
+   if(mode==='bed'){h=h===12?0:(h>=6?h+12:h);assumed='bina AM/PM ke sone ka time raat ka maana gaya hai';}
+   else{h=(h>=4&&h<=11)?h:(h===12?12:h+12);assumed='bina AM/PM ke uthne ka time '+(h<12?'subah':'dopahar')+' ka maana gaya hai';}
+  }
+  return{h,min,assumed};
+ }
+ function parseMinutes(raw,label,def,lo,hi,hint){
+  let s=clean(raw).toLowerCase().replace(/\s*(minutes?|mins?|mint|min|m)\s*$/,'');
+  if(!s)return def===null?{v:null}:{v:def};
+  if(!/^[+-]?[\d.,]+$/.test(s)){
+   if(/^[+-]?[\d.,]+[eE]/.test(s))return{error:label+' mein scientific roop mat likho — seedha minute likho, jaise '+hint+'.'};
+   return{error:label+' samajh nahi aaya ("'+clean(raw)+'") — sirf minute likho, jaise '+hint+'.'};
+  }
+  const a=parsePlain(s,label);if(a.error)return a;
+  if(!Number.isInteger(a.v))return{error:label+' poore minute mein likho — jaise '+hint+'.'};
+  if(a.v<lo||a.v>hi)return{error:label+' '+a.v+' minute sahi nahi lagta — '+lo+' se '+hi+' minute ke beech rakho, jaise '+hint+'.'};
+  return{v:a.v};
+ }
+ /* Pichli raat ki neend: 7 / 7 ghante / 6:30 / 6 ghanta 30 minute */
+ function parseDuration(raw){
+  const s=clean(raw).toLowerCase();
+  if(!s)return{v:null};
+  if(/^[+-]?[\d.,]+[eE]/.test(s))return{error:'Pichli neend mein scientific roop mat likho — jaise 7 ghante ya 6:30 likho.'};
+  let mins=null;
+  const hm=s.match(/^(\d+):(\d{1,2})$/);
+  const comp=s.match(/^([+-]?[\d.,]+)\s*(ghante|ghanta|hours?|hrs?|h)\s+([+-]?[\d.,]+)\s*(minutes?|mins?|mint|min|m)$/);
+  const one=s.match(/^([+-]?[\d.,]+)\s*(ghante|ghanta|hours?|hrs?|h|minutes?|mins?|mint|min|m)?$/);
+  if(hm){
+   if(+hm[2]>=60)return{error:'Pichli neend ke minute 60 ya zyada hain — jaise 6:30 likho (6:90 nahi).'};
+   mins=+hm[1]*60+(+hm[2]);
+  }else if(comp){
+   const a=parsePlain(comp[1],'Pichli neend');if(a.error)return a;
+   const b=parsePlain(comp[3],'Pichli neend');if(b.error)return b;
+   if(b.v>=60)return{error:'Pichli neend ke minute 60 ya zyada hain — jaise 6 ghanta 30 minute likho.'};
+   mins=a.v*60+b.v;
+  }else if(one){
+   const a=parsePlain(one[1],'Pichli neend');if(a.error)return a;
+   const unit=one[2]||'';
+   if(/^(minutes?|mins?|mint|min|m)$/.test(unit))mins=a.v;
+   else if(unit)mins=a.v*60;
+   else if(a.v>0&&a.v<=16)mins=a.v*60;
+   else return{error:'Pichli neend sirf '+fmtNum(a.v,2)+' likhi hai — ye ghante hain ya minute? Unit saath likho, jaise 7 ghante ya 420 min.'};
+  }else return{error:'Pichli neend samajh nahi aayi ("'+clean(raw)+'") — jaise 7, 7 ghante, 6:30 ya 6 ghanta 30 minute likho.'};
+  if(mins<0)return{error:'Pichli neend negative nahi ho sakti.'};
+  if(mins>1440)return{error:'Pichli neend 24 ghante se zyada sahi nahi lagti — ek raat ki asal neend likho, jaise 7 ghante.'};
+  if(!Number.isInteger(mins))return{error:'Pichli neend poore minute mein banni chahiye — jaise 6.5 ghante (= 390 minute) ya 6:30 likho.'};
+  return{v:mins};
+ }
  const fmtT=d=>{let h=d.getHours(),m=d.getMinutes();const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap;};
  const fmtDay=d=>{const t=new Date();t.setHours(0,0,0,0);const x=new Date(d);x.setHours(0,0,0,0);const diff=Math.round((x-t)/864e5);const lbl=diff===0?'aaj':diff===1?'kal':diff===-1?'kal (beeta hua)':d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});return fmtT(d)+' ('+lbl+')';};
- window.slCalc=function(){const v=$('slWake').value;if(!v){toast('Pehle uthne ka time chuno');return;}
-  const[h,m]=v.split(':').map(Number);const now=new Date();const wake=new Date();wake.setHours(h,m,0,0);if(wake<=now)wake.setDate(wake.getDate()+1);
+ const durTxt=mins=>{const h=Math.floor(mins/60),m=Math.round(mins%60);return h+' ghante'+(m?' '+m+' minute':'');};
+ let lastText='';
+ function fail(html){lastText='';$('slOut').innerHTML=html;return false;}
+ const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
+ function calc(){
+  st.mode=$('slMode').value;st.time=$('slTime').value;st.age=$('slAge').value;
+  st.ready=$('slReady').value;st.latency=$('slLatency').value;st.cycle=$('slCycle').value;st.last=$('slLast').value;
+  const readyP=st.mode==='wake'?parseMinutes(st.ready,'Taiyaari ke minute',0,0,300,'30'):{v:0};
+  if(readyP.error)return fail('<span style="color:var(--danger)">'+esc(readyP.error)+'</span>');
+  const latP=parseMinutes(st.latency,'Neend aane ke minute',15,0,120,'15');
+  if(latP.error)return fail('<span style="color:var(--danger)">'+esc(latP.error)+'</span>');
+  const cycP=parseMinutes(st.cycle,'Cycle ke minute',90,60,150,'90');
+  if(cycP.error)return fail('<span style="color:var(--danger)">'+esc(cycP.error)+'</span>');
+  const lastP=parseDuration(st.last);
+  if(lastP.error)return fail('<span style="color:var(--danger)">'+esc(lastP.error)+'</span>');
+  const ready=st.mode==='wake'?readyP.v:0,latency=latP.v,cycle=cycP.v;
+  const AGE={teen:{lo:480,hi:600,mid:540,lbl:'13–17 saal: 8–10 ghante'},adult:{lo:420,hi:540,mid:480,lbl:'18–64 saal: 7–9 ghante'},older:{lo:420,hi:480,mid:450,lbl:'65+ saal: 7–8 ghante'}};
+  const age=AGE[st.age]||AGE.adult;
+  const now=new Date();
+  let anchor=null,assumed='',headLine='';
+  if(st.mode==='now'){
+   anchor=new Date(now);
+   headLine='Abhi ('+fmtT(now)+') so jao to in time par uthna cycle-poora rahega:';
+  }else{
+   const tp=parseClock(st.time,st.mode);
+   if(tp.error)return fail('<span style="color:var(--danger)">'+esc(tp.error)+'</span>');
+   assumed=tp.assumed;
+   anchor=new Date();anchor.setHours(tp.h,tp.min,0,0);
+   if(anchor<=now)anchor.setDate(anchor.getDate()+1);
+   if(st.mode==='wake'){
+    const actualWake=new Date(anchor.getTime()-ready*60000);
+    headLine=fmtDay(anchor)+' tak taiyaar hona hai'+(ready?' (taiyaari '+ready+' minute, isliye asal uthna <b>'+fmtDay(actualWake)+'</b>)':'')+' — in time par <b>so jao</b>:';
+    anchor=actualWake;
+   }else headLine=fmtDay(anchor)+' sone jaoge to in time par uthna cycle-poora rahega:';
+  }
   let pastCount=0;
-  const rows=[6,5,4].map(c=>{const bed=new Date(wake.getTime()-(c*90+15)*60000);const past=bed<=now;if(past)pastCount++;return`<tr${past?' style="color:var(--muted)"':''}><td><b>${fmtDay(bed)}</b>${past?' — ye time beet gaya':''}</td><td>${c} cycles</td><td>${(c*1.5).toFixed(1)} ghante neend</td></tr>`;}).join('');
-  /* Raat der se kholo to kuch bedtime beet chuke hote hain — bina
-     chetaavni "so jao" kehna galat hai. Beetey time saaf mark karo
-     aur abhi sone par asal kitni neend milegi, wo batao. */
-  let warn='';
-  if(pastCount){const leftMin=Math.floor((wake-now)/60000)-15;
-   warn=leftMin>0?`<br/><span style="color:var(--muted);font-size:.87rem">Upar ke ${pastCount} time beet chuke hain — un par sona ab mumkin nahi. Abhi so jao to uthne tak lagbhag <b>${Math.floor(leftMin/60)} ghante ${leftMin%60} minute</b> neend milegi (neend aane ke 15 minute ghata kar).</span>`
-    :`<br/><span style="color:var(--muted);font-size:.87rem">Upar ke saare time beet chuke hain aur uthne ka time bahut paas hai — ab sone se neend poori nahi hogi, uthne ka time aage badha lo ya "Abhi Soun To Kab Uthun?" dekho.</span>`;}
-  $('slOut').innerHTML=`${fmtDay(wake)} uthne ke liye in time par <b>so jao</b>:<table class="mini"><tr><th>Sonay ka Time</th><th>Cycles</th><th>Kul Neend</th></tr>${rows}</table><span style="color:var(--muted);font-size:.87rem">6 cycles (9 ghante) sabse best, 5 cycles (7.5 ghante) roz ke liye sahi minimum.</span>${warn}`;
- };
- window.slNow=function(){const now=new Date();
-  const rows=[6,5,4].map(c=>{const w=new Date(now.getTime()+(c*90+15)*60000);return`<tr><td><b>${fmtDay(w)}</b></td><td>${c} cycles</td><td>${(c*1.5).toFixed(1)} ghante neend</td></tr>`;}).join('');
-  $('slOut').innerHTML=`Abhi (${fmtT(now)}) so jao to in time par uthna fresh rahega:<table class="mini"><tr><th>Uthne ka Time</th><th>Cycles</th><th>Kul Neend</th></tr>${rows}</table>`;
- };
- slCalc();
- /* Uthne ka time badalte hi purana result saaf — purane time ka plan naye time ka na lage. */
- ['slWake'].forEach(id=>{const clear=()=>{$('slOut').innerHTML='Time badal gaya hai — purana result hata diya, "Kab Soun? Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
+  const rows=[6,5,4,3].map(c=>{
+   const sleepMin=c*cycle;
+   const t=st.mode==='wake'?new Date(anchor.getTime()-(sleepMin+latency)*60000)
+                            :new Date(anchor.getTime()+(sleepMin+latency)*60000);
+   const past=st.mode==='wake'&&t<=now;
+   if(past)pastCount++;
+   const inRange=sleepMin>=age.lo&&sleepMin<=age.hi;
+   const tag=inRange?'✓ umar ke hisaab se sahi':(sleepMin<age.lo?'umar ki zarurat se kam':'umar ki zarurat se zyada');
+   const best=(st.age==='teen'?c===6:c===5||c===6);
+   return{ c,sleepMin,t,past,
+    html:'<tr'+(past?' style="color:var(--muted)"':'')+'><td><b>'+fmtDay(t)+'</b>'+(past?' — ye time beet gaya':'')+(best&&!past?' ⭐':'')+'</td><td>'+c+' cycles</td><td>'+durTxt(sleepMin)+' neend</td><td>'+tag+'</td></tr>'};
+  });
+  const lines=[];
+  if(assumed)lines.push('Time '+assumed+' — matlab <b>'+fmtT(st.mode==='wake'?new Date(anchor.getTime()+ready*60000):anchor)+'</b>. Galat maana ho to AM/PM ya subah/raat saath likho.');
+  if(cycle!==90)lines.push('Cycle '+cycle+' minute maana gaya hai (aam 90) — asal cycle 80–110 minute tak badalta hai, isliye time andaz hi rahenge.');
+  if(latency>30)lines.push('Neend aane mein '+latency+' minute lagna zyada hai — sone se 1 ghanta pehle phone/screen band, chai-coffee shaam ke baad band, aur roz ek hi time sona madad karta hai. Lagatar aisa ho to doctor ko dikhao.');
+  if(st.mode==='wake'&&pastCount){
+   const leftMin=Math.floor((anchor-now)/60000)-latency;
+   if(leftMin>=cycle){
+    const full=Math.floor(leftMin/cycle),left=leftMin-full*cycle;
+    lines.push('Upar ke '+pastCount+' sone ke time beet chuke hain. Abhi so jao to uthne tak lagbhag <b>'+durTxt(leftMin)+'</b> neend milegi — matlab <b>'+full+' poore cycle</b>'+(left?' aur '+left+' minute extra':'')+'. Alarm uthne ke time par hi rakho, beech mein uthne ki koshish mat karo.');
+   }else if(leftMin>40){
+    lines.push('Upar ke saare cycle wale time beet chuke hain aur uthne tak sirf lagbhag <b>'+durTxt(leftMin)+'</b> bache hain — poora cycle nahi banega. Itni der mein gehri neend se uthna aur sust karega; ya to 20 minute ki chhoti jhapki (alarm laga kar) lo, ya jaag kar uthne ka time aage badha lo.');
+   }else{
+    lines.push('Uthne ka time bahut paas hai — ab sone se neend poori nahi hogi aur susti badhegi. Uthne ka time aage badha sako to badhao, warna jaag kar din mein 20 minute ki jhapki ka plan rakho.');
+   }
+  }
+  if(lastP.v!==null){
+   const debt=age.mid-lastP.v;
+   if(debt>30)lines.push('Pichli raat <b>'+durTxt(lastP.v)+'</b> soye — umar ke beech wale andaz ('+durTxt(age.mid)+') se lagbhag <b>'+durTxt(debt)+' kam</b>. Ye neend ka karz ek raat mein poora karne ki koshish mat karo; agle 2–3 din roz 30–60 minute pehle so jao. Weekend par 2 ghante se zyada der tak sona body clock bigaad deta hai — somvaar phir mushkil hota hai.');
+   else if(debt<-60)lines.push('Pichli raat <b>'+durTxt(lastP.v)+'</b> soye — umar ke andaz ('+age.lbl+') se zyada hai. Kabhi-kabhi theek hai, lekin roz bahut zyada sona aur phir bhi thakaan rahe to doctor ko dikhao.');
+   else lines.push('Pichli raat <b>'+durTxt(lastP.v)+'</b> neend umar ke andaz ('+age.lbl+') ke aas-paas hai — yahi raftaar roz rakho, ek hi time sona-uthna sabse accha hai.');
+  }
+  const good=rows.filter(r=>!r.past&&r.sleepMin>=age.lo&&r.sleepMin<=age.hi);
+  const rec=good.length?good[good.length-1]:null;
+  let html=headLine
+   +'<table class="mini"><tr><th>'+(st.mode==='wake'?'Sone ka Time':'Uthne ka Time')+'</th><th>Cycles</th><th>Kul Neend</th><th>Umar ke hisaab se</th></tr>'
+   +rows.map(r=>r.html).join('')+'</table>'
+   +'<span style="color:var(--muted);font-size:.87rem">'+age.lbl+' ki neend aam taur par sahi maani jaati hai (⭐ = pehle chunne layak). 3 cycles ('+durTxt(3*cycle)+') sirf majboori wala hai — roz itni kam neend padhai, yaad aur sehat teeno bigaadti hai. Neend aane ke '+latency+' minute har time mein jode gaye hain.</span>'
+   +lines.map(note).join('');
+  lastText='Neend plan: '+headLine.replace(/<[^>]+>/g,'')
+   +' '+rows.filter(r=>!r.past).map(r=>fmtDay(r.t)+' ('+r.c+' cycles, '+durTxt(r.sleepMin)+')').join('; ')
+   +(rec?'. Umar ke hisaab se sahi wala: '+fmtDay(rec.t)+' ('+durTxt(rec.sleepMin)+').':'')
+   +' Cycle '+cycle+' minute aur neend aane ke '+latency+' minute maane gaye hain — ye andaz hai, guarantee nahi; kul neend cycle se zyada important hai.';
+  $('slOut').innerHTML=html;
+  return true;
+ }
+ el.querySelectorAll('[data-slpreset]').forEach(b=>b.onclick=()=>{
+  const p=b.dataset.slpreset.split('|');
+  st.mode=p[0];st.time=p[1]||'';st.ready=p[2]||'0';st.latency=p[3]||'15';st.cycle=p[4]||'90';st.age=p[5]||'adult';st.last=p[6]||'';
+  $('slMode').value=st.mode;$('slTime').value=st.time;$('slReady').value=st.ready;
+  $('slLatency').value=st.latency;$('slCycle').value=st.cycle;$('slAge').value=st.age;$('slLast').value=st.last;
+  calc();
+ });
+ ['slMode','slTime','slAge','slReady','slLatency','slCycle','slLast'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ $('slGo').onclick=calc;
+ $('slCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi time daalo — galat plan copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
+ $('slClear').onclick=()=>{st.time='';st.last='';
+  $('slTime').value='';$('slLast').value='';
+  lastText='';
+  $('slOut').innerHTML='Saaf kar diya — uthne ya sone ka time daalo, jaise 06:30 ya 11 baje raat; neend ka plan turant banta jayega.';};
+ calc();
 };
 
 /* ---- PERIOD CALCULATOR ---- */
@@ -9491,186 +10048,1058 @@ TOOL_FN.discount=function(el){
 
 /* ---- BUDGET PLANNER 50/30/20 ---- */
 TOOL_FN.budget=function(el){
+ const st=window._bgState||(window._bgState={inc:'15000',period:'month',n:'7000',w:'5000',s:'2000',pn:'50',pw:'30',ps:'20',goal:'',have:''});
  el.innerHTML=`
- <div class="field"><label for="bgInc">Mahine ki Income / Pocket Money (₹)</label><input class="ti" id="bgInc" type="number" min="0" value="15000"/></div>
- <div class="frow" style="margin-top:8px">
-  <div class="field"><label for="bgN">Needs par asal kharch (₹)</label><input class="ti" id="bgN" type="number" min="0" value="7000"/></div>
-  <div class="field"><label for="bgW">Wants par asal kharch (₹)</label><input class="ti" id="bgW" type="number" min="0" value="5000"/></div>
-  <div class="field"><label for="bgS">Asal Savings (₹)</label><input class="ti" id="bgS" type="number" min="0" value="2000"/></div>
+ <div class="btnrow" style="flex-wrap:wrap;margin-bottom:4px">
+  <button class="btn btn-ghost" type="button" data-bgpreset="8000|month|4500|2500|500|50|30|20||">Pocket money ₹8,000</button>
+  <button class="btn btn-ghost" type="button" data-bgpreset="15k|month|9000|4000|2000|60|20|20|30000|5000">Hostel: ₹15k, rent zyada (60/20/20)</button>
+  <button class="btn btn-ghost" type="button" data-bgpreset="40000|month|18000|9000|13000|50|30|20|100000|20000">Pehli salary ₹40,000</button>
+  <button class="btn btn-ghost" type="button" data-bgpreset="25000|month|10000|4000|11000|40|20|40|1.5 lakh|">Savings focus (40/20/40)</button>
+  <button class="btn btn-ghost" type="button" data-bgpreset="3.6 lakh|year||||50|30|20||">Saalana ₹3.6 lakh — sirf target</button>
  </div>
- <div class="btnrow"><button class="btn btn-brand" onclick="bgGo()">Budget Check Karo</button></div>
- <div class="result" id="bgOut" aria-live="polite"></div>
- <p class="note">50/30/20 rule: income ka 50% zaruri cheezon (Needs — khana, rent, travel), 30% shauk (Wants — bahar khana, movies, shopping) aur 20% Savings mein. Student ke liye ye ek disha hai, pabandi nahi.</p>`;
- window.bgGo=function(){const inc=num($('bgInc').value)||0;
-  const actuals=[num($('bgN').value)||0,num($('bgW').value)||0,num($('bgS').value)||0];
-  if(inc<=0){$('bgOut').innerHTML='Income daalo.';return;}
-  if(inc<0.01){$('bgOut').innerHTML='Income ek paise (₹0.01) se bhi kam hai — Needs/Wants/Savings ke target paise tak round hokar ₹0 dikhenge, jo asal bantwara nahi hai. Asal mahine ki income daalo.';return;}
-  if(actuals.some(v=>v<0)){$('bgOut').innerHTML='Kharch aur savings negative nahi ho sakte — 0 ya usse zyada daalo.';return;}
-  /* 1e999 jaisi income Infinity ban jati thi aur kul kharch finite rehne par
-     target/bacha ₹∞ dikhta tha — GST/Income Tax jaisi hi seema yaha bhi. */
-  if(!isFinite(inc)||inc>1e15||actuals.some(v=>!isFinite(v)||v>1e15)){$('bgOut').innerHTML='Rakam bahut badi hai — income aur kharch ₹1,00,00,00,00,00,00,000 (1e15) se chhote daalo, warna paise ka hisaab sahi nahi baithega.';return;}
-  const incP=Math.round(inc*100)/100,needsT=Math.round(incP*.5*100)/100,wantsT=Math.round(incP*.3*100)/100,savT=Math.round((incP-needsT-wantsT)*100)/100;
-  const rows=[['Needs (zaruri)',needsT,Math.round(actuals[0]*100)/100,false],['Wants (shauk)',wantsT,Math.round(actuals[1]*100)/100,false],['Savings (bachat)',savT,Math.round(actuals[2]*100)/100,true]];
-  const tr=rows.map(([nm,t,a,sav])=>{const d=(Math.round((a-t)*100)/100)||0;let st;
-   if(d===0){st='<b style="color:var(--teal)">'+(sav?'Target bilkul pura — badhiya!':'Limit par bilkul barabar')+'</b>';}
-   else if(sav){st=d>0?'<b style="color:var(--teal)">Target se '+inrP(d)+' zyada — badhiya!</b>':'<b style="color:var(--danger)">Target se '+inrP(-d)+' kam</b>';}
-   else{st=d<0?'<b style="color:var(--teal)">Limit ke andar ('+inrP(-d)+' bache)</b>':'<b style="color:var(--danger)">Limit se '+inrP(d)+' zyada</b>';}
-   return `<tr><td>${nm}</td><td>${inrP(t)}</td><td>${inrP(a)}</td><td>${st}</td></tr>`;}).join('');
-  const kul=Math.round(rows.reduce((x,r)=>x+r[2],0)*100)/100,bacha=Math.round((incP-kul)*100)/100;
-  if(!isFinite(kul)){$('bgOut').innerHTML='Numbers bahut bade hain — sahi income aur kharch daalo.';return;}
-  const tinyNote=(rows.some(r=>r[1]===0)||actuals.some(v=>v>0&&v<0.005))?'<br/><span style="color:var(--muted);font-size:.87rem">Note: income/kharch itna chhota hai ki kuch target ya kharch itna chhota hai ki paise-round mein ₹0 dikh raha hai — asal rakam 0 nahi hai.</span>':'';
-  $('bgOut').innerHTML=`<table class="mini"><tr><th>Category</th><th>Target</th><th>Tumhara</th><th>Status</th></tr>${tr}</table><br/>Kul kharch + savings: <b>${inrP(kul)}</b> · ${bacha>=0?'Income se <b style="color:var(--teal)">'+inrP(bacha)+' bacha</b> — savings mein daal sakte ho.':'Income se <b style="color:var(--danger)">'+inrP(-bacha)+' zyada</b> kharch ho raha hai — kuch kam karna padega.'}${tinyNote}`;};
- bgGo();
- /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
- ['bgInc', 'bgN', 'bgW', 'bgS'].forEach(id=>{const clear=()=>{$('bgOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Budget Check Karo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
+ <div class="frow">
+  <div class="field"><label for="bgInc">Income / Pocket Money (₹) — 15k, १५०००, 1.5 lakh sab chalega</label><input class="ti" id="bgInc" value="${esc(st.inc)}" autocomplete="off" inputmode="decimal"/></div>
+  <div class="field"><label for="bgPeriod">Ye income kitne samay ki hai?</label><select class="ti" id="bgPeriod">
+   <option value="month" ${st.period==='month'?'selected':''}>Har mahine</option>
+   <option value="year" ${st.period==='year'?'selected':''}>Poore saal ki (÷12 karke mahina)</option>
+   <option value="week" ${st.period==='week'?'selected':''}>Har hafte (×52÷12 karke mahina)</option>
+  </select></div>
+ </div>
+ <div class="frow" style="margin-top:8px">
+  <div class="field"><label for="bgN">Needs par asal kharch / mahina (₹, optional)</label><input class="ti" id="bgN" value="${esc(st.n)}" autocomplete="off" inputmode="decimal" placeholder="khana, rent, travel, EMI"/></div>
+  <div class="field"><label for="bgW">Wants par asal kharch / mahina (₹, optional)</label><input class="ti" id="bgW" value="${esc(st.w)}" autocomplete="off" inputmode="decimal" placeholder="bahar khana, movies, shopping"/></div>
+  <div class="field"><label for="bgS">Asal Savings / mahina (₹, optional)</label><input class="ti" id="bgS" value="${esc(st.s)}" autocomplete="off" inputmode="decimal" placeholder="bachat mein gaya paisa"/></div>
+ </div>
+ <div class="frow" style="margin-top:8px">
+  <div class="field"><label for="bgPN">Needs ka hissa % (aam 50)</label><input class="ti" id="bgPN" value="${esc(st.pn)}" autocomplete="off" inputmode="decimal"/></div>
+  <div class="field"><label for="bgPW">Wants ka hissa % (aam 30)</label><input class="ti" id="bgPW" value="${esc(st.pw)}" autocomplete="off" inputmode="decimal"/></div>
+  <div class="field"><label for="bgPS">Savings ka hissa % (aam 20)</label><input class="ti" id="bgPS" value="${esc(st.ps)}" autocomplete="off" inputmode="decimal"/></div>
+ </div>
+ <div class="frow" style="margin-top:8px">
+  <div class="field"><label for="bgGoal">Bachat ka goal (₹, optional — jaise laptop/emergency fund)</label><input class="ti" id="bgGoal" value="${esc(st.goal)}" autocomplete="off" inputmode="decimal" placeholder="jaise 30000 ya 1 lakh"/></div>
+  <div class="field"><label for="bgHave">Goal ke liye ab tak jama (₹, optional)</label><input class="ti" id="bgHave" value="${esc(st.have)}" autocomplete="off" inputmode="decimal" placeholder="jaise 5000"/></div>
+ </div>
+ <div class="btnrow"><button class="btn btn-brand" id="bgGo" type="button">Budget Check Karo</button><button class="btn btn-ghost" id="bgCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="bgClear" type="button">Saaf Karo</button></div>
+ <div class="result" id="bgOut" aria-live="polite" style="display:block"></div>
+ <p class="note">50/30/20 rule: income ka <b>50% Needs</b> (khana, rent, travel, bill, EMI), <b>30% Wants</b> (bahar khana, movies, shopping) aur <b>20% Savings</b>. Hostel mein rent/mess ki wajah se Needs 50% se upar jaana aam hai — tab upar wala hissa 60/20/20 jaisa apne hisaab se badal lo; ye ek disha hai, pabandi nahi. Savings ko mahine ke ant mein bacha paisa mat samjho — income aate hi pehle alag kar do, warna kharch use kha jata hai. Asal kharch wale khane khaali chhodo to sirf target bantwara dikhega.</p>`;
+ const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+ function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim().replace(/^["“”]+|["“”]+$/g,'').trim();}
+ function parsePlain(s,label){
+  let t=s.replace(/[,_]/g,'').replace(/\s+/g,'');
+  if(!t)return{error:label+' mein sirf nishan hai, number nahi — value daalo.'};
+  if(/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)){const v=Number(t);return Number.isFinite(v)?{v}:{error:label+' bahut bada hai — sahi value daalo.'};}
+  if((t.match(/\./g)||[]).length>1)return{error:label+' mein ek se zyada decimal point hai — sahi number likho, jaise 15000 ya 1.5 lakh.'};
+  if(/^[+-]?[\d.]+[eE][+-]?\d+$/.test(t))return{error:label+' mein 1.5e4 jaisa scientific roop mat likho — poora number likho, jaise 15000.'};
+  return{error:label+' sahi number nahi lagta ("'+t+'") — jaise 15000, 15k ya 1.5 lakh likho.'};
+ }
+ function parseAmt(raw,label,opts){
+  opts=opts||{};
+  let s=clean(raw).replace(/^(₹|rs\.?|inr)\s*/i,'');
+  if(!s)return opts.required?{error:label+' khaali hai — value daalo.'}:{v:null};
+  let mult=1;
+  const m=s.match(/^(.*?)\s*(k|hazaar|hazar|thousand|lakh|lac|crore|cr)$/i);
+  if(m){s=m[1];const u=m[2].toLowerCase();mult=(u==='k'||u==='hazaar'||u==='hazar'||u==='thousand')?1e3:(u==='lakh'||u==='lac')?1e5:1e7;}
+  const a=parsePlain(s,label);if(a.error)return a;
+  const v=a.v*mult;
+  if(v<0)return{error:label+' negative nahi ho sakta — sahi value daalo.'};
+  if(opts.positive&&v===0)return{error:label+' zero nahi ho sakta — asal income daalo, jaise 15000.'};
+  if(v>1e12)return{error:label+' bahut bada hai — sahi value check karo (k/lakh ka unit galat to nahi?).'};
+  return{v};
+ }
+ function parsePct(raw,label){
+  let s=clean(raw).replace(/\s*(%|percent)$/i,'');
+  if(!s)return{error:label+' khaali hai — hissa % daalo, jaise 50 (na chahiye ho to 0).'};
+  const a=parsePlain(s,label);if(a.error)return a;
+  if(a.v<0||a.v>100)return{error:label+' 0 se 100 ke beech rakho — abhi '+fmtNum(a.v,2)+'% hai.'};
+  return{v:a.v};
+ }
+ let lastText='';
+ function fail(html){lastText='';$('bgOut').innerHTML=html;return false;}
+ const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
+ const r2=n=>Math.round(n*100)/100;
+ const pctTxt=v=>fmtNum(v,1)+'%';
+ function calc(){
+  st.inc=$('bgInc').value;st.period=$('bgPeriod').value;st.n=$('bgN').value;st.w=$('bgW').value;st.s=$('bgS').value;
+  st.pn=$('bgPN').value;st.pw=$('bgPW').value;st.ps=$('bgPS').value;st.goal=$('bgGoal').value;st.have=$('bgHave').value;
+  const ip=parseAmt(st.inc,'Income',{required:true,positive:true});if(ip.error)return fail('<span style="color:var(--danger)">'+esc(ip.error)+'</span>');
+  const per={month:1,year:1/12,week:52/12}[st.period]||1;
+  const inc=r2(ip.v*per);
+  if(inc<0.01)return fail('<span style="color:var(--danger)">Mahine ki income ek paise (₹0.01) se bhi kam banti hai — target paise tak round hokar ₹0 dikhenge, jo asal bantwara nahi hai. Asal income daalo.</span>');
+  const pp=[parsePct(st.pn,'Needs ka hissa'),parsePct(st.pw,'Wants ka hissa'),parsePct(st.ps,'Savings ka hissa')];
+  for(const p of pp)if(p.error)return fail('<span style="color:var(--danger)">'+esc(p.error)+'</span>');
+  const shares=pp.map(p=>p.v),sumP=r2(shares[0]+shares[1]+shares[2]);
+  if(Math.abs(sumP-100)>0.01)return fail('<span style="color:var(--danger)">Teeno hisse milakar '+pctTxt(sumP)+' ban rahe hain, 100% hone chahiye — '+(sumP<100?'baaki '+pctTxt(100-sumP)+' kahin gaya hi nahi, kisi hisse mein jodo.':'extra '+pctTxt(sumP-100)+' income se zyada bant raha hai, kisi hisse se ghatao.')+'</span>');
+  const ap=[parseAmt(st.n,'Needs kharch'),parseAmt(st.w,'Wants kharch'),parseAmt(st.s,'Asal savings')];
+  for(const a of ap)if(a.error)return fail('<span style="color:var(--danger)">'+esc(a.error)+'</span>');
+  const actuals=ap.map(a=>a.v===null?null:r2(a.v));
+  const gp=parseAmt(st.goal,'Bachat goal');if(gp.error)return fail('<span style="color:var(--danger)">'+esc(gp.error)+'</span>');
+  const hp=parseAmt(st.have,'Ab tak jama');if(hp.error)return fail('<span style="color:var(--danger)">'+esc(hp.error)+'</span>');
+  if(gp.v!==null&&gp.v===0)return fail('<span style="color:var(--danger)">Bachat goal zero nahi ho sakta — goal ki rakam daalo, jaise 30000; goal na ho to khana khaali chhodo.</span>');
+  if(hp.v!==null&&gp.v===null)return fail('<span style="color:var(--danger)">Ab tak jama bhara hai par goal khaali hai — pehle goal ki rakam daalo, tabhi kitna baaki hai ye niklega.</span>');
+  /* Paise-exact bantwara: pehle do hisse round, teesra baaki — kul hamesha income ke barabar. */
+  const tN=r2(inc*shares[0]/100),tW=r2(inc*shares[1]/100),tS=r2(inc-tN-tW);
+  const rows=[['Needs (zaruri)',shares[0],tN,actuals[0],false],['Wants (shauk)',shares[1],tW,actuals[1],false],['Savings (bachat)',shares[2],tS,actuals[2],true]];
+  const tr=rows.map(([nm,sh,t,a,sav])=>{
+   let aTxt='—',stTxt='<span style="color:var(--muted)">asal kharch nahi bhara</span>';
+   if(a!==null){
+    aTxt=inrP(a)+' <span style="color:var(--muted)">('+pctTxt(inc?a/inc*100:0)+')</span>';
+    const d=r2(a-t);
+    if(d===0)stTxt='<b style="color:var(--teal)">'+(sav?'Target bilkul pura — badhiya!':'Limit par bilkul barabar')+'</b>';
+    else if(sav)stTxt=d>0?'<b style="color:var(--teal)">Target se '+inrP(d)+' zyada — badhiya!</b>':'<b style="color:var(--danger)">Target se '+inrP(-d)+' kam</b>';
+    else stTxt=d<0?'<b style="color:var(--teal)">Limit ke andar ('+inrP(-d)+' bache)</b>':'<b style="color:var(--danger)">Limit se '+inrP(d)+' zyada</b>';
+   }
+   return `<tr><td>${nm}</td><td>${pctTxt(sh)}</td><td>${inrP(t)}</td><td>${aTxt}</td><td>${stTxt}</td></tr>`;
+  }).join('');
+  const lines=[];
+  const perTxt=st.period==='year'?'Saalana '+inrP(r2(ip.v))+' ÷ 12 = mahine ki income <b>'+inrP(inc)+'</b>.':st.period==='week'?'Hafte ki '+inrP(r2(ip.v))+' × 52 ÷ 12 = mahine ki income lagbhag <b>'+inrP(inc)+'</b> (kuch mahino mein 5 hafte padte hain, isliye ye andaz hai).':'Mahine ki income <b>'+inrP(inc)+'</b>.';
+  lines.push(perTxt+' Roz ka kharch-limit (Needs+Wants target ÷ 30) lagbhag <b>'+inrP(r2((tN+tW)/30))+'/din</b> — roz itne se zyada kharch ho raha ho to mahina ant mein bigdega.');
+  const bhare=actuals.filter(a=>a!==null).length;
+  let kulTxt='';
+  if(bhare===3){
+   const kul=r2(actuals[0]+actuals[1]+actuals[2]),bacha=r2(inc-kul);
+   kulTxt='Kul kharch + savings: <b>'+inrP(kul)+'</b> · '+(bacha>=0?'<b style="color:var(--teal)">'+inrP(bacha)+' abhi bina hisaab bacha hai</b> — use savings mein daal do, warna kharch ho jayega.':'<b style="color:var(--danger)">income se '+inrP(-bacha)+' zyada ja raha hai</b> — ye udhaar ya purani bachat se aa raha hoga; har mahine aisa chala to karz badhega.');
+   if(bacha<0){
+    const overW=r2(actuals[1]-tW),overN=r2(actuals[0]-tN);
+    if(overW>0)lines.push('Balance laane ka sabse aasan raasta: Wants limit se '+inrP(overW)+' zyada hai — wahi se '+inrP(Math.min(-bacha,overW))+' kam karo to mahina income ke andar aa jayega, Needs ko chhune ki zarurat nahi.');
+    else if(overN>0)lines.push('Wants limit ke andar hai, zyada kharch Needs mein hai ('+inrP(overN)+' upar) — rent/mess/EMI jaisi pakki cheez dobara dekho, ya hisse ko asal haalat ke hisaab se badlo (jaise 60/20/20).');
+   }
+   const savRate=inc?actuals[2]/inc*100:0;
+   lines.push('Tumhari asal savings rate <b>'+pctTxt(savRate)+'</b> hai (target '+pctTxt(shares[2])+'). Isi raftaar par saal bhar mein lagbhag <b>'+inrP(r2(actuals[2]*12))+'</b> jama hoga'+(actuals[2]<tS?'; target wali savings ('+inrP(tS)+'/mahina) ho to saal mein '+inrP(r2(tS*12))+' — farq '+inrP(r2((tS-actuals[2])*12))+' ka hai.':'.'));
+   if(actuals[2]===0)lines.push('<b>Dhyaan do:</b> savings zero hai — rakam chhoti hi sahi, income aate hi pehle alag karna shuru karo; emergency mein yahi kaam aati hai.');
+  }else if(bhare>0){
+   lines.push('Kuch asal kharch khaali hai, isliye kul jod nahi dikhaya — teeno bharo to income se bacha/zyada wala hisaab bhi milega.');
+  }
+  if(shares[2]===0)lines.push('<b>Dhyaan do:</b> Savings ka hissa 0% rakha hai — bantwara chalega, par bachat ke bina ek bhi bada kharch (phone kharab, fees) udhaar par le jayega. Kam se kam 10% rakhne ki koshish karo.');
+  if(shares[0]>70)lines.push('Needs ka hissa '+pctTxt(shares[0])+' bahut zyada hai — rent/mess/EMI income ka itna bada hissa kha raha hai to Wants/Savings ke liye jagah hi nahi bachegi. Sasta room/mess ya income badhana, inhi do se farq padega.');
+  let goalTxt='';
+  if(gp.v!==null){
+   const have=hp.v===null?0:r2(hp.v),baaki=r2(gp.v-have);
+   const monthlySav=actuals[2]!==null?actuals[2]:tS;
+   const savSrc=actuals[2]!==null?'tumhari asal savings':'target savings';
+   if(baaki<=0)goalTxt='Goal <b>'+inrP(r2(gp.v))+'</b> pura ho gaya hai — jama '+inrP(have)+' goal se '+(baaki===0?'barabar':'zyada')+' hai. Badhiya!';
+   else if(monthlySav>0){
+    const mahine=Math.ceil(baaki/monthlySav);
+    goalTxt='Goal <b>'+inrP(r2(gp.v))+'</b> ke liye baaki <b>'+inrP(baaki)+'</b> hai. '+savSrc+' '+inrP(monthlySav)+'/mahina ki raftaar par lagbhag <b>'+mahine+' mahine</b> ('+fmtNum(mahine/12,1)+' saal) lagenge. 6 mahine mein pura karna ho to har mahine '+inrP(r2(baaki/6))+' alag karna padega.';
+   }else goalTxt='Goal <b>'+inrP(r2(gp.v))+'</b> ke liye baaki <b>'+inrP(baaki)+'</b> hai, par savings zero hai — is raftaar par goal kabhi pura nahi hoga. Pehle mahine ki kuch savings pakki karo.';
+  }
+  $('bgOut').innerHTML=`<table class="mini"><tr><th>Category</th><th>Hissa</th><th>Target</th><th>Tumhara</th><th>Status</th></tr>${tr}</table>`
+   +(kulTxt?'<br/>'+kulTxt:'')
+   +(goalTxt?note(goalTxt):'')
+   +lines.map(note).join('');
+  lastText='Budget hisaab: mahine ki income '+inrP(inc)+' — Needs '+pctTxt(shares[0])+' target '+inrP(tN)+(actuals[0]!==null?' (asal '+inrP(actuals[0])+')':'')
+   +', Wants '+pctTxt(shares[1])+' target '+inrP(tW)+(actuals[1]!==null?' (asal '+inrP(actuals[1])+')':'')
+   +', Savings '+pctTxt(shares[2])+' target '+inrP(tS)+(actuals[2]!==null?' (asal '+inrP(actuals[2])+', rate '+pctTxt(inc?actuals[2]/inc*100:0)+')':'')+'.'
+   +(kulTxt?' '+kulTxt.replace(/<[^>]+>/g,''):'')
+   +(goalTxt?' '+goalTxt.replace(/<[^>]+>/g,''):'')
+   +' Ye 50/30/20 disha hai, pabandi nahi — hostel/rent ke hisaab se hisse badal sakte hain.';
+  return true;
+ }
+ el.querySelectorAll('[data-bgpreset]').forEach(b=>b.onclick=()=>{
+  const p=b.dataset.bgpreset.split('|');
+  st.inc=p[0];st.period=p[1]||'month';st.n=p[2]||'';st.w=p[3]||'';st.s=p[4]||'';
+  st.pn=p[5]||'50';st.pw=p[6]||'30';st.ps=p[7]||'20';st.goal=p[8]||'';st.have=p[9]||'';
+  $('bgInc').value=st.inc;$('bgPeriod').value=st.period;$('bgN').value=st.n;$('bgW').value=st.w;$('bgS').value=st.s;
+  $('bgPN').value=st.pn;$('bgPW').value=st.pw;$('bgPS').value=st.ps;$('bgGoal').value=st.goal;$('bgHave').value=st.have;
+  calc();
+ });
+ ['bgInc','bgPeriod','bgN','bgW','bgS','bgPN','bgPW','bgPS','bgGoal','bgHave'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ $('bgGo').onclick=calc;
+ $('bgCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi income/hisse daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
+ $('bgClear').onclick=()=>{st.inc='';st.n='';st.w='';st.s='';st.goal='';st.have='';st.pn='50';st.pw='30';st.ps='20';
+  ['bgInc','bgN','bgW','bgS','bgGoal','bgHave'].forEach(id=>$(id).value='');
+  $('bgPN').value='50';$('bgPW').value='30';$('bgPS').value='20';
+  lastText='';
+  $('bgOut').innerHTML='Saaf kar diya — income daalo, jaise 15000 ya 15k; Needs/Wants/Savings ka target turant banta jayega.';};
+ calc();
 };
 
 /* ---- HOSTEL / RENT COST ---- */
 TOOL_FN.rentcost=function(el){
+ const st=window._rcState||(window._rcState={r:'4000',f:'3000',t:'800',o:'1200',share:'1',dep:'',setup:'',sem:'6',yr:'10',hike:'',inc:'',alt:''});
  el.innerHTML=`
+ <div class="btnrow" style="flex-wrap:wrap;margin-bottom:4px">
+  <button class="btn btn-ghost" type="button" data-rcpreset="4000|3000|800|1200|1|4000||6|10||15000|">College hostel</button>
+  <button class="btn btn-ghost" type="button" data-rcpreset="9000|3500|1000|1000|3|9000|2000|6|11|5|15000|6500">PG — 3 dost room baant rahe</button>
+  <button class="btn btn-ghost" type="button" data-rcpreset="6000|2500|600|1500|1|12000|3000|6|12|10|20000|">Solo room, khana khud</button>
+  <button class="btn btn-ghost" type="button" data-rcpreset="0|1500|2500|500|1|||6|10||8000|9000">Ghar se aana-jaana (rent nahi)</button>
+  <button class="btn btn-ghost" type="button" data-rcpreset="12k|5k|2k|2k|2|24k|5k|6|12|10|40k|">Bade sheher ka PG</button>
+ </div>
  <div class="frow">
-  <div class="field"><label for="rcR">Mahine ka Rent / Hostel Fees (₹)</label><input class="ti" id="rcR" type="number" min="0" value="4000"/></div>
-  <div class="field"><label for="rcF">Khana / Mess / Mahina (₹)</label><input class="ti" id="rcF" type="number" min="0" value="3000"/></div>
+  <div class="field"><label for="rcR">Kul Rent / Hostel Fees / Mahina (₹) — 4k, ४००० sab chalega</label><input class="ti" id="rcR" value="${esc(st.r)}" autocomplete="off" inputmode="decimal" placeholder="poore room ka rent"/></div>
+  <div class="field"><label for="rcShare">Rent kitne log baant rahe hain? (akela = 1)</label><input class="ti" id="rcShare" value="${esc(st.share)}" autocomplete="off" inputmode="numeric"/></div>
  </div>
  <div class="frow" style="margin-top:8px">
-  <div class="field"><label for="rcT">Travel / Mahina (₹)</label><input class="ti" id="rcT" type="number" min="0" value="800"/></div>
-  <div class="field"><label for="rcO">Dusra Kharcha / Mahina (₹)</label><input class="ti" id="rcO" type="number" min="0" value="1200"/></div>
-  <div class="field"><label for="rcM">Semester ke Mahine</label><input class="ti" id="rcM" type="number" min="1" max="12" value="6"/></div>
+  <div class="field"><label for="rcF">Khana / Mess / Mahina (₹, tumhara)</label><input class="ti" id="rcF" value="${esc(st.f)}" autocomplete="off" inputmode="decimal" placeholder="mess fees ya khana kharch"/></div>
+  <div class="field"><label for="rcT">Travel / Mahina (₹, tumhara)</label><input class="ti" id="rcT" value="${esc(st.t)}" autocomplete="off" inputmode="decimal" placeholder="bus, petrol, auto"/></div>
+  <div class="field"><label for="rcO">Dusra Kharcha / Mahina (₹ — bijli, wifi, laundry, mobile)</label><input class="ti" id="rcO" value="${esc(st.o)}" autocomplete="off" inputmode="decimal"/></div>
  </div>
- <div class="btnrow"><button class="btn btn-brand" onclick="rcGo()">Kul Kharcha Nikalo</button></div>
- <div class="result" id="rcOut" aria-live="polite"></div>`;
- window.rcGo=function(){const parts=[num($('rcR').value)||0,num($('rcF').value)||0,num($('rcT').value)||0,num($('rcO').value)||0];
-  if(parts.some(v=>v<0)){$('rcOut').innerHTML='Kharcha negative nahi ho sakta — har kharcha 0 ya usse zyada daalo.';return;}
-  const mo=num($('rcM').value);
-  if(mo===null||mo<1||mo>12||mo%1!==0){$('rcOut').innerHTML='Semester ke mahine poori sankhya mein 1 se 12 ke beech daalo.';return;}
-  const raw=parts.reduce((a,v)=>a+v,0),m=Math.round(raw*100)/100;
-  if(raw>0&&m===0){$('rcOut').innerHTML='Kul mahine ka kharcha aadhe paise se bhi kam hai — paise tak round hokar ₹0 dikhega, jo asal kharcha nahi hai. Kharcha dobara check karo.';return;}
-  if(m<=0){$('rcOut').innerHTML='Kam se kam ek kharcha daalo.';return;}
-  if(!isFinite(m*12)||m*12>1e15){$('rcOut').innerHTML='Numbers bahut bade hain — saalana kul kharcha ₹1,00,00,00,00,00,00,000 (1e15) se chhota rakho, warna paise ka hisaab sahi nahi baithega.';return;}
+ <div class="frow" style="margin-top:8px">
+  <div class="field"><label for="rcDep">Security Deposit / Advance (₹, optional — wapas milne wala)</label><input class="ti" id="rcDep" value="${esc(st.dep)}" autocomplete="off" inputmode="decimal" placeholder="jaise 4000"/></div>
+  <div class="field"><label for="rcSetup">Ek-baar ka Setup Kharcha (₹, optional — bed, bartan, admission)</label><input class="ti" id="rcSetup" value="${esc(st.setup)}" autocomplete="off" inputmode="decimal" placeholder="jaise 3000"/></div>
+ </div>
+ <div class="frow" style="margin-top:8px">
+  <div class="field"><label for="rcSem">Semester ke Mahine</label><input class="ti" id="rcSem" value="${esc(st.sem)}" autocomplete="off" inputmode="numeric"/></div>
+  <div class="field"><label for="rcYr">Saal mein kitne mahine rehte ho? (chhuttiyon mein rent na lage to 10)</label><input class="ti" id="rcYr" value="${esc(st.yr)}" autocomplete="off" inputmode="numeric"/></div>
+  <div class="field"><label for="rcHike">Har saal rent kitna % badhta hai? (optional)</label><input class="ti" id="rcHike" value="${esc(st.hike)}" autocomplete="off" inputmode="decimal" placeholder="jaise 10"/></div>
+ </div>
+ <div class="frow" style="margin-top:8px">
+  <div class="field"><label for="rcInc">Mahine ki Pocket Money / Income (₹, optional)</label><input class="ti" id="rcInc" value="${esc(st.inc)}" autocomplete="off" inputmode="decimal" placeholder="jaise 15000"/></div>
+  <div class="field"><label for="rcAlt">Dusre option ka kul mahina kharcha (₹, optional — tulna ke liye)</label><input class="ti" id="rcAlt" value="${esc(st.alt)}" autocomplete="off" inputmode="decimal" placeholder="jaise dusra PG 6500/mahina"/></div>
+ </div>
+ <div class="btnrow"><button class="btn btn-brand" id="rcGo" type="button">Kul Kharcha Nikalo</button><button class="btn btn-ghost" id="rcCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="rcClear" type="button">Saaf Karo</button></div>
+ <div class="result" id="rcOut" aria-live="polite" style="display:block"></div>
+ <p class="note">Rent wale khane mein <b>poore room ka kul rent</b> daalo aur baantne walon ki ginti likho — tumhara hissa apne aap niklega (khana/travel/dusra kharcha tumhara apna mana jayega, wo nahi bantta). Deposit aam taur par room chhodte samay <b>wapas milta hai</b> (toot-phoot/pending bill kat sakta hai), isliye use mahine ke kharche mein nahi joda — sirf pehle mahine ki kul rakam mein dikhaya hai. Agreement mein rent badhne ki shart, notice period aur deposit wapas ki shart pehle padh lo; bijli/wifi rent mein shamil hai ya alag, ye bhi pakka kar lo.</p>`;
+ const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+ function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim().replace(/^["“”]+|["“”]+$/g,'').trim();}
+ function parsePlain(s,label){
+  let t=s.replace(/[,_]/g,'').replace(/\s+/g,'');
+  if(!t)return{error:label+' mein sirf nishan hai, number nahi — value daalo.'};
+  if(/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)){const v=Number(t);return Number.isFinite(v)?{v}:{error:label+' bahut bada hai — sahi value daalo.'};}
+  if((t.match(/\./g)||[]).length>1)return{error:label+' mein ek se zyada decimal point hai — sahi number likho, jaise 4000 ya 4k.'};
+  if(/^[+-]?[\d.]+[eE][+-]?\d+$/.test(t))return{error:label+' mein 4e3 jaisa scientific roop mat likho — poora number likho, jaise 4000.'};
+  return{error:label+' sahi number nahi lagta ("'+t+'") — jaise 4000, 4k ya 12 hazaar likho.'};
+ }
+ function parseAmt(raw,label){
+  let s=clean(raw).replace(/^(₹|rs\.?|inr)\s*/i,'');
+  if(!s)return{v:null};
+  let mult=1;
+  const m=s.match(/^(.*?)\s*(k|hazaar|hazar|thousand|lakh|lac|crore|cr)$/i);
+  if(m){s=m[1];const u=m[2].toLowerCase();mult=(u==='k'||u==='hazaar'||u==='hazar'||u==='thousand')?1e3:(u==='lakh'||u==='lac')?1e5:1e7;}
+  const a=parsePlain(s,label);if(a.error)return a;
+  const v=a.v*mult;
+  if(v<0)return{error:label+' negative nahi ho sakta — sahi value daalo (na ho to khana khaali chhodo).'};
+  if(v>1e9)return{error:label+' bahut bada hai — sahi value check karo (k/lakh ka unit galat to nahi?).'};
+  return{v};
+ }
+ function parseCount(raw,label,min,max){
+  const s=clean(raw);
+  if(!s)return{error:label+' khaali hai — ginti daalo.'};
+  const a=parsePlain(s,label);if(a.error)return a;
+  if(a.v%1!==0)return{error:label+' poori sankhya mein daalo — aadha aadmi/mahina nahi hota.'};
+  if(a.v<min||a.v>max)return{error:label+' '+min+' se '+max+' ke beech daalo — abhi '+fmtNum(a.v,0)+' hai.'};
+  return{v:a.v};
+ }
+ let lastText='';
+ function fail(html){lastText='';$('rcOut').innerHTML=html;return false;}
+ const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
+ const r2=n=>Math.round(n*100)/100;
+ const pctTxt=v=>fmtNum(v,1)+'%';
+ function calc(){
+  st.r=$('rcR').value;st.f=$('rcF').value;st.t=$('rcT').value;st.o=$('rcO').value;st.share=$('rcShare').value;
+  st.dep=$('rcDep').value;st.setup=$('rcSetup').value;st.sem=$('rcSem').value;st.yr=$('rcYr').value;
+  st.hike=$('rcHike').value;st.inc=$('rcInc').value;st.alt=$('rcAlt').value;
+  const fields=[['rcR','Rent'],['rcF','Khana/mess'],['rcT','Travel'],['rcO','Dusra kharcha'],['rcDep','Deposit'],['rcSetup','Setup kharcha'],['rcInc','Pocket money/income'],['rcAlt','Dusre option ka kharcha']];
+  const vals={};
+  for(const[id,label]of fields){const p=parseAmt($(id).value,label);if(p.error)return fail('<span style="color:var(--danger)">'+esc(p.error)+'</span>');vals[id]=p.v===null?null:r2(p.v);}
+  const sh=parseCount(st.share,'Rent baantne wale',1,20);if(sh.error)return fail('<span style="color:var(--danger)">'+esc(sh.error)+'</span>');
+  const sem=parseCount(st.sem,'Semester ke mahine',1,12);if(sem.error)return fail('<span style="color:var(--danger)">'+esc(sem.error)+'</span>');
+  const yr=parseCount(st.yr,'Saal ke rehne wale mahine',1,12);if(yr.error)return fail('<span style="color:var(--danger)">'+esc(yr.error)+'</span>');
+  let hike=null;
+  if(clean(st.hike)){
+   const s=clean(st.hike).replace(/\s*(%|percent)$/i,'');
+   const a=parsePlain(s,'Rent badhotri');if(a.error)return fail('<span style="color:var(--danger)">'+esc(a.error)+'</span>');
+   if(a.v<0||a.v>100)return fail('<span style="color:var(--danger)">Rent badhotri 0 se 100% ke beech rakho — abhi '+fmtNum(a.v,2)+'% hai.</span>');
+   hike=a.v;
+  }
+  const rentKul=vals.rcR||0,food=vals.rcF||0,travel=vals.rcT||0,other=vals.rcO||0;
+  const rentHissa=r2(rentKul/sh.v);
+  const m=r2(rentHissa+food+travel+other);
+  if(m<=0)return fail('<span style="color:var(--danger)">Kam se kam ek mahine ka kharcha daalo — rent, khana, travel ya dusra, kuch to hona chahiye.</span>');
+  if(m<0.01)return fail('<span style="color:var(--danger)">Kul mahine ka kharcha ek paise (₹0.01) se bhi kam hai — paise tak round hokar ₹0 dikhega, jo asal kharcha nahi hai. Kharcha dobara check karo.</span>');
+  if(vals.rcInc!==null&&vals.rcInc===0)return fail('<span style="color:var(--danger)">Pocket money/income zero nahi ho sakti — asal rakam daalo, ya khana khaali chhodo.</span>');
+  if(vals.rcAlt!==null&&vals.rcAlt===0)return fail('<span style="color:var(--danger)">Dusre option ka kharcha zero nahi ho sakta — uska kul mahina kharcha daalo, ya khana khaali chhodo.</span>');
+  const rows=[['Rent (tumhara hissa)',rentHissa],['Khana / Mess',food],['Travel',travel],['Dusra (bijli, wifi, laundry)',other]]
+   .filter(([,v])=>v>0)
+   .map(([nm,v])=>`<tr><td>${nm}</td><td>${inrP(v)}</td><td>${pctTxt(v/m*100)}</td><td>${inrP(r2(v*sem.v))}</td><td>${inrP(r2(v*yr.v))}</td></tr>`).join('');
+  const lines=[];
+  if(sh.v>1)lines.push('Poore room ka rent '+inrP(rentKul)+' hai, '+sh.v+' log baant rahe hain — tumhara hissa '+inrP(rentHissa)+'/mahina. Ek dost chala jaye to hissa '+inrP(r2(rentKul/(sh.v-1)))+'/mahina ho jayega, ye pehle se soch rakho.');
+  else if(rentKul>0)lines.push('Rent akela bhar rahe ho — ek roommate mil jaye to tumhara rent hissa aadha ('+inrP(r2(rentKul/2))+') ho jayega aur mahine ka kul '+inrP(r2(m-rentKul/2))+' par aa jayega.');
+  const dep=vals.rcDep,setup=vals.rcSetup;
+  if(dep!==null||setup!==null){
+   const pehla=r2(m+(dep||0)+(setup||0));
+   lines.push('Pehle mahine kul <b>'+inrP(pehla)+'</b> lagega — mahina kharcha '+inrP(m)+(dep!==null?' + deposit '+inrP(dep)+' (wapas milne wala)':'')+(setup!==null?' + ek-baar setup '+inrP(setup):'')+'.');
+   if(dep!==null&&rentKul>0&&dep>rentKul*3)lines.push('<b>Dhyaan do:</b> deposit kul rent ke 3 mahine se zyada hai ('+fmtNum(dep/rentKul,1)+' mahine ke barabar) — aam taur par 1–2 mahine ka deposit chalta hai; zyada maange to wajah aur wapas ki shart likhit mein lo.');
+  }
+  /* 4 saal ka andaz: rent har saal hike% badhe, baaki kharch wahi (mehangai alag se badhegi, ye note mein saaf). */
+  let chaarSaal=0;const saalRows=[];
+  for(let y=0;y<4;y++){
+   const rentY=r2(rentHissa*Math.pow(1+(hike||0)/100,y));
+   const saalKul=r2((rentY+food+travel+other)*yr.v);
+   chaarSaal=r2(chaarSaal+saalKul);
+   saalRows.push('Saal '+(y+1)+': rent hissa '+inrP(rentY)+'/mahina, saal kul '+inrP(saalKul));
+  }
+  lines.push('4 saal (degree) ka andaz kul <b>'+inrP(chaarSaal)+'</b>'+(hike?' — rent har saal '+pctTxt(hike)+' badhta mana hai':' — rent badhotri nahi jodi, upar % bharo to asal andaz milega')+'; khana/travel ki mehangai ismein nahi hai, wo alag se badhegi.<br/>'+saalRows.join(' · '));
+  if(yr.v<12)lines.push('Saal mein '+yr.v+' mahine rehne par saal kul '+inrP(r2(m*yr.v))+' hai; agar chhuttiyon mein bhi rent dena pade (12 mahine) to '+inrP(r2(m*12))+' — agreement mein ye pakka kar lo, farq '+inrP(r2(m*(12-yr.v)))+' ka hai.');
+  if(vals.rcInc!==null){
+   const inc=vals.rcInc,hissa=m/inc*100,bacha=r2(inc-m);
+   lines.push('Ye kharcha tumhari pocket money/income '+inrP(inc)+' ka <b>'+pctTxt(hissa)+'</b> hai — '+(bacha>=0?'baaki <b>'+inrP(bacha)+'</b> padhai, bachat aur baaki cheezon ke liye bachega.':'<b style="color:var(--danger)">income se '+inrP(-bacha)+' zyada hai</b>, har mahine ghata hoga — sasta room/mess ya roommate, kuch to badalna padega.'));
+   if(hissa>70&&bacha>=0)lines.push('<b>Dhyaan do:</b> rehne-khane mein hi income ka '+pctTxt(hissa)+' ja raha hai — fees, kitabein aur emergency ke liye jagah kam bachegi.');
+  }
+  if(vals.rcAlt!==null){
+   const alt=vals.rcAlt,farq=r2(alt-m);
+   if(farq===0)lines.push('Dusra option bhi bilkul utna hi hai ('+inrP(alt)+'/mahina) — paisa barabar, faisla suvidha/distance par lo.');
+   else{
+    const sasta=farq>0?'ye wala option':'dusra option';
+    lines.push('Tulna: dusra option '+inrP(alt)+'/mahina hai — <b>'+sasta+' '+inrP(Math.abs(farq))+'/mahina sasta</b> hai. Semester ('+sem.v+' mahine) mein farq '+inrP(r2(Math.abs(farq)*sem.v))+', saal ('+yr.v+' mahine) mein '+inrP(r2(Math.abs(farq)*yr.v))+' aur 4 saal mein lagbhag '+inrP(r2(Math.abs(farq)*yr.v*4))+' ka hai (dusre option ka rent badhna ismein nahi joda). Sirf paisa mat dekho — college se distance, khana aur safety bhi gin lo.');
+   }
+  }
+  if(food===0&&rentKul>0)lines.push('Khana/mess zero rakha hai — agar khana rent mein shamil hai to theek, warna khane ka kharcha jodna bhool gaye ho sakte ho.');
+  if(travel>rentHissa&&rentHissa>0)lines.push('Travel rent hisse se bhi zyada hai — college ke paas wala room mile to rent thoda zyada hokar bhi kul sasta pad sakta hai, dusre option wale khane mein daalkar tulna karo.');
   $('rcOut').innerHTML=`<div class="outrow" style="margin-top:0">
-   <div class="outbox"><span>Per Mahina</span><b class="bl">${inrP(m)}</b></div>
-   <div class="outbox"><span>Per Din (andaz)</span><b class="or">${m/30<0.005?'₹'+fmtNum(m/30,6):inrP(m/30)}</b></div>
-   <div class="outbox"><span>Semester (${mo} mahine)</span><b class="gr">${inrP(m*mo)}</b></div>
-   <div class="outbox"><span>Poora Saal</span><b>${inrP(m*12)}</b></div></div>`;};
- rcGo();
- /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
- ['rcR', 'rcF', 'rcT', 'rcO', 'rcM'].forEach(id=>{const clear=()=>{$('rcOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Kul Kharcha Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
+   <div class="outbox"><span>Per Mahina (tumhara)</span><b class="bl">${inrP(m)}</b></div>
+   <div class="outbox"><span>Per Din (andaz)</span><b class="or">${inrP(r2(m/30))}</b></div>
+   <div class="outbox"><span>Semester (${sem.v} mahine)</span><b class="gr">${inrP(r2(m*sem.v))}</b></div>
+   <div class="outbox"><span>Saal (${yr.v} mahine rehne par)</span><b>${inrP(r2(m*yr.v))}</b></div></div>`
+   +`<table class="mini"><tr><th>Kharcha</th><th>Mahina</th><th>Hissa</th><th>Semester</th><th>Saal</th></tr>${rows}</table>`
+   +lines.map(note).join('');
+  lastText='Hostel/Rent hisaab: mahine ka kul '+inrP(m)+' (rent hissa '+inrP(rentHissa)+(sh.v>1?', '+sh.v+' logon mein bantkar':'')+', khana '+inrP(food)+', travel '+inrP(travel)+', dusra '+inrP(other)+'), roz lagbhag '+inrP(r2(m/30))+', semester ('+sem.v+' mahine) '+inrP(r2(m*sem.v))+', saal ('+yr.v+' mahine) '+inrP(r2(m*yr.v))+', 4 saal andaz '+inrP(chaarSaal)+(hike?' (rent har saal '+pctTxt(hike)+' badhta mana)':'')+'.'
+   +(dep!==null||setup!==null?' Pehle mahine kul '+inrP(r2(m+(dep||0)+(setup||0)))+' (deposit/setup samet, deposit wapas milne wala).':'')
+   +(vals.rcInc!==null?' Ye pocket money '+inrP(vals.rcInc)+' ka '+pctTxt(m/vals.rcInc*100)+' hai.':'')
+   +(vals.rcAlt!==null?' Dusra option '+inrP(vals.rcAlt)+'/mahina, farq '+inrP(Math.abs(r2(vals.rcAlt-m)))+'/mahina.':'');
+  return true;
+ }
+ el.querySelectorAll('[data-rcpreset]').forEach(b=>b.onclick=()=>{
+  const p=b.dataset.rcpreset.split('|');
+  st.r=p[0];st.f=p[1];st.t=p[2];st.o=p[3];st.share=p[4]||'1';st.dep=p[5]||'';st.setup=p[6]||'';
+  st.sem=p[7]||'6';st.yr=p[8]||'10';st.hike=p[9]||'';st.inc=p[10]||'';st.alt=p[11]||'';
+  $('rcR').value=st.r;$('rcF').value=st.f;$('rcT').value=st.t;$('rcO').value=st.o;$('rcShare').value=st.share;
+  $('rcDep').value=st.dep;$('rcSetup').value=st.setup;$('rcSem').value=st.sem;$('rcYr').value=st.yr;
+  $('rcHike').value=st.hike;$('rcInc').value=st.inc;$('rcAlt').value=st.alt;
+  calc();
+ });
+ ['rcR','rcF','rcT','rcO','rcShare','rcDep','rcSetup','rcSem','rcYr','rcHike','rcInc','rcAlt'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ $('rcGo').onclick=calc;
+ $('rcCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi kharcha daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
+ $('rcClear').onclick=()=>{st.r='';st.f='';st.t='';st.o='';st.share='1';st.dep='';st.setup='';st.sem='6';st.yr='10';st.hike='';st.inc='';st.alt='';
+  ['rcR','rcF','rcT','rcO','rcDep','rcSetup','rcHike','rcInc','rcAlt'].forEach(id=>$(id).value='');
+  $('rcShare').value='1';$('rcSem').value='6';$('rcYr').value='10';
+  lastText='';
+  $('rcOut').innerHTML='Saaf kar diya — rent ya khana daalo, jaise rent 4000 aur mess 3000; mahina/semester/saal ka hisaab turant banta jayega.';};
+ calc();
 };
 
 /* ---- CURRENCY CONVERTER (MANUAL RATE) ---- */
 TOOL_FN.currency=function(el){
+ const st=window._cuState||(window._cuState={name:'US Dollar ($)',rate:'',amt:'100',dir:'f2i',margin:'',fee:'',alt:'',mon:'',months:''});
  el.innerHTML=`
+ <div class="btnrow" style="flex-wrap:wrap;margin-bottom:4px">
+  <button class="btn btn-ghost" type="button" data-cupreset="US Dollar ($)|83|100|f2i||||">Dollar — sirf example rate</button>
+  <button class="btn btn-ghost" type="button" data-cupreset="Euro (€)|90|500|f2i||||">Euro — example</button>
+  <button class="btn btn-ghost" type="button" data-cupreset="British Pound (£)|105|200|f2i||||">Pound — example</button>
+  <button class="btn btn-ghost" type="button" data-cupreset="UAE Dirham (AED)|22.5|1000|f2i||||">Dirham — example</button>
+  <button class="btn btn-ghost" type="button" data-cupreset="Japanese Yen (¥)|0.55|10000|f2i||||">Yen — chhoti rate example</button>
+  <button class="btn btn-ghost" type="button" data-cupreset="US Dollar ($)|83|50000|i2f|2|250||800|6">Abroad fees — margin/fee ke saath</button>
+ </div>
  <div class="frow">
-  <div class="field"><label for="cuName">Currency ka Naam</label><input class="ti" id="cuName" value="US Dollar ($)"/></div>
-  <div class="field"><label for="cuRate">1 Unit = Kitne ₹ (apni rate)</label><input class="ti" id="cuRate" type="number" min="0" step="0.01" value="83"/></div>
+  <div class="field"><label for="cuName">Currency ka Naam</label><input class="ti" id="cuName" value="${esc(st.name)}" autocomplete="off"/></div>
+  <div class="field"><label for="cuRate">1 Unit = Kitne ₹? (aaj ki apni rate — ८३.५ bhi chalega)</label><input class="ti" id="cuRate" value="${esc(st.rate)}" autocomplete="off" inputmode="decimal" placeholder="bank/UPI/Google par aaj ki rate"/></div>
  </div>
  <div class="frow" style="margin-top:8px">
-  <div class="field"><label for="cuAmt">Amount</label><input class="ti" id="cuAmt" type="number" min="0" value="100"/></div>
-  <div class="field"><label for="cuDir">Direction</label><select class="ti" id="cuDir"><option value="f2i">Foreign → ₹ Rupees</option><option value="i2f">₹ Rupees → Foreign</option></select></div>
+  <div class="field"><label for="cuAmt">Amount — 100, $100, 1.5k, 50 hazaar sab chalega</label><input class="ti" id="cuAmt" value="${esc(st.amt)}" autocomplete="off" inputmode="decimal"/></div>
+  <div class="field"><label for="cuDir">Direction</label><select class="ti" id="cuDir"><option value="f2i" ${st.dir==='f2i'?'selected':''}>Foreign → ₹ Rupees (bech/bhej raha hoon)</option><option value="i2f" ${st.dir==='i2f'?'selected':''}>₹ Rupees → Foreign (kharid/fees bhar raha hoon)</option></select></div>
  </div>
- <div class="btnrow"><button class="btn btn-brand" onclick="cuGo()">Convert Karo</button></div>
- <div class="result" id="cuOut" aria-live="polite"></div>
- <p class="note">Rate roz badalti hai — apne bank, UPI app ya Google par dikh rahi aaj ki rate upar daalo, hisaab turant sahi ho jayega. Tool koi purani rate store nahi karta.</p>`;
- window.cuGo=function(){const rate=num($('cuRate').value)||0,amt=num($('cuAmt').value)||0,nm=esc($('cuName').value.trim()||'Foreign currency');
-  if(rate<=0){$('cuOut').innerHTML='Sahi rate daalo (1 unit = kitne ₹).';return;}
-  if(amt<0){$('cuOut').innerHTML='Amount negative nahi ho sakta.';return;}
-  if(!isFinite(amt*rate)||!isFinite(amt/rate)){$('cuOut').innerHTML='Numbers bahut bade hain — sahi amount aur rate daalo.';return;}
-  /* Bahut chhoti rakam paise/4-decimal par round hokar "0" dikhti thi
-     (₹0.001 ya 0.00001 dollar asal mein zero nahi) — use poori value mein dikhao. */
-  const money=v=>(v>0&&v<0.005)?'₹'+fmtNum(v,6):inrP(v);
-  if($('cuDir').value==='f2i'){const amtTxt=(amt>0&&amt<0.0005)?fmtNum(amt,6):amt.toLocaleString('en-IN');
-   $('cuOut').innerHTML=`<b>${amtTxt}</b> ${nm} = <b style="font-size:1.3rem">${money(amt*rate)}</b><br/><span style="color:var(--muted)">Rate: 1 ${nm} = ₹${rate}</span>`;}
-  else{const r=amt/rate;const rTxt=(r>0&&r<0.00005)?fmtNum(r,6):r.toLocaleString('en-IN',{maximumFractionDigits:(r>0&&r<1)?4:2});
-   $('cuOut').innerHTML=`<b>${money(amt)}</b> = <b style="font-size:1.3rem">${rTxt}</b> ${nm}<br/><span style="color:var(--muted)">Rate: 1 ${nm} = ₹${rate}</span>`;}};
- ['cuName','cuRate','cuAmt','cuDir'].forEach(id=>$(id).addEventListener('input',()=>{$('cuOut').innerHTML='Input badal gaya hai — purana conversion hata diya, "Convert Karo" dobara dabao.';}));
- cuGo();
+ <div class="frow" style="margin-top:8px">
+  <div class="field"><label for="cuMargin">Bank/Exchange Margin % (optional — rate par katauti)</label><input class="ti" id="cuMargin" value="${esc(st.margin)}" autocomplete="off" inputmode="decimal" placeholder="jaise 2"/></div>
+  <div class="field"><label for="cuFee">Fixed Fee / Charge ₹ (optional)</label><input class="ti" id="cuFee" value="${esc(st.fee)}" autocomplete="off" inputmode="decimal" placeholder="jaise 250"/></div>
+  <div class="field"><label for="cuAlt">Dusri jagah ki Rate (optional — 1 unit = ₹, tulna ke liye)</label><input class="ti" id="cuAlt" value="${esc(st.alt)}" autocomplete="off" inputmode="decimal" placeholder="dusre bank/app ki rate"/></div>
+ </div>
+ <div class="frow" style="margin-top:8px">
+  <div class="field"><label for="cuMon">Abroad mahina kharcha, foreign mein (optional)</label><input class="ti" id="cuMon" value="${esc(st.mon)}" autocomplete="off" inputmode="decimal" placeholder="jaise 800"/></div>
+  <div class="field"><label for="cuMonths">Kitne mahine ke liye? (mahina kharcha bhara ho to)</label><input class="ti" id="cuMonths" value="${esc(st.months)}" autocomplete="off" inputmode="numeric" placeholder="jaise 6"/></div>
+ </div>
+ <div class="btnrow"><button class="btn btn-brand" id="cuGo" type="button">Convert Karo</button><button class="btn btn-ghost" id="cuSwap" type="button">Direction Ulto ⇅</button><button class="btn btn-ghost" id="cuCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="cuClear" type="button">Saaf Karo</button></div>
+ <div class="result" id="cuOut" aria-live="polite" style="display:block"></div>
+ <p class="note"><b>Ye tool live rate nahi lata</b> — rate roz badalti hai, isliye upar wale preset ki rate sirf <b>example</b> hai (purani ho sakti hai). Asal hisaab se pehle apne bank, UPI app ya Google par dikh rahi <b>aaj ki rate</b> rate wale khane mein daal do. Bank/exchange jo rate deta hai usmein margin pehle se ghata ho sakta hai — agar rate hi bank ki final rate hai to margin khaali chhodo, warna katauti do baar gin jayegi. Bahar card/ATM par "₹ mein pay karo" (DCC) wala option aam taur par mehnga padta hai; foreign currency mein pay karke apne bank ki rate lagne do. Badi rakam bhejne par tax/TCS jaise niyam alag se lag sakte hain — bank se pehle poochh lo.</p>`;
+ const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+ function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim().replace(/^["“”]+|["“”]+$/g,'').trim();}
+ function parsePlain(s,label){
+  let t=s.replace(/[,_]/g,'').replace(/\s+/g,'');
+  if(!t)return{error:label+' mein sirf nishan hai, number nahi — value daalo.'};
+  if(/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)){const v=Number(t);return Number.isFinite(v)?{v}:{error:label+' bahut bada hai — sahi value daalo.'};}
+  if((t.match(/\./g)||[]).length>1)return{error:label+' mein ek se zyada decimal point hai — sahi number likho, jaise 83.50.'};
+  if(/^[+-]?[\d.]+[eE][+-]?\d+$/.test(t))return{error:label+' mein 1e3 jaisa scientific roop mat likho — poora number likho, jaise 1000.'};
+  return{error:label+' sahi number nahi lagta ("'+t+'") — jaise 100, 1.5k ya 50 hazaar likho.'};
+ }
+ function parseAmt(raw,label){
+  let s=clean(raw).replace(/^(₹|rs\.?|inr|\$|€|£|¥)\s*/i,'').replace(/\s*(₹|rs\.?|inr|\$|€|£|¥|dollar|dollars|euro|euros|pound|pounds|rupee|rupees|rupaye)$/i,'');
+  if(!s)return{v:null};
+  let mult=1;
+  const m=s.match(/^(.*?)\s*(k|hazaar|hazar|thousand|lakh|lac|crore|cr|million|mn)$/i);
+  if(m){s=m[1];const u=m[2].toLowerCase();mult=(u==='k'||u==='hazaar'||u==='hazar'||u==='thousand')?1e3:(u==='lakh'||u==='lac')?1e5:(u==='million'||u==='mn')?1e6:1e7;}
+  const a=parsePlain(s,label);if(a.error)return a;
+  const v=a.v*mult;
+  if(v<0)return{error:label+' negative nahi ho sakta — sahi value daalo.'};
+  if(v>1e12)return{error:label+' bahut bada hai — sahi value check karo (k/lakh ka unit galat to nahi?).'};
+  return{v};
+ }
+ function parseRate(raw,label){
+  let s=clean(raw).replace(/^(₹|rs\.?|inr)\s*/i,'').replace(/\s*(₹|rs\.?|inr|rupee|rupees|rupaye)$/i,'');
+  if(!s)return{v:null};
+  const a=parsePlain(s,label);if(a.error)return a;
+  if(a.v<0)return{error:label+' negative nahi ho sakti — 1 unit ke badle kitne ₹ milte/lagte hain, wo daalo.'};
+  if(a.v>1e6)return{error:label+' bahut badi hai — check karo, 1 unit = kitne ₹ hai (kul amount yahan nahi aayega).'};
+  return{v:a.v};
+ }
+ let lastText='';
+ function fail(html){lastText='';$('cuOut').innerHTML=html;return false;}
+ const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
+ const r2=n=>Math.round(n*100)/100;
+ const fTxt=v=>(v>0&&v<0.0005)?fmtNum(v,6):v.toLocaleString('en-IN',{maximumFractionDigits:(v>0&&v<1)?4:2});
+ const money=v=>(v>0&&v<0.005)?'₹'+fmtNum(v,6):inrP(v);
+ function calc(){
+  st.name=$('cuName').value;st.rate=$('cuRate').value;st.amt=$('cuAmt').value;st.dir=$('cuDir').value;
+  st.margin=$('cuMargin').value;st.fee=$('cuFee').value;st.alt=$('cuAlt').value;st.mon=$('cuMon').value;st.months=$('cuMonths').value;
+  const nm=esc(st.name.trim()||'Foreign currency');
+  const rp=parseRate(st.rate,'Rate');if(rp.error)return fail('<span style="color:var(--danger)">'+esc(rp.error)+'</span>');
+  if(rp.v===null)return fail('<span style="color:var(--muted)">Pehle aaj ki rate daalo — 1 unit = kitne ₹. Rate bank/UPI app/Google par dekho; ye tool purani rate ko aaj ki rate bolkar nahi dega. Sirf try karna hai to upar wala example preset dabao, phir rate apni aaj ki se badal lo.</span>');
+  const rate=rp.v;
+  if(rate===0)return fail('<span style="color:var(--danger)">Rate zero nahi ho sakti — 1 unit ke badle kitne ₹, wo daalo (jaise dollar ke liye 83 ke aas-paas ki aaj ki rate).</span>');
+  const ap=parseAmt(st.amt,'Amount');if(ap.error)return fail('<span style="color:var(--danger)">'+esc(ap.error)+'</span>');
+  if(ap.v===null)return fail('<span style="color:var(--danger)">Amount khaali hai — kitna badalna hai wo daalo, jaise 100 ya 50 hazaar.</span>');
+  const amt=ap.v;
+  if(amt===0)return fail('<span style="color:var(--danger)">Amount zero hai — badalne ke liye kuch rakam daalo.</span>');
+  let margin=0;
+  if(clean(st.margin)){
+   const s=clean(st.margin).replace(/\s*(%|percent)$/i,'');
+   const a=parsePlain(s,'Margin');if(a.error)return fail('<span style="color:var(--danger)">'+esc(a.error)+'</span>');
+   if(a.v<0)return fail('<span style="color:var(--danger)">Margin negative nahi ho sakta — katauti ka % daalo, ya khaali chhodo.</span>');
+   if(a.v>=100)return fail('<span style="color:var(--danger)">Margin 100% ya zyada ho to kuch bachega hi nahi — sahi % daalo (aam taur par 0.5–3%).</span>');
+   margin=a.v;
+  }
+  const fp=parseAmt(st.fee,'Fixed fee');if(fp.error)return fail('<span style="color:var(--danger)">'+esc(fp.error)+'</span>');
+  const fee=fp.v||0;
+  let alt=null;
+  if(clean(st.alt)){
+   const a=parseRate(st.alt,'Dusri jagah ki rate');if(a.error)return fail('<span style="color:var(--danger)">'+esc(a.error)+'</span>');
+   if(a.v===0)return fail('<span style="color:var(--danger)">Dusri jagah ki rate zero nahi ho sakti — wahan 1 unit = kitne ₹, wo daalo, ya khaali chhodo.</span>');
+   alt=a.v;
+  }
+  let mon=null,months=null;
+  if(clean(st.mon)||clean(st.months)){
+   const mp=parseAmt(st.mon,'Mahina kharcha');if(mp.error)return fail('<span style="color:var(--danger)">'+esc(mp.error)+'</span>');
+   if(mp.v===null||mp.v===0)return fail('<span style="color:var(--danger)">Mahina kharcha foreign mein daalo (jaise 800), ya dono khane khaali chhodo.</span>');
+   mon=mp.v;
+   const ms=clean(st.months);
+   if(!ms)return fail('<span style="color:var(--danger)">Mahina kharcha bhara hai to kitne mahine ke liye, wo bhi daalo (jaise 6).</span>');
+   const a=parsePlain(ms,'Mahine');if(a.error)return fail('<span style="color:var(--danger)">'+esc(a.error)+'</span>');
+   if(a.v%1!==0)return fail('<span style="color:var(--danger)">Mahine poori sankhya mein daalo — aadha mahina yahan nahi chalega, kul kharcha Amount mein daal do.</span>');
+   if(a.v<1||a.v>120)return fail('<span style="color:var(--danger)">Mahine 1 se 120 ke beech daalo — abhi '+fmtNum(a.v,0)+' hai.</span>');
+   months=a.v;
+  }
+  const f2i=st.dir==='f2i';
+  /* f2i: foreign bechne par margin kat-ta hai, fee bhi kat-ti hai -> haath mein kam ₹.
+     i2f: foreign kharidne par margin+fee upar lagta hai -> kul zyada ₹ lagega. */
+  const gross=f2i?amt*rate:amt/rate; /* f2i mein ₹, i2f mein foreign */
+  const grossInr=f2i?gross:amt;
+  const marginInr=grossInr*margin/100;
+  let netInr,effRate;
+  if(f2i){netInr=r2(grossInr-marginInr-fee);
+   if(netInr<=0)return fail('<span style="color:var(--danger)">Margin aur fee milakar poori rakam kha ja rahe hain — fee/margin check karo, itni katauti asal mein nahi honi chahiye.</span>');
+   effRate=netInr/amt;
+  }else{netInr=r2(grossInr+marginInr+fee);effRate=netInr/gross;}
+  if(!isFinite(gross)||!isFinite(netInr))return fail('<span style="color:var(--danger)">Numbers bahut bade hain — amount aur rate dobara check karo.</span>');
+  const lines=[];
+  if(rate<0.02&&/dollar|euro|pound|dirham/i.test(st.name))lines.push('<b>Dhyaan do:</b> rate '+fmtNum(rate,6)+' bahut chhoti hai — lagta hai tumne ulta likha hai (1 ₹ = kitna foreign). Yahan <b>1 unit = kitne ₹</b> daalna hai.');
+  else if(rate<1)lines.push('Rate 1 se chhoti hai — yen/won/nepali rupee jaisi currency mein ye sahi hota hai (1 unit 1 ₹ se sasta). Phir bhi ek baar pakka kar lo ki rate 1 unit ki hai, 100 unit ki nahi.');
+  if(margin>5)lines.push('<b>Dhyaan do:</b> margin '+fmtNum(margin,2)+'% bahut zyada hai — aam bank/exchange margin 0.5–3% ke aas-paas hota hai. Itna zyada maang raha ho to dusri jagah ki rate se tulna karo.');
+  if(fee>0&&grossInr>0&&fee/grossInr*100>5)lines.push('<b>Dhyaan do:</b> fixed fee '+inrP(fee)+' kul rakam ka '+fmtNum(fee/grossInr*100,1)+'% hai — chhoti rakam par fixed fee sabse mehngi padti hai; rakam jodkar ek baar bhejna sasta pad sakta hai.');
+  if(alt!==null){
+   if(alt===rate)lines.push('Dusri jagah ki rate bhi bilkul wahi hai ('+money(rate)+'/unit) — rate barabar hai, faisla fee aur bharose par lo.');
+   else if(f2i){
+    const altNet=r2(amt*alt-amt*alt*margin/100-fee),farq=r2(altNet-netInr);
+    lines.push('Tulna: dusri jagah rate '+money(alt)+'/unit par '+(altNet<=0?'margin/fee ke baad kuch bachega hi nahi':'haath mein '+inrP(altNet)+' milega')+' — <b>'+(farq>0?'dusri jagah '+inrP(farq)+' zyada degi':'ye wali jagah '+inrP(-farq)+' zyada degi')+'</b> (margin/fee dono par wahi mana hai; dusri jagah ki fee alag ho to wo bhi gin lo). Bechne mein <b>zyada rate = zyada ₹</b>.');
+   }else{
+    const altKul=r2(amt+amt*margin/100+fee),altForeign=amt/alt;
+    /* i2f mein amount ₹ pakka hai: dusri rate par utne hi ₹ mein kitna foreign milega, ye tulna hai. */
+    const farqF=altForeign-gross;
+    lines.push('Tulna: dusri jagah rate '+money(alt)+'/unit par wahi '+inrP(amt)+' mein <b>'+fTxt(altForeign)+' '+nm+'</b> milega — ye wali rate se '+fTxt(Math.abs(farqF))+' '+(farqF>0?'zyada':'kam')+' (kul kharcha margin/fee samet '+inrP(altKul)+' wahi mana hai). Kharidne mein <b>kam rate = zyada foreign</b>.');
+   }
+  }
+  /* Rate badlav ka asar: fees/abroad kharcha foreign mein pakka hota hai, ₹ wala bojh rate se badalta hai. */
+  const baseForeign=f2i?amt:gross;
+  const badlav=[-5,-1,1,5].map(pc=>{
+   const r=rate*(1+pc/100),v=baseForeign*r;
+   return (pc>0?'+':'')+pc+'% rate ('+money(r2(r))+') par '+inrP(r2(v))+' ('+(v>=baseForeign*rate?'+':'−')+inrP(Math.abs(r2(v-baseForeign*rate)))+')';
+  }).join(' · ');
+  lines.push('Rate badle to: '+badlav+'. Fees jaisi badi rakam mein 1% ka farq bhi hazaaron ₹ ban jata hai — bhejne ka din rate dekhkar chuno, par rate girne ka intezaar hamesha sahi nahi hota.');
+  if(mon!==null){
+   const kulF=mon*months,kulInr=r2(kulF*rate);
+   lines.push('Abroad kharcha: '+fTxt(mon)+' '+nm+'/mahina × '+months+' mahine = <b>'+fTxt(kulF)+' '+nm+'</b>, aaj ki rate par <b>'+inrP(kulInr)+'</b>'+(margin||fee?' (margin/fee alag se lagega — har baar bhejne par fixed fee lage to '+months+' baar ki fee bhi gin lo)':'')+'. Rate 5% badh jaye to yahi kharcha '+inrP(r2(kulInr*1.05))+' ho jayega, isliye thoda buffer rakho.');
+  }
+  const tableF=[1,10,50,100,500,1000].map(v=>`<tr><td>${fTxt(v)} ${nm}</td><td>${money(r2(v*rate))}</td></tr>`).join('');
+  const tableI=[100,500,1000,5000,10000,50000].map(v=>`<tr><td>${inrP(v)}</td><td>${fTxt(v/rate)} ${nm}</td></tr>`).join('');
+  const mainBox=f2i
+   ?`<div class="outbox"><span>${fTxt(amt)} ${nm} ke badle haath mein</span><b class="bl">${inrP(netInr)}</b></div>
+     <div class="outbox"><span>Bina katauti (gross)</span><b>${inrP(r2(grossInr))}</b></div>`
+   :`<div class="outbox"><span>${inrP(amt)} mein milega</span><b class="bl">${fTxt(gross)} ${nm}</b></div>
+     <div class="outbox"><span>Kul lagega (margin/fee samet)</span><b>${inrP(netInr)}</b></div>`;
+  $('cuOut').innerHTML=`<div class="outrow" style="margin-top:0">${mainBox}
+   <div class="outbox"><span>Rate (tumhari daali hui)</span><b class="or">1 ${nm} = ${money(rate)}</b></div>
+   <div class="outbox"><span>Asal effective rate</span><b class="gr">${money(r2(effRate*10000)/10000)}/unit</b></div></div>`
+   +((margin||fee)?note('Katauti: margin '+fmtNum(margin,2)+'% = '+inrP(r2(marginInr))+(fee?' + fixed fee '+inrP(fee):'')+' — '+(f2i?'haath mein utna kam aaya.':'kul kharche mein utna upar laga.')+' Effective rate isiliye asal rate se '+(f2i?'kam':'zyada')+' dikh rahi hai.'):'')
+   +`<table class="mini"><tr><th>Foreign</th><th>₹ (bina katauti)</th></tr>${tableF}</table>`
+   +`<table class="mini"><tr><th>₹</th><th>Foreign (bina katauti)</th></tr>${tableI}</table>`
+   +lines.map(note).join('');
+  lastText='Currency hisaab ('+st.name.trim()+', rate 1 unit = '+money(rate)+', tumhari daali hui rate par): '
+   +(f2i?fTxt(amt)+' foreign = haath mein '+inrP(netInr)+' (gross '+inrP(r2(grossInr))+')'
+        :inrP(amt)+' = '+fTxt(gross)+' foreign, kul lagega '+inrP(netInr))
+   +((margin||fee)?', margin '+fmtNum(margin,2)+'%'+(fee?' + fee '+inrP(fee):''):'')
+   +', effective rate '+money(r2(effRate*10000)/10000)+'/unit.'
+   +(mon!==null?' Abroad kharcha '+fTxt(mon)+'/mahina × '+months+' mahine = '+fTxt(mon*months)+' foreign = '+inrP(r2(mon*months*rate))+'.':'')
+   +' Rate roz badalti hai — bhejne se pehle aaj ki rate confirm karo.';
+  return true;
+ }
+ el.querySelectorAll('[data-cupreset]').forEach(b=>b.onclick=()=>{
+  const p=b.dataset.cupreset.split('|');
+  st.name=p[0];st.rate=p[1];st.amt=p[2];st.dir=p[3]||'f2i';st.margin=p[4]||'';st.fee=p[5]||'';st.alt=p[6]||'';st.mon=p[7]||'';st.months=p[8]||'';
+  $('cuName').value=st.name;$('cuRate').value=st.rate;$('cuAmt').value=st.amt;$('cuDir').value=st.dir;
+  $('cuMargin').value=st.margin;$('cuFee').value=st.fee;$('cuAlt').value=st.alt;$('cuMon').value=st.mon;$('cuMonths').value=st.months;
+  calc();
+ });
+ ['cuName','cuRate','cuAmt','cuDir','cuMargin','cuFee','cuAlt','cuMon','cuMonths'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ $('cuGo').onclick=calc;
+ $('cuSwap').onclick=()=>{$('cuDir').value=$('cuDir').value==='f2i'?'i2f':'f2i';calc();};
+ $('cuCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi rate aur amount daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
+ $('cuClear').onclick=()=>{st.name='US Dollar ($)';st.rate='';st.amt='';st.dir='f2i';st.margin='';st.fee='';st.alt='';st.mon='';st.months='';
+  $('cuName').value=st.name;$('cuDir').value='f2i';
+  ['cuRate','cuAmt','cuMargin','cuFee','cuAlt','cuMon','cuMonths'].forEach(id=>$(id).value='');
+  lastText='';
+  $('cuOut').innerHTML='Saaf kar diya — aaj ki rate aur amount daalo, jaise rate 83.50 aur amount 100; hisaab turant banta jayega.';};
+ calc();
 };
 
 /* ---- BODY FAT ESTIMATOR (NAVY) ---- */
 TOOL_FN.bodyfat=function(el){
+ const st=window._bfState||(window._bfState={g:'m',h:'170',w:'82',n:'38',hip:'95',wt:'65',age:'21',target:''});
  el.innerHTML=`
- <div class="frow">
-  <div class="field"><label for="bfG">Gender</label><select class="ti" id="bfG"><option value="m">Male</option><option value="f">Female</option></select></div>
-  <div class="field"><label for="bfH">Height (cm)</label><input class="ti" id="bfH" type="number" value="170"/></div>
-  <div class="field"><label for="bfW">Kamar / Waist (cm) — naabhi ke paas</label><input class="ti" id="bfW" type="number" value="82"/></div>
-  <div class="field"><label for="bfN">Gardan / Neck (cm)</label><input class="ti" id="bfN" type="number" value="38"/></div>
-  <div class="field" id="bfHipWrap" style="display:none"><label for="bfHip">Hip (cm) — Female ke liye</label><input class="ti" id="bfHip" type="number" value="95"/></div>
+ <div class="btnrow" style="flex-wrap:wrap;margin-bottom:4px">
+  <button class="btn btn-ghost" type="button" data-bfpreset="m|170|82|38||65|21|">Student male</button>
+  <button class="btn btn-ghost" type="button" data-bfpreset="f|160|72|32|95|55|21|">Female</button>
+  <button class="btn btn-ghost" type="button" data-bfpreset="m|178|78|40||75|24|">Athlete</button>
+  <button class="btn btn-ghost" type="button" data-bfpreset="m|165|98|40||85|30|">Kamar zyada</button>
+  <button class="btn btn-ghost" type="button" data-bfpreset="m|5'7&quot;|32in|15in||65|21|">Inch naap wala</button>
+  <button class="btn btn-ghost" type="button" data-bfpreset="m|170|88|38||75|25|15">Target 15% wala</button>
  </div>
- <div class="btnrow"><button class="btn btn-brand" onclick="bfGo()">Body Fat Nikalo</button></div>
- <div class="result" id="bfOut" aria-live="polite"></div>
- <p class="note">Ye US Navy tape-measure method ka estimate hai — asli body fat scan (DEXA) se 3–4% ka antar ho sakta hai. Sehat ke faisle ke liye doctor ki salah lo.</p>`;
- $('bfG').onchange=()=>{$('bfHipWrap').style.display=$('bfG').value==='f'?'':'none';};
- window.bfGo=function(){const g=$('bfG').value,H=num($('bfH').value),W=num($('bfW').value),N=num($('bfN').value),Hp=num($('bfHip').value);
-  const L=Math.log10;
-  if(H===null||H<100||H>250||W===null||W<30||W>300||N===null||N<20||N>80||W<=N){$('bfOut').innerHTML='Naap sahi daalo — height 100–250 cm, kamar 30–300 cm (gardan se zyada), gardan 20–80 cm.';return;}
-  if(g==='f'&&(Hp===null||Hp<40||Hp>300)){$('bfOut').innerHTML='Female ke liye hip ka naap 40–300 cm ke beech sahi daalo.';return;}
-  let bf;
-  if(g==='m'){bf=495/(1.0324-0.19077*L(W-N)+0.15456*L(H))-450;}
-  else{bf=495/(1.29579-0.35004*L(W+Hp-N)+0.22100*L(H))-450;}
-  if(!(bf>0&&bf<70)){$('bfOut').innerHTML='Naap dobara check karo — result ajeeb aa raha hai.';return;}
-  const cats=g==='m'?[[5,'Essential fat'],[13,'Athlete'],[17,'Fitness'],[24,'Average'],[1e9,'Obese — dhyaan do']]:[[13,'Essential fat'],[20,'Athlete'],[24,'Fitness'],[31,'Average'],[1e9,'Obese — dhyaan do']];
+ <div class="frow">
+  <div class="field"><label for="bfG">Gender</label><select class="ti" id="bfG"><option value="m" ${st.g==='m'?'selected':''}>Male</option><option value="f" ${st.g==='f'?'selected':''}>Female</option></select></div>
+  <div class="field"><label for="bfH">Height — 170, 1.70m, 5'7" sab chalega</label><input class="ti" id="bfH" value="${esc(st.h)}" autocomplete="off" inputmode="decimal"/></div>
+  <div class="field"><label for="bfW">Kamar / Waist — naabhi par (82, 32in)</label><input class="ti" id="bfW" value="${esc(st.w)}" autocomplete="off" inputmode="decimal"/></div>
+  <div class="field"><label for="bfN">Gardan / Neck (38, 15in)</label><input class="ti" id="bfN" value="${esc(st.n)}" autocomplete="off" inputmode="decimal"/></div>
+  <div class="field" id="bfHipWrap" style="${st.g==='f'?'':'display:none'}"><label for="bfHip">Hip — sabse chauda hissa (Female)</label><input class="ti" id="bfHip" value="${esc(st.hip)}" autocomplete="off" inputmode="decimal"/></div>
+ </div>
+ <div class="frow" style="margin-top:8px">
+  <div class="field"><label for="bfWt">Wazan kg (optional — fat/lean mass ke liye, 65 ya 143lb)</label><input class="ti" id="bfWt" value="${esc(st.wt)}" autocomplete="off" inputmode="decimal" placeholder="jaise 65"/></div>
+  <div class="field"><label for="bfAge">Umar saal (optional — dusre andaz ke liye)</label><input class="ti" id="bfAge" value="${esc(st.age)}" autocomplete="off" inputmode="numeric" placeholder="jaise 21"/></div>
+  <div class="field"><label for="bfTarget">Target Body Fat % (optional)</label><input class="ti" id="bfTarget" value="${esc(st.target)}" autocomplete="off" inputmode="decimal" placeholder="jaise 15"/></div>
+ </div>
+ <div class="btnrow"><button class="btn btn-brand" id="bfGo" type="button">Body Fat Nikalo</button><button class="btn btn-ghost" id="bfCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="bfClear" type="button">Saaf Karo</button></div>
+ <div class="result" id="bfOut" aria-live="polite" style="display:block"></div>
+ <p class="note">Ye <b>US Navy tape-measure method</b> ka estimate hai — asli body fat scan (DEXA) se <b>3–4% ka antar</b> ho sakta hai, isliye ek number ko pakka sach mat mano; har 2–4 hafte mein ek hi tareeke se naapkar <b>badlav</b> dekho. Naap subah khaali pet lo: tape shareer se chipka ho par dabaye nahi, male kamar naabhi par, female kamar sabse patla hissa aur hip sabse chauda hissa, gardan Adam's apple ke neeche. Wazan + umar diya ho to BMI par based <b>Deurenberg</b> dusra andaz bhi dikhta hai — muscle zyada ho to wo zyada bata sakta hai. Category bado (adult) ke aam range hain; essential fat se neeche jaana sehat ke liye khatarnak hai. Ye medical advice nahi hai — sehat ke faisle ke liye doctor ki salah lo.</p>`;
+ const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+ function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim();}
+ function parsePlain(s,label){
+  let t=s.replace(/[,_]/g,'').replace(/\s+/g,'');
+  if(!t)return{error:label+' mein sirf nishan hai, number nahi — naap daalo.'};
+  if(/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)){const v=Number(t);return Number.isFinite(v)?{v}:{error:label+' bahut bada hai — sahi naap daalo.'};}
+  if((t.match(/\./g)||[]).length>1)return{error:label+' mein ek se zyada decimal point hai — sahi number likho, jaise 82.5.'};
+  if(/^[+-]?[\d.]+[eE][+-]?\d+$/.test(t))return{error:label+' mein 8.2e1 jaisa scientific roop mat likho — poora number likho, jaise 82.'};
+  return{error:label+' sahi naap nahi lagta ("'+t+'") — jaise 82, 32in ya 5\'7" likho.'};
+ }
+ /* Lambai cm mein: 82 / 82cm / 32in / 32" / 1.70m / 5'7" / 5 ft 7 in sab roop. */
+ function parseLen(raw,label){
+  let s=clean(raw);
+  if(!s)return{v:null};
+  let m=s.match(/^(\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)\s*(\d+(?:\.\d+)?)?\s*(?:"|in|inch|inches)?$/i);
+  if(m&&/['f]/i.test(s)){
+   const ft=Number(m[1]),inch=m[2]===undefined?0:Number(m[2]);
+   if(inch>=12)return{error:label+' mein inch 12 se kam rakho — 12 inch = 1 foot hota hai, jaise 5\'7" likho.'};
+   return{v:(ft*12+inch)*2.54,unit:'ftin'};
+  }
+  m=s.match(/^(.*?)\s*(cm|centimetre|centimeter|m|metre|meter|in|inch|inches|")$/i);
+  let unit='cm';
+  if(m){s=m[1];const u=m[2].toLowerCase();unit=(u==='m'||u==='metre'||u==='meter')?'m':(u==='cm'||u.startsWith('centi'))?'cm':'in';}
+  const a=parsePlain(s,label);if(a.error)return a;
+  if(a.v<0)return{error:label+' negative nahi ho sakta — sahi naap daalo.'};
+  if(a.v===0)return{error:label+' zero nahi ho sakta — asal naap daalo.'};
+  return{v:unit==='m'?a.v*100:unit==='in'?a.v*2.54:a.v,raw:a.v,unit};
+ }
+ function parseWt(raw){
+  let s=clean(raw);
+  if(!s)return{v:null};
+  let unit='kg';
+  const m=s.match(/^(.*?)\s*(kg|kilo|kilogram|kilograms|lb|lbs|pound|pounds|g|gram|grams)$/i);
+  if(m){s=m[1];const u=m[2].toLowerCase();unit=(u==='lb'||u==='lbs'||u.startsWith('pound'))?'lb':(u==='g'||u.startsWith('gram'))?'g':'kg';}
+  const a=parsePlain(s,'Wazan');if(a.error)return a;
+  if(a.v<=0)return{error:'Wazan zero ya negative nahi ho sakta — sahi wazan daalo, ya khaali chhodo.'};
+  if(unit==='kg'&&a.v>1000)return{error:'Wazan '+fmtNum(a.v,0)+' kg bahut zyada hai — kahin gram to nahi likh diya? 65000 gram ke liye 65kg likho.'};
+  return{v:unit==='lb'?a.v*0.45359237:unit==='g'?a.v/1000:a.v};
+ }
+ let lastText='';
+ function fail(html){lastText='';$('bfOut').innerHTML=html;return false;}
+ const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
+ const navy=(g,H,W,N,Hp)=>{const L=Math.log10;
+  return g==='m'?495/(1.0324-0.19077*L(W-N)+0.15456*L(H))-450
+                :495/(1.29579-0.35004*L(W+Hp-N)+0.22100*L(H))-450;};
+ /* Target % par kamar kitni honi chahiye — Navy formula ulta solve karke. */
+ const waistFor=(g,H,N,Hp,bf)=>{
+  const denom=495/(bf+450);
+  if(g==='m')return N+Math.pow(10,(1.0324+0.15456*Math.log10(H)-denom)/0.19077);
+  return N-Hp+Math.pow(10,(1.29579+0.22100*Math.log10(H)-denom)/0.35004);};
+ function calc(){
+  st.g=$('bfG').value;st.h=$('bfH').value;st.w=$('bfW').value;st.n=$('bfN').value;st.hip=$('bfHip').value;
+  st.wt=$('bfWt').value;st.age=$('bfAge').value;st.target=$('bfTarget').value;
+  $('bfHipWrap').style.display=st.g==='f'?'':'none';
+  const g=st.g;
+  const hp=parseLen(st.h,'Height');if(hp.error)return fail('<span style="color:var(--danger)">'+esc(hp.error)+'</span>');
+  if(hp.v===null)return fail('<span style="color:var(--danger)">Height khaali hai — jaise 170, 1.70m ya 5\'7" daalo.</span>');
+  if(hp.unit==='cm'&&hp.raw>0&&hp.raw<=2.5)return fail('<span style="color:var(--danger)">Height '+fmtNum(hp.raw,2)+' metre lagti hai — '+fmtNum(hp.raw,2)+'m likho, ya cm mein '+fmtNum(hp.raw*100,0)+' daalo.</span>');
+  if(hp.unit==='cm'&&hp.raw>=40&&hp.raw<100)return fail('<span style="color:var(--danger)">Height '+fmtNum(hp.raw,1)+' cm bahut kam hai — kahin inch to nahi? '+fmtNum(hp.raw,0)+' inch ke liye '+fmtNum(hp.raw,0)+'in likho, ya height cm mein daalo (jaise 170).</span>');
+  const H=hp.v;
+  if(H<100||H>250)return fail('<span style="color:var(--danger)">Height 100–250 cm ke beech rakho — abhi '+fmtNum(H,1)+' cm ban rahi hai, naap check karo.</span>');
+  const wp=parseLen(st.w,'Kamar');if(wp.error)return fail('<span style="color:var(--danger)">'+esc(wp.error)+'</span>');
+  if(wp.v===null)return fail('<span style="color:var(--danger)">Kamar ka naap khaali hai — naabhi par tape se naapkar jaise 82 ya 32in daalo.</span>');
+  if(wp.unit==='cm'&&wp.raw<45)return fail('<span style="color:var(--danger)">Kamar '+fmtNum(wp.raw,1)+' cm bahut kam hai — kahin inch to nahi? '+fmtNum(wp.raw,0)+' inch ke liye '+fmtNum(wp.raw,0)+'in likho, ya kamar cm mein daalo (jaise 82).</span>');
+  const W=wp.v;
+  if(W<45||W>300)return fail('<span style="color:var(--danger)">Kamar 45–300 cm ke beech rakho — abhi '+fmtNum(W,1)+' cm ban rahi hai, naap check karo.</span>');
+  const np=parseLen(st.n,'Gardan');if(np.error)return fail('<span style="color:var(--danger)">'+esc(np.error)+'</span>');
+  if(np.v===null)return fail('<span style="color:var(--danger)">Gardan ka naap khaali hai — jaise 38 ya 15in daalo.</span>');
+  if(np.unit==='cm'&&np.raw<20)return fail('<span style="color:var(--danger)">Gardan '+fmtNum(np.raw,1)+' cm bahut kam hai — kahin inch to nahi? '+fmtNum(np.raw,0)+' inch ke liye '+fmtNum(np.raw,0)+'in likho, ya cm mein daalo (jaise 38).</span>');
+  const N=np.v;
+  if(N<20||N>80)return fail('<span style="color:var(--danger)">Gardan 20–80 cm ke beech rakho — abhi '+fmtNum(N,1)+' cm ban rahi hai, naap check karo.</span>');
+  if(W<=N)return fail('<span style="color:var(--danger)">Kamar ('+fmtNum(W,1)+' cm) gardan ('+fmtNum(N,1)+' cm) se zyada honi chahiye — dono naap dobara check karo, kahin ulta to nahi daal diya?</span>');
+  let Hp=null;
+  if(g==='f'){
+   const pp=parseLen(st.hip,'Hip');if(pp.error)return fail('<span style="color:var(--danger)">'+esc(pp.error)+'</span>');
+   if(pp.v===null)return fail('<span style="color:var(--danger)">Female ke liye hip ka naap bhi chahiye — sabse chaude hisse par jaise 95 ya 37in daalo.</span>');
+   if(pp.unit==='cm'&&pp.raw<50)return fail('<span style="color:var(--danger)">Hip '+fmtNum(pp.raw,1)+' cm bahut kam hai — kahin inch to nahi? '+fmtNum(pp.raw,0)+' inch ke liye '+fmtNum(pp.raw,0)+'in likho, ya cm mein daalo (jaise 95).</span>');
+   Hp=pp.v;
+   if(Hp<50||Hp>300)return fail('<span style="color:var(--danger)">Hip 50–300 cm ke beech rakho — abhi '+fmtNum(Hp,1)+' cm ban raha hai, naap check karo.</span>');
+   if(W+Hp<=N)return fail('<span style="color:var(--danger)">Kamar + hip gardan se zyada hona chahiye — naap dobara check karo.</span>');
+  }
+  const wtp=parseWt(st.wt);if(wtp.error)return fail('<span style="color:var(--danger)">'+esc(wtp.error)+'</span>');
+  const wt=wtp.v;
+  if(wt!==null&&(wt<25||wt>400))return fail('<span style="color:var(--danger)">Wazan 25–400 kg ke beech rakho — abhi '+fmtNum(wt,1)+' kg ban raha hai, ya khaali chhod do.</span>');
+  let age=null;
+  if(clean(st.age)){
+   const s=clean(st.age).replace(/\s*(saal|sal|year|years|yr|yrs)$/i,'');
+   const a=parsePlain(s,'Umar');if(a.error)return fail('<span style="color:var(--danger)">'+esc(a.error)+'</span>');
+   if(a.v%1!==0)return fail('<span style="color:var(--danger)">Umar poori sankhya mein daalo — aadha saal yahan nahi chalega, jaise 21.</span>');
+   if(a.v<10||a.v>100)return fail('<span style="color:var(--danger)">Umar 10–100 saal ke beech rakho — abhi '+fmtNum(a.v,0)+' hai, ya khaali chhod do.</span>');
+   age=a.v;
+  }
+  let target=null;
+  if(clean(st.target)){
+   const s=clean(st.target).replace(/\s*(%|percent)$/i,'');
+   const a=parsePlain(s,'Target body fat');if(a.error)return fail('<span style="color:var(--danger)">'+esc(a.error)+'</span>');
+   if(a.v>0&&a.v<3)return fail('<span style="color:var(--danger)">Target '+fmtNum(a.v,2)+'% bahut kam hai — kahin 15% ko 0.15 to nahi likh diya? 15% ke liye sirf 15 likho.</span>');
+   if(a.v<3||a.v>60)return fail('<span style="color:var(--danger)">Target body fat 3% se 60% ke beech rakho — jaise 15, ya khaali chhod do.</span>');
+   target=a.v;
+  }
+  const bf=navy(g,H,W,N,Hp);
+  if(!(bf>0&&bf<70))return fail('<span style="color:var(--danger)">Naap dobara check karo — in naapon se result ajeeb ('+fmtNum(bf,1)+'%) aa raha hai. Kamar, gardan'+(g==='f'?', hip':'')+' aur height ek hi unit mein sahi daale hain na?</span>');
+  const cats=g==='m'?[[5,'Essential fat','2–5%'],[13,'Athlete','6–13%'],[17,'Fitness','14–17%'],[24,'Average','18–24%'],[1e9,'Obese — dhyaan do','25%+']]
+                    :[[13,'Essential fat','10–13%'],[20,'Athlete','14–20%'],[24,'Fitness','21–24%'],[31,'Average','25–31%'],[1e9,'Obese — dhyaan do','32%+']];
   const catOf=v=>cats.find(c=>v<=c[0])[1];
   const cat=catOf(bf);
-  /* Seema ke paas round hua number category se mel nahi khata tha
-     (13.004% par "13%" ke saath Fitness) — decimal badhakar asal
-     value dikhao, BMI tool jaisa hi. */
-  let dec=2;while(dec<6&&catOf(+bf.toFixed(dec))!==cat)dec++;
-  $('bfOut').innerHTML=`Estimated Body Fat: <b style="font-size:1.4rem">${fmtNum(bf,dec)}%</b><br/>Category: <b>${cat}</b>`;};
- bfGo();
- /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
- ['bfG', 'bfH', 'bfW', 'bfN', 'bfHip'].forEach(id=>{const clear=()=>{$('bfOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Body Fat Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
+  /* Seema ke paas round hua number category se mel nahi khata tha — decimal badhakar asal value dikhao. */
+  let dec=1;while(dec<6&&catOf(+bf.toFixed(dec))!==cat)dec++;
+  const lines=[];
+  /* Tape naap ki galti ka asar: kamar 1 cm idhar-udhar ho to result kitna badalta hai. */
+  const bfLo=navy(g,H,Math.max(W-1,N+0.1),N,Hp),bfHi=navy(g,H,W+1,N,Hp);
+  lines.push('Naap ki galti ka asar: kamar 1 cm kam naapi jaye to '+fmtNum(bfLo,1)+'%, 1 cm zyada naapi jaye to '+fmtNum(bfHi,1)+'% — isliye tape har baar ek hi jagah, ek hi kasav se lagao; chhota farq asal badlav nahi bhi ho sakta.');
+  const whtr=W/H;
+  const whtrTxt=whtr<0.4?'bahut patla — wazan kam hone ki jaanch doctor se karwao':whtr<0.5?'sahi seema mein (0.5 se kam)':whtr<0.6?'0.5 se zyada — pet ki charbi par dhyaan do':'0.6 se zyada — sehat ka risk badha hua, doctor ki salah lo';
+  lines.push('Kamar–height ratio: '+fmtNum(W,1)+' ÷ '+fmtNum(H,1)+' = <b>'+fmtNum(whtr,2)+'</b> — '+whtrTxt+'. Aam salah hai kamar height ke aadhe se kam rakho; ye bhi sirf ek ishara hai, poori sehat ka faisla nahi.');
+  let fatMass=null,leanMass=null;
+  if(wt!==null){
+   fatMass=wt*bf/100;leanMass=wt-fatMass;
+   lines.push('Wazan '+fmtNum(wt,1)+' kg par fat mass lagbhag <b>'+fmtNum(fatMass,1)+' kg</b> aur lean mass (muscle, haddi, paani) <b>'+fmtNum(leanMass,1)+' kg</b> hai. Wazan ghatao to koshish ye rakho ki lean mass bache — protein aur strength training ismein madad karte hain.');
+  }
+  if(wt!==null&&age!==null){
+   const bmi=wt/Math.pow(H/100,2);
+   const bf2=1.20*bmi+0.23*age-10.8*(g==='m'?1:0)-5.4;
+   lines.push('Dusra andaz (Deurenberg, BMI '+fmtNum(bmi,1)+' + umar '+age+' par): <b>'+fmtNum(bf2,1)+'%</b> — Navy wale se '+fmtNum(Math.abs(bf2-bf),1)+'% '+(bf2>=bf?'zyada':'kam')+'.'+(Math.abs(bf2-bf)>5?' Dono mein farq bada hai — tape naap dobara check karo; muscle zyada ho to BMI wala andaz charbi zyada bata deta hai, isliye aise mein Navy wala zyada bharosemand hai.':' Dono andaz paas-paas hain, isliye asal value bhi iske aas-paas hone ki sambhavna hai.'));
+  }else if(age!==null||wt!==null){
+   lines.push('Dusra andaz (Deurenberg) chahiye to wazan aur umar dono bharo — ek se wo hisaab nahi banta.');
+  }
+  if(age!==null&&age<18)lines.push('<b>Dhyaan do:</b> umar 18 se kam hai — upar wali category bado ke range hain, bachchon/kishoron par ye seedha lagu nahi hote. Sehat ke liye doctor ki salah hi sahi hai.');
+  if(cat==='Essential fat')lines.push('<b>Dhyaan do:</b> result essential fat ki seema mein hai — itni kam charbi shareer ke zaroori kaamon ke liye khatarnak ho sakti hai. Naap dobara check karo, aur sahi ho to doctor/dietitian se zaroor baat karo.');
+  if(target!==null){
+   const essMin=g==='m'?6:14;
+   const wNeed=waistFor(g,H,N,Hp,target);
+   let t='Target '+fmtNum(target,1)+'% par: kamar lagbhag <b>'+fmtNum(wNeed,1)+' cm</b> honi chahiye — abhi se '+fmtNum(Math.abs(W-wNeed),1)+' cm '+(wNeed<W?'kam':'zyada')+' (baaki naap wahi maane hain).';
+   if(wt!==null){
+    const tWt=leanMass/(1-target/100);
+    t+=' Lean mass bacha rahe to target wazan lagbhag <b>'+fmtNum(tWt,1)+' kg</b> hoga — abhi se '+fmtNum(Math.abs(wt-tWt),1)+' kg '+(tWt<wt?'kam':'zyada')+'. Asal mein kuch lean mass bhi badal sakta hai, isliye ye andaz hai.';
+   }
+   if(target<essMin)t+=' <b>Chetaavni:</b> target essential fat ke paas/neeche hai — itna kam target sehat ke liye surakshit nahi maana jata, doctor ki salah bina koshish mat karo.';
+   else if(Math.abs(target-bf)<0.5)t+=' Tum lagbhag target par hi ho — ab use banaye rakhna hi asal kaam hai.';
+   lines.push(t);
+  }
+  const rows=cats.map(c=>'<tr'+(c[1]===cat?' style="font-weight:700"':'')+'><td>'+c[1]+(c[1]===cat?' ← tum yahan ho':'')+'</td><td>'+c[2]+'</td></tr>').join('');
+  $('bfOut').innerHTML=`<div class="outrow" style="margin-top:0">
+   <div class="outbox"><span>Estimated Body Fat (Navy)</span><b class="bl">${fmtNum(bf,dec)}%</b></div>
+   <div class="outbox"><span>Category (${g==='m'?'Male':'Female'} adult range)</span><b class="or">${cat}</b></div>
+   <div class="outbox"><span>Naap jo parse hue</span><b>Height ${fmtNum(H,1)} · Kamar ${fmtNum(W,1)} · Gardan ${fmtNum(N,1)}${g==='f'?' · Hip '+fmtNum(Hp,1):''} cm</b></div></div>`
+   +`<table class="mini"><tr><th>Category</th><th>${g==='m'?'Male':'Female'} range</th></tr>${rows}</table>`
+   +lines.map(note).join('');
+  lastText='Body fat andaz (US Navy tape method): '+fmtNum(bf,dec)+'% ('+cat+'), naap height '+fmtNum(H,1)+' cm, kamar '+fmtNum(W,1)+' cm, gardan '+fmtNum(N,1)+' cm'+(g==='f'?', hip '+fmtNum(Hp,1)+' cm':'')
+   +(wt!==null?', wazan '+fmtNum(wt,1)+' kg, fat mass '+fmtNum(fatMass,1)+' kg, lean mass '+fmtNum(leanMass,1)+' kg':'')
+   +', kamar-height ratio '+fmtNum(whtr,2)+'. Ye estimate hai (DEXA se 3–4% farq ho sakta hai), medical advice nahi.';
+  return true;
+ }
+ el.querySelectorAll('[data-bfpreset]').forEach(b=>b.onclick=()=>{
+  const p=b.dataset.bfpreset.split('|');
+  st.g=p[0];st.h=p[1];st.w=p[2];st.n=p[3];st.hip=p[4]||st.hip;st.wt=p[5]||'';st.age=p[6]||'';st.target=p[7]||'';
+  $('bfG').value=st.g;$('bfH').value=st.h;$('bfW').value=st.w;$('bfN').value=st.n;$('bfHip').value=st.hip;
+  $('bfWt').value=st.wt;$('bfAge').value=st.age;$('bfTarget').value=st.target;
+  calc();
+ });
+ ['bfG','bfH','bfW','bfN','bfHip','bfWt','bfAge','bfTarget'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ $('bfGo').onclick=calc;
+ $('bfCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi naap daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
+ $('bfClear').onclick=()=>{st.g='m';st.h='';st.w='';st.n='';st.hip='';st.wt='';st.age='';st.target='';
+  $('bfG').value='m';['bfH','bfW','bfN','bfHip','bfWt','bfAge','bfTarget'].forEach(id=>$(id).value='');
+  $('bfHipWrap').style.display='none';lastText='';
+  $('bfOut').innerHTML='Saaf kar diya — height, kamar aur gardan ka naap daalo, jaise 170, 82 aur 38; hisaab turant banta jayega.';};
+ calc();
 };
 
 /* ---- HEART RATE ZONES ---- */
 TOOL_FN.heartrate=function(el){
+ const st=window._hrState||(window._hrState={age:'21',rest:'68',cur:'',week:''});
  el.innerHTML=`
- <div class="frow">
-  <div class="field"><label for="hrAge">Umar (saal)</label><input class="ti" id="hrAge" type="number" min="5" max="100" value="21"/></div>
-  <div class="field"><label for="hrRest">Resting HR (bpm) — khali bhi chalega</label><input class="ti" id="hrRest" type="number" min="30" max="120" placeholder="Jaise 68"/></div>
+ <div class="btnrow" style="flex-wrap:wrap;margin-bottom:4px">
+  <button class="btn btn-ghost" type="button" data-hrpreset="21|68|135|150">Student</button>
+  <button class="btn btn-ghost" type="button" data-hrpreset="24|52|145|300">Athlete</button>
+  <button class="btn btn-ghost" type="button" data-hrpreset="30|78|120|60">Beginner</button>
+  <button class="btn btn-ghost" type="button" data-hrpreset="60|72||90">Senior</button>
+  <button class="btn btn-ghost" type="button" data-hrpreset="21|||">Bina resting HR</button>
  </div>
- <div class="btnrow"><button class="btn btn-brand" onclick="hrGo()">Zones Nikalo</button></div>
- <div class="result" id="hrOut" aria-live="polite"></div>
- <p class="note">Max HR ka andaz Tanaka formula (208 − 0.7 × umar) se hai — asli max HR vyakti ke hisaab se alag ho sakta hai. Dil ki koi takleef ho to exercise plan doctor se poochho.</p>`;
- window.hrGo=function(){const age=num($('hrAge').value),rest=num($('hrRest').value);
-  if(age===null||!Number.isInteger(age)||age<5||age>100){$('hrOut').innerHTML='Umar poori sankhya mein 5–100 saal daalo.';return;}
-  const mx=Math.round(208-0.7*age);
-  if(rest!==null&&(!Number.isInteger(rest)||rest<30||rest>120||rest>=mx)){$('hrOut').innerHTML='Resting HR sahi daalo (30–120 bpm, max HR se kam) ya khali chhodo.';return;}
-  const zones=[[50,60,'Zone 1 · Recovery','Halki walk, warm-up'],[60,70,'Zone 2 · Fat Burn','Lambe samay tak aaram se — baat kar sakte ho'],[70,80,'Zone 3 · Aerobic','Stamina badhta hai, saans tez'],[80,90,'Zone 4 · Hard','Fast running — baat karna mushkil'],[90,100,'Zone 5 · Peak','Sirf chhote bursts ke liye']];
+ <div class="frow">
+  <div class="field"><label for="hrAge">Umar (saal) — 21 ya २१</label><input class="ti" id="hrAge" value="${esc(st.age)}" autocomplete="off" inputmode="numeric"/></div>
+  <div class="field"><label for="hrRest">Resting HR bpm (optional — 68, ya 15 second mein 17 beats ke liye "17/15s")</label><input class="ti" id="hrRest" value="${esc(st.rest)}" autocomplete="off" inputmode="decimal" placeholder="jaise 68"/></div>
+ </div>
+ <div class="frow" style="margin-top:8px">
+  <div class="field"><label for="hrCur">Abhi ka HR bpm (optional — kis zone mein ho, ye batayega)</label><input class="ti" id="hrCur" value="${esc(st.cur)}" autocomplete="off" inputmode="decimal" placeholder="jaise 135"/></div>
+  <div class="field"><label for="hrWeek">Hafte mein exercise (optional — 150, 30min×5, ya 2.5 ghanta)</label><input class="ti" id="hrWeek" value="${esc(st.week)}" autocomplete="off" inputmode="decimal" placeholder="jaise 150"/></div>
+ </div>
+ <div class="btnrow"><button class="btn btn-brand" id="hrGo" type="button">Zones Nikalo</button><button class="btn btn-ghost" id="hrCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="hrClear" type="button">Saaf Karo</button></div>
+ <div class="result" id="hrOut" aria-live="polite" style="display:block"></div>
+ <p class="note">Max HR ka andaz <b>Tanaka formula (208 − 0.7 × umar)</b> se hai; purana 220 − umar wala andaz bhi saath dikhta hai. Asli max HR vyakti ke hisaab se <b>10–12 bpm idhar-udhar</b> ho sakta hai, isliye zone ko pakki seema mat mano — saans aur baat kar paane ki haalat (talk test) bhi dekho. Resting HR subah uthte hi, bistar par lete hue naapo; chai/coffee, bukhaar, neend ki kami aur garmi se HR badha hua aa sakta hai. Ye training ka andaz hai, medical advice nahi — seene mein dard, chakkar ya saans phoolna ho to exercise roko aur doctor ko dikhao. Dil ki dawa (jaise beta-blocker) HR ko neeche rakhti hai, aise mein ye zones lagu nahi hote.</p>`;
+ const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+ function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim();}
+ function parsePlain(s,label){
+  let t=s.replace(/[,_]/g,'').replace(/\s+/g,'');
+  if(!t)return{error:label+' mein sirf nishan hai, number nahi — sahi value daalo.'};
+  if(/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)){const v=Number(t);return Number.isFinite(v)?{v}:{error:label+' bahut bada hai — sahi value daalo.'};}
+  if((t.match(/\./g)||[]).length>1)return{error:label+' mein ek se zyada decimal point hai — sahi number likho, jaise 68.'};
+  if(/^[+-]?[\d.]+[eE][+-]?\d+$/.test(t))return{error:label+' mein 6.8e1 jaisa scientific roop mat likho — poora number likho, jaise 68.'};
+  return{error:label+' sahi nahi lagta ("'+t+'") — jaise 68 ya 68 bpm likho.'};
+ }
+ /* HR bpm mein: 68 / 68bpm, ya ginti wala roop 17/15s (15 second mein 17 beats = 68 bpm), 10s mein 11 = 66. */
+ function parseHR(raw,label){
+  let s=clean(raw);
+  if(!s)return{v:null};
+  let m=s.match(/^(\d+(?:\.\d+)?)\s*(?:beats?|dhadkan)?\s*(?:\/|in|mein|me)\s*(\d+(?:\.\d+)?)\s*(?:s|sec|second|seconds)$/i);
+  if(m){
+   const beats=Number(m[1]),secs=Number(m[2]);
+   if(secs<=0||secs>60)return{error:label+' mein ginti ka samay 1–60 second rakho — jaise 17/15s.'};
+   if(beats<=0||beats%1!==0)return{error:label+' mein beats poori sankhya mein daalo — jaise 17/15s.'};
+   return{v:beats*60/secs,counted:beats+' beats / '+fmtNum(secs,0)+' second'};
+  }
+  s=s.replace(/\s*(bpm|beats per minute|dhadkan)$/i,'');
+  const a=parsePlain(s,label);if(a.error)return a;
+  if(a.v<=0)return{error:label+' zero ya negative nahi ho sakta — sahi HR daalo, ya khaali chhod do.'};
+  return{v:a.v};
+ }
+ /* Hafte ke minute: 150 / 150min / 2.5 ghanta / 30min×5 / 30x5 sab roop. */
+ function parseWeek(raw){
+  let s=clean(raw);
+  if(!s)return{v:null};
+  let m=s.match(/^(\d+(?:\.\d+)?)\s*(?:min|minute|minutes)?\s*[x×*]\s*(\d+(?:\.\d+)?)\s*(?:din|days?)?$/i);
+  if(m){
+   const per=Number(m[1]),days=Number(m[2]);
+   if(days%1!==0||days<1||days>7)return{error:'Hafte wale hisaab mein din 1–7 poori sankhya rakho — jaise 30min×5.'};
+   if(per<=0||per>1440)return{error:'Ek din ke exercise minute sahi daalo — jaise 30min×5.'};
+   return{v:per*days,how:fmtNum(per,0)+' minute × '+days+' din'};
+  }
+  m=s.match(/^(.*?)\s*(ghanta|ghante|hour|hours|hr|hrs|min|minute|minutes)$/i);
+  let unit='min';
+  if(m){s=m[1];unit=/^(ghanta|ghante|hour|hours|hr|hrs)$/i.test(m[2])?'hr':'min';}
+  const a=parsePlain(s,'Hafte ke minute');if(a.error)return a;
+  if(a.v<0)return{error:'Hafte ke minute negative nahi ho sakte — sahi value daalo, ya khaali chhod do.'};
+  const v=unit==='hr'?a.v*60:a.v;
+  if(unit==='min'&&a.v>0&&a.v<=12)return{error:'Hafte mein sirf '+fmtNum(a.v,1)+' minute bahut kam hai — kahin ghanta to nahi? '+fmtNum(a.v,1)+' ghante ke liye "'+fmtNum(a.v,1)+' ghanta" likho, ya minute mein daalo (jaise 150).'};
+  return{v};
+ }
+ let lastText='';
+ function fail(html){lastText='';$('hrOut').innerHTML=html;return false;}
+ const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
+ function calc(){
+  st.age=$('hrAge').value;st.rest=$('hrRest').value;st.cur=$('hrCur').value;st.week=$('hrWeek').value;
+  let age=null;
+  if(!clean(st.age))return fail('<span style="color:var(--danger)">Umar khaali hai — jaise 21 daalo.</span>');
+  {
+   const s=clean(st.age).replace(/\s*(saal|sal|year|years|yr|yrs)$/i,'');
+   const a=parsePlain(s,'Umar');if(a.error)return fail('<span style="color:var(--danger)">'+esc(a.error)+'</span>');
+   if(a.v%1!==0)return fail('<span style="color:var(--danger)">Umar poori sankhya mein daalo — aadha saal yahan nahi chalega, jaise 21.</span>');
+   if(a.v<5||a.v>100)return fail('<span style="color:var(--danger)">Umar 5–100 saal ke beech rakho — abhi '+fmtNum(a.v,0)+' hai, check karo.</span>');
+   age=a.v;
+  }
+  const mx=Math.round(208-0.7*age),fox=220-age;
+  const rp=parseHR(st.rest,'Resting HR');if(rp.error)return fail('<span style="color:var(--danger)">'+esc(rp.error)+'</span>');
+  let rest=rp.v===null?null:Math.round(rp.v);
+  if(rest!==null&&(rest<30||rest>140))return fail('<span style="color:var(--danger)">Resting HR 30–140 bpm ke beech rakho — abhi '+rest+' ban raha hai'+(rp.counted?' ('+rp.counted+' se)':'')+', naap check karo ya khaali chhod do.</span>');
+  if(rest!==null&&rest>=mx)return fail('<span style="color:var(--danger)">Resting HR ('+rest+' bpm) estimated max HR ('+mx+' bpm) se zyada ya barabar hai — ye resting naap nahi lagta, kahin exercise ke baad ka HR to nahi daal diya? Subah uthte hi wala naap daalo, ya khaali chhod do.</span>');
+  const cp=parseHR(st.cur,'Abhi ka HR');if(cp.error)return fail('<span style="color:var(--danger)">'+esc(cp.error)+'</span>');
+  let cur=cp.v===null?null:Math.round(cp.v);
+  if(cur!==null&&(cur<30||cur>240))return fail('<span style="color:var(--danger)">Abhi ka HR 30–240 bpm ke beech rakho — abhi '+cur+' ban raha hai'+(cp.counted?' ('+cp.counted+' se)':'')+', naap check karo ya khaali chhod do.</span>');
+  const wp=parseWeek(st.week);if(wp.error)return fail('<span style="color:var(--danger)">'+esc(wp.error)+'</span>');
+  const week=wp.v;
+  if(week!==null&&week>7*16*60)return fail('<span style="color:var(--danger)">Hafte mein '+fmtNum(week,0)+' minute matlab roz 16 ghante se zyada exercise — ye sahi nahi lagta, value check karo.</span>');
+  const zones=[[50,60,'Zone 1 · Recovery','Halki walk, warm-up/cool-down','Poori baat aaram se'],
+   [60,70,'Zone 2 · Fat Burn / Base','Lambe samay tak aaram se, stamina ki neev','Poori baat kar sakte ho'],
+   [70,80,'Zone 3 · Aerobic','Stamina badhta hai, saans tez','Chhote vaakya bol sakte ho'],
+   [80,90,'Zone 4 · Hard / Threshold','Fast running, speed ka kaam','2–3 shabd hi nikalte hain'],
+   [90,100,'Zone 5 · Peak','Sirf chhote bursts, poora zor','Baat karna lagbhag namumkin']];
   const bound=p=>rest?Math.round((mx-rest)*p/100+rest):Math.round(mx*p/100);
-  const rows=zones.map(([a,b,nm,d],i)=>{const lo=bound(a);let hi=b>=100?mx:bound(b)-1;if(hi<lo)hi=lo;
-   return `<tr><td><b>${nm}</b><br/><span style="color:var(--muted);font-size:.84rem">${d}</span></td><td>${a}–${b}%</td><td><b>${lo}–${hi}</b> bpm</td></tr>`;}).join('');
-  /* % column saaf karta hai ki range kis par based hai — resting HR ho to
-     ye heart-rate reserve (max − resting) ka % hai, seedha max HR ka nahi;
-     bina resting ke wahi % max HR par lagta hai. Bina iske dono method ke
-     number ek jaise lagte the aur Karvonen range zyada kyun hai, samajh nahi aata tha. */
-  $('hrOut').innerHTML=`Estimated Max HR: <b style="font-size:1.25rem">${mx} bpm</b>${rest?' · Method: Karvonen (resting HR ke saath)':' · Method: Max HR ka %'}<table class="mini"><tr><th>Zone</th><th>${rest?'Reserve ka %':'Max HR ka %'}</th><th>Range</th></tr>${rows}</table>`;};
- hrGo();
- /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
- ['hrAge', 'hrRest'].forEach(id=>{const clear=()=>{$('hrOut').innerHTML='Detail badal gayi hai — purana result hata diya, "Zones Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
+  const ranges=zones.map(([a,b])=>{const lo=bound(a);let hi=b>=100?mx:bound(b)-1;if(hi<lo)hi=lo;return[lo,hi];});
+  let curZone=-1;
+  if(cur!==null){curZone=ranges.findIndex(([lo,hi])=>cur>=lo&&cur<=hi);}
+  const rows=zones.map(([a,b,nm,d,talk],i)=>{
+   const[lo,hi]=ranges[i];
+   return '<tr'+(i===curZone?' style="font-weight:700"':'')+'><td><b>'+nm+'</b>'+(i===curZone?' ← abhi yahan ho':'')+'<br/><span style="color:var(--muted);font-size:.84rem">'+d+' · Talk test: '+talk+'</span></td><td>'+a+'–'+b+'%</td><td><b>'+lo+'–'+hi+'</b> bpm</td><td>'+fmtNum(lo/6,1)+'–'+fmtNum(hi/6,1)+'</td></tr>';
+  }).join('');
+  const lines=[];
+  lines.push('Max HR ke do andaz: Tanaka <b>'+mx+' bpm</b> (ye zones isi par hain) aur purana 220 − umar = <b>'+fox+' bpm</b> — farq '+Math.abs(mx-fox)+' bpm. '+(age<40?'Kam umar mein dono paas rehte hain.':'Zyada umar mein 220 wala formula max HR kam bata deta hai, isliye Tanaka zyada bharosemand hai.')+' Asli max HR phir bhi 10–12 bpm idhar-udhar ho sakta hai.');
+  if(rest!==null){
+   lines.push('Resting HR <b>'+rest+' bpm</b>'+(rp.counted?' ('+rp.counted+' ginti se)':'')+' par method <b>Karvonen</b> hai — % heart-rate reserve (max − resting = '+(mx-rest)+' bpm) par lagta hai, seedha max HR par nahi, isliye ranges bina-resting wale hisaab se oonchi hain. '+
+    (rest<50?'Resting HR bahut kam hai — athlete mein aam hai, par chakkar/kamzori ho to doctor ko dikhao.':
+     rest<60?'Resting HR kam hai — aam taur par achhi fitness ka ishara hai.':
+     rest<=100?'Resting HR bado ke aam 60–100 bpm range mein hai. Ek din ke number se zyada, hafto ka trend dekho — lagatar badhta resting HR thakan, bimari ya neend ki kami ka ishara ho sakta hai.':
+     '<b>Dhyaan do:</b> resting HR 100 bpm se zyada hai — bukhaar, chai/coffee, ghabrahat ya dawa se bhi badh sakta hai; aaram ki haalat mein baar-baar itna aaye to doctor ko dikhao.'));
+  }else{
+   lines.push('Resting HR nahi diya, isliye % seedha max HR par laga hai. Subah uthte hi wala resting HR daalo to Karvonen method se zones tumhari fitness ke hisaab se zyada sahi bante hain — khaaskar athlete aur beginner mein farq bada hota hai.');
+  }
+  if(cur!==null){
+   const pctMax=Math.round(cur/mx*100);
+   let t='Abhi ka HR <b>'+cur+' bpm</b>'+(cp.counted?' ('+cp.counted+' ginti se)':'')+' estimated max ka <b>'+pctMax+'%</b> hai';
+   if(rest!==null)t+=', reserve ka '+Math.round((cur-rest)/(mx-rest)*100)+'%';
+   t+='. ';
+   if(cur>mx)t+='<b>Dhyaan do:</b> ye estimated max HR ('+mx+') se bhi zyada hai — ya to tumhara asal max HR andaz se ooncha hai, ya naap/watch galat padh raha hai (watch dheeli ho to aisa hota hai). Seene mein dard ya chakkar ho to turant ruko.';
+   else if(curZone>=0)t+='Tum <b>'+zones[curZone][2]+'</b> mein ho ('+ranges[curZone][0]+'–'+ranges[curZone][1]+' bpm). '+(curZone<=1?'Ye haalat lambe samay tak rakhi ja sakti hai.':curZone===2?'Stamina ke liye achha zone hai, par roz yahi zone thaka deta hai — zyada din Zone 2 rakho.':'Ye tez zone hai — ismein lambe samay tak mat raho, beech mein recovery zaroor lo.');
+   else t+='Ye Zone 1 se bhi neeche hai — aaram ya bahut halki haalat hai.';
+   lines.push(t);
+  }
+  lines.push('Pulse khud ginna ho to table ka <b>10-second beats</b> wala column dekho: gale/kalai par 10 second beats gino, wahi number zone bata dega (bpm ke liye ×6). Watch/phone sensor dheela ho ya haath hil raha ho to reading galat aa sakti hai.');
+  if(week!==null){
+   const wk=Math.round(week);
+   lines.push('Hafte ka exercise <b>'+wk+' minute</b>'+(wp.how?' ('+wp.how+')':'')+' — bado ke liye aam guideline hai hafte mein <b>150 minute moderate</b> (Zone 2–3 jaisa) ya <b>75 minute vigorous</b> (Zone 4 jaisa), ya dono ka mila-jula. '+
+    (wk>=150?'Tum guideline poori kar rahe ho — ab dhyaan ye rakho ki zyada hissa Zone 2 mein ho, har din tez karna zaroori nahi.':
+     wk>=75?'Tum aadhe se zyada raaste par ho — hafte mein '+(150-wk)+' minute moderate aur jodo to guideline poori hogi (ya tez exercise ho to uska har minute do moderate ke barabar gino).':
+     'Guideline se '+(150-wk)+' minute kam hai — ekdum se mat badhao, har hafte 10% ke aas-paas badhana surakshit rehta hai; roz 20–25 minute tez walk se shuruaat achhi hai.'));
+  }
+  if(age<18)lines.push('<b>Dhyaan do:</b> umar 18 se kam hai — ye formula aur zones bado par based hain, bachchon/kishoron par seedha lagu nahi hote. Training ka plan coach ya doctor ki salah se banao.');
+  if(age>=60)lines.push('<b>Dhyaan do:</b> 60+ umar mein tez zone (Zone 4–5) shuru karne se pehle doctor se ek baar jaanch karwana samajhdari hai, khaaskar dil/BP ki dawa chal rahi ho to.');
+  $('hrOut').innerHTML=`<div class="outrow" style="margin-top:0">
+   <div class="outbox"><span>Estimated Max HR (Tanaka)</span><b class="bl">${mx} bpm</b></div>
+   <div class="outbox"><span>Method</span><b class="or">${rest?'Karvonen (resting '+rest+' bpm)':'Max HR ka %'}</b></div>
+   <div class="outbox"><span>Zone 2 (base) range</span><b>${ranges[1][0]}–${ranges[1][1]} bpm</b></div></div>`
+   +'<table class="mini"><tr><th>Zone</th><th>'+(rest?'Reserve ka %':'Max HR ka %')+'</th><th>Range</th><th>10-sec beats</th></tr>'+rows+'</table>'
+   +lines.map(note).join('');
+  lastText='Heart rate zones (umar '+age+', estimated max HR '+mx+' bpm Tanaka, 220−umar = '+fox+' bpm'+(rest?', resting '+rest+' bpm, Karvonen method':', max HR % method')+'): '
+   +zones.map((z,i)=>z[2]+' '+ranges[i][0]+'–'+ranges[i][1]+' bpm').join(', ')
+   +(cur!==null?'. Abhi ka HR '+cur+' bpm'+(curZone>=0?' ('+zones[curZone][2]+')':''):'')
+   +(week!==null?'. Hafte ka exercise '+Math.round(week)+' minute (guideline 150 moderate / 75 vigorous)':'')
+   +'. Ye estimate hai (asal max HR 10–12 bpm alag ho sakta hai), medical advice nahi.';
+  return true;
+ }
+ el.querySelectorAll('[data-hrpreset]').forEach(b=>b.onclick=()=>{
+  const p=b.dataset.hrpreset.split('|');
+  st.age=p[0];st.rest=p[1]||'';st.cur=p[2]||'';st.week=p[3]||'';
+  $('hrAge').value=st.age;$('hrRest').value=st.rest;$('hrCur').value=st.cur;$('hrWeek').value=st.week;
+  calc();
+ });
+ ['hrAge','hrRest','hrCur','hrWeek'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ $('hrGo').onclick=calc;
+ $('hrCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi umar/HR daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
+ $('hrClear').onclick=()=>{st.age='';st.rest='';st.cur='';st.week='';
+  ['hrAge','hrRest','hrCur','hrWeek'].forEach(id=>$(id).value='');lastText='';
+  $('hrOut').innerHTML='Saaf kar diya — umar daalo, jaise 21; resting HR ho to wo bhi, hisaab turant banta jayega.';};
+ calc();
 };
 
 /* ---- 1RM CALCULATOR ---- */
 TOOL_FN.onerm=function(el){
+ const st=window._rm1State||(window._rm1State={w:'60',r:'8',rir:'',bw:'',bar:'20',tgt:'85'});
  el.innerHTML=`
- <div class="frow">
-  <div class="field"><label for="rm1W">Uthaya Gaya Weight (kg)</label><input class="ti" id="rm1W" type="number" min="1" value="60"/></div>
-  <div class="field"><label for="rm1R">Kitne Reps Kiye? (1–12)</label><input class="ti" id="rm1R" type="number" min="1" max="12" value="8"/></div>
+ <div class="btnrow" style="flex-wrap:wrap;margin-bottom:4px">
+  <button class="btn btn-ghost" type="button" data-rm1preset="60|8|1||20|85">Bench 60×8</button>
+  <button class="btn btn-ghost" type="button" data-rm1preset="100|5|1|70|20|85">Squat 100×5</button>
+  <button class="btn btn-ghost" type="button" data-rm1preset="140|3|0|75|20|90">Deadlift 140×3</button>
+  <button class="btn btn-ghost" type="button" data-rm1preset="40|10|2||15|75">Beginner 40×10</button>
+  <button class="btn btn-ghost" type="button" data-rm1preset="135 lb|8|1|154 lb|20|85">135 lb wala set</button>
  </div>
- <div class="btnrow"><button class="btn btn-brand" onclick="rm1Go()">1RM Nikalo</button></div>
- <div class="result" id="rm1Out" aria-live="polite"></div>
- <p class="note">Epley aur Brzycki — dono mashhoor formulas ka average diya gaya hai. Ye andaz hai; asal 1RM try karte samay hamesha spotter saath rakho aur form pehle, weight baad mein.</p>`;
- window.rm1Go=function(){const w=num($('rm1W').value),r=num($('rm1R').value);
-  if(w===null||w<=0||w>1000||r===null||!Number.isInteger(r)||r<1||r>12){$('rm1Out').innerHTML='Weight 0 se zyada aur 1,000 kg tak, aur reps poori sankhya mein 1–12 ke beech sahi daalo.';return;}
-  const epley=r===1?w:w*(1+r/30),brz=w*36/(37-r),avg=(epley+brz)/2;
-  const pcts=[[95,'~2 reps'],[90,'~4 reps'],[85,'~6 reps'],[80,'~8 reps'],[75,'~10 reps'],[70,'~12 reps'],[65,'~15 reps'],[60,'~20 reps']];
-  const kg=v=>fmtNum(v,v<10?2:1);
-  const rows=pcts.map(([p,d])=>`<tr><td>${p}%</td><td><b>${kg(avg*p/100)} kg</b></td><td>${d}</td></tr>`).join('');
-  /* Input echo: kaunsa weight × reps parse hua, result ke saath dikhe —
-     lambi decimal (60.123456789) par bhi asal value 2 decimal tak saaf rahe. */
-  $('rm1Out').innerHTML=`<span style="color:var(--muted)">${fmtNum(w,2)} kg × ${r} reps par</span><br/>Estimated 1RM: <b style="font-size:1.4rem">${kg(avg)} kg</b> <span style="color:var(--muted)">(Epley ${kg(epley)} · Brzycki ${kg(brz)})</span><table class="mini"><tr><th>% of 1RM</th><th>Weight</th><th>Andaz Reps</th></tr>${rows}</table>`;};
- rm1Go();
- /* Input badalte hi purana result saaf — purana hisaab nayi detail ka na lage. */
- ['rm1W', 'rm1R'].forEach(id=>{const clear=()=>{$('rm1Out').innerHTML='Detail badal gayi hai — purana result hata diya, "1RM Nikalo" dobara dabao.';};$(id).addEventListener('input',clear);$(id).addEventListener('change',clear);});
+ <div class="frow">
+  <div class="field"><label for="rm1W">Uthaya gaya weight — 60, 60kg, 135 lb ya ६०</label><input class="ti" id="rm1W" value="${esc(st.w)}" autocomplete="off" inputmode="decimal"/></div>
+  <div class="field"><label for="rm1R">Kitne reps kiye? (1–12, sahi form wale)</label><input class="ti" id="rm1R" value="${esc(st.r)}" autocomplete="off" inputmode="numeric"/></div>
+ </div>
+ <div class="frow" style="margin-top:8px">
+  <div class="field"><label for="rm1Rir">Set ke baad kitne reps aur bache the? RIR (optional, khaali = 0, matlab failure tak)</label><input class="ti" id="rm1Rir" value="${esc(st.rir)}" autocomplete="off" inputmode="numeric" placeholder="jaise 1"/></div>
+  <div class="field"><label for="rm1Tgt">Training target % (warm-up isi par banega, khaali = 85)</label><input class="ti" id="rm1Tgt" value="${esc(st.tgt)}" autocomplete="off" inputmode="decimal" placeholder="jaise 85"/></div>
+ </div>
+ <div class="frow" style="margin-top:8px">
+  <div class="field"><label for="rm1Bw">Apna body weight (optional — 70 ya 154 lb, strength ratio ke liye)</label><input class="ti" id="rm1Bw" value="${esc(st.bw)}" autocomplete="off" inputmode="decimal" placeholder="jaise 70"/></div>
+  <div class="field"><label for="rm1Bar">Bar ka weight kg (plate hisaab ke liye, khaali = 20, dumbbell/machine par 0)</label><input class="ti" id="rm1Bar" value="${esc(st.bar)}" autocomplete="off" inputmode="decimal" placeholder="jaise 20"/></div>
+ </div>
+ <div class="btnrow"><button class="btn btn-brand" id="rm1Go" type="button">1RM Nikalo</button><button class="btn btn-ghost" id="rm1Copy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="rm1Clear" type="button">Saaf Karo</button></div>
+ <div class="result" id="rm1Out" aria-live="polite" style="display:block"></div>
+ <p class="note">1RM ka andaz <b>Epley aur Brzycki</b> formulas ke average se hai; Lombardi aur O'Conner ke andaz bhi saath dikhte hain taaki range saaf rahe. Ye <b>estimate hai, asal max nahi</b> — neend, khana, thakan aur form se asal 1RM us din alag ho sakta hai. Asal max try karna ho to spotter ya safety pins zaroor rakho, warm-up poora karo, aur tez dard ho to set wahi roko. Plate hisaab aam gym plates (25/20/15/10/5/2.5/1.25 kg) par hai — tumhare gym ki plates alag hon to kul weight wahi rakho, plate ka bantwara badal sakta hai.</p>`;
+ const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+ function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim();}
+ function parsePlain(s,label){
+  let t=s.replace(/[,_]/g,'').replace(/\s+/g,'');
+  if(!t)return{error:label+' mein sirf nishan hai, number nahi — sahi value daalo.'};
+  if(/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)){const v=Number(t);return Number.isFinite(v)?{v}:{error:label+' bahut bada hai — sahi value daalo.'};}
+  if((t.match(/\./g)||[]).length>1)return{error:label+' mein ek se zyada decimal point hai — sahi number likho, jaise 60 ya 62.5.'};
+  if(/^[+-]?[\d.]+[eE][+-]?\d+$/.test(t))return{error:label+' mein 6e1 jaisa scientific roop mat likho — poora number likho, jaise 60.'};
+  return{error:label+' sahi nahi lagta ("'+t+'") — jaise 60, 60kg ya 135 lb likho.'};
+ }
+ /* Weight kg mein: 60 / 60kg / 135 lb / 60000 g sab roop. */
+ function parseWeight(raw,label){
+  let s=clean(raw);
+  if(!s)return{v:null};
+  let unit='kg';
+  const m=s.match(/^(.*?)\s*(kg|kgs|kilo|kilos|lb|lbs|pound|pounds|g|gram|grams)$/i);
+  if(m){s=m[1];const u=m[2].toLowerCase();unit=(u==='lb'||u==='lbs'||u==='pound'||u==='pounds')?'lb':(u==='g'||u==='gram'||u==='grams')?'g':'kg';}
+  const a=parsePlain(s,label);if(a.error)return a;
+  if(a.v<=0)return{error:label+' zero ya negative nahi ho sakta — sahi weight daalo.'};
+  const kg=unit==='lb'?a.v*0.45359237:unit==='g'?a.v/1000:a.v;
+  return{v:kg,shown:unit==='kg'?null:fmtNum(a.v,1)+' '+unit};
+ }
+ function parseIntField(raw,label){
+  let s=clean(raw);
+  if(!s)return{v:null};
+  s=s.replace(/\s*(reps?|rep|baar)$/i,'');
+  const a=parsePlain(s,label);if(a.error)return a;
+  if(a.v%1!==0)return{error:label+' poori sankhya mein daalo — aadha rep yahan nahi chalega.'};
+  return{v:a.v};
+ }
+ const kgFmt=v=>fmtNum(v,v<10?2:1);
+ /* Loadable weight: kul weight 2.5 kg ke step mein (har taraf 1.25 plate), bar se kam nahi. */
+ function loadable(exact,bar){
+  let v=Math.round(exact/2.5)*2.5;
+  if(bar>0&&v<bar)v=bar;
+  if(v<=0)v=2.5;
+  return v;
+ }
+ function platesPerSide(total,bar){
+  if(bar<=0)return'—';
+  let units=Math.round(((total-bar)/2)/1.25);
+  if(units<=0)return'khali bar';
+  const den=[[20,'25'],[16,'20'],[12,'15'],[8,'10'],[4,'5'],[2,'2.5'],[1,'1.25']];
+  const out=[];
+  for(const[u,nm]of den){const c=Math.floor(units/u);if(c>0){out.push(c>1?nm+'×'+c:nm);units-=c*u;}}
+  return out.join(' + ');
+ }
+ let lastText='';
+ function fail(html){lastText='';$('rm1Out').innerHTML=html;return false;}
+ const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
+ function calc(){
+  st.w=$('rm1W').value;st.r=$('rm1R').value;st.rir=$('rm1Rir').value;st.bw=$('rm1Bw').value;st.bar=$('rm1Bar').value;st.tgt=$('rm1Tgt').value;
+  if(!clean(st.w))return fail('<span style="color:var(--danger)">Weight khaali hai — jaise 60 ya 135 lb daalo.</span>');
+  const wp=parseWeight(st.w,'Weight');if(wp.error)return fail('<span style="color:var(--danger)">'+esc(wp.error)+'</span>');
+  const w=wp.v;
+  if(w>1000)return fail('<span style="color:var(--danger)">Weight 1,000 kg se zyada hai — kahin gram ya lb wala number kg mein to nahi daal diya? "135 lb" jaise unit ke saath likho.</span>');
+  if(!clean(st.r))return fail('<span style="color:var(--danger)">Reps khaali hain — kitne reps kiye, jaise 8 daalo.</span>');
+  const rp=parseIntField(st.r,'Reps');if(rp.error)return fail('<span style="color:var(--danger)">'+esc(rp.error)+'</span>');
+  const r=rp.v;
+  if(r<1)return fail('<span style="color:var(--danger)">Reps kam se kam 1 rakho — ek bhi rep pura nahi hua to halke weight par set karke aao.</span>');
+  if(r>12)return fail('<span style="color:var(--danger)">Reps 12 se zyada par formula ka andaz bharosemand nahi rehta (formulas aapas mein bahut alag ho jaate hain) — thoda bhari weight par 3–8 reps ka set karke wo daalo, andaz zyada sahi aayega.</span>');
+  const ip=parseIntField(st.rir,'Bache reps (RIR)');if(ip.error)return fail('<span style="color:var(--danger)">'+esc(ip.error)+'</span>');
+  const rir=ip.v===null?0:ip.v;
+  if(rir<0)return fail('<span style="color:var(--danger)">Bache reps negative nahi ho sakte — khaali chhod do matlab failure tak gaya set.</span>');
+  if(rir>5)return fail('<span style="color:var(--danger)">Set ke baad 5 se zyada reps bache the matlab weight is test ke liye bahut halka tha — thoda weight badha kar ya zyada reps karke aisa set daalo jismein 0–3 reps bachein.</span>');
+  const eff=r+rir;
+  let tgt=85;
+  if(clean(st.tgt)){
+   const s=clean(st.tgt).replace(/\s*%$/,'');
+   const a=parsePlain(s,'Training target %');if(a.error)return fail('<span style="color:var(--danger)">'+esc(a.error)+'</span>');
+   if(a.v>0&&a.v<1)return fail('<span style="color:var(--danger)">Target 0.85 jaisa decimal mat likho — % mein likho, jaise 85.</span>');
+   if(a.v<50||a.v>100)return fail('<span style="color:var(--danger)">Training target 50–100% ke beech rakho — abhi '+fmtNum(a.v,1)+'% hai.</span>');
+   tgt=a.v;
+  }
+  let bar=20;
+  if(clean(st.bar)&&/^0(\.0+)?\s*(kg)?$/i.test(clean(st.bar))){
+   bar=0; /* dumbbell/machine — plate hisaab nahi lagega */
+  }else if(clean(st.bar)){
+   const bp=parseWeight(st.bar,'Bar ka weight');if(bp.error)return fail('<span style="color:var(--danger)">'+esc(bp.error)+'</span>');
+   bar=bp.v;
+   if(bar>30)return fail('<span style="color:var(--danger)">Bar ka weight 30 kg se zyada nahi hota aam taur par (Olympic bar 20 kg, ladies bar 15 kg) — abhi '+kgFmt(bar)+' kg ban raha hai, check karo. Dumbbell/machine par 0 daalo.</span>');
+  }
+  let bw=null;
+  if(clean(st.bw)){
+   const bp=parseWeight(st.bw,'Body weight');if(bp.error)return fail('<span style="color:var(--danger)">'+esc(bp.error)+'</span>');
+   bw=bp.v;
+   if(bw<25||bw>300)return fail('<span style="color:var(--danger)">Body weight 25–300 kg ke beech rakho — abhi '+kgFmt(bw)+' kg ban raha hai'+(bp.shown?' ('+bp.shown+' se)':'')+', check karo ya khaali chhod do.</span>');
+  }
+  const epley=eff===1?w:w*(1+eff/30);
+  const brz=w*36/(37-eff);
+  const lomb=w*Math.pow(eff,0.1);
+  const ocon=eff===1?w:w*(1+0.025*eff);
+  const avg=(epley+brz)/2;
+  const lo=Math.min(epley,brz,lomb,ocon),hi=Math.max(epley,brz,lomb,ocon);
+  const spread=(hi-lo)/avg*100;
+  const pcts=[[100,'Max test'],[95,'~3 reps'],[90,'~5 reps'],[85,'~6 reps'],[80,'~8 reps'],[75,'~10 reps'],[70,'~12 reps'],[65,'~14 reps'],[60,'~15 reps'],[50,'~19 reps']];
+  const purpose=p=>p>=95?'sirf max test / competition':p>=85?'strength (bhari, kam reps)':p>=75?'strength + muscle':p>=65?'muscle (zyada reps)':'technique / warm-up / endurance';
+  const rows=pcts.map(([p,d])=>{
+   const exact=avg*p/100,load=loadable(exact,bar);
+   const mark=Math.abs(p-tgt)<0.01;
+   return '<tr'+(mark?' style="font-weight:700"':'')+'><td>'+p+'%'+(mark?' ← target':'')+'<br/><span style="color:var(--muted);font-size:.84rem">'+purpose(p)+'</span></td><td>'+kgFmt(exact)+' kg</td><td><b>'+kgFmt(load)+' kg</b></td><td>'+platesPerSide(load,bar)+'</td><td>'+d+'</td></tr>';
+  }).join('');
+  const tgtExact=avg*tgt/100,tgtLoad=loadable(tgtExact,bar);
+  const warm=[[0,'Bar sirf','8–10 reps'],[50,'Target ka 50%','5 reps'],[70,'Target ka 70%','3 reps'],[85,'Target ka 85%','1–2 reps']];
+  const warmRows=warm.map(([p,nm,reps])=>{
+   const exact=p===0?bar:tgtExact*p/100;
+   const load=p===0?bar:loadable(exact,bar);
+   if(p>0&&load>=tgtLoad&&tgtLoad>bar)return '';
+   return '<tr><td>'+nm+'</td><td><b>'+kgFmt(load)+' kg</b></td><td>'+platesPerSide(load,bar)+'</td><td>'+reps+'</td></tr>';
+  }).join('');
+  const lines=[];
+  lines.push('Hisaab <b>'+kgFmt(w)+' kg'+(wp.shown?' ('+wp.shown+' se)':'')+' × '+r+' reps</b> par hai'+(rir>0?', aur set ke baad '+rir+' reps bache the, isliye formula mein <b>'+eff+' effective reps</b> lage hain (reps + bache reps) — RIR sahi andaz se daalo, yahi 1RM ko upar-neeche karta hai':', set failure tak gaya maana hai (RIR 0)')+'. Set ka kul volume '+kgFmt(w*r)+' kg tha.');
+  lines.push('Chaaron formulas: Epley <b>'+kgFmt(epley)+' kg</b>, Brzycki <b>'+kgFmt(brz)+' kg</b>, Lombardi '+kgFmt(lomb)+' kg, O\'Conner '+kgFmt(ocon)+' kg. Headline andaz Epley+Brzycki ka average hai; poori range <b>'+kgFmt(lo)+'–'+kgFmt(hi)+' kg</b> hai'+(spread>8?' — formulas mein '+fmtNum(spread,0)+'% ka farq hai, isliye ek pakke number ki jagah is range ko sach mano':'')+'. Training ke liye headline se thoda kam (range ke neeche wala hissa) lena zyada surakshit rehta hai.');
+  if(r===1&&rir===0)lines.push('Tumne asal mein 1 rep max hi uthaya hai, isliye 1RM wahi weight hai — formula ka andaz nahi laga. Ye number us din ka hai; har hafte max test karna thakan badhata hai, training % table se karo.');
+  if(r>10||eff>12)lines.push('<b>Dhyaan do:</b> reps zyada hain ('+eff+' effective) — itne reps par formulas ka andaz kam bharosemand hota hai, khaaskar endurance achhi ya kharab ho to. Zyada sahi 1RM ke liye 3–8 reps wale bhari set se dobara hisaab karo.');
+  if(w>300)lines.push('<b>Dhyaan do:</b> weight '+kgFmt(w)+' kg bahut zyada hai — agar ye number lb mein tha to "'+fmtNum(w,0)+' lb" likho, hisaab kg mein badal jayega. Sach mein itna uthaya hai to badhai, spotter hamesha saath rakho.');
+  lines.push('Target <b>'+fmtNum(tgt,0)+'% = '+kgFmt(tgtExact)+' kg</b> hai; plates ke hisaab se loadable <b>'+kgFmt(tgtLoad)+' kg</b> banta hai'+(bar>0?' (har taraf: '+platesPerSide(tgtLoad,bar)+', bar '+kgFmt(bar)+' kg samet)':' (bar 0 diya hai, isliye plate hisaab nahi — dumbbell/machine par sabse paas wala weight chuno)')+'. Table mein "loadable" 2.5 kg ke step mein round hai — chhote weight par ye round asal % ko thoda badal deta hai, isliye exact wala column bhi dekho.');
+  if(bar>0&&tgtExact<bar)lines.push('<b>Dhyaan do:</b> target weight ('+kgFmt(tgtExact)+' kg) bar ('+kgFmt(bar)+' kg) se bhi kam hai — khali bar hi target se bhari padega. Halki bar (15/10 kg) ya dumbbell se shuru karo, bar wala hisaab tab lagega jab weight bar se upar jaye.');
+  if(bw!==null)lines.push('Body weight '+kgFmt(bw)+' kg par 1RM ratio <b>'+fmtNum(avg/bw,2)+'× body weight</b> hai. Ye sirf apni pragati naapne ke liye hai — "achha" ratio exercise (squat/deadlift mein zyada, bench/overhead press mein kam), umar, aur training ke saalon par nirbhar karta hai, isliye dusron se tulna karke weight ekdum mat badhao.');
+  lines.push(rir>=2?'Agli baar pragati ke liye: form sahi raha ho to <b>+2.5 kg</b> badha kar wahi reps try karo, ya wahi weight par 1 rep zyada — dono ek saath mat badhao.':'Agli baar pragati ke liye: set failure ke paas tha, isliye wahi weight par pehle 1 rep zyada laane ki koshish karo; reps badh jayein to phir +2.5 kg. Har set failure tak le jaana zaroori nahi — 1–3 reps bache rakhna (RIR 1–3) zyada tar training ke liye behtar rehta hai.');
+  $('rm1Out').innerHTML=`<div class="outrow" style="margin-top:0">
+   <div class="outbox"><span>Estimated 1RM</span><b class="bl">${kgFmt(avg)} kg</b></div>
+   <div class="outbox"><span>lb mein</span><b class="or">${fmtNum(avg/0.45359237,0)} lb</b></div>
+   <div class="outbox"><span>Formulas ki range</span><b>${kgFmt(lo)}–${kgFmt(hi)} kg</b></div>
+   <div class="outbox"><span>Target ${fmtNum(tgt,0)}% loadable</span><b>${kgFmt(tgtLoad)} kg</b></div></div>`
+   +'<table class="mini"><tr><th>% of 1RM</th><th>Exact</th><th>Loadable</th><th>Plates har taraf</th><th>Andaz reps</th></tr>'+rows+'</table>'
+   +(bar>0&&tgtLoad>bar?'<br/><b>Warm-up ramp (target '+kgFmt(tgtLoad)+' kg tak):</b><table class="mini"><tr><th>Set</th><th>Weight</th><th>Plates har taraf</th><th>Reps</th></tr>'+warmRows+'</table>':'')
+   +lines.map(note).join('');
+  lastText='1RM estimate: '+kgFmt(w)+' kg × '+r+' reps'+(rir>0?' (RIR '+rir+', effective '+eff+' reps)':'')+' par estimated 1RM '+kgFmt(avg)+' kg ('+fmtNum(avg/0.45359237,0)+' lb), formulas ki range '+kgFmt(lo)+'–'+kgFmt(hi)+' kg (Epley '+kgFmt(epley)+', Brzycki '+kgFmt(brz)+'). Target '+fmtNum(tgt,0)+'% = '+kgFmt(tgtLoad)+' kg loadable'+(bar>0?' (har taraf plates: '+platesPerSide(tgtLoad,bar)+', bar '+kgFmt(bar)+' kg)':'')+(bw!==null?'. Ratio '+fmtNum(avg/bw,2)+'× body weight ('+kgFmt(bw)+' kg)':'')+'. Ye estimate hai, asal max spotter/safety pins ke saath hi try karo.';
+  return true;
+ }
+ el.querySelectorAll('[data-rm1preset]').forEach(b=>b.onclick=()=>{
+  const p=b.dataset.rm1preset.split('|');
+  st.w=p[0];st.r=p[1];st.rir=p[2]||'';st.bw=p[3]||'';st.bar=p[4]||'20';st.tgt=p[5]||'85';
+  $('rm1W').value=st.w;$('rm1R').value=st.r;$('rm1Rir').value=st.rir;$('rm1Bw').value=st.bw;$('rm1Bar').value=st.bar;$('rm1Tgt').value=st.tgt;
+  calc();
+ });
+ ['rm1W','rm1R','rm1Rir','rm1Bw','rm1Bar','rm1Tgt'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ $('rm1Go').onclick=calc;
+ $('rm1Copy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi weight/reps daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
+ $('rm1Clear').onclick=()=>{st.w='';st.r='';st.rir='';st.bw='';st.bar='20';st.tgt='85';
+  $('rm1W').value='';$('rm1R').value='';$('rm1Rir').value='';$('rm1Bw').value='';$('rm1Bar').value='20';$('rm1Tgt').value='85';lastText='';
+  $('rm1Out').innerHTML='Saaf kar diya — weight aur reps daalo, jaise 60 kg × 8 reps; hisaab turant banta jayega.';};
+ calc();
 };
 
 /* ---- CRON EXPLAINER ---- */
