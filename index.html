@@ -389,7 +389,7 @@ table.mini th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;col
 .flashcard{perspective:900px;margin:6px auto;max-width:520px}
 .fc-inner{position:relative;height:230px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
 .fc-inner.flip{transform:rotateY(180deg)}
-.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;border:1.5px solid var(--line)}
+.fc-face{position:absolute;inset:0;overflow:auto;overflow-wrap:anywhere;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;border:1.5px solid var(--line)}
 .fc-front{background:var(--navy);color:#fff}
 .fc-back{background:var(--brand-soft);color:var(--ink);transform:rotateY(180deg)}
 .fc-face .fk{font-size:.66rem;letter-spacing:.14em;font-weight:800;text-transform:uppercase;opacity:.75;margin-bottom:10px}
@@ -980,10 +980,10 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
       <p>Exam season ke sabse kaam ke tools — ek click mein khul jayenge.</p>
     </div>
     <div class="trend-grid">
-      <button class="tcard" onclick="openTool('mocktest')"><span class="badge">Exam Ready</span><span class="qi c-org"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11l3 3 8.5-8.5M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span><b>Mock Test Arena</b><p>DBMS, OS aur Computer Networks ke MCQ — timer ke saath practice karo, score turant milega.</p><span class="go">Test Shuru Karo →</span></button>
+      <button class="tcard" onclick="openTool('mocktest')"><span class="badge">Exam Ready</span><span class="qi c-org"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11l3 3 8.5-8.5M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span><b>Mock Test Arena</b><p>DBMS, OS aur Computer Networks ke 24 MCQ — subject aur samay chuno, har jawab ki explanation aur galat sawalon ka review milega.</p><span class="go">Test Shuru Karo →</span></button>
       <button class="tcard" onclick="openTool('flashcards')"><span class="badge">Revision</span><span class="qi c-blue"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="15" height="14" rx="2.5"/><path d="M7.5 5V4A2.5 2.5 0 0 1 10 1.5h9A2.5 2.5 0 0 1 21.5 4v11a2.5 2.5 0 0 1-2.5 2.5h-1.5"/></svg></span><b>DBMS Flashcards</b><p>Exam se ek raat pehle wala revision — card flip karo, yaad hai ya nahi, khud test karo.</p><span class="go">Revise Karo →</span></button>
       <button class="tcard" onclick="openTool('pomodoro')"><span class="badge">Popular</span><span class="qi c-teal"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><b>Pomodoro Focus Timer</b><p>25 minute deep focus, 5 minute break. Session counter ke saath — phone door rakhkar padho.</p><span class="go">Focus Shuru Karo →</span></button>
-      <button class="tcard" onclick="openTool('typing')"><span class="badge">Skill</span><span class="qi c-gold"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg></span><b>Typing Speed Test</b><p>60 second mein apni WPM aur accuracy jaano — placement aptitude ki taiyaari ke liye perfect.</p><span class="go">Speed Test Karo →</span></button>
+      <button class="tcard" onclick="openTool('typing')"><span class="badge">Skill</span><span class="qi c-gold"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg></span><b>Typing Speed Test</b><p>30 second se 2 minute tak, aam/code/ank text par Net WPM aur accuracy jaano — sahi-galat akshar live rang mein dikhenge.</p><span class="go">Speed Test Karo →</span></button>
     </div>
   </div>
 </section>
@@ -1011,9 +1011,9 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
       <p>Resume banana, ATS keywords match karna aur HR interview ke sawalon ki practice — teeno tools ready hain.</p>
     </div>
     <div class="trend-grid" id="careerGrid">
-      <button class="tcard" onclick="openTool('resume')"><span class="qi c-blue"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span><b>ATS Resume Builder</b><p>Apni details bharo, saaf professional resume banao aur file download karo — fresher format ke saath.</p><span class="go">Resume Banao →</span></button>
+      <button class="tcard" onclick="openTool('resume')"><span class="qi c-blue"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span><b>ATS Resume Builder</b><p>Details bharte hi live preview, kitna poora hai checklist, print/PDF aur ATS plain-text copy — fresher format ke saath.</p><span class="go">Resume Banao →</span></button>
       <button class="tcard" onclick="openTool('keyword')"><span class="qi c-teal"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8M8 11h6M11 8v6"/></svg></span><b>Resume Keyword Match</b><p>Job description aur apna resume paste karo — kaun se keywords missing hain, turant pata chalega.</p><span class="go">Match Check Karo →</span></button>
-      <button class="tcard" onclick="openTool('hrqa')"><span class="qi c-org"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.5 0-3-.4-4.2-1.1L3 20l1.4-5.1A8.3 8.3 0 0 1 3 11.5 8.4 8.4 0 0 1 11.5 3h1A8.4 8.4 0 0 1 21 11.5z"/></svg></span><b>HR Interview Q&A</b><p>Sabse common HR sawal aur unke smart jawab ka framework — "Tell me about yourself" se salary tak.</p><span class="go">Practice Karo →</span></button>
+      <button class="tcard" onclick="openTool('hrqa')"><span class="qi c-org"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.5 0-3-.4-4.2-1.1L3 20l1.4-5.1A8.3 8.3 0 0 1 3 11.5 8.4 8.4 0 0 1 11.5 3h1A8.4 8.4 0 0 1 21 11.5z"/></svg></span><b>HR Interview Q&A</b><p>18 HR sawal category-wise — bolkar practice timer ke saath, "Tell me about yourself" se salary, backlog aur bond tak.</p><span class="go">Practice Karo →</span></button>
     </div>
   </div>
 </section>
@@ -1316,11 +1316,11 @@ const TOOLS=[
  {id:'sgpa',name:'SGPA Calculator',desc:'Subject-wise credits aur grades se SGPA — subject table, F-backlog chetaavni, sabse kamzor subject ka what-if aur dono percentage formula',cat:'calc',color:'c-blue',icon:P.calc,kw:'sgpa semester grade points credits subject table backlog fail f grade what-if kamzor subject percentage' },
  {id:'attendance',name:'Attendance / Bunk Planner',desc:'Har subject ki attendance % — kitni safe bunk, kitni lagatar attend, bachi classes ka andaz',cat:'calc',color:'c-teal',icon:P.cal,kw:'attendance 75 bunk detained classes subject wise hajiri upasthiti bachi classes semester planner'},
  {id:'pomodoro',name:'Pomodoro Focus Timer',desc:'25/5 cycle, 4 focus ke baad long break, task, kul focus samay aur custom time (40 minute / 1 ghanta)',cat:'study',color:'c-org',icon:P.timer,kw:'pomodoro focus timer study clock concentration long break cycle task custom'},
- {id:'flashcards',name:'Flashcards — DBMS',desc:'Flip karke revise karo, apne cards bhi banao',cat:'study',color:'c-blue',icon:P.card,kw:'flashcards revision dbms notes memorize'},
- {id:'mocktest',name:'Mock Test Arena',desc:'DBMS, OS, CN ke MCQ — timer aur instant score',cat:'study',color:'c-org',icon:P.quiz,kw:'mock test mcq quiz exam practice dbms os cn'},
- {id:'typing',name:'Typing Speed Test',desc:'60 second test — WPM aur accuracy live',cat:'study',color:'c-gold',icon:P.kb,kw:'typing speed wpm test keyboard'},
+ {id:'flashcards',name:'Flashcards — DBMS + OS/CN',desc:'Flip karke revise karo — yaad/dobara nishan, Baaki-Dobara filter, shuffle, OS+CN preset aur apne cards',cat:'study',color:'c-blue',icon:P.card,kw:'flashcards revision dbms os cn notes memorize yaad dobara shuffle'},
+ {id:'mocktest',name:'Mock Test Arena',desc:'DBMS, OS, CN ke 24 MCQ — subject/samay chunav, explanation, galat review',cat:'study',color:'c-org',icon:P.quiz,kw:'mock test mcq quiz exam practice dbms os cn negative marking review explanation'},
+ {id:'typing',name:'Typing Speed Test',desc:'30 second / 60 second / 2 minute, aam English, code jaisa ya ank-nishan text — sahi-galat akshar live rang mein, Net/Gross WPM, pehli-koshish accuracy, galat akshar report aur session best',cat:'study',color:'c-gold',icon:P.kb,kw:'typing speed wpm test keyboard accuracy net gross code numbers placement'},
  {id:'wordcounter',name:'Word Counter',desc:'Words, characters, reading time — assignment ke liye',cat:'study',color:'c-teal',icon:P.text,kw:'word counter character count essay assignment'},
- {id:'todo',name:'Study Task List',desc:'Aaj ke study tasks — add, tick, done',cat:'study',color:'c-teal',icon:P.check,kw:'todo task list planner study plan'},
+ {id:'todo',name:'Study Task List',desc:'Aaj ke study task — zaroor wala nishan, andaz samay, baaki kul samay, filter aur copy ke saath',cat:'study',color:'c-teal',icon:P.check,kw:'todo task list planner study plan aaj ke task revision plan'},
  {id:'emi',name:'EMI Calculator',desc:'Loan EMI, total interest, flat vs reducing rate aur extra payment se bachat',cat:'calc',color:'c-gold',icon:P.rupee,kw:'emi loan finance interest bike laptop flat rate reducing prepayment kist'},
  {id:'sip',name:'SIP Calculator',desc:'SIP ka andaz value, step-up, goal ke liye kitni SIP aur mehangai ke baad asal keemat',cat:'calc',color:'c-gold',icon:P.chart,kw:'sip mutual fund investment returns step up goal crore compounding'},
  {id:'bmi',name:'BMI Calculator',desc:'Weight-height (kg/lb, cm/m/5\'7") se BMI, WHO + Asian cutoff category aur healthy weight range',cat:'calc',color:'c-teal',icon:P.heart,kw:'bmi health weight fitness body mass index healthy range asian cutoff motapa wazan'},
@@ -1336,13 +1336,13 @@ const TOOLS=[
  {id:'color',name:'Color Converter',desc:'HEX ↔ RGB ↔ HSL — picker ke saath live preview',cat:'dev',color:'c-org',icon:P.drop,kw:'color hex rgb hsl picker converter css'},
  {id:'regex',name:'Regex Tester',desc:'Pattern test karo — matches highlight aur count',cat:'dev',color:'c-gold',icon:P.search,kw:'regex regular expression tester match'},
  {id:'jwt',name:'JWT Decoder',desc:'JWT token ka header aur payload decode karo',cat:'dev',color:'c-blue',icon:P.shield,kw:'jwt token decoder auth json web token'},
- {id:'qr',name:'QR Code Generator',desc:'Link ya text ka QR banao aur PNG download karo',cat:'media',color:'c-navy',icon:P.qr,kw:'qr code generator link wifi text'},
+ {id:'qr',name:'QR Code Generator',desc:'Link, Wi-Fi, Call, WhatsApp ya Email ka QR banao — size, rang aur error correction chun kar PNG download karo',cat:'media',color:'c-navy',icon:P.qr,kw:'qr code generator link wifi password call whatsapp email print png'},
  {id:'imgpdf',name:'Image → PDF',desc:'Photos ko ek PDF mein — assignments ke liye perfect',cat:'media',color:'c-org',icon:P.pdf,kw:'image to pdf photo assignment jpg png convert'},
  {id:'imgcompress',name:'Image Compressor',desc:'Photo ka size ghatao — quality control ke saath',cat:'media',color:'c-teal',icon:P.img,kw:'image compress resize photo size reduce'},
  {id:'stopwatch',name:'Stopwatch + Laps',desc:'Lap split, average, sabse tez/dheere + laps copy/download',cat:'study',color:'c-navy',icon:P.clock,kw:'stopwatch timer laps split average time practice'},
- {id:'resume',name:'Resume Builder',desc:'Fresher resume banao aur file download karo',cat:'career',color:'c-blue',icon:P.doc,kw:'resume builder cv fresher ats placement'},
+ {id:'resume',name:'Resume Builder',desc:'Fresher resume live preview ke saath — LinkedIn/GitHub link, projects, experience, achievements, kitna poora hai checklist, ek-page chetaavni, print/PDF aur ATS plain-text copy',cat:'career',color:'c-blue',icon:P.doc,kw:'resume builder cv fresher ats placement linkedin github portfolio project experience achievement print pdf plain text ek page'},
  {id:'keyword',name:'Resume Keyword Match',desc:'JD vs resume — missing keywords turant pakdo',cat:'career',color:'c-teal',icon:P.search,kw:'ats keyword match job description resume checker'},
- {id:'hrqa',name:'HR Interview Q&A',desc:'Common HR sawal + smart jawab ka framework',cat:'career',color:'c-org',icon:P.chat,kw:'hr interview questions answers placement tell me about yourself'},
+ {id:'hrqa',name:'HR Interview Q&A',desc:'18 HR sawal category-wise — bolkar practice timer, jawab framework, kya-na-karein aur Taiyaar/Dobara nishan ke saath',cat:'career',color:'c-org',icon:P.chat,kw:'hr interview questions answers placement tell me about yourself salary backlog weakness strength relocate bond gap practice timer'},
  {id:'notepad',name:'Quick Notepad',desc:'Turant notes likho aur .txt file download karo',cat:'study',color:'c-blue',icon:P.doc,kw:'notepad notes likho quick scratch pad'},
  {id:'examcount',name:'Exam Countdown',desc:'Exam ka naam, date (likh kar bhi) aur asal samay ke saath live countdown — padhai ke din, Shanivar/Ravivar, padav dates aur subject-wise ghante plan',cat:'study',color:'c-org',icon:P.cal,kw:'exam countdown days left date timer semester kitne din bache padhai plan subject ghante admit card kal exam'},
  {id:'gradechart',name:'AKTU Grade Chart',desc:'O se F tak grade points, division rules aur formulas',cat:'study',color:'c-gold',icon:P.chart,kw:'grade chart aktu o e a b c d f points division honours'},
@@ -1394,9 +1394,9 @@ const TOOLS=[
  {id:'speed',name:'Speed · Distance · Time',desc:'Speed/distance/time + do hisso ki average speed — km/h, m/s, mph, pace, 1:30 wala time bhi',cat:'daily',color:'c-blue',icon:P.gauge,kw:'speed distance time train average velocity pace km/h m/s mph raftaar doori samay hisaab'},
  {id:'randnum',name:'Random Number Generator',desc:'Range mein random numbers — roke jaane wale number, kram, stats aur history ke saath',cat:'daily',color:'c-navy',icon:P.hashI,kw:'random number generator range lucky draw lottery'},
  {id:'roman',name:'Roman Numeral Converter',desc:'Number ↔ Roman (2026 = MMXXVI) — jagah-wise breakdown, galti ki asal wajah (IL/IIII kyun galat), Hindi ank bhi',cat:'daily',color:'c-teal',icon:P.text,kw:'roman numeral converter number xiv mmxxvi history ank saal year'},
- {id:'viva',name:'Viva Question Bank',desc:'DBMS, OS, CN, DSA ke top viva sawal — crisp ek-line jawabon ke saath',cat:'study',color:'c-blue',icon:P.viva,kw:'viva questions lab practical exam dbms os cn dsa oral jawab'},
+ {id:'viva',name:'Viva Question Bank',desc:'DBMS, OS, CN, DSA, OOP ke 46 viva sawal — Sab Mix, Aata Hai/Dobara nishan, Baaki filter, shuffle, khoj aur progress ke saath',cat:'study',color:'c-blue',icon:P.viva,kw:'viva questions lab practical exam dbms os cn dsa oop oral jawab mix shuffle baaki dobara'},
  {id:'markscgpa',name:'Marks → CGPA Estimator',desc:'Kul ya subject-wise marks se percentage, dono formula se andaz CGPA, division tak kitne marks baaki, target CGPA plan aur kamzor subject',cat:'calc',color:'c-gold',icon:P.chart,kw:'marks percentage cgpa estimate result division total obtained subject wise target honours kitne marks chahiye kamzor'},
- {id:'revision',name:'Last-Day Revision Planner',desc:'Subjects aur bache hue ghante daalo — aaj ka block-wise revision plan',cat:'study',color:'c-org',icon:P.cal,kw:'revision planner last day exam kal time table blocks ghante'},
+ {id:'revision',name:'Last-Day Revision Planner',desc:'Weak subject ko zyada samay ke saath aaj ka block-wise revision plan — break aur final revision samet',cat:'study',color:'c-org',icon:P.cal,kw:'revision planner last day exam kal time table blocks ghante weak subject break final quick revision padhai plan'},
  {id:'citation',name:'Citation Formatter',desc:'Book, journal, conference, website ya video ka reference — APA, MLA aur IEEE mein, in-text citation aur poori bibliography list ke saath',cat:'study',color:'c-teal',icon:P.book,kw:'citation reference bibliography apa mla ieee project report source doi in-text et al'},
  {id:'wordfreq',name:'Word Frequency Analyzer',desc:'Sabse zyada use hue shabd density % ke saath, dohraayi shabd-jodiyan, unique % — aam shabd hata kar ya shamil karke',cat:'study',color:'c-blue',icon:P.text,kw:'word frequency analyzer top words essay analysis vocabulary count density bigram repeated words shabd ginti'},
  {id:'summarizer',name:'Text Summarizer',desc:'Lamba text chhota karo — 1–10 lines ya 10–50% lambai, paragraph/bullet/numbered roop, keywords aur har-paragraph coverage ke saath; extractive hai, asal lines hi chunti hai, AI nahi',cat:'smart',color:'c-teal',icon:P.doc,kw:'summarizer summary chhota karo notes extractive text short bullet keywords paragraph hindi'},
@@ -1801,7 +1801,7 @@ document.addEventListener('keydown',e=>{
  const btn=enterCalcBtn(t);
  if(btn){e.preventDefault();btn.click();}
 });
-function stopAllTimers(){wakeOff();if(window._moTimers){window._moTimers.forEach(clearTimeout);window._moTimers=null;}if(window._pmInt){clearInterval(window._pmInt);window._pmInt=null;}if(window._swInt){clearInterval(window._swInt);window._swInt=null;}if(window._tpInt){clearInterval(window._tpInt);window._tpInt=null;}if(window._cdInt){clearInterval(window._cdInt);window._cdInt=null;}if(window._wcInt){clearInterval(window._wcInt);window._wcInt=null;}if('speechSynthesis' in window){speechSynthesis.cancel();speechSynthesis.resume();}}
+function stopAllTimers(){wakeOff();if(window._moTimers){window._moTimers.forEach(clearTimeout);window._moTimers=null;}if(window._pmInt){clearInterval(window._pmInt);window._pmInt=null;}if(window._swInt){clearInterval(window._swInt);window._swInt=null;}if(window._tpInt){clearInterval(window._tpInt);window._tpInt=null;}if(window._cdInt){clearInterval(window._cdInt);window._cdInt=null;}if(window._wcInt){clearInterval(window._wcInt);window._wcInt=null;}if(window._hrInt){clearInterval(window._hrInt);window._hrInt=null;}if('speechSynthesis' in window){speechSynthesis.cancel();speechSynthesis.resume();}}
 document.addEventListener('keydown',e=>{
  if(e.key==='Tab'&&$('overlay').classList.contains('open')){
   const f=[...$('overlay').querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length);
@@ -2426,7 +2426,7 @@ TOOL_FN.pomodoro=function(el){
 
 /* ---- FLASHCARDS ---- */
 TOOL_FN.flashcards=function(el){
- const deck=[
+ const base=[
   ['DBMS mein Normalization kya hai?','Data redundancy aur update anomalies kam karne ke liye table ko chhote, well-structured relations mein todne ki process — 1NF, 2NF, 3NF, BCNF stages.'],
   ['Primary Key vs Foreign Key?','Primary Key: table ki har row ko uniquely identify karti hai, NULL nahi ho sakti. Foreign Key: dusri table ki primary key ko refer karti hai — dono tables ke beech relationship banati hai.'],
   ['ACID properties kya hain?','Atomicity (sab ya kuch nahi), Consistency (valid state se valid state), Isolation (parallel transactions ek dusre ko disturb nahi karte), Durability (commit ke baad data safe).'],
@@ -2436,143 +2436,596 @@ TOOL_FN.flashcards=function(el){
   ['2NF ki shartein?','Table 1NF mein ho + koi partial dependency na ho — har non-key attribute poori primary key par depend kare, uske kisi hisse par nahi.'],
   ['JOIN ke types?','INNER (sirf matching rows), LEFT (left ki sab rows + matching), RIGHT (right ki sab rows), FULL (dono taraf ki sab rows), CROSS (har combination).']
  ];
- const custom=window._fcCustom||(window._fcCustom=[]);custom.forEach(c=>deck.push(c));
- let i=0;const knownSet=new Set();
+ const preset=[
+  ['Process vs Thread?','Process ek running program hai — apni alag memory ke saath. Thread process ke andar ka chhota execution unit hai — memory share karta hai, isliye banana aur switch karna sasta padta hai.'],
+  ['Paging kya hai?','Memory ko fixed-size blocks (pages/frames) mein baantne ki technique. Isse external fragmentation khatam hota hai aur virtual memory mumkin banti hai.'],
+  ['FCFS, SJF aur Round Robin mein farq?','FCFS: jo pehle aaya wo pehle. SJF: sabse chhota job pehle — average waiting kam, par bade job ko starvation ho sakta hai. Round Robin: har process ko barabar time quantum — response time accha.'],
+  ['Semaphore kya hai?','Ek synchronization variable jo shared resource tak access control karta hai — wait (P) value ghataata hai, signal (V) badhaata hai. Critical section ki raksha ke liye use hota hai.'],
+  ['TCP vs UDP?','TCP connection-oriented aur reliable hai — data order mein, bina khoye pahunchta hai (web, email). UDP connectionless aur fast hai — thoda data kho bhi jaye to chalega (video call, gaming, DNS).'],
+  ['OSI model ki 7 layers?','Physical, Data Link, Network, Transport, Session, Presentation, Application — neeche se upar. Yaad karne ki trick: "Please Do Not Throw Sausage Pizza Away".'],
+  ['DNS kya karta hai?','Domain naam (jaise aktu.ac.in) ko IP address mein badalta hai — internet ki phonebook. Bina DNS ke har site ka number yaad rakhna padta.'],
+  ['HTTP vs HTTPS?','HTTPS = HTTP + TLS encryption — data beech mein koi padh ya badal nahi sakta. HTTP plain text hai. Login/payment wali site par HTTPS (taala nishan) zaroor dekho.']
+ ];
+ const st=window._fcState||(window._fcState={custom:(window._fcCustom||[]).map((c,i)=>({id:i+1,q:c[0],a:c[1]})),nextId:(window._fcCustom||[]).length+1,marks:{},order:null,filter:'sab',cur:null});
+ const allMap=()=>{const m=new Map();base.forEach((c,i)=>m.set('b'+i,{key:'b'+i,q:c[0],a:c[1],own:false}));st.custom.forEach(c=>m.set('c'+c.id,{key:'c'+c.id,q:c.q,a:c.a,own:true}));return m;};
+ const syncOrder=()=>{const m=allMap();if(!Array.isArray(st.order))st.order=[];st.order=st.order.filter(k=>m.has(k));m.forEach((v,k)=>{if(!st.order.includes(k))st.order.push(k);});Object.keys(st.marks).forEach(k=>{if(!m.has(k))delete st.marks[k];});};
+ const view=()=>{syncOrder();const m=allMap();return st.order.map(k=>m.get(k)).filter(c=>st.filter==='sab'||(st.filter==='yaad'&&st.marks[c.key]==='yaad')||(st.filter==='dobara'&&st.marks[c.key]==='dobara')||(st.filter==='baaki'&&st.marks[c.key]!=='yaad'));};
+ const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ');
  el.innerHTML=`
+ <div class="modechips" role="group" aria-label="Card filter">
+   <button type="button" data-fcfilter="sab">Sab Cards</button>
+   <button type="button" data-fcfilter="baaki">Baaki</button>
+   <button type="button" data-fcfilter="dobara">Dobara Wale</button>
+   <button type="button" data-fcfilter="yaad">Yaad Hue</button>
+ </div>
  <div class="flashcard"><div class="fc-inner" id="fcInner" role="button" tabindex="0" aria-label="Card flip karo">
-   <div class="fc-face fc-front"><span class="fk">Sawal · Card <span id="fcNum">1</span>/<span id="fcTot">${deck.length}</span></span><span class="fq" id="fcQ"></span><span style="margin-top:12px;font-size:.8rem;opacity:.7">Tap karke jawab dekho</span></div>
+   <div class="fc-face fc-front"><span class="fk">Sawal · Card <span id="fcNum">1</span>/<span id="fcTot">${base.length}</span> <span id="fcBadge"></span></span><span class="fq" id="fcQ"></span><span style="margin-top:12px;font-size:.8rem;opacity:.7">Tap karke jawab dekho · ← → se card badlo</span></div>
    <div class="fc-face fc-back"><span class="fk">Jawab</span><span id="fcA" style="font-size:1rem;font-weight:600;line-height:1.5"></span></div>
  </div></div>
  <div class="btnrow" style="justify-content:center">
    <button class="btn btn-ghost" id="fcPrev">← Pichhla</button>
+   <button class="btn btn-ghost" id="fcAgain">Abhi Nahi ↺</button>
    <button class="btn btn-accent" id="fcKnow">Yaad Hai ✓</button>
    <button class="btn btn-ghost" id="fcNext">Agla →</button>
  </div>
+ <div id="fcBarWrap" role="progressbar" aria-label="Yaad hue cards" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:8px;background:var(--surface2);border-radius:99px;margin:12px 0 6px;overflow:hidden"><div id="fcBar" style="height:100%;background:var(--teal);width:0%;transition:width .3s"></div></div>
  <p style="text-align:center;color:var(--muted);font-weight:700" id="fcScore" aria-live="polite"></p>
+ <div class="btnrow" style="justify-content:center">
+   <button class="btn btn-ghost" id="fcShuffle">Shuffle Karo</button>
+   <button class="btn btn-ghost" id="fcOrder">Seedha Kram</button>
+   <button class="btn btn-ghost" id="fcCopy">Baaki Cards Copy</button>
+   <button class="btn btn-ghost" id="fcReset">Nishan Saaf</button>
+   <button class="btn btn-ghost" id="fcDel" style="display:none">Ye Apna Card Hatao</button>
+ </div>
  <label class="lbl" for="fcNewQ">Apna card add karo</label>
  <input class="ti" id="fcNewQ" placeholder="Sawal likho…"/>
  <label class="lbl" for="fcNewA">Jawab</label>
  <input class="ti" id="fcNewA" placeholder="Jawab likho…"/>
- <div class="btnrow"><button class="btn btn-brand" id="fcAdd">Card Add Karo</button></div>
- <p class="note">Apne add kiye cards is session mein rahenge — tool band karke dobara kholne par bhi milenge, page band/refresh karne par reset ho jayenge.</p>`;
- const show=()=>{$('fcInner').classList.remove('flip');$('fcQ').textContent=deck[i][0];$('fcA').textContent=deck[i][1];$('fcNum').textContent=i+1;$('fcTot').textContent=deck.length;$('fcScore').textContent='Yaad hue: '+knownSet.size+' / '+deck.length+' cards';};
+ <div class="btnrow"><button class="btn btn-brand" id="fcAdd">Card Add Karo</button><button class="btn btn-ghost" id="fcPreset">OS + CN ke 8 Card Jodo</button></div>
+ <p class="note">Cards, yaad/dobara nishan aur filter is session mein rahenge — tool band karke dobara kholne par bhi milenge, page band/refresh karne par reset ho jayenge. "Abhi Nahi" wale cards Dobara filter mein milenge — exam se pehle sirf wahi dohrao.</p>`;
+ let armReset=false,armDel=null;
+ const curCard=()=>{const v=view();return v.find(c=>c.key===st.cur)||v[0]||null;};
+ const show=()=>{
+  const v=view(),m=allMap(),total=m.size;
+  let yaad=0,dobara=0;m.forEach((c,k)=>{if(st.marks[k]==='yaad')yaad++;else if(st.marks[k]==='dobara')dobara++;});
+  el.querySelectorAll('[data-fcfilter]').forEach(b=>{const on=b.dataset.fcfilter===st.filter;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  const c=curCard();st.cur=c?c.key:null;
+  $('fcInner').classList.remove('flip');
+  if(c){
+   const pos=v.findIndex(x=>x.key===c.key);
+   $('fcNum').textContent=pos+1;$('fcTot').textContent=v.length;
+   $('fcQ').textContent=c.q;$('fcA').textContent=c.a;
+   $('fcBadge').textContent=(c.own?'· Apna card ':'')+(st.marks[c.key]==='yaad'?'· ✓ Yaad':st.marks[c.key]==='dobara'?'· ↺ Dobara':'');
+   $('fcInner').setAttribute('aria-label','Card '+(pos+1)+' / '+v.length+': '+c.q+' — flip karne ke liye Enter dabao');
+  }else{
+   $('fcNum').textContent=0;$('fcTot').textContent=0;
+   $('fcQ').textContent=st.filter==='yaad'?'Abhi koi card yaad nahi hua':st.filter==='dobara'?'Dobara wala koi card nahi — badhaai!':'Sab cards yaad ho gaye 🎉';
+   $('fcA').textContent='Upar "Sab Cards" filter chuno, ya naya card add karo.';
+   $('fcBadge').textContent='';
+   $('fcInner').setAttribute('aria-label','Is filter mein koi card nahi hai');
+  }
+  const pct=total?Math.round(yaad/total*100):0;
+  $('fcBar').style.width=pct+'%';$('fcBarWrap').setAttribute('aria-valuenow',String(pct));
+  $('fcScore').textContent='Yaad hue: '+yaad+' / '+total+' cards ('+pct+'%) · Baaki: '+(total-yaad)+' · Dobara wale: '+dobara+(yaad===total&&total?' · Poora deck yaad 🎉':'');
+  $('fcDel').style.display=c&&c.own?'':'none';
+  if(!c||armDel!==c.key){armDel=null;$('fcDel').textContent='Ye Apna Card Hatao';}
+  ['fcPrev','fcNext','fcKnow','fcAgain'].forEach(id=>{$(id).disabled=!c;});
+ };
+ const step=d=>{const v=view();if(!v.length)return;const i=v.findIndex(c=>c.key===st.cur);st.cur=v[(i+d+v.length)%v.length].key;show();};
+ const mark=kind=>{
+  const c=curCard();if(!c)return;
+  const oldView=view(),oi=oldView.findIndex(x=>x.key===c.key);
+  st.marks[c.key]=kind;armReset=false;$('fcReset').textContent='Nishan Saaf';
+  const nv=view(),keys=new Set(nv.map(x=>x.key));
+  let nxt=null;
+  for(let s=1;s<=oldView.length;s++){const cand=oldView[(oi+s)%oldView.length];if(cand.key!==c.key&&keys.has(cand.key)){nxt=cand.key;break;}}
+  st.cur=nxt||(nv.length?nv[0].key:null);
+  show();
+  const total=allMap().size,yaad=Object.values(st.marks).filter(x=>x==='yaad').length;
+  toast(kind==='yaad'?(yaad===total?'Poora deck yaad ho gaya 🎉':'Badhaai! '+yaad+' / '+total+' cards yaad hue'):'Theek hai — ye card Dobara filter mein milega, baad mein phir try karo');
+ };
  $('fcInner').onclick=()=>$('fcInner').classList.toggle('flip');
- $('fcInner').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('fcInner').classList.toggle('flip');}};
- $('fcNext').onclick=()=>{i=(i+1)%deck.length;show();};
- $('fcPrev').onclick=()=>{i=(i-1+deck.length)%deck.length;show();};
- $('fcKnow').onclick=()=>{const already=knownSet.has(i);knownSet.add(i);i=(i+1)%deck.length;show();toast(already?'Ye card pehle se yaad hai — score wahi raha':'Badhaai! '+knownSet.size+' cards yaad hue');};
- $('fcAdd').onclick=()=>{const q=$('fcNewQ').value.trim(),a=$('fcNewA').value.trim();if(!q||!a){toast('Sawal aur jawab dono likho');return;}deck.push([q,a]);custom.push([q,a]);$('fcNewQ').value='';$('fcNewA').value='';i=deck.length-1;show();toast('Card add ho gaya ✓');};
+ $('fcInner').onkeydown=e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();$('fcInner').classList.toggle('flip');}
+  else if(e.key==='ArrowRight'){e.preventDefault();step(1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}
+ };
+ $('fcNext').onclick=()=>step(1);
+ $('fcPrev').onclick=()=>step(-1);
+ $('fcKnow').onclick=()=>mark('yaad');
+ $('fcAgain').onclick=()=>mark('dobara');
+ el.querySelectorAll('[data-fcfilter]').forEach(b=>b.onclick=()=>{st.filter=b.dataset.fcfilter;st.cur=null;show();});
+ $('fcShuffle').onclick=()=>{syncOrder();for(let i=st.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[st.order[i],st.order[j]]=[st.order[j],st.order[i]];}const v=view();st.cur=v.length?v[0].key:null;show();toast('Cards shuffle ho gaye — ab bina kram ke test karo');};
+ $('fcOrder').onclick=()=>{st.order=null;syncOrder();const v=view();st.cur=v.length?v[0].key:null;show();toast('Seedha kram wapas aa gaya');};
+ $('fcCopy').onclick=()=>{
+  const m=allMap(),left=[];syncOrder();
+  st.order.forEach(k=>{const c=m.get(k);if(c&&st.marks[k]!=='yaad')left.push(c);});
+  if(!left.length){toast('Baaki koi card nahi — sab yaad ho gaya 🎉');return;}
+  copyText('Flashcards — baaki cards ('+left.length+')\n'+left.map((c,i)=>(i+1)+'. '+c.q+'\n   Jawab: '+c.a).join('\n'),'Baaki '+left.length+' cards copy ho gaye ✓');
+ };
+ $('fcReset').onclick=()=>{
+  if(!Object.keys(st.marks).length){toast('Abhi koi nishan laga hi nahi hai');return;}
+  if(!armReset){armReset=true;$('fcReset').textContent='Pakka? Nishan Saaf Karo';toast('Yaad/dobara ke saare nishan hat jayenge (cards rahenge) — pakka ho to dobara dabao');return;}
+  armReset=false;$('fcReset').textContent='Nishan Saaf';st.marks={};show();toast('Nishan saaf — deck naye sire se shuru karo');
+ };
+ $('fcDel').onclick=()=>{
+  const c=curCard();if(!c||!c.own)return;
+  if(armDel!==c.key){armDel=c.key;$('fcDel').textContent='Pakka? Card Hatao';toast('Ye apna card hamesha ke liye hat jayega — pakka ho to dobara dabao');return;}
+  const v=view(),i=v.findIndex(x=>x.key===c.key);
+  st.custom=st.custom.filter(x=>'c'+x.id!==c.key);delete st.marks[c.key];armDel=null;
+  const nv=view();st.cur=nv.length?nv[Math.min(i,nv.length-1)].key:null;
+  show();toast('Card hata diya');
+ };
+ $('fcAdd').onclick=()=>{
+  const q=$('fcNewQ').value.trim(),a=$('fcNewA').value.trim();
+  if(!q||!a){toast('Sawal aur jawab dono likho');return;}
+  if(q.length>160){toast('Sawal bahut lamba hai ('+q.length+' akshar) — 160 ke andar rakho, flashcard chhota hota hai');return;}
+  if(a.length>400){toast('Jawab bahut lamba hai ('+a.length+' akshar) — 400 ke andar rakho, ek-do line ka jawab yaad rehta hai');return;}
+  if(st.custom.length>=50){toast('Apne 50 cards ki seema poori ho gayi — kuch purane hatao, phir add karo');return;}
+  const dup=[...base.map(c=>c[0]),...preset.map(c=>c[0]),...st.custom.map(c=>c.q)].some(x=>norm(x)===norm(q));
+  if(dup){toast('Ye sawal deck mein pehle se hai — duplicate card nahi joda');return;}
+  const card={id:st.nextId++,q,a};st.custom.push(card);
+  $('fcNewQ').value='';$('fcNewA').value='';
+  st.filter='sab';st.cur='c'+card.id;show();toast('Card add ho gaya ✓');
+ };
+ $('fcPreset').onclick=()=>{
+  const have=new Set([...base.map(c=>norm(c[0])),...st.custom.map(c=>norm(c.q))]);
+  let added=0;
+  preset.forEach(([q,a])=>{if(!have.has(norm(q))&&st.custom.length<50){st.custom.push({id:st.nextId++,q,a});added++;}});
+  if(!added){toast('OS + CN ke cards pehle se deck mein hain');return;}
+  st.filter='sab';show();toast('OS + CN ke '+added+' card jud gaye ✓ Kul cards: '+allMap().size);
+ };
  show();
 };
 
 /* ---- MOCK TEST ---- */
 TOOL_FN.mocktest=function(el){
- let Q=[
-  ['DBMS','Kaunsi normal form partial dependency ko hatati hai?',['1NF','2NF','3NF','BCNF'],1],
-  ['DBMS','SQL mein duplicate rows hatane ke liye kaunsa keyword use hota hai?',['UNIQUE','DISTINCT','DIFFERENT','REMOVE'],1],
-  ['OS','Round Robin scheduling mein har process ko kya milta hai?',['Sabse zyada priority','Equal time quantum','Sabse pehle CPU lock','Infinite time'],1],
-  ['OS','Deadlock ki zaroori shart kaunsi NAHI hai?',['Mutual Exclusion','Hold and Wait','Preemption','Circular Wait'],2],
-  ['OS','Virtual memory kis technique se implement hoti hai?',['Paging','Compaction','Swapping only','Fragmentation'],0],
-  ['CN','OSI model mein routing kis layer ka kaam hai?',['Data Link','Transport','Network','Session'],2],
-  ['CN','TCP kaisa protocol hai?',['Connectionless','Unreliable','Connection-oriented','Broadcast'],2],
-  ['CN','HTTP default port number kya hai?',['21','25','80','443'],2],
-  ['DBMS','Transaction ki "D" property (ACID) kya hai?',['Dependency','Durability','Duplication','Division'],1],
-  ['OS','Semaphore kya hai?',['Ek file system','Synchronization tool','Memory unit','CPU register'],1],
-  ['CN','IP address 192.168.1.1 kaunsa class hai?',['Class A','Class B','Class C','Class D'],2],
-  ['DBMS','B+ Tree DBMS indexes mein kyun prefer hota hai?',['Kam height, zyada fan-out','Sirf sorted data rakhta hai','Lock nahi lagta','Memory use nahi karta'],0]
+ const BANK=[
+  ['DBMS','Kaunsi normal form partial dependency ko hatati hai?',['1NF','2NF','3NF','BCNF'],1,'Partial dependency matlab non-key attribute composite key ke sirf ek hisse par depend kare — 2NF yahi hatati hai (table pehle 1NF mein honi chahiye).'],
+  ['DBMS','SQL mein duplicate rows hatane ke liye kaunsa keyword use hota hai?',['UNIQUE','DISTINCT','DIFFERENT','REMOVE'],1,'SELECT DISTINCT duplicate rows ko result se hata deta hai. UNIQUE ek constraint hai, query keyword nahi.'],
+  ['DBMS','Transaction ki "D" property (ACID) kya hai?',['Dependency','Durability','Duplication','Division'],1,'Durability: commit ho chuka data crash/power jaane ke baad bhi safe rehta hai.'],
+  ['DBMS','B+ Tree DBMS indexes mein kyun prefer hota hai?',['Kam height, zyada fan-out','Sirf sorted data rakhta hai','Lock nahi lagta','Memory use nahi karta'],0,'Zyada fan-out se tree ki height kam rehti hai, isliye disk par kam page reads mein search ho jata hai; leaf nodes linked hone se range query bhi fast hoti hai.'],
+  ['DBMS','Candidate key kya hoti hai?',['Jo NULL ho sakti hai','Minimal super key','Hamesha ek hi column wali key','Dusri table ko refer karne wali key'],1,'Candidate key woh minimal super key hai jismein se koi column hatate hi uniqueness khatam ho jaye. Inhi mein se ek primary key chuni jati hai.'],
+  ['DBMS','GROUP BY ke baad groups ko filter karne ke liye kaunsa clause use hota hai?',['WHERE','HAVING','ORDER BY','LIMIT'],1,'WHERE rows ko group banne se pehle filter karta hai, HAVING bane hue groups par shart lagata hai (jaise HAVING COUNT(*) > 5).'],
+  ['DBMS','3NF kaunsi dependency ko hatati hai?',['Partial dependency','Transitive dependency','Multivalued dependency','Join dependency'],1,'3NF transitive dependency hatati hai — non-key attribute kisi dusre non-key attribute ke through key par depend na kare. Partial dependency 2NF mein, multivalued 4NF mein hati hai.'],
+  ['DBMS','ER diagram mein diamond (◆) kya dikhata hai?',['Entity','Attribute','Relationship','Key'],2,'ER diagram mein rectangle = entity, ellipse = attribute, diamond = relationship aur underline = primary key.'],
+  ['OS','Round Robin scheduling mein har process ko kya milta hai?',['Sabse zyada priority','Equal time quantum','Sabse pehle CPU lock','Infinite time'],1,'Har process ko barabar time quantum milta hai; quantum khatam hote hi process ready queue ke peeche chala jata hai — isse response time accha rehta hai.'],
+  ['OS','Deadlock ki zaroori shart kaunsi NAHI hai?',['Mutual Exclusion','Hold and Wait','Preemption','Circular Wait'],2,'Deadlock ki 4 shartein: Mutual Exclusion, Hold and Wait, No Preemption aur Circular Wait. "Preemption" (resource zabardasti chheen lena) deadlock ko rokta hai, shart nahi hai.'],
+  ['OS','Virtual memory kis technique se implement hoti hai?',['Paging','Compaction','Swapping only','Fragmentation'],0,'Demand paging se virtual memory banti hai — jo page chahiye wahi RAM mein aata hai, isliye process RAM se bada bhi chal sakta hai.'],
+  ['OS','Semaphore kya hai?',['Ek file system','Synchronization tool','Memory unit','CPU register'],1,'Semaphore ek synchronization variable hai — wait (P) value ghataata hai, signal (V) badhaata hai; critical section ki raksha ke liye use hota hai.'],
+  ['OS','Thrashing kya hai?',['CPU ka overheat hona','Page fault itne zyada ki CPU kaam kam, paging zyada kare','Disk ka full ho jana','Do process ka ek hi naam hona'],1,'Jab RAM kam pad jaye to system lagatar page in/out karta rehta hai aur asal kaam lagbhag ruk jata hai — yahi thrashing hai.'],
+  ['OS','SJF (Shortest Job First) ki sabse badi kami kya hai?',['Average waiting time sabse zyada','Lambe process ka starvation ho sakta hai','CPU idle rehta hai','Priority ulta chalti hai'],1,'Chhote job lagatar aate rahen to bada job hamesha peeche reh sakta hai — starvation. Average waiting time SJF mein sabse kam hota hai.'],
+  ['OS','TLB ka kaam kya hai?',['Page table entries cache karke address translation fast karna','File store karna','Process ko priority dena','Disk scheduling karna'],0,'TLB (Translation Lookaside Buffer) haal ki page-table entries cache rakhta hai, taaki har memory access par page table na dekhna pade.'],
+  ['OS','Context switch ke samay process ki state kahan save hoti hai?',['Cache memory mein','PCB (Process Control Block) mein','Hard disk par file mein','Register bank mein hamesha ke liye'],1,'Registers, program counter aur process ki halat PCB mein save hoti hai, taaki process wapas aane par wahin se aage badhe.'],
+  ['CN','OSI model mein routing kis layer ka kaam hai?',['Data Link','Transport','Network','Session'],2,'Routing (IP address dekh kar sahi raasta chunna) Network layer (layer 3) ka kaam hai. Data Link layer MAC address se local delivery karti hai.'],
+  ['CN','TCP kaisa protocol hai?',['Connectionless','Unreliable','Connection-oriented','Broadcast'],2,'TCP connection-oriented aur reliable hai — data order mein, bina khoye pahunchta hai. UDP iske ulta connectionless aur fast hai.'],
+  ['CN','HTTP default port number kya hai?',['21','25','80','443'],2,'HTTP ka port 80 hai, HTTPS ka 443. 21 FTP ka aur 25 SMTP ka port hai.'],
+  ['CN','IP address 192.168.1.1 kaunsa class hai?',['Class A','Class B','Class C','Class D'],2,'192 se shuru hone wale address Class C mein aate hain (192–223). Class A 1–126, Class B 128–191.'],
+  ['CN','DNS aam taur par kis port par chalta hai?',['53','67','110','161'],0,'DNS port 53 par chalta hai (aam taur par UDP, bade jawab/zone transfer ke liye TCP).'],
+  ['CN','Subnet mask ka kaam kya hai?',['IP address ko encrypt karna','Network aur host hisse ko alag karna','Speed badhana','MAC address banana'],1,'Subnet mask batata hai ki IP address ka kitna hissa network ka hai aur kitna host ka — isi se pata chalta hai ki packet local hai ya bahar bhejna hai.'],
+  ['CN','Email bhejne ke liye kaunsa protocol use hota hai?',['POP3','IMAP','SMTP','FTP'],2,'SMTP email bhejne (send/relay) ke liye hai. POP3 aur IMAP email padhne/download karne ke liye hote hain.'],
+  ['CN','Switch aur Hub mein sahi farq kaunsa hai?',['Hub MAC address dekh kar sahi port par bhejta hai','Switch MAC address dekh kar sirf sahi port par bhejta hai, Hub sabko bhejta hai','Dono bilkul ek jaise hain','Switch sirf wireless hota hai'],1,'Switch MAC table se seekh kar frame sirf sahi port par bhejta hai; Hub bina dekhe sab ports par bhej deta hai — isliye switch fast aur surakshit hai.']
  ];
+ const st=window._mtState||(window._mtState={sub:'sab',count:'12',perQ:'30',neg:'nahi',best:{}});
  const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=randBelow(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
- Q=shuf(Q).map(([sub,q,opts,ans])=>{const order=shuf(opts.map((o,i)=>i));return[sub,q,order.map(i=>opts[i]),order.indexOf(ans)];});
- let idx=0,score=0,attempted=0,answered=false,timeLeft=Q.length*30,timer=null,advance=null,ended=false;
- const endAt=Date.now()+timeLeft*1000;
+ const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ const fmtScore=v=>{const r=Math.round(v*100)/100;return Number.isInteger(r)?String(r):String(r);};
+ const avail=()=>st.sub==='sab'?BANK.length:BANK.filter(q=>q[0]===st.sub).length;
+ const effCount=()=>st.count==='sab'?avail():Math.min(+st.count,avail());
  el.innerHTML=`
- <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-   <b id="mqProg">Sawal 1 / ${Q.length}</b>
+ <div id="mqWrap" tabindex="0" aria-label="Mock test. Jawab dene ke liye 1 se 4 ya A se D dabao">
+ <div id="mqSetup">
+  <p style="margin-top:0;color:var(--ink2)">DBMS, OS aur Computer Networks ke <b>${BANK.length} practice MCQ</b> (har subject ke 8) — ye hub ke practice sawal hain, asal AKTU paper ya PYQ nahi. Setup chuno, phir test shuru karo; timer <b>Shuru</b> dabane par hi chalega.</p>
+  <label class="lbl">Subject chuno</label>
+  <div class="modechips" style="justify-content:flex-start" role="group" aria-label="Subject chuno">
+   <button type="button" data-mqsub="sab">Sab Mix</button><button type="button" data-mqsub="DBMS">DBMS</button><button type="button" data-mqsub="OS">OS</button><button type="button" data-mqsub="CN">Computer Networks</button>
+  </div>
+  <label class="lbl">Kitne sawal?</label>
+  <div class="modechips" style="justify-content:flex-start" role="group" aria-label="Sawal sankhya chuno">
+   <button type="button" data-mqcount="6">6 Sawal</button><button type="button" data-mqcount="12">12 Sawal</button><button type="button" data-mqcount="sab">Saare</button>
+  </div>
+  <label class="lbl">Har sawal ka samay</label>
+  <div class="modechips" style="justify-content:flex-start" role="group" aria-label="Samay chuno">
+   <button type="button" data-mqtime="30">30 Second</button><button type="button" data-mqtime="60">60 Second</button><button type="button" data-mqtime="0">Bina Timer</button>
+  </div>
+  <label class="lbl">Negative marking?</label>
+  <div class="modechips" style="justify-content:flex-start" role="group" aria-label="Negative marking chuno">
+   <button type="button" data-mqneg="nahi">Nahi</button><button type="button" data-mqneg="haan">Haan (−0.25 galat par)</button>
+  </div>
+  <p class="note" id="mqSetupNote"></p>
+  <p style="font-weight:700;color:var(--muted)" id="mqBestLine" aria-live="polite"></p>
+  <div class="btnrow"><button class="btn btn-brand" id="mqStart">Test Shuru Karo</button></div>
+  <p class="note">AKTU semester exam mein aam taur par negative marking nahi hoti — "Haan" wala vikalp GATE-style practice ke liye hai. Jawab ke baad explanation padhne ka samay timer mein nahi gina jayega. Setup aur best score is session mein rahenge (page refresh par reset).</p>
+ </div>
+ <div id="mqPlay" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+   <b id="mqProg">Sawal 1</b>
    <span class="mono" id="mqTime" style="font-weight:700;color:var(--brand)"></span>
    <span id="mqScore" aria-live="polite" style="font-weight:700;color:var(--muted)">Score: 0</span>
+  </div>
+  <div id="mqBarWrap" role="progressbar" aria-label="Test pragati" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:8px;background:var(--surface2);border-radius:99px;margin:12px 0 18px;overflow:hidden"><div id="mqBar" style="height:100%;background:var(--brand);width:0%;transition:width .3s"></div></div>
+  <span class="cat" id="mqSub" style="font-size:.68rem;font-weight:800;letter-spacing:.1em;color:var(--brand)"></span>
+  <p class="quiz-q" id="mqQ"></p>
+  <button type="button" class="quiz-opt" id="mqOpt0"></button>
+  <button type="button" class="quiz-opt" id="mqOpt1"></button>
+  <button type="button" class="quiz-opt" id="mqOpt2"></button>
+  <button type="button" class="quiz-opt" id="mqOpt3"></button>
+  <div id="mqFeed" aria-live="polite"></div>
+  <div class="btnrow" style="justify-content:space-between">
+   <button class="btn btn-ghost" id="mqSkip">Sawal Chhodo →</button>
+   <button class="btn btn-ghost" id="mqEnd">Test Khatam Karo</button>
+   <button class="btn btn-brand" id="mqNext" style="display:none">Agla Sawal →</button>
+  </div>
+  <p class="note">Keyboard: 1–4 ya A–D se jawab do. Chhoda sawal wapas nahi aayega — result ke review mein sahi jawab aur explanation milega.</p>
  </div>
- <div style="height:8px;background:var(--surface2);border-radius:99px;margin:12px 0 18px;overflow:hidden"><div id="mqBar" style="height:100%;background:var(--brand);width:0%;transition:width .3s"></div></div>
- <div id="mqBody"></div>`;
- const bodyNode=$('mqBody');const alive=()=>document.body.contains(bodyNode);
- const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
- const endTest=up=>{if(ended)return;ended=true;if(timer)clearInterval(timer);if(advance)clearTimeout(advance);timer=null;advance=null;window._tpInt=null;if(!alive())return;const timeUp=!!up&&attempted<Q.length;$('mqBar').style.width='100%';
-  $('mqBody').innerHTML=`<div class="result" style="display:block;text-align:center">
-   <p style="font-size:1.05rem">${timeUp?'Samay Khatam!':'Test Khatam!'}</p>
-   <p style="color:var(--muted);margin:0">${attempted} / ${Q.length} sawal attempt kiye${timeUp?' — bache hue sawal score mein nahi gine gaye':''}</p>
-   <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:2.4rem;margin:8px 0">${score} / ${Q.length}</p>
-   <p style="color:var(--ink2)">${score>=9?'Shandaar! Exam ke liye ready ho.':score>=6?'Accha hai — galat wale topics ek baar revise kar lo.':'Koi baat nahi — flashcards se revise karke dobara try karo.'}</p>
-   <div class="btnrow" style="justify-content:center"><button class="btn btn-brand" onclick="openTool('mocktest')">Dobara Test Do</button><button class="btn btn-ghost" onclick="openTool('flashcards')">Flashcards Revise Karo</button></div></div>`;
-  $('mqProg').textContent='Result';};
+ <div id="mqResult" style="display:none">
+  <div id="mqResBody"></div>
+  <div class="modechips" role="group" aria-label="Review filter">
+   <button type="button" data-mqrev="galat">Galat + Chhode</button><button type="button" data-mqrev="sab">Saare Sawal</button>
+  </div>
+  <div id="mqRevList"></div>
+  <div class="btnrow" style="justify-content:center">
+   <button class="btn btn-brand" id="mqAgain">Dobara Test Do</button>
+   <button class="btn btn-ghost" id="mqSetupBtn">Setup Badlo</button>
+   <button class="btn btn-ghost" id="mqCopy">Result Copy</button>
+   <button class="btn btn-ghost" id="mqCopyWrong">Galat Sawal Copy</button>
+   <button class="btn btn-ghost" onclick="openTool('flashcards')">Flashcards Revise Karo</button>
+  </div>
+ </div>
+ </div>`;
+ const alive=()=>document.body.contains($('mqWrap'));
+ let Q=[],idx=0,answers=[],answered=false,ended=true,timer=null,endAt=0,startAt=0,pausedTotal=0,pauseStart=0,qStart=0,armEnd=false,revFilter='galat',lastRes=null;
+ const netScore=()=>{let s=0;answers.forEach(a=>{if(a.pick===a.ans)s++;else if(a.pick>=0&&st.neg==='haan')s-=0.25;});return s;};
+ const markChips=(sel,val,attr)=>{el.querySelectorAll(sel).forEach(b=>{const on=b.dataset[attr]===val;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});};
+ const drawSetup=()=>{
+  markChips('[data-mqsub]',st.sub,'mqsub');markChips('[data-mqcount]',st.count,'mqcount');
+  markChips('[data-mqtime]',st.perQ,'mqtime');markChips('[data-mqneg]',st.neg,'mqneg');
+  const n=effCount(),per=+st.perQ;
+  $('mqSetupNote').textContent='Is setup mein '+n+' sawal aayenge'+(st.sub!=='sab'?' ('+st.sub+' ke kul '+avail()+' sawal hain)':'')+(per?' — kul samay '+fmt(n*per)+' (har sawal '+per+' second ke hisaab se, explanation padhne ka samay alag).':' — bina timer, jitna samay lage utna lo, laga samay result mein dikhega.');
+  const b=st.best[st.sub];
+  $('mqBestLine').textContent=b?'Is session ka best ('+(st.sub==='sab'?'Sab Mix':st.sub)+'): '+b.score+' / '+b.total+' ('+b.pct+'%)':'';
+  $('mqStart').textContent='Test Shuru Karo ('+n+' sawal)';
+ };
+ el.querySelectorAll('[data-mqsub]').forEach(b=>b.onclick=()=>{st.sub=b.dataset.mqsub;drawSetup();});
+ el.querySelectorAll('[data-mqcount]').forEach(b=>b.onclick=()=>{st.count=b.dataset.mqcount;drawSetup();});
+ el.querySelectorAll('[data-mqtime]').forEach(b=>b.onclick=()=>{st.perQ=b.dataset.mqtime;drawSetup();});
+ el.querySelectorAll('[data-mqneg]').forEach(b=>b.onclick=()=>{st.neg=b.dataset.mqneg;drawSetup();});
  const showQ=()=>{
   if(ended||!alive())return;
-  answered=false;const[sub,q,opts,ans]=Q[idx];
+  answered=false;armEnd=false;$('mqEnd').textContent='Test Khatam Karo';
+  const[sub,q,opts,ans]=Q[idx];
   $('mqProg').textContent='Sawal '+(idx+1)+' / '+Q.length;
-  $('mqBar').style.width=(idx/Q.length*100)+'%';
-  $('mqScore').textContent='Score: '+score;
-  $('mqBody').innerHTML=`<span class="cat" style="font-size:.68rem;font-weight:800;letter-spacing:.1em;color:var(--brand)">${sub}</span>
-   <p class="quiz-q">${esc(q)}</p>
-   ${opts.map((o,i)=>`<button class="quiz-opt" data-i="${i}">${esc(o)}</button>`).join('')}
-   <div id="mqFeed" aria-live="polite"></div>`;
-  $('mqBody').querySelectorAll('.quiz-opt').forEach(b=>b.onclick=()=>{
-   if(answered)return;answered=true;attempted++;const pick=+b.dataset.i;
-   $('mqBody').querySelectorAll('.quiz-opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===ans)x.classList.add('right');});
-   if(pick===ans){score++;$('mqFeed').innerHTML='<p style="color:var(--teal);font-weight:800;margin-top:6px">Sahi jawab ✓</p>';}
-   else{b.classList.add('wrong');$('mqFeed').innerHTML='<p style="color:var(--danger);font-weight:800;margin-top:6px">Galat — sahi jawab upar green mein hai.</p>';}
-   $('mqScore').textContent='Score: '+score;
-   advance=setTimeout(()=>{advance=null;if(ended||!alive())return;idx++;idx<Q.length?showQ():endTest();},1300);
-  });
+  const pct=Math.round(idx/Q.length*100);
+  $('mqBar').style.width=pct+'%';$('mqBarWrap').setAttribute('aria-valuenow',String(pct));
+  $('mqScore').textContent='Score: '+fmtScore(netScore());
+  $('mqSub').textContent=sub;$('mqQ').textContent=q;$('mqFeed').innerHTML='';
+  opts.forEach((o,i)=>{const b=$('mqOpt'+i);b.textContent='ABCD'[i]+'. '+o;b.disabled=false;b.classList.remove('right');b.classList.remove('wrong');});
+  $('mqSkip').style.display='';$('mqNext').style.display='none';
+  $('mqNext').textContent=idx===Q.length-1?'Result Dekho →':'Agla Sawal →';
+  qStart=Date.now();
  };
- timer=setInterval(()=>{if(!alive()){clearInterval(timer);timer=null;return;}timeLeft=Math.ceil((endAt-Date.now())/1000);$('mqTime').textContent='⏱ '+fmt(Math.max(0,timeLeft));if(timeLeft<=0)endTest(true);},250);
- window._tpInt=timer;
- $('mqTime').textContent='⏱ '+fmt(timeLeft);
- showQ();
+ const finishQ=(pick,skipped)=>{
+  if(answered||ended)return;answered=true;
+  const[sub,q,opts,ans,why]=Q[idx];
+  answers.push({sub,q,opts,ans,pick,why,secs:Math.max(0,Math.round((Date.now()-qStart)/1000)),skipped:!!skipped});
+  opts.forEach((o,i)=>{const b=$('mqOpt'+i);b.disabled=true;if(i===ans)b.classList.add('right');else if(i===pick)b.classList.add('wrong');});
+  $('mqFeed').innerHTML=skipped
+   ?'<p style="color:var(--muted);font-weight:800;margin-top:6px">Sawal chhoda — sahi jawab upar green mein hai.</p><p style="color:var(--ink2)">'+esc(why)+'</p>'
+   :(pick===ans
+     ?'<p style="color:var(--teal);font-weight:800;margin-top:6px">Sahi jawab ✓</p><p style="color:var(--ink2)">'+esc(why)+'</p>'
+     :'<p style="color:var(--danger);font-weight:800;margin-top:6px">Galat — sahi jawab upar green mein hai.'+(st.neg==='haan'?' (−0.25)':'')+'</p><p style="color:var(--ink2)">'+esc(why)+'</p>');
+  $('mqScore').textContent='Score: '+fmtScore(netScore());
+  $('mqSkip').style.display='none';$('mqNext').style.display='';
+  pauseStart=Date.now();
+ };
+ const nextQ=()=>{
+  if(!answered||ended)return;
+  if(pauseStart){const d=Date.now()-pauseStart;pausedTotal+=d;if(+st.perQ)endAt+=d;pauseStart=0;}
+  idx++;idx<Q.length?showQ():endTest(false);
+ };
+ const endTest=timeUp=>{
+  if(ended)return;ended=true;
+  if(timer)clearInterval(timer);timer=null;window._tpInt=null;
+  if(!alive())return;
+  if(timeUp){for(let i=answers.length;i<Q.length;i++){const[sub,q,opts,ans,why]=Q[i];answers.push({sub,q,opts,ans,pick:-1,why,secs:0,skipped:true,unreached:true});}}
+  const total=Q.length,sahi=answers.filter(a=>a.pick===a.ans).length,
+        galat=answers.filter(a=>a.pick>=0&&a.pick!==a.ans).length,
+        chhode=answers.filter(a=>a.pick<0).length,
+        net=netScore(),pct=total?Math.round(sahi/total*100):0;
+  const laga=Math.max(0,Math.round((Date.now()-startAt-pausedTotal-(pauseStart?Date.now()-pauseStart:0))/1000));
+  let streak=0,bestStreak=0;answers.forEach(a=>{if(a.pick===a.ans){streak++;bestStreak=Math.max(bestStreak,streak);}else streak=0;});
+  const bySub={};answers.forEach(a=>{bySub[a.sub]=bySub[a.sub]||{s:0,t:0};bySub[a.sub].t++;if(a.pick===a.ans)bySub[a.sub].s++;});
+  const prevBest=st.best[st.sub];
+  const nayaBest=!prevBest||pct>prevBest.pct;
+  if(nayaBest)st.best[st.sub]={score:fmtScore(net),total,pct};
+  lastRes={total,sahi,galat,chhode,net,pct,laga,bestStreak,bySub,timeUp:!!timeUp};
+  $('mqPlay').style.display='none';$('mqResult').style.display='';
+  const subRows=Object.keys(bySub).sort().map(s=>'<tr><td>'+esc(s)+'</td><td>'+bySub[s].s+' / '+bySub[s].t+'</td><td>'+Math.round(bySub[s].s/bySub[s].t*100)+'%</td></tr>').join('');
+  $('mqResBody').innerHTML=`<div class="result" style="display:block;text-align:center">
+   <p style="font-size:1.05rem">${timeUp?'Samay Khatam!':'Test Khatam!'}${nayaBest&&prevBest?' · Naya best score 🎉':''}</p>
+   <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:2.4rem;margin:8px 0">${fmtScore(net)} / ${total}</p>
+   <p style="color:var(--muted);margin:0">Sahi ${sahi} · Galat ${galat} · Chhode ${chhode} · Sahi ${pct}%${st.neg==='haan'?' · Negative marking ke baad ka score upar hai':''}</p>
+   <p style="color:var(--muted);margin:4px 0">Laga samay ${fmt(laga)} · Har sawal par ausat ${total?Math.round(laga/total):0} second · Sabse lambi sahi shrinkhala ${bestStreak}</p>
+   <p style="color:var(--ink2)">${pct>=80?'Shandaar! Exam ke liye ready ho — galat wale ek nazar dekh lo.':pct>=55?'Accha hai — neeche galat/chhode sawalon ki explanation padh kar revise kar lo.':'Koi baat nahi — neeche ke review se seekho, flashcards revise karo, phir dobara try karo.'}</p>
+   ${Object.keys(bySub).length>1?'<table class="mini" style="margin:10px auto"><tr><th>Subject</th><th>Sahi</th><th>%</th></tr>'+subRows+'</table>':''}
+  </div>`;
+  revFilter=galat+chhode?'galat':'sab';drawReview();
+ };
+ const drawReview=()=>{
+  markChips('[data-mqrev]',revFilter,'mqrev');
+  const list=answers.map((a,i)=>({...a,n:i+1})).filter(a=>revFilter==='sab'||a.pick!==a.ans);
+  $('mqRevList').innerHTML=list.length?list.map(a=>`<div style="border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0">
+   <p style="margin:0 0 6px"><b>${a.n}. [${esc(a.sub)}] ${esc(a.q)}</b> ${a.pick===a.ans?'<span style="color:var(--teal);font-weight:800">✓ Sahi</span>':a.pick<0?'<span style="color:var(--muted);font-weight:800">'+(a.unreached?'Samay khatam — pahunche nahi':'Chhoda')+'</span>':'<span style="color:var(--danger);font-weight:800">✗ Galat</span>'}</p>
+   ${a.pick>=0&&a.pick!==a.ans?'<p style="margin:0;color:var(--danger)">Tumhara jawab: '+esc(a.opts[a.pick])+'</p>':''}
+   <p style="margin:0;color:var(--teal);font-weight:700">Sahi jawab: ${esc(a.opts[a.ans])}</p>
+   <p style="margin:4px 0 0;color:var(--ink2)">${esc(a.why)}</p></div>`).join('')
+   :'<p style="text-align:center;color:var(--muted);font-weight:700">Is filter mein koi sawal nahi — sab sahi hue 🎉</p>';
+ };
+ el.querySelectorAll('[data-mqrev]').forEach(b=>b.onclick=()=>{revFilter=b.dataset.mqrev;drawReview();});
+ const start=()=>{
+  const pool=st.sub==='sab'?BANK:BANK.filter(q=>q[0]===st.sub);
+  Q=shuf(pool).slice(0,effCount()).map(([sub,q,opts,ans,why])=>{const order=shuf(opts.map((o,i)=>i));return[sub,q,order.map(i=>opts[i]),order.indexOf(ans),why];});
+  idx=0;answers=[];ended=false;armEnd=false;pausedTotal=0;pauseStart=0;lastRes=null;
+  $('mqSetup').style.display='none';$('mqResult').style.display='none';$('mqPlay').style.display='';
+  startAt=Date.now();
+  const per=+st.perQ;
+  if(per){endAt=startAt+Q.length*per*1000;$('mqTime').textContent='⏱ '+fmt(Q.length*per);}
+  else $('mqTime').textContent='⏱ 00:00';
+  if(timer)clearInterval(timer);
+  timer=setInterval(()=>{
+   if(!alive()){clearInterval(timer);timer=null;return;}
+   if(ended)return;
+   if(per){if(pauseStart)return;const left=Math.ceil((endAt-Date.now())/1000);$('mqTime').textContent='⏱ '+fmt(Math.max(0,left));if(left<=0)endTest(true);}
+   else $('mqTime').textContent='⏱ '+fmt(Math.max(0,Math.floor((Date.now()-startAt-pausedTotal-(pauseStart?Date.now()-pauseStart:0))/1000)));
+  },250);
+  window._tpInt=timer;
+  showQ();
+  if($('mqWrap').focus)$('mqWrap').focus();
+ };
+ $('mqStart').onclick=start;
+ $('mqAgain').onclick=start;
+ $('mqSetupBtn').onclick=()=>{$('mqResult').style.display='none';$('mqSetup').style.display='';drawSetup();};
+ [0,1,2,3].forEach(i=>{$('mqOpt'+i).onclick=()=>finishQ(i,false);});
+ $('mqSkip').onclick=()=>finishQ(-1,true);
+ $('mqNext').onclick=nextQ;
+ $('mqEnd').onclick=()=>{
+  if(ended)return;
+  if(!armEnd){armEnd=true;$('mqEnd').textContent='Pakka? Test Khatam Karo';toast('Bache hue sawal chhode gine jayenge — pakka ho to dobara dabao');return;}
+  if(!answered){const[sub,q,opts,ans,why]=Q[idx];answers.push({sub,q,opts,ans,pick:-1,why,secs:Math.max(0,Math.round((Date.now()-qStart)/1000)),skipped:true});}
+  for(let i=answers.length;i<Q.length;i++){const[sub,q,opts,ans,why]=Q[i];answers.push({sub,q,opts,ans,pick:-1,why,secs:0,skipped:true,unreached:true});}
+  endTest(false);
+ };
+ $('mqWrap').onkeydown=e=>{
+  if(ended||$('mqPlay').style.display==='none')return;
+  const k=String(e.key||'').toLowerCase();
+  if(answered){if(k==='enter'||k===' '){const t=e.target;if(t&&t.tagName==='BUTTON')return;e.preventDefault();nextQ();}return;}
+  const map={'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3};
+  if(k in map){e.preventDefault();finishQ(map[k],false);}
+  else if(k==='s'){e.preventDefault();finishQ(-1,true);}
+ };
+ const resultText=wrongOnly=>{
+  if(!lastRes)return null;
+  const head='Mock Test Arena — '+(st.sub==='sab'?'Sab Mix':st.sub)+' · Score '+fmtScore(lastRes.net)+' / '+lastRes.total+' (Sahi '+lastRes.sahi+', Galat '+lastRes.galat+', Chhode '+lastRes.chhode+', '+lastRes.pct+'%) · Samay '+fmt(lastRes.laga);
+  const list=answers.map((a,i)=>({...a,n:i+1})).filter(a=>!wrongOnly||a.pick!==a.ans);
+  if(wrongOnly&&!list.length)return null;
+  return head+'\n'+list.map(a=>a.n+'. ['+a.sub+'] '+a.q+'\n   '+(a.pick===a.ans?'✓ Sahi':a.pick<0?'Chhoda':'✗ Galat — tumhara: '+a.opts[a.pick])+' · Sahi jawab: '+a.opts[a.ans]+'\n   '+a.why).join('\n');
+ };
+ $('mqCopy').onclick=()=>{const t=resultText(false);if(!t){toast('Pehle test pura karo');return;}copyText(t,'Result copy ho gaya ✓');};
+ $('mqCopyWrong').onclick=()=>{const t=resultText(true);if(!t){toast(lastRes?'Galat/chhoda koi sawal nahi — sab sahi 🎉':'Pehle test pura karo');return;}copyText(t,'Galat/chhode sawal copy ho gaye ✓');};
+ drawSetup();
 };
 
 /* ---- TYPING TEST ---- */
 TOOL_FN.typing=function(el){
- const texts=[
-  'The quick brown fox jumps over the lazy dog while the engineer writes clean code and tests every function before the final semester examination begins.',
-  'Practice makes a student confident during placement season because typing speed and accuracy both matter when solving coding problems under real time pressure.',
-  'A database is an organized collection of structured information stored electronically in a computer system and controlled by a database management system.'
- ];
- const target=texts[Math.floor(Math.random()*texts.length)];
- let started=false,startT=0,endAt=0,timer=null,done=false,lastTyped='';
+ const POOL={
+  aam:[
+   'The quick brown fox jumps over the lazy dog while the engineer writes clean code and tests every function before the final semester examination begins.',
+   'Practice makes a student confident during placement season because typing speed and accuracy both matter when solving coding problems under real time pressure.',
+   'A database is an organized collection of structured information stored electronically in a computer system and controlled by a database management system.',
+   'Good revision is not reading the same page again and again, it is recalling the answer from memory and then checking where the mistake happened.',
+   'Every morning the library opens at eight and students from every branch arrive with notebooks, previous papers and a long list of doubts to clear.',
+   'Clear writing helps in examinations because the examiner can follow your steps easily and give marks for the method even when the final answer differs.',
+   'A strong project begins with a small working version, then careful testing, honest feedback and steady improvement week after week without rushing.',
+   'When the network is slow, first check the cable, then the router, and only after that blame the server or change the settings of the whole system.'
+  ],
+  code:[
+   'const total = price * quantity; if (total > 1000) { discount = total * 0.1; } else { discount = 0; }',
+   'for (let i = 0; i < arr.length; i++) { sum += arr[i]; } console.log("sum =", sum);',
+   'function isEven(n) { return n % 2 === 0; } const result = numbers.filter(isEven);',
+   'SELECT name, marks FROM students WHERE marks >= 75 ORDER BY marks DESC LIMIT 10;',
+   'if (user && user.isActive) { showDashboard(); } else { redirect("/login"); }',
+   'const user = { name: "Ankit", age: 21, city: "Jaunpur" }; print(user.name, user.age);',
+   'while (queue.length > 0) { const node = queue.shift(); visited.add(node.id); }',
+   'try { await saveData(form); } catch (err) { console.error("save failed:", err.message); }'
+  ],
+  ank:[
+   'Order 4521 ka bill 1,250 rupees hai, delivery 12/01/2027 ko subah 9:30 baje hogi aur OTP 483920 hai.',
+   'Room 204 mein 35 students hain, class 10:15 se 11:05 tak chalegi aur fees 18,500 rupees hai.',
+   'Train 12561 subah 06:45 par chalegi, platform 4 se, aur kul doori 742 kilometre hai.',
+   'Mobile number 98765 43210 par 250 rupees ka recharge 28 din ke liye 15/12/2026 ko hua.',
+   'Exam form ki last date 05/02/2027 hai, fees 1,450 rupees aur centre code 367 hai.',
+   'Library se book number B-2387 mili, wapas karne ki date 20/12/2026 hai, late fee 5 rupees roz hai.',
+   'Batch 2023-27 ke 120 students mein se 96 placed hue, sabse zyada package 12.5 LPA raha.',
+   'Attendance 54/60 matlab 90 percent hai, 75 percent ke liye kam se kam 45 class chahiye.'
+  ]
+ };
+ const CAT={aam:'Aam English',code:'Code Jaisa',ank:'Ank + Nishan'};
+ const st=window._tpState||(window._tpState={dur:'60',cat:'aam',best:{},offset:-1});
+ let target='',spans=[],started=false,done=false,startT=0,endAt=0,timer=null,lastTyped='',finalSecs=0,armEnd=false;
+ let insTotal=0,insOk=0,corrections=0,lastRes=null;
+ const need=()=>st.dur==='30'?320:st.dur==='120'?1100:600;
+ const build=(newOffset)=>{
+  const pool=POOL[st.cat];
+  if(newOffset||st.offset<0||st.offset>=pool.length){let o=randBelow(pool.length);if(pool.length>1&&o===st.offset)o=(o+1)%pool.length;st.offset=o;}
+  let t='',i=st.offset;
+  while(t.length<need()){t+=(t?' ':'')+pool[i%pool.length];i++;}
+  target=t;
+ };
  el.innerHTML=`
- <p style="background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:15px;font-size:1.05rem;line-height:1.7" id="tpText">${esc(target)}</p>
- <label class="lbl" for="tpIn">Yaha type karo — pehla character dabate hi timer shuru</label>
- <textarea class="ta" id="tpIn" placeholder="Type karna shuru karo…" style="min-height:80px" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+ <label class="lbl">Samay chuno</label>
+ <div class="modechips" style="justify-content:flex-start" role="group" aria-label="Test ka samay chuno">
+  <button type="button" data-tpdur="30">30 Second</button><button type="button" data-tpdur="60">60 Second</button><button type="button" data-tpdur="120">2 Minute</button>
+ </div>
+ <label class="lbl">Text kaisa ho?</label>
+ <div class="modechips" style="justify-content:flex-start" role="group" aria-label="Text ka prakar chuno">
+  <button type="button" data-tpcat="aam">Aam English</button><button type="button" data-tpcat="code">Code Jaisa</button><button type="button" data-tpcat="ank">Ank + Nishan</button>
+ </div>
+ <p class="note" id="tpSetupNote"></p>
+ <p style="font-weight:700;color:var(--muted)" id="tpBestLine" aria-live="polite"></p>
+ <p style="background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:15px;font-size:1.05rem;line-height:1.7;max-height:190px;overflow-y:auto" id="tpText" aria-label="Type karne wala text"></p>
+ <div style="height:8px;background:var(--surface2);border-radius:99px;margin:10px 0;overflow:hidden" id="tpBarWrap" role="progressbar" aria-label="Samay kitna beeta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="tpBar" style="height:100%;background:var(--brand);width:0%;transition:width .25s"></div></div>
+ <label class="lbl" for="tpIn">Yaha type karo — pehla akshar dabate hi timer shuru</label>
+ <textarea class="ta" id="tpIn" placeholder="Type karna shuru karo…" style="min-height:80px" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></textarea>
  <div class="outrow">
-   <div class="outbox"><span>Time</span><b class="bl" id="tpTime">60</b></div>
-   <div class="outbox"><span>WPM</span><b class="or" id="tpWpm">0</b></div>
+   <div class="outbox"><span>Samay Baaki</span><b class="bl" id="tpTime">60</b></div>
+   <div class="outbox"><span>Net WPM</span><b class="or" id="tpWpm">0</b></div>
+   <div class="outbox"><span>Gross WPM</span><b id="tpGross">0</b></div>
    <div class="outbox"><span>Accuracy</span><b class="gr" id="tpAcc">100%</b></div>
  </div>
- <div class="btnrow"><button class="btn btn-ghost" onclick="openTool('typing')">Naya Text / Restart</button></div>`;
- const score=()=>{const typed=$('tpIn').value;let ok=0;for(let i=0;i<Math.min(typed.length,target.length);i++)if(typed[i]===target[i])ok++;return{typed,ok};};
- const finish=()=>{if(done)return;done=true;if(timer)clearInterval(timer);timer=null;window._tpInt=null;
-  const{typed,ok}=score();$('tpIn').disabled=true;
-  $('tpTime').textContent=endAt?Math.max(0,Math.ceil((endAt-Date.now())/1000)):60;
-  /* Background tab mein interval der se chale to bhi test 60 second ka hi hai —
-     uske baad ka samay WPM mein ghataane se WPM asal se kam dikhta tha. */
-  const secs=Math.max(1,Math.min(60,(Date.now()-startT)/1000)),wpm=Math.round((ok/5)/(secs/60)),acc=typed.length?Math.round(ok/typed.length*100):100;
-  $('tpWpm').textContent=wpm;$('tpAcc').textContent=acc+'%';
-  toast('Test complete — '+wpm+' WPM, '+acc+'% accuracy');};
+ <p class="note" id="tpLive" aria-live="polite"></p>
+ <div class="result" id="tpResult" aria-live="polite" style="display:none"></div>
+ <div class="btnrow">
+  <button class="btn btn-ghost" id="tpEnd">Test Khatam Karo</button>
+  <button class="btn btn-ghost" id="tpSame">Wahi Text Dobara</button>
+  <button class="btn btn-ghost" id="tpNew">Naya Text</button>
+  <button class="btn btn-ghost" id="tpCopy">Result Copy</button>
+ </div>
+ <p class="note">Sahi akshar <b>hara</b>, galat akshar <b>laal</b> dikhega; backspace se sudhaar sakte ho, par pehli koshish ki accuracy result mein alag dikhegi. Paste band hai. WPM ka matlab hai (akshar ÷ 5) per minute — Net mein sirf sahi akshar, Gross mein type kiye saare akshar gine jate hain. Mobile keyboard par raftaar computer keyboard se alag hogi, isliye placement ki taiyaari asal keyboard par bhi karo. Setup aur best score is session mein rahenge (page refresh par reset).</p>`;
+ const alive=()=>document.body.contains($('tpText'));
+ const markChips=(sel,val,attr)=>{el.querySelectorAll(sel).forEach(b=>{const on=b.dataset[attr]===val;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});};
+ const score=typed=>{let ok=0;for(let i=0;i<Math.min(typed.length,target.length);i++)if(typed[i]===target[i])ok++;return ok;};
+ const elapsed=()=>done?finalSecs:started?Math.min(+st.dur,Math.max(0,(Date.now()-startT)/1000)):0;
+ const stats=()=>{
+  const typed=$('tpIn').value,ok=score(typed),secs=elapsed();
+  const net=secs>0?Math.round((ok/5)/(secs/60)):0,gross=secs>0?Math.round((typed.length/5)/(secs/60)):0;
+  const acc=typed.length?Math.round(ok/typed.length*100):100;
+  const firstAcc=insTotal?Math.round(insOk/insTotal*100):100;
+  return{typed,ok,secs,net,gross,acc,firstAcc};
+ };
+ const paintSpan=(i,typed)=>{
+  const s=spans[i];if(!s)return;
+  if(i<typed.length)s.style.cssText=typed[i]===target[i]?'color:var(--ok)':'color:#fff;background:var(--danger);border-radius:3px';
+  else if(i===typed.length&&!done)s.style.cssText='background:var(--brand-soft);text-decoration:underline;text-underline-offset:3px;border-radius:3px';
+  else s.style.cssText='';
+ };
+ const drawText=(prev,cur)=>{
+  let d=0;while(d<Math.min(prev.length,cur.length)&&prev[d]===cur[d])d++;
+  const hi=Math.min(target.length,Math.max(prev.length,cur.length)+1);
+  for(let i=d;i<hi;i++)paintSpan(i,cur);
+  const box=$('tpText'),curSpan=spans[Math.min(cur.length,target.length-1)];
+  if(curSpan&&box&&typeof curSpan.offsetTop==='number'){
+   if(curSpan.offsetTop<box.scrollTop)box.scrollTop=Math.max(0,curSpan.offsetTop-10);
+   else if(curSpan.offsetTop+30>box.scrollTop+box.clientHeight)box.scrollTop=curSpan.offsetTop-box.clientHeight+50;
+  }
+ };
+ const drawStats=()=>{
+  const s=stats(),dur=+st.dur;
+  $('tpTime').textContent=started?Math.max(0,Math.ceil(dur-s.secs)):dur;
+  $('tpWpm').textContent=s.net;$('tpGross').textContent=s.gross;$('tpAcc').textContent=s.acc+'%';
+  const pct=dur?Math.round(s.secs/dur*100):0;
+  $('tpBar').style.width=pct+'%';$('tpBarWrap').setAttribute('aria-valuenow',String(pct));
+  $('tpLive').textContent=done?'Test pura ho gaya — result neeche hai.':started?
+   ('Type hue '+s.typed.length+' / '+target.length+' akshar · sahi '+s.ok+' · galat '+(s.typed.length-s.ok)+' · sudhaar (backspace) '+corrections+' akshar. Samay khatam hone par test apne aap ruk jayega.'):
+   ('Text mein '+target.length+' akshar ('+target.split(/\s+/).length+' shabd) hain — '+dur+' second mein jitna type kar sakte ho karo, poora text khatam karna zaroori nahi.');
+  return s;
+ };
+ const drawSetup=()=>{
+  markChips('[data-tpdur]',st.dur,'tpdur');markChips('[data-tpcat]',st.cat,'tpcat');
+  $('tpSetupNote').textContent=CAT[st.cat]+' text, '+st.dur+' second ka test. Text samay ke hisaab se lamba rakha hai taaki tez type karne par bhi beech mein khatam na ho.';
+  const b=st.best[st.dur+'|'+st.cat];
+  $('tpBestLine').textContent=b?'Is session ka best ('+st.dur+' second, '+CAT[st.cat]+'): '+b.net+' Net WPM, '+b.acc+'% accuracy':'';
+ };
+ const reset=newOffset=>{
+  if(timer)clearInterval(timer);timer=null;window._tpInt=null;
+  build(newOffset);
+  started=false;done=false;startT=0;endAt=0;lastTyped='';finalSecs=0;armEnd=false;
+  insTotal=0;insOk=0;corrections=0;lastRes=null;
+  $('tpText').innerHTML=target.split('').map(c=>'<span>'+esc(c)+'</span>').join('');
+  spans=[...$('tpText').querySelectorAll('span')];
+  const inp=$('tpIn');inp.value='';inp.disabled=false;
+  $('tpResult').style.display='none';$('tpResult').innerHTML='';
+  $('tpEnd').textContent='Test Khatam Karo';
+  drawText('', '');drawSetup();drawStats();
+ };
+ const finish=reason=>{
+  if(done||!started)return;
+  finalSecs=reason==='timeup'?+st.dur:Math.min(+st.dur,Math.max(0.1,(Date.now()-startT)/1000));
+  done=true;if(timer)clearInterval(timer);timer=null;window._tpInt=null;
+  $('tpIn').disabled=true;
+  const s=drawStats();
+  drawText(s.typed,s.typed);
+  const wrongMap={};
+  for(let i=0;i<s.typed.length;i++)if(s.typed[i]!==target[i]){const k=target[i]===' '?'space':target[i];wrongMap[k]=(wrongMap[k]||0)+1;}
+  const topWrong=Object.entries(wrongMap).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const level=s.acc<85?'Pehle accuracy par dhyaan do — galtiyaan sudhaarne mein raftaar khud ghategi. 85%+ accuracy ke baad speed badhao.':
+   s.net<20?'Shuruaati raftaar hai — roz 10 minute practice se sabse tez sudhaar yahi se aata hai.':
+   s.net<35?'Aam raftaar hai — placement ke kai typing rounds ke liye thoda aur abhyaas kaam aayega.':
+   s.net<50?'Achhi raftaar hai — zyadatar fresher typing rounds ke liye kaafi mani jati hai.':
+   s.net<65?'Tez raftaar hai — accuracy banaye rakho, yahi asal taakat hai.':
+   'Bahut tez raftaar hai — ab mushkil text (code/ank) par bhi yahi raftaar banane ki koshish karo.';
+  const key=st.dur+'|'+st.cat,prevBest=st.best[key];
+  const bestEligible=s.secs>=Math.min(10,+st.dur)&&s.typed.length>=20;
+  const isBest=bestEligible&&(!prevBest||s.net>prevBest.net||(s.net===prevBest.net&&s.acc>prevBest.acc));
+  if(isBest)st.best[key]={net:s.net,acc:s.acc};
+  lastRes={...s,reason,topWrong,level,isBest};
+  const reasonTxt=reason==='timeup'?'Samay khatam':reason==='complete'?'Poora text type ho gaya':'Test beech mein khatam kiya';
+  $('tpResult').style.display='block';
+  $('tpResult').innerHTML='<b style="font-size:1.05rem">'+reasonTxt+' — '+s.net+' Net WPM, '+s.acc+'% accuracy</b>'+(isBest?' <b>★ Naya best!</b>':'')+
+   '<br/>Gross WPM: <b>'+s.gross+'</b> · Pehli koshish ki accuracy: <b>'+s.firstAcc+'%</b> ('+insOk+'/'+insTotal+' akshar pehli baar mein sahi)'+
+   '<br/>Type hue: <b>'+s.typed.length+'</b> akshar · Sahi: <b>'+s.ok+'</b> · Galat bache: <b>'+(s.typed.length-s.ok)+'</b> · Sudhaar (backspace): <b>'+corrections+'</b> akshar · Laga samay: <b>'+Math.round(s.secs)+' second</b>'+
+   (topWrong.length?'<br/>Sabse zyada galat hue akshar: '+topWrong.map(([c,n])=>'<b>'+esc(c)+'</b> ×'+n).join(', ')+' — in par alag se practice karo.':'<br/>Ek bhi akshar galat nahi bacha — saaf typing!')+
+   (s.secs<10?'<br/>10 second se kam ka test hai, isliye WPM asthir ho sakta hai aur best score mein nahi gina gaya.':'')+
+   (!bestEligible&&s.secs>=10?'<br/>20 akshar se kam type hue, isliye best score mein nahi gina gaya.':'')+
+   '<br/>'+level+' <span style="color:var(--muted)">(Har company ka cutoff alag hota hai — ye sirf andaz hai.)</span>';
+  drawSetup();
+  toast('Test complete — '+s.net+' Net WPM, '+s.acc+'% accuracy');
+ };
  const noPaste=e=>{e.preventDefault();toast('Paste nahi chalega — khud type karo, tabhi asli WPM milega');};
  $('tpIn').addEventListener('paste',noPaste);
  $('tpIn').addEventListener('drop',noPaste);
  $('tpIn').addEventListener('input',()=>{
-  const typed=$('tpIn').value;
-  /* Samay khatam hone ke baad type kiya gaya hissa result mein na gine —
-     interval background mein atka ho tab bhi deadline wahi rehti hai. */
-  if(started&&!done&&Date.now()>=endAt){$('tpIn').value=lastTyped;finish();return;}
-  if(!started&&typed.length){started=true;startT=Date.now();endAt=startT+60000;$('tpTime').textContent=60;
-   timer=setInterval(()=>{const leftMs=endAt-Date.now();$('tpTime').textContent=Math.max(0,Math.ceil(leftMs/1000));
-    const{typed:t,ok}=score();const secs=Math.max(1,Math.min(60,(Date.now()-startT)/1000));
-    $('tpWpm').textContent=Math.round((ok/5)/(secs/60));
-    $('tpAcc').textContent=(t.length?Math.round(ok/t.length*100):100)+'%';
-    if(leftMs<=0)finish();},250);window._tpInt=timer;}
-  if(started&&Date.now()<endAt)lastTyped=typed;
-  if(typed.length>=target.length&&started)finish();
+  if(done)return;
+  let typed=$('tpIn').value;
+  if(started&&Date.now()>=endAt){$('tpIn').value=lastTyped;finish('timeup');return;}
+  if(typed.length>target.length){typed=typed.slice(0,target.length);$('tpIn').value=typed;}
+  if(!started){
+   if(!typed.length)return;
+   started=true;startT=Date.now();endAt=startT+(+st.dur)*1000;
+   timer=setInterval(()=>{if(!alive()){clearInterval(timer);timer=null;window._tpInt=null;return;}
+    drawStats();if(Date.now()>=endAt)finish('timeup');},250);
+   window._tpInt=timer;
+  }
+  /* Pehli-koshish hisaab: pichhle aur naye text ka farq nikalo —
+     jude akshar pehli koshish, hate akshar sudhaar gine jate hain. */
+  const prev=lastTyped;
+  let p=0;while(p<Math.min(prev.length,typed.length)&&prev[p]===typed[p])p++;
+  let suf=0;while(suf<Math.min(prev.length,typed.length)-p&&prev[prev.length-1-suf]===typed[typed.length-1-suf])suf++;
+  const removed=prev.length-p-suf,added=typed.length-p-suf;
+  for(let i=0;i<added;i++){insTotal++;if(typed[p+i]===target[p+i])insOk++;}
+  corrections+=removed;
+  armEnd=false;$('tpEnd').textContent='Test Khatam Karo';
+  drawText(prev,typed);
+  lastTyped=typed;
+  drawStats();
+  if(typed.length>=target.length)finish('complete');
  });
+ const chipGuard=()=>{if(started&&!done){toast('Test chal raha hai — setup badalna hai to pehle test khatam karo ya Naya Text dabao');return true;}return false;};
+ el.querySelectorAll('[data-tpdur]').forEach(b=>b.onclick=()=>{if(chipGuard())return;st.dur=b.dataset.tpdur;reset(false);});
+ el.querySelectorAll('[data-tpcat]').forEach(b=>b.onclick=()=>{if(chipGuard())return;st.cat=b.dataset.tpcat;st.offset=-1;reset(true);});
+ $('tpEnd').onclick=()=>{
+  if(done){toast('Test pura ho chuka hai — Naya Text ya Wahi Text Dobara dabao');return;}
+  if(!started){toast('Pehle type karna shuru karo — pehla akshar dabate hi timer chalega');return;}
+  if(!armEnd){armEnd=true;$('tpEnd').textContent='Pakka Khatam? Dobara Dabao';toast('Beech mein khatam karne se result ab tak ke type par banege — pakka ho to dobara dabao');return;}
+  finish('manual');
+ };
+ $('tpSame').onclick=()=>{reset(false);toast('Wahi text dobara taiyaar hai — pehla akshar dabate hi timer chalega');$('tpIn').focus();};
+ $('tpNew').onclick=()=>{reset(true);toast('Naya text taiyaar hai — pehla akshar dabate hi timer chalega');$('tpIn').focus();};
+ $('tpCopy').onclick=()=>{
+  if(!lastRes){toast('Pehle test pura karo, phir result copy hoga');return;}
+  const s=lastRes;
+  copyText('Typing Speed Test ('+st.dur+' second, '+CAT[st.cat]+')\nNet WPM: '+s.net+' · Gross WPM: '+s.gross+' · Accuracy: '+s.acc+'% (pehli koshish '+s.firstAcc+'%)\nType hue: '+s.typed.length+' akshar, sahi '+s.ok+', galat '+(s.typed.length-s.ok)+', sudhaar '+corrections+' akshar, laga samay '+Math.round(s.secs)+' second'+(s.topWrong.length?'\nSabse zyada galat akshar: '+s.topWrong.map(([c,n])=>c+' x'+n).join(', '):'')+'\n'+s.level,'Result copy ho gaya ✓');
+ };
+ reset(false);
 };
 
 /* ---- WORD COUNTER ---- */
@@ -2663,22 +3116,126 @@ TOOL_FN.wordcounter=function(el){
 
 /* ---- TODO ---- */
 TOOL_FN.todo=function(el){
- const tasks=window._tdTasks||(window._tdTasks=[{t:'DBMS Unit 3 — Normalization revise karna',d:false},{t:'OS ke 10 PYQ sawal practice',d:false},{t:'Attendance % check karna',d:true}]);
+ const st=window._tdState||(window._tdState={filter:'sab',tasks:(window._tdTasks||[
+  {t:'DBMS Unit 3 — Normalization revise karna',d:false,p:'zaroor',m:45},
+  {t:'OS ke 10 PYQ sawal practice',d:false,p:'aam',m:30},
+  {t:'Attendance % check karna',d:true,p:'aam',m:5}]).map(x=>({t:x.t,d:!!x.d,p:x.p==='zaroor'?'zaroor':'aam',m:(x.m>0?x.m:null)}))});
+ const tasks=st.tasks;
  el.innerHTML=`
- <div class="frow"><div class="field"><label for="tdIn">Naya study task</label><input class="ti" id="tdIn" placeholder="Naya study task likho…"/></div><button class="btn btn-brand" id="tdAdd">Add Karo</button></div>
- <p style="color:var(--muted);font-weight:700;margin-top:14px" id="tdStat" aria-live="polite"></p>
+ <div class="frow"><div class="field"><label for="tdIn">Naya study task</label><input class="ti" id="tdIn" maxlength="160" placeholder="Jaise DBMS Unit 3 — Normalization"/></div>
+ <div class="field"><label for="tdMin">Andaz samay (optional)</label><input class="ti" id="tdMin" placeholder="30 min / 1 ghanta / ४५"/></div>
+ <div class="field"><label for="tdPri">Kitna zaroori</label><select class="ti" id="tdPri"><option value="aam">Aam</option><option value="zaroor">Aaj zaroor ★</option></select></div>
+ <button class="btn btn-brand" id="tdAdd">Add Karo</button></div>
+ <div class="btnrow" style="flex-wrap:wrap;margin-top:10px">
+  <button class="btn btn-ghost btn-sm" type="button" data-tdpreset="exam">Exam Kal Wala Plan</button>
+  <button class="btn btn-ghost btn-sm" type="button" data-tdpreset="aamdin">Aam Padhai Din</button>
+  <button class="btn btn-ghost btn-sm" type="button" data-tdpreset="revision">Sirf Revision</button>
+ </div>
+ <div class="modechips" style="justify-content:flex-start;margin-top:12px" role="group" aria-label="Task filter">
+  ${[['sab','Sab'],['baaki','Baaki'],['zaroor','Aaj Zaroor ★'],['poore','Poore']].map(f=>`<button type="button" data-tdfilter="${f[0]}" class="${st.filter===f[0]?'on':''}" aria-pressed="${st.filter===f[0]}">${f[1]}</button>`).join('')}
+ </div>
+ <p style="color:var(--muted);font-weight:700" id="tdStat" aria-live="polite"></p>
+ <div style="height:10px;border-radius:99px;background:var(--line,#e5e7eb);overflow:hidden;margin:8px 0" role="progressbar" aria-label="Aaj ke task kitne poore" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tdBarWrap"><div id="tdBar" style="height:100%;width:0%;background:var(--teal,#0f766e);transition:width .3s"></div></div>
  <div id="tdList" style="margin-top:10px"></div>
- <p class="note">Ye list is session ke liye hai — tool band karke dobara kholne par bhi rahegi, page band/refresh karne par reset ho jayegi. Kal ka plan kal fresh banao, wahi sabse kaam karta hai.</p>`;
- const render=()=>{const done=tasks.filter(x=>x.d).length;$('tdStat').textContent=tasks.length?done+'/'+tasks.length+' task poore'+(done===tasks.length?' — sab ho gaya, shabash! 🎉':''):'';
-  $('tdList').innerHTML=tasks.map((x,i)=>`
+ <div class="btnrow" style="flex-wrap:wrap">
+  <button class="btn btn-ghost btn-sm" id="tdCopy">List Copy Karo</button>
+  <button class="btn btn-ghost btn-sm" id="tdClearDone">Poore Task Saaf Karo</button>
+  <button class="btn btn-ghost btn-sm" id="tdClearAll">Saaf (Poori List)</button>
+ </div>
+ <p class="note">Ye list is session ke liye hai — tool band karke dobara kholne par bhi rahegi, page band/refresh karne par reset ho jayegi. Samay sirf andaz hai: baaki taskon ka kul andaz samay upar jud kar dikhta hai, taaki aaj ka plan asal ghanton se zyada na bane. Kal ka plan kal fresh banao, wahi sabse kaam karta hai.</p>`;
+ const fmtMin=m=>m==null?'':(m>=60?Math.floor(m/60)+' ghanta'+(m%60?' '+m%60+' min':''):m+' min');
+ const parseMin=raw=>{
+  let v=String(raw||'').trim(); if(!v)return{ok:true,m:null};
+  v=v.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+  if(/,/.test(v))return{ok:false,msg:'Samay mein comma ki jagah dot lagao — jaise 1.5 ghanta, 1,5 nahi'};
+  if(/e/i.test(v.replace(/minute|min|ghanta|ghante|hour|hrs|hr/gi,'')))return{ok:false,msg:'Samay seedha likho — 30, 30 min ya 1 ghanta (1e2 jaisa roop nahi chalega)'};
+  if(/^-/.test(v))return{ok:false,msg:'Samay negative nahi ho sakta — kitne minute lagenge wo likho'};
+  let m=null,mm;
+  if(mm=v.match(/^(\d+(?:\.\d+)?)\s*(?:ghanta|ghante|hour|hours|hrs|hr|h)\s*(?:(\d+)\s*(?:minute|minutes|min|m)?)?$/i))m=Math.round(parseFloat(mm[1])*60)+(mm[2]?parseInt(mm[2],10):0);
+  else if(mm=v.match(/^(\d+(?:\.\d+)?)\s*(?:minute|minutes|min|m)?$/i))m=Math.round(parseFloat(mm[1]));
+  else return{ok:false,msg:'Samay samajh nahi aaya — 30, 30 min, 1 ghanta ya 1 ghanta 30 minute jaisa likho'};
+  if(!(m>0))return{ok:false,msg:'Samay 0 nahi ho sakta — kam se kam 1 minute likho, ya khaali chhod do'};
+  if(m>720)return{ok:false,msg:'Ek task 12 ghante se zyada ka lag raha hai — use chhote hisso mein tod kar alag-alag task banao'};
+  return{ok:true,m};
+ };
+ const visible=()=>tasks.map((x,i)=>({x,i})).filter(o=>st.filter==='sab'||(st.filter==='baaki'&&!o.x.d)||(st.filter==='poore'&&o.x.d)||(st.filter==='zaroor'&&o.x.p==='zaroor'&&!o.x.d));
+ const render=()=>{
+  const done=tasks.filter(x=>x.d).length,left=tasks.length-done;
+  const leftMin=tasks.filter(x=>!x.d&&x.m).reduce((a,x)=>a+x.m,0);
+  const noMin=tasks.filter(x=>!x.d&&!x.m).length;
+  const zaroorLeft=tasks.filter(x=>!x.d&&x.p==='zaroor').length;
+  const pct=tasks.length?Math.round(done/tasks.length*100):0;
+  $('tdStat').textContent=!tasks.length?'Koi task nahi — upar se pehla task add karo.':
+   done+'/'+tasks.length+' task poore ('+pct+'%)'+(left?' · '+left+' baaki':' — sab ho gaya, shabash! 🎉')+
+   (left&&leftMin?' · baaki andaz samay lagbhag '+fmtMin(leftMin):'')+
+   (left&&noMin?' ('+noMin+' task bina samay-andaz ke)':'')+
+   (zaroorLeft?' · ★ '+zaroorLeft+' aaj-zaroor baaki':'');
+  $('tdBar').style.width=pct+'%';$('tdBarWrap').setAttribute('aria-valuenow',pct);
+  el.querySelectorAll('[data-tdfilter]').forEach(b=>{const on=b.dataset.tdfilter===st.filter;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  const vis=visible();
+  $('tdList').innerHTML=vis.map(o=>{const x=o.x,i=o.i;return `
   <div class="taskitem ${x.d?'done':''}">
-   <label><input type="checkbox" class="td-check" ${x.d?'checked':''} onchange="tdToggle(${i})"/><span>${esc(x.t)}</span></label>
+   <label><input type="checkbox" class="td-check" ${x.d?'checked':''} onchange="tdToggle(${i})"/><span>${x.p==='zaroor'&&!x.d?'★ ':''}${esc(x.t)}${x.m?' <span style="color:var(--muted);font-weight:700">· '+fmtMin(x.m)+'</span>':''}</span></label>
    <button class="delbtn" onclick="tdDel(${i})" aria-label="Task hatao: ${esc(x.t)}">×</button>
-  </div>`).join('')||'<p style="color:var(--muted);font-weight:600">Koi task nahi — upar se add karo.</p>';};
- window.tdToggle=i=>{tasks[i].d=!tasks[i].d;render();const c=document.querySelectorAll('#tdList .td-check')[i];if(c)c.focus();};
- window.tdDel=i=>{tasks.splice(i,1);render();const btns=document.querySelectorAll('#tdList .delbtn');const t=btns[Math.min(i,btns.length-1)]||$('tdIn');if(t)t.focus();};
- $('tdAdd').onclick=()=>{const v=$('tdIn').value.trim();if(!v){toast('Pehle task likho');return;}tasks.push({t:v,d:false});$('tdIn').value='';render();};
+  </div>`;}).join('')||'<p style="color:var(--muted);font-weight:600">'+(tasks.length?'Is filter mein koi task nahi hai.':'Koi task nahi — upar se add karo.')+'</p>';
+ };
+ window.tdToggle=i=>{tasks[i].d=!tasks[i].d;render();
+  const vis=visible();const pos=vis.findIndex(o=>o.i===i);
+  const c=pos>=0?document.querySelectorAll('#tdList .td-check')[pos]:null;if(c)c.focus();};
+ window.tdDel=i=>{const nm=tasks[i].t;tasks.splice(i,1);render();toast('Task hat gaya: '+nm);
+  const btns=document.querySelectorAll('#tdList .delbtn');const t=btns[Math.min(i,btns.length-1)]||$('tdIn');if(t)t.focus();};
+ $('tdAdd').onclick=()=>{
+  const v=$('tdIn').value.trim().replace(/\s+/g,' ');
+  if(!v){toast('Pehle task likho — kya padhna/karna hai');$('tdIn').focus();return;}
+  if(v.length>120){toast('Task bahut lamba hai ('+v.length+' akshar) — chhota saaf task likho, 120 akshar tak');return;}
+  if(tasks.length>=50){toast('List mein 50 task ho gaye — pehle kuch poore/saaf karo, phir naya add hoga');return;}
+  if(tasks.some(x=>!x.d&&x.t.toLowerCase()===v.toLowerCase())){toast('Ye task pehle se baaki list mein hai — do baar add nahi kiya');return;}
+  const pm=parseMin($('tdMin').value);
+  if(!pm.ok){toast(pm.msg);$('tdMin').focus();return;}
+  tasks.push({t:v,d:false,p:$('tdPri').value,m:pm.m});
+  $('tdIn').value='';$('tdMin').value='';render();
+  toast('Task add ho gaya'+(pm.m?' — andaz '+fmtMin(pm.m):''));
+  $('tdIn').focus();
+ };
  $('tdIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('tdAdd').click();});
+ $('tdMin').addEventListener('keydown',e=>{if(e.key==='Enter')$('tdAdd').click();});
+ el.querySelectorAll('[data-tdfilter]').forEach(b=>b.onclick=()=>{st.filter=b.dataset.tdfilter;render();});
+ const presets={
+  exam:[['Kal ke exam ka syllabus + important topics list',20,'zaroor'],['Sabse kamzor unit revise',60,'zaroor'],['Pichhle saal ke PYQ — 1 paper timed',90,'zaroor'],['Formula/short notes ek nazar',30,'aam'],['Admit card + zaroori cheezein taiyaar',10,'zaroor']],
+  aamdin:[['Aaj ki class ke notes revise',30,'zaroor'],['Ek subject ka ek unit gehra padho',60,'aam'],['10 practice sawal',30,'aam'],['Kal ki class ki halki taiyaari',20,'aam']],
+  revision:[['Flashcards — DBMS revision',20,'zaroor'],['Mock test — ek chhota set',30,'aam'],['Galat hue sawal dobara',25,'zaroor'],['Formula sheet ek nazar',15,'aam']]};
+ let presetArm='',presetAt=0;
+ el.querySelectorAll('[data-tdpreset]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.tdpreset;
+  if(tasks.length&&!(presetArm===k&&Date.now()-presetAt<5000)){presetArm=k;presetAt=Date.now();
+   toast('Ye plan abhi ki list ki jagah aayega — pakka ho to 5 second ke andar wahi button dobara dabao');return;}
+  presetArm='';st.tasks.length=0;
+  presets[k].forEach(r=>st.tasks.push({t:r[0],d:false,p:r[2],m:r[1]}));
+  st.filter='sab';render();toast('Plan taiyaar — '+presets[k].length+' task, kul andaz '+fmtMin(presets[k].reduce((a,r)=>a+r[1],0)));
+ });
+ $('tdCopy').onclick=()=>{
+  if(!tasks.length){toast('List khaali hai — copy karne ko kuch nahi');return;}
+  const done=tasks.filter(x=>x.d).length;
+  const leftMin=tasks.filter(x=>!x.d&&x.m).reduce((a,x)=>a+x.m,0);
+  const lines=['Aaj ke study task ('+done+'/'+tasks.length+' poore'+(leftMin?', baaki andaz '+fmtMin(leftMin):'')+')'];
+  tasks.forEach(x=>lines.push((x.d?'[x] ':'[ ] ')+(x.p==='zaroor'?'★ ':'')+x.t+(x.m?' ('+fmtMin(x.m)+')':'')));
+  copyText(lines.join('\n'),'List copy ho gayi ✓');
+ };
+ let clearArm=0,clearAllArm=0;
+ $('tdClearDone').onclick=()=>{
+  const n=tasks.filter(x=>x.d).length;
+  if(!n){toast('Poora hua koi task nahi hai — saaf karne ko kuch nahi');return;}
+  if(Date.now()-clearArm>4000){clearArm=Date.now();toast(n+' poore task hat jayenge — pakka ho to 4 second ke andar dobara dabao');return;}
+  clearArm=0;st.tasks=tasks.filter(x=>!x.d);window._tdState.tasks=st.tasks;
+  /* render purane tasks array ko dekhta hai, isliye wahi array khaali karke bharo */
+  const keep=st.tasks.slice();tasks.length=0;keep.forEach(x=>tasks.push(x));st.tasks=tasks;
+  render();toast(n+' poore task saaf ho gaye');
+ };
+ $('tdClearAll').onclick=()=>{
+  if(!tasks.length){toast('List pehle se khaali hai');return;}
+  if(Date.now()-clearAllArm>4000){clearAllArm=Date.now();toast('Poori list ('+tasks.length+' task) mit jayegi — pakka ho to 4 second ke andar dobara Saaf dabao');return;}
+  clearAllArm=0;tasks.length=0;st.filter='sab';render();toast('List saaf ho gayi — naya plan banao');
+ };
  render();
 };
 
@@ -4372,32 +4929,185 @@ TOOL_FN.jwt=function(el){
 
 /* ---- QR ---- */
 TOOL_FN.qr=function(el){
+ const st=window._qrState||(window._qrState={mode:'link',size:'512',ec:'M',color:'#000000',f:{link:'https://aktu.ac.in',ssid:'',wsec:'WPA',hidden:false,phone:'',wamsg:'',email:'',subject:'',body:''}});
  el.innerHTML=`
- <label class="lbl" for="qrIn">Link ya text</label>
- <input class="ti" id="qrIn" value="https://aktu.ac.in" placeholder="https://… ya koi bhi text" autocapitalize="off" autocorrect="off" spellcheck="false"/>
- <div class="btnrow"><button class="btn btn-brand" onclick="qrGo()">QR Banao</button>
- <button class="btn btn-ghost" onclick="qrDl()">PNG Download Karo</button></div>
- <div id="qrBox" style="display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:22px;margin-top:16px;min-height:220px"></div>`;
- let qrLast=null,qrSeq=0;
- window.qrGo=async function(){const v=$('qrIn').value.trim();if(!v){toast('Pehle link ya text daalo');return false;}const seq=++qrSeq;
-  const box=$('qrBox');box.innerHTML='<p style="color:#333;font-weight:600">QR ban raha hai…</p>';
-  const loaded=await loadLib('qr');if(seq!==qrSeq)return false;
-  if(!loaded){box.innerHTML='<p style="color:#333;font-weight:600">QR library load nahi hui — net check karke dobara try karo.</p>';qrLast=null;return false;}
+ <label class="lbl">QR kis kaam ke liye hai?</label>
+ <div class="modechips" style="justify-content:flex-start" role="group" aria-label="QR ka prakar chuno">
+  <button type="button" data-qrmode="link">Link / Text</button><button type="button" data-qrmode="wifi">Wi-Fi</button><button type="button" data-qrmode="call">Call</button><button type="button" data-qrmode="wa">WhatsApp</button><button type="button" data-qrmode="email">Email</button>
+ </div>
+ <div id="qrLinkWrap">
+  <label class="lbl" for="qrIn">Link ya text</label>
+  <input class="ti" id="qrIn" placeholder="https://… ya koi bhi text" autocapitalize="off" autocorrect="off" spellcheck="false"/>
+  <div class="modechips" style="justify-content:flex-start;margin-top:10px" role="group" aria-label="Taiyaar link chuno">
+   <button type="button" data-qrpreset="https://aktu.ac.in">AKTU Website</button><button type="button" data-qrpreset="hub">Is Hub ka Link</button>
+  </div>
+ </div>
+ <div id="qrWifiWrap" style="display:none">
+  <label class="lbl" for="qrSsid">Wi-Fi ka naam (SSID)</label>
+  <input class="ti" id="qrSsid" placeholder="Jaise: Hostel-WiFi" autocapitalize="off" autocorrect="off" spellcheck="false"/>
+  <label class="lbl" for="qrWsec">Security</label>
+  <div class="modechips" style="justify-content:flex-start" role="group" aria-label="Wi-Fi security chuno">
+   <button type="button" data-qrwsec="WPA">WPA / WPA2</button><button type="button" data-qrwsec="WEP">WEP (purana)</button><button type="button" data-qrwsec="nopass">Password Nahi</button>
+  </div>
+  <div id="qrPassWrap">
+   <label class="lbl" for="qrPass">Wi-Fi password</label>
+   <input class="ti" id="qrPass" type="password" placeholder="Wi-Fi ka password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"/>
+  </div>
+  <label class="lbl" style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="qrHidden"/> Ye hidden network hai (naam list mein nahi dikhta)</label>
+  <p class="note">Password sirf QR ke andar jayega, kahin upload ya save nahi hota — tool band karke dobara khologe to password phir daalna hoga. QR scan karne wala har vyakti Wi-Fi se jud sakega, isliye ye QR sirf bharosemand logo ko do.</p>
+ </div>
+ <div id="qrPhoneWrap" style="display:none">
+  <label class="lbl" for="qrPhone" id="qrPhoneLbl">Mobile number</label>
+  <input class="ti" id="qrPhone" inputmode="tel" placeholder="98765 43210 ya +91 98765 43210" autocapitalize="off" autocorrect="off" spellcheck="false"/>
+  <div id="qrWaMsgWrap" style="display:none">
+   <label class="lbl" for="qrWaMsg">Pehle se likha message (chaaho to)</label>
+   <input class="ti" id="qrWaMsg" placeholder="Jaise: Namaste, mujhe notes chahiye" autocapitalize="off" autocorrect="off" spellcheck="false"/>
+  </div>
+ </div>
+ <div id="qrEmailWrap" style="display:none">
+  <label class="lbl" for="qrEmail">Email address</label>
+  <input class="ti" id="qrEmail" inputmode="email" placeholder="name@example.com" autocapitalize="off" autocorrect="off" spellcheck="false"/>
+  <label class="lbl" for="qrSubject">Subject (chaaho to)</label>
+  <input class="ti" id="qrSubject" placeholder="Jaise: Assignment submission" autocapitalize="off" autocorrect="off" spellcheck="false"/>
+  <label class="lbl" for="qrBody">Message (chaaho to)</label>
+  <textarea class="ta" id="qrBody" placeholder="Email ka message pehle se likha milega" style="min-height:70px"></textarea>
+ </div>
+ <label class="lbl">Download size</label>
+ <div class="modechips" style="justify-content:flex-start" role="group" aria-label="QR download size chuno">
+  <button type="button" data-qrsize="256">256px (screen)</button><button type="button" data-qrsize="512">512px (aam)</button><button type="button" data-qrsize="1024">1024px (print)</button>
+ </div>
+ <label class="lbl">Galti-sudhaar (error correction) — zyada matlab QR thoda kharab ho to bhi scan</label>
+ <div class="modechips" style="justify-content:flex-start" role="group" aria-label="Error correction level chuno">
+  <button type="button" data-qrec="L">L (7%)</button><button type="button" data-qrec="M">M (15%)</button><button type="button" data-qrec="Q">Q (25%)</button><button type="button" data-qrec="H">H (30%, print/logo)</button>
+ </div>
+ <label class="lbl">QR ka rang (gehra hi rakho — halka rang scan nahi hota)</label>
+ <div class="modechips" style="justify-content:flex-start" role="group" aria-label="QR ka rang chuno">
+  <button type="button" data-qrcolor="#000000">Kaala</button><button type="button" data-qrcolor="#1a237e">Navy</button><button type="button" data-qrcolor="#800000">Maroon</button><button type="button" data-qrcolor="#14532d">Gehra Hara</button>
+ </div>
+ <div class="btnrow"><button class="btn btn-brand" id="qrDlBtn">PNG Download Karo</button>
+ <button class="btn btn-ghost" id="qrCopyBtn">QR ka Text Copy</button>
+ <button class="btn btn-ghost" id="qrClearBtn">Saaf Karo</button></div>
+ <div id="qrBox" style="display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:22px;margin-top:16px;min-height:220px" aria-label="QR code preview"></div>
+ <p class="note" id="qrStatus" aria-live="polite"></p>
+ <p class="note" id="qrPayload" style="word-break:break-all"></p>
+ <p class="note">Sab kuch tumhare browser mein banta hai, kuch upload nahi hota. Print karte waqt QR kam se kam 2×2 cm rakho aur chaaron taraf ka safed kinara (quiet zone) mat kaato — kinara katne se scan fail hota hai. Baantne se pehle apne phone se ek baar scan karke test zaroor karo. Text jitna lamba, QR utna ghana aur scan utna mushkil — link chhota rakho.</p>`;
+ const markChips=(sel,val,attr)=>{el.querySelectorAll(sel).forEach(b=>{const on=b.dataset[attr]===val;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});};
+ const escWifi=s=>String(s).replace(/([\\;,:"])/g,'\\$1');
+ const normPhone=raw=>{
+  let d=String(raw||'').replace(/[\s\-()]/g,'');
+  if(!d)return{err:'Mobile number daalo'};
+  if(/^\+/.test(d)){const n=d.slice(1);if(!/^\d{8,15}$/.test(n))return{err:'Number sahi nahi lag raha — country code ke saath 8 se 15 ank daalo, jaise +91 98765 43210'};return{intl:n};}
+  if(!/^\d+$/.test(d))return{err:'Number mein sirf ank daalo — akshar ya nishan hatao, jaise 98765 43210'};
+  if(d.length===11&&d[0]==='0')d=d.slice(1);
+  if(d.length===12&&d.startsWith('91'))return{intl:d};
+  if(d.length===10){if(!/^[6-9]/.test(d))return{err:'10 ank ka number 6, 7, 8 ya 9 se shuru hona chahiye — number dobara check karo, ya country code ke saath + lagakar daalo'};return{intl:'91'+d};}
+  return{err:'Number '+d.length+' ank ka hai — 10 ank ka mobile daalo, ya country code ke saath + lagakar daalo jaise +91 98765 43210'};
+ };
+ /* Har mode ka asal QR text (payload) yahi banta hai — preview, copy aur download teeno isi se, taaki purana QR naye text ka na lage. */
+ const build=()=>{
+  const f=st.f;
+  if(st.mode==='link'){
+   const v=f.link.trim();if(!v)return{err:'Link ya text daalo'};
+   if(/^www\./i.test(v))return{payload:'https://'+v,note:'www se shuru tha, isliye aage https:// jod diya gaya hai.'};
+   if(!/\s/.test(v)&&/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(v)&&!/\.(txt|png|jpg|jpeg|pdf|docx?|xlsx?)$/i.test(v))return{payload:'https://'+v,note:'Link mein https:// nahi tha, isliye jod diya gaya hai — bina iske kuch phone QR ko link nahi samajhte.'};
+   return{payload:v};
+  }
+  if(st.mode==='wifi'){
+   const ssid=f.ssid.trim();if(!ssid)return{err:'Wi-Fi ka naam (SSID) daalo'};
+   if(ssid.length>32)return{err:'Wi-Fi ka naam 32 akshar se lamba hai — asal SSID itna lamba nahi hota, naam dobara check karo'};
+   const pass=$('qrPass')?$('qrPass').value:'';
+   if(f.wsec!=='nopass'&&!pass)return{err:'Wi-Fi password daalo, ya upar "Password Nahi" chuno'};
+   if(f.wsec==='WPA'&&pass.length<8)return{err:'WPA password kam se kam 8 akshar ka hota hai — password dobara check karo'};
+   let p='WIFI:T:'+(f.wsec==='nopass'?'nopass':f.wsec)+';S:'+escWifi(ssid)+';';
+   if(f.wsec!=='nopass')p+='P:'+escWifi(pass)+';';
+   if(f.hidden)p+='H:true;';
+   p+=';';
+   return{payload:p,note:'Scan karne par phone Wi-Fi se judne ko kahega.'};
+  }
+  if(st.mode==='call'||st.mode==='wa'){
+   const r=normPhone(f.phone);if(r.err)return r;
+   if(st.mode==='call')return{payload:'tel:+'+r.intl,note:'Scan karne par phone par +'+r.intl+' par call ka option aayega.'};
+   const msg=f.wamsg.trim();
+   return{payload:'https://wa.me/'+r.intl+(msg?'?text='+encodeURIComponent(msg):''),note:'Scan karne par WhatsApp chat khulegi'+(msg?' pehle se likhe message ke saath':'')+'.'};
+  }
+  const em=f.email.trim();
+  if(!em)return{err:'Email address daalo'};
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return{err:'Email sahi nahi lag raha — name@example.com jaisa daalo'};
+  const q=[];if(f.subject.trim())q.push('subject='+encodeURIComponent(f.subject.trim()));if(f.body.trim())q.push('body='+encodeURIComponent(f.body.trim()));
+  return{payload:'mailto:'+em+(q.length?'?'+q.join('&'):''),note:'Scan karne par email app khulega'+(q.length?' subject/message bhara hua':'')+'.'};
+ };
+ let seq=0,deb=null,armClear=false,clearTimer=null;
+ const syncFields=()=>{
+  st.f.link=$('qrIn').value;st.f.ssid=$('qrSsid').value;st.f.hidden=$('qrHidden').checked;
+  st.f.phone=$('qrPhone').value;st.f.wamsg=$('qrWaMsg').value;
+  st.f.email=$('qrEmail').value;st.f.subject=$('qrSubject').value;st.f.body=$('qrBody').value;
+ };
+ const drawModes=()=>{
+  markChips('[data-qrmode]',st.mode,'qrmode');markChips('[data-qrsize]',st.size,'qrsize');
+  markChips('[data-qrec]',st.ec,'qrec');markChips('[data-qrcolor]',st.color,'qrcolor');markChips('[data-qrwsec]',st.f.wsec,'qrwsec');
+  $('qrLinkWrap').style.display=st.mode==='link'?'':'none';
+  $('qrWifiWrap').style.display=st.mode==='wifi'?'':'none';
+  $('qrPhoneWrap').style.display=(st.mode==='call'||st.mode==='wa')?'':'none';
+  $('qrWaMsgWrap').style.display=st.mode==='wa'?'':'none';
+  $('qrPhoneLbl').textContent=st.mode==='wa'?'WhatsApp wala mobile number':'Mobile number (call ke liye)';
+  $('qrEmailWrap').style.display=st.mode==='email'?'':'none';
+  $('qrPassWrap').style.display=st.f.wsec==='nopass'?'none':'';
+ };
+ const render=async()=>{
+  syncFields();const my=++seq;const box=$('qrBox'),status=$('qrStatus'),pay=$('qrPayload');
+  const r=build();
+  if(r.err){box.innerHTML='<p style="color:#333;font-weight:600">'+esc(r.err)+'</p>';status.textContent='';pay.textContent='';return false;}
+  box.innerHTML='<p style="color:#333;font-weight:600">QR ban raha hai…</p>';
+  const loaded=await loadLib('qr');if(my!==seq)return false;
+  if(!loaded){box.innerHTML='<p style="color:#333;font-weight:600">QR library load nahi hui — net check karke dobara try karo.</p>';status.textContent='';pay.textContent='';return false;}
   box.innerHTML='';
-  try{new QRCode(box,{text:v,width:200,height:200,correctLevel:QRCode.CorrectLevel.M});qrLast=v;return true;}
-  catch(e){box.innerHTML='<p style="color:#333;font-weight:600">Text bahut lamba hai — QR mein itna nahi sama sakta. Chhota link ya chhota text daalo, phir dobara try karo.</p>';qrLast=null;return false;}};
- /* Download hamesha current link/text ka QR deta hai — text badal kar purana QR PNG nahi jayega. */
- window.qrDl=async function(){const v=$('qrIn').value.trim();if(!v){toast('Pehle link ya text daalo — purana QR download nahi kiya gaya');return;}
-  if(v!==qrLast||!$('qrBox').querySelector('canvas')){if(!(await qrGo()))return;}
-  const c=$('qrBox').querySelector('canvas');if(!c){toast('Pehle QR banao');return;}
-  const pad=40,scale=4,out=document.createElement('canvas');
-  out.width=(c.width+pad*2)*scale;out.height=(c.height+pad*2)*scale;
-  const g=out.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,out.width,out.height);
-  g.imageSmoothingEnabled=false;g.drawImage(c,pad*scale,pad*scale,c.width*scale,c.height*scale);
-  const a=document.createElement('a');a.href=out.toDataURL('image/png');a.download='aktu-hub-qr.png';a.click();};
- /* Text badalte hi purana QR saaf — purana QR naye link ka na lage, aur library load hote waqt badla text purane QR se na dhake. Download current text se fresh banayega. */
- $('qrIn').addEventListener('input',()=>{qrSeq++;if($('qrIn').value.trim()!==qrLast){qrLast=null;$('qrBox').innerHTML=$('qrIn').value.trim()?'<p style="color:#333;font-weight:600">Text badal gaya hai — purana QR hata diya, "QR Banao" dobara dabao.</p>':'';}});
- qrGo();
+  try{new QRCode(box,{text:r.payload,width:220,height:220,colorDark:st.color,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel[st.ec]});}
+  catch(e){box.innerHTML='<p style="color:#333;font-weight:600">Text bahut lamba hai — QR mein itna nahi sama sakta. Text chhota karo, ya error correction L karke dekho (L mein sabse zyada text aata hai).</p>';status.textContent='';pay.textContent='';return false;}
+  const n=r.payload.length;
+  status.textContent='QR taiyaar hai — '+n+' akshar, error correction '+st.ec+', download '+st.size+'px.'+(n>500?' Text lamba hai, QR ghana banega — print bada rakho aur scan test karo.':'')+(r.note?' '+r.note:'');
+  /* Wi-Fi password preview line mein chhupaya jata hai; Copy par asal text jayega. */
+  pay.textContent='QR ke andar ka text: '+(st.mode==='wifi'&&st.f.wsec!=='nopass'?r.payload.replace(/P:(?:\\.|[^;])*/,'P:••••••••'):r.payload);
+  return true;
+ };
+ const schedule=()=>{clearTimeout(deb);deb=setTimeout(render,350);};
+ el.querySelectorAll('[data-qrmode]').forEach(b=>{b.onclick=()=>{st.mode=b.dataset.qrmode;drawModes();render();};});
+ el.querySelectorAll('[data-qrsize]').forEach(b=>{b.onclick=()=>{st.size=b.dataset.qrsize;drawModes();render();};});
+ el.querySelectorAll('[data-qrec]').forEach(b=>{b.onclick=()=>{st.ec=b.dataset.qrec;drawModes();render();};});
+ el.querySelectorAll('[data-qrcolor]').forEach(b=>{b.onclick=()=>{st.color=b.dataset.qrcolor;drawModes();render();};});
+ el.querySelectorAll('[data-qrwsec]').forEach(b=>{b.onclick=()=>{st.f.wsec=b.dataset.qrwsec;drawModes();render();};});
+ el.querySelectorAll('[data-qrpreset]').forEach(b=>{b.onclick=()=>{$('qrIn').value=b.dataset.qrpreset==='hub'?(location.origin+location.pathname):b.dataset.qrpreset;render();};});
+ ['qrIn','qrSsid','qrPass','qrPhone','qrWaMsg','qrEmail','qrSubject','qrBody'].forEach(id=>{$(id).addEventListener('input',schedule);});
+ $('qrHidden').addEventListener('change',render);
+ /* Download hamesha current fields se fresh QR banata hai — text badal kar purana QR PNG nahi jayega. */
+ $('qrDlBtn').onclick=async()=>{
+  syncFields();const r=build();
+  if(r.err){toast(r.err+' — purana QR download nahi kiya gaya');render();return;}
+  const loaded=await loadLib('qr');
+  if(!loaded){toast('QR library load nahi hui — net check karke dobara try karo');return;}
+  const size=+st.size,tmp=document.createElement('div');
+  try{new QRCode(tmp,{text:r.payload,width:size,height:size,colorDark:st.color,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel[st.ec]});}
+  catch(e){toast('Text bahut lamba hai — QR nahi ban sakta, text chhota karo');return;}
+  const c=tmp.querySelector('canvas');if(!c){toast('QR nahi ban paya — dobara try karo');return;}
+  const pad=Math.round(size*0.09),out=document.createElement('canvas');
+  out.width=size+pad*2;out.height=size+pad*2;
+  const g=out.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,out.width,out.height);
+  g.imageSmoothingEnabled=false;g.drawImage(c,pad,pad,size,size);
+  const a=document.createElement('a');a.href=out.toDataURL('image/png');a.download='aktu-hub-qr-'+st.mode+'-'+size+'px.png';a.click();
+  toast('QR PNG download ho gaya ('+size+'px) — baantne se pehle scan test karo ✓');
+ };
+ $('qrCopyBtn').onclick=()=>{syncFields();const r=build();if(r.err){toast(r.err);return;}copyText(r.payload,st.mode==='wifi'?'Wi-Fi QR ka text copy ho gaya — isme password hai, dhyaan se baanto':'QR ka text copy ho gaya ✓');};
+ $('qrClearBtn').onclick=()=>{
+  if(!armClear){armClear=true;$('qrClearBtn').textContent='Pakka? Saara text saaf hoga';clearTimeout(clearTimer);clearTimer=setTimeout(()=>{armClear=false;const b=$('qrClearBtn');if(b)b.textContent='Saaf Karo';},3500);return;}
+  clearTimeout(clearTimer);armClear=false;$('qrClearBtn').textContent='Saaf Karo';
+  ['qrIn','qrSsid','qrPass','qrPhone','qrWaMsg','qrEmail','qrSubject','qrBody'].forEach(id=>{$(id).value='';});
+  $('qrHidden').checked=false;st.f={link:'',ssid:'',wsec:'WPA',hidden:false,phone:'',wamsg:'',email:'',subject:'',body:''};
+  drawModes();render();toast('Saaf kar diya — naya QR banao');
+ };
+ /* Session ke fields wapas bharo (Wi-Fi password kabhi save nahi hota). */
+ $('qrIn').value=st.f.link;$('qrSsid').value=st.f.ssid;$('qrHidden').checked=!!st.f.hidden;
+ $('qrPhone').value=st.f.phone;$('qrWaMsg').value=st.f.wamsg;
+ $('qrEmail').value=st.f.email;$('qrSubject').value=st.f.subject;$('qrBody').value=st.f.body;
+ drawModes();render();
 };
 
 /* ---- IMAGE TO PDF ---- */
@@ -4532,59 +5242,174 @@ TOOL_FN.imgcompress=function(el){
 
 /* ---- RESUME ---- */
 TOOL_FN.resume=function(el){
+ const st=window._rsState||(window._rsState={f:{}});
  el.innerHTML=`
  <div class="frow">
-  <div class="field"><label for="rsName">Poora Naam</label><input class="ti" id="rsName" value="" autocomplete="name"/></div>
+  <div class="field"><label for="rsName">Poora Naam *</label><input class="ti" id="rsName" autocomplete="name" placeholder="Aarav Kumar"/></div>
   <div class="field"><label for="rsRole">Role / Target</label><input class="ti" id="rsRole" placeholder="Software Developer Intern"/></div>
  </div>
  <div class="frow" style="margin-top:10px">
   <div class="field"><label for="rsEmail">Email</label><input class="ti" id="rsEmail" type="email" autocomplete="email" placeholder="name@gmail.com"/></div>
-  <div class="field"><label for="rsPhone">Phone</label><input class="ti" id="rsPhone" type="tel" autocomplete="tel" placeholder="98765 43210"/></div>
+  <div class="field"><label for="rsPhone">Phone (WhatsApp wala)</label><input class="ti" id="rsPhone" type="tel" autocomplete="tel" placeholder="98765 43210"/></div>
   <div class="field"><label for="rsCity">City</label><input class="ti" id="rsCity" placeholder="Lucknow, UP"/></div>
  </div>
- <label class="lbl" for="rsEdu">Education (College, Degree, CGPA, Year)</label>
- <input class="ti" id="rsEdu" placeholder="ABC Institute of Technology — B.Tech CSE, AKTU · CGPA 8.4 · 2022–2026"/>
- <label class="lbl" for="rsSkills">Skills (comma se alag)</label>
+ <div class="frow" style="margin-top:10px">
+  <div class="field"><label for="rsLinkedin">LinkedIn link</label><input class="ti" id="rsLinkedin" type="url" placeholder="linkedin.com/in/tumhara-naam"/></div>
+  <div class="field"><label for="rsGithub">GitHub / Portfolio link</label><input class="ti" id="rsGithub" type="url" placeholder="github.com/tumhara-naam"/></div>
+ </div>
+ <label class="lbl" for="rsSum">Summary (2–3 line, apne shabdon mein)</label>
+ <textarea class="ta" id="rsSum" style="min-height:64px" placeholder="Final-year B.Tech CSE student, Java aur DBMS mein mazboot. Do project banaye hain, ab internship mein asal kaam seekhna hai."></textarea>
+ <label class="lbl" for="rsEdu">Education (har line mein ek — Degree, College, CGPA, Year)</label>
+ <textarea class="ta" id="rsEdu" style="min-height:64px" placeholder="B.Tech CSE — ABC Institute of Technology, AKTU · CGPA 8.4 · 2022–2026&#10;Class XII (UP Board) — 82% · 2022"></textarea>
+ <label class="lbl" for="rsSkills">Skills (comma se alag, 8–15 sabse sahi wali)</label>
  <input class="ti" id="rsSkills" placeholder="Java, DSA, DBMS, SQL, HTML, CSS, JavaScript, Git"/>
- <label class="lbl" for="rsProj">Projects (har line mein ek)</label>
- <textarea class="ta" id="rsProj" style="min-height:80px" placeholder="Student Portal — login, dashboard aur result module banaya (Java + MySQL)"></textarea>
- <label class="lbl" for="rsSum">Summary (2 line)</label>
- <textarea class="ta" id="rsSum" style="min-height:64px" placeholder="Final-year B.Tech CSE student…"></textarea>
- <div class="btnrow"><button class="btn btn-brand" onclick="rsGo()">Resume Preview Dekho</button></div>
+ <label class="lbl" for="rsProj">Projects (har line mein ek — Naam — kya banaya, kaun si tech)</label>
+ <textarea class="ta" id="rsProj" style="min-height:80px" placeholder="Student Portal — login, dashboard aur result module banaya (Java + MySQL)&#10;Library App — book search aur issue/return record (HTML, CSS, JavaScript)"></textarea>
+ <label class="lbl" for="rsExp">Internship / Experience (ho to; har line mein ek)</label>
+ <textarea class="ta" id="rsExp" style="min-height:56px" placeholder="Web Intern — XYZ Startup, Jun–Jul 2026: landing page aur form validation banaya"></textarea>
+ <label class="lbl" for="rsAch">Achievements / Certifications (har line mein ek)</label>
+ <textarea class="ta" id="rsAch" style="min-height:56px" placeholder="Smart India Hackathon finalist · 2025&#10;Java Programming certificate — NPTEL"></textarea>
+ <label class="lbl" for="rsLang">Languages (comma se alag)</label>
+ <input class="ti" id="rsLang" placeholder="Hindi, English"/>
+ <div style="height:8px;background:var(--surface2);border-radius:99px;margin:14px 0 6px;overflow:hidden" id="rsBarWrap" role="progressbar" aria-label="Resume kitna poora hai" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="rsBar" style="height:100%;width:0%;background:var(--teal);transition:width .3s"></div></div>
  <p class="note" id="rsMsg" aria-live="polite"></p>
+ <div class="btnrow">
+  <button class="btn btn-brand" onclick="rsDl()">Resume File Download Karo</button>
+  <button class="btn btn-ghost" onclick="rsPrint()">Print / PDF Karo</button>
+  <button class="btn btn-ghost" onclick="rsCopy()">Plain Text Copy (ATS)</button>
+  <button class="btn btn-ghost" id="rsExBtn" onclick="rsExample()">Udaharan Bharo</button>
+  <button class="btn btn-ghost" id="rsClearBtn" onclick="rsClear()">Saaf Karo</button>
+ </div>
+ <p class="note">Details sirf tumhare browser mein rehti hain, kisi server par nahi jati. Fresher resume ek page ka rakho — photo, table aur rang-biranga design ATS (company ka resume padhne wala software) ko confuse kar sakta hai, isliye ye format saaf aur seedha hai. Jo skill ya project asal mein nahi hai, woh mat likho — interview mein wahi poochha jata hai.</p>
  <div id="rsPrev"></div>`;
- window.rsGo=function(){
-  const raw=id=>$(id).value.trim();
+ const IDS=['rsName','rsRole','rsEmail','rsPhone','rsCity','rsLinkedin','rsGithub','rsSum','rsEdu','rsSkills','rsProj','rsExp','rsAch','rsLang'];
+ IDS.forEach(id=>{if(st.f[id])$(id).value=st.f[id];});
+ const raw=id=>$(id).value.trim();
+ const lines=id=>raw(id).split('\n').map(s=>s.replace(/^\s*(?:[•\-*]|\d+[.)])\s*/,'').trim()).filter(Boolean);
+ const csv=id=>{const seen={},out=[];raw(id).split(/[,;]/).forEach(s=>{s=s.trim();const k=s.toLowerCase();if(s&&!seen[k]){seen[k]=1;out.push(s);}});return out;};
+ const normLink=v=>{v=v.trim().replace(/\s+/g,'');if(!v)return '';if(!/^https?:\/\//i.test(v))v='https://'+v;return v;};
+ const linkOk=v=>{if(!v)return true;try{const u=new URL(normLink(v));return /\./.test(u.hostname)&&u.hostname.length>3;}catch(e){return false;}};
+ const phoneState=()=>{const v=raw('rsPhone');if(!v)return 'empty';const d=v.replace(/\D/g,'');
+  const ten=d.length===10?d:(d.length===12&&d.startsWith('91')?d.slice(2):(d.length===11&&d.startsWith('0')?d.slice(1):''));
+  if(ten)return /^[6-9]/.test(ten)?'ok':'badstart';
+  return d.length>=10&&d.length<=15&&/^\+?[\d\s()-]+$/.test(v)?'intl':'bad';};
+ function build(){
   const g=id=>esc(raw(id));
-  const fail=(id,msg)=>{window._rsHtml='';window._rsName='';$('rsPrev').innerHTML='';$('rsMsg').textContent=msg;toast(msg);if($(id)&&$(id).focus)$(id).focus();return false;};
-  if(!raw('rsName'))return fail('rsName','Pehle apna naam likho — bina naam ke resume nahi banega');
-  if(raw('rsEmail')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw('rsEmail')))return fail('rsEmail','Email sahi likho, jaise name@gmail.com');
-  const phoneDigits=raw('rsPhone').replace(/\D/g,'');
-  if(raw('rsPhone')&&(!/^\+?[\d\s()-]{7,18}$/.test(raw('rsPhone'))||phoneDigits.length<10||phoneDigits.length>15))return fail('rsPhone','Phone number sahi likho — 10 se 15 ank, shuru mein + chalega');
-  const skills=g('rsSkills').split(',').map(s=>s.trim()).filter(Boolean);
-  const projs=g('rsProj').split('\n').map(s=>s.trim()).filter(Boolean);
-  const sum=g('rsSum').split('\n').map(s=>s.trim()).filter(Boolean).join('<br/>');
-  const card=`<div style="background:#fff;color:#111;border:1.5px solid var(--line);border-radius:14px;padding:26px;margin-top:16px;font-family:Georgia,serif">
-   <h2 style="font-family:Georgia,serif;font-size:1.6rem;margin-bottom:2px;color:#0a1730">${g('rsName')}</h2>
-   <p style="color:#0b4fd6;font-weight:700">${g('rsRole')||'Fresher'}</p>
-   <p style="font-size:.88rem;color:#444">${[g('rsEmail'),g('rsPhone'),g('rsCity')].filter(Boolean).join(' · ')}</p>
+  const skills=csv('rsSkills'),langs=csv('rsLang');
+  const edu=lines('rsEdu'),proj=lines('rsProj'),exp=lines('rsExp'),ach=lines('rsAch');
+  const sum=lines('rsSum').join(' ');
+  const li=normLink(raw('rsLinkedin')),gh=normLink(raw('rsGithub'));
+  const contact=[g('rsEmail'),g('rsPhone'),g('rsCity')].filter(Boolean);
+  const linkLine=[li?esc(li.replace(/^https?:\/\/(www\.)?/,'')):'',gh?esc(gh.replace(/^https?:\/\/(www\.)?/,'')):''].filter(Boolean);
+  const sec=(t,body)=>body?`<h4 style="color:#0a1730;margin:14px 0 4px;font-size:.92rem;letter-spacing:.04em">${t}</h4>${body}`:'';
+  const bullets=a=>a.map(p=>`<p style="font-size:.93rem;margin:3px 0">• ${esc(p)}</p>`).join('');
+  const html=`<div style="background:#fff;color:#111;border:1.5px solid var(--line);border-radius:14px;padding:26px;margin-top:16px;font-family:Georgia,serif">
+   <h2 style="font-family:Georgia,serif;font-size:1.6rem;margin:0 0 2px;color:#0a1730">${g('rsName')||'Tumhara Naam'}</h2>
+   <p style="color:#0b4fd6;font-weight:700;margin:0">${g('rsRole')||'Fresher'}</p>
+   ${contact.length?`<p style="font-size:.88rem;color:#444;margin:4px 0 0">${contact.join(' · ')}</p>`:''}
+   ${linkLine.length?`<p style="font-size:.88rem;color:#444;margin:2px 0 0">${linkLine.join(' · ')}</p>`:''}
    <hr style="border:0;border-top:2px solid #0b4fd6;margin:14px 0"/>
-   ${sum?`<h4 style="color:#0a1730;margin:12px 0 4px">SUMMARY</h4><p style="font-size:.93rem">${sum}</p>`:''}
-   ${g('rsEdu')?`<h4 style="color:#0a1730;margin:14px 0 4px">EDUCATION</h4><p style="font-size:.93rem">${g('rsEdu')}</p>`:''}
-   ${skills.length?`<h4 style="color:#0a1730;margin:14px 0 4px">SKILLS</h4><p style="font-size:.93rem">${skills.join(' · ')}</p>`:''}
-   ${projs.length?`<h4 style="color:#0a1730;margin:14px 0 4px">PROJECTS</h4>`+projs.map(p=>`<p style="font-size:.93rem;margin:3px 0">• ${p}</p>`).join(''):''}
+   ${sec('SUMMARY',sum?`<p style="font-size:.93rem;margin:0">${esc(sum)}</p>`:'')}
+   ${sec('EDUCATION',bullets(edu))}
+   ${sec('SKILLS',skills.length?`<p style="font-size:.93rem;margin:0">${skills.map(esc).join(' · ')}</p>`:'')}
+   ${sec('PROJECTS',bullets(proj))}
+   ${sec('EXPERIENCE',bullets(exp))}
+   ${sec('ACHIEVEMENTS &amp; CERTIFICATIONS',bullets(ach))}
+   ${sec('LANGUAGES',langs.length?`<p style="font-size:.93rem;margin:0">${langs.map(esc).join(' · ')}</p>`:'')}
   </div>`;
-  $('rsPrev').innerHTML=card+'<div class="btnrow"><button class="btn btn-brand" onclick="rsDl()">Resume File Download Karo</button></div>';
-  $('rsMsg').textContent='Preview taiyaar hai — details badlo to Download dabane par file fresh details se banegi.';
-  window._rsHtml=card;window._rsName=raw('rsName');return true;};
- window.rsDl=function(){if(!rsGo())return;
+  const T=[];
+  T.push(raw('rsName')||'Tumhara Naam',raw('rsRole')||'Fresher');
+  if(contact.length)T.push([raw('rsEmail'),raw('rsPhone'),raw('rsCity')].filter(Boolean).join(' | '));
+  if(linkLine.length)T.push([li,gh].filter(Boolean).join(' | '));
+  const tsec=(t,body)=>{if(body){T.push('',t,body);}};
+  tsec('SUMMARY',sum);tsec('EDUCATION',edu.map(x=>'- '+x).join('\n'));
+  tsec('SKILLS',skills.join(', '));tsec('PROJECTS',proj.map(x=>'- '+x).join('\n'));
+  tsec('EXPERIENCE',exp.map(x=>'- '+x).join('\n'));
+  tsec('ACHIEVEMENTS & CERTIFICATIONS',ach.map(x=>'- '+x).join('\n'));
+  tsec('LANGUAGES',langs.join(', '));
+  const text=T.join('\n');
+  /* completeness checklist — wazan kul 100 */
+  const ps=phoneState();
+  const items=[
+   [!!raw('rsName'),15,'naam'],[!!raw('rsRole'),5,'role/target'],
+   [/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw('rsEmail')),10,'sahi email'],
+   [ps==='ok'||ps==='intl',10,'sahi phone number'],[!!raw('rsCity'),5,'city'],
+   [!!(li||gh),10,'LinkedIn ya GitHub link'],[sum.length>=40,10,'2–3 line summary'],
+   [edu.length>0,10,'education'],[skills.length>=5,10,'kam se kam 5 skills'],
+   [proj.length>0,10,'kam se kam 1 project'],
+   [exp.length>0||ach.length>0||langs.length>0,5,'experience/achievement/language']];
+  let score=0;const missing=[];
+  items.forEach(it=>{if(it[0])score+=it[1];else missing.push(it[2]);});
+  const warn=[];
+  if(raw('rsEmail')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw('rsEmail')))warn.push('email ka format galat lag raha hai');
+  if(ps==='badstart')warn.push('10 ank wala number 6–9 se shuru hona chahiye, number dobara dekho');
+  else if(ps==='bad')warn.push('phone number sahi nahi lag raha (10 ank, ya +91 ke saath)');
+  if(raw('rsLinkedin')&&!linkOk(raw('rsLinkedin')))warn.push('LinkedIn link sahi nahi lag raha');
+  else if(li&&!/linkedin\.com/i.test(li))warn.push('LinkedIn wale khaane mein linkedin.com wala link hona chahiye');
+  if(raw('rsGithub')&&!linkOk(raw('rsGithub')))warn.push('GitHub/Portfolio link sahi nahi lag raha');
+  if(sum.length>420)warn.push('summary bahut lambi hai ('+sum.length+' akshar) — 2–3 line kaafi hai');
+  if(skills.length>25)warn.push(skills.length+' skills bahut zyada hain — sabse sahi 8–15 rakho');
+  const dupRaw=raw('rsSkills').split(/[,;]/).map(s=>s.trim()).filter(Boolean).length;
+  if(dupRaw>skills.length)warn.push('dohri (duplicate) skill hata di gayi hai');
+  const words=text.split(/\s+/).filter(Boolean).length;
+  if(words>650)warn.push('resume lagbhag '+words+' shabdon ka hai — fresher ke liye ek page (lagbhag 450–600 shabd) behtar rehta hai');
+  return {html:html,text:text,score:score,missing:missing,warn:warn,words:words};
+ }
+ function render(){
+  IDS.forEach(id=>{st.f[id]=$(id).value;});
+  const b=build();
+  $('rsPrev').innerHTML=b.html;
+  $('rsBar').style.width=b.score+'%';
+  $('rsBarWrap').setAttribute('aria-valuenow',b.score);
+  let m='Resume '+b.score+'% poora hai ('+b.words+' shabd).';
+  if(b.missing.length)m+=' Baaki: '+b.missing.join(', ')+'.';
+  else m+=' Sab zaroori hisse bhar gaye — download se pehle ek baar padh lo.';
+  if(b.warn.length)m+=' Dhyaan do: '+b.warn.join('; ')+'.';
+  $('rsMsg').textContent=m;
+  window._rsHtml=b.html;window._rsText=b.text;window._rsName=raw('rsName');
+  return b;
+ }
+ function validate(){
+  const fail=(id,msg)=>{toast(msg);$('rsMsg').textContent=msg;if($(id)&&$(id).focus)$(id).focus();return false;};
+  if(!raw('rsName'))return fail('rsName','Pehle apna naam likho — bina naam ke resume nahi banega');
+  if(raw('rsName').length<3)return fail('rsName','Poora naam likho, sirf '+raw('rsName').length+' akshar se resume nahi banta');
+  if(raw('rsEmail')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw('rsEmail')))return fail('rsEmail','Email sahi likho, jaise name@gmail.com');
+  const ps=phoneState();
+  if(ps==='badstart')return fail('rsPhone','Phone number 6–9 se shuru hone wala 10 ank ka hona chahiye — number dobara dekho');
+  if(ps==='bad')return fail('rsPhone','Phone number sahi likho — 10 ank, ya +91 ke saath');
+  if(raw('rsLinkedin')&&!linkOk(raw('rsLinkedin')))return fail('rsLinkedin','LinkedIn link sahi likho, jaise linkedin.com/in/tumhara-naam');
+  if(raw('rsGithub')&&!linkOk(raw('rsGithub')))return fail('rsGithub','GitHub/Portfolio link sahi likho, jaise github.com/tumhara-naam');
+  return true;
+ }
+ window.rsDl=function(){render();if(!validate())return;
   const slug=(window._rsName||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-  const full='<!doctype html><html><head><meta charset="utf-8"><title>Resume — '+esc(window._rsName)+'</title></head><body style="margin:0;padding:20px;background:#fff">'+window._rsHtml.replace(/var\(--line\)/g,'#ccc')+'</body></html>';
-  download((slug?'resume-'+slug:'resume')+'.html',full,'text/html');toast('Resume download ho gaya — browser mein kholkar print/PDF kar sakte ho');};
- /* detail badle to preview purana ho jata hai — saaf batao, warna student purana
-    preview dekhkar samjhega nayi detail jud gayi (download waise bhi fresh banta hai) */
- ['rsName','rsRole','rsEmail','rsPhone','rsCity','rsEdu','rsSkills','rsProj','rsSum'].forEach(id=>$(id).addEventListener('input',()=>{
-  if($('rsPrev').innerHTML)$('rsMsg').textContent='Details badal gayi hain — neeche wala preview purana hai. "Resume Preview Dekho" dobara dabao; Download dabane par file fresh details se banegi.';}));
+  const full='<!doctype html><html><head><meta charset="utf-8"><title>Resume — '+esc(window._rsName)+'</title><style>@page{margin:14mm}body{margin:0;padding:20px;background:#fff}</style></head><body>'+window._rsHtml.replace(/var\(--line\)/g,'#ccc')+'</body></html>';
+  download((slug?'resume-'+slug:'resume')+'.html',full,'text/html');
+  toast('Resume download ho gaya — browser mein kholkar Print → Save as PDF kar sakte ho');};
+ window.rsPrint=function(){render();if(!validate())return;
+  const w=window.open('','_blank');
+  if(!w){toast('Print wali khidki browser ne rok di — pehle Resume File Download karo, phir use kholkar print karo');return;}
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Resume — '+esc(window._rsName)+'</title><style>@page{margin:14mm}body{margin:0;padding:10px;background:#fff}</style></head><body>'+window._rsHtml.replace(/var\(--line\)/g,'#ccc')+'<script>window.onload=function(){setTimeout(function(){window.print();},300);};</'+'script></body></html>');
+  w.document.close();toast('Print khidki khul gayi — waha Save as PDF chun sakte ho');};
+ window.rsCopy=function(){render();if(!validate())return;
+  copyText(window._rsText,'Plain text resume copy ho gaya — company form/ATS mein paste kar sakte ho');};
+ let armClear=0,armEx=0;
+ window.rsClear=function(){
+  if(!IDS.some(id=>raw(id))){toast('Pehle se khaali hai');return;}
+  if(Date.now()-armClear>3500){armClear=Date.now();$('rsClearBtn').textContent='Pakka saaf karun? Phir dabao';
+   setTimeout(()=>{const b=$('rsClearBtn');if(b)b.textContent='Saaf Karo';},3600);return;}
+  armClear=0;$('rsClearBtn').textContent='Saaf Karo';
+  IDS.forEach(id=>{$(id).value='';st.f[id]='';});render();toast('Resume saaf ho gaya');};
+ window.rsExample=function(){
+  if(IDS.some(id=>raw(id))&&Date.now()-armEx>3500){armEx=Date.now();$('rsExBtn').textContent='Tumhari details hat jayengi — pakka? Phir dabao';
+   setTimeout(()=>{const b=$('rsExBtn');if(b)b.textContent='Udaharan Bharo';},3600);return;}
+  armEx=0;$('rsExBtn').textContent='Udaharan Bharo';
+  const ex={rsName:'Aarav Kumar',rsRole:'Software Developer Intern',rsEmail:'aarav.kumar@example.com',rsPhone:'98765 43210',rsCity:'Lucknow, UP',rsLinkedin:'linkedin.com/in/aarav-kumar-example',rsGithub:'github.com/aarav-kumar-example',rsSum:'Final-year B.Tech CSE student, Java, DSA aur DBMS mein mazboot. Do project banaye hain aur ab internship mein asal product par kaam seekhna hai.',rsEdu:'B.Tech CSE — ABC Institute of Technology, AKTU · CGPA 8.4 · 2022–2026\nClass XII (UP Board) — 82% · 2022',rsSkills:'Java, DSA, DBMS, SQL, HTML, CSS, JavaScript, Git',rsProj:'Student Portal — login, dashboard aur result module banaya (Java + MySQL)\nLibrary App — book search aur issue/return record (HTML, CSS, JavaScript)',rsExp:'',rsAch:'Smart India Hackathon finalist · 2025',rsLang:'Hindi, English'};
+  IDS.forEach(id=>{$(id).value=ex[id]||'';});
+  render();toast('Udaharan bhar diya — ye nakli details hain, apni asal details se badal lena');};
+ let deb=null;
+ IDS.forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(render,300);}));
+ render();
 };
 
 /* ---- KEYWORD MATCH ---- */
@@ -4621,21 +5446,242 @@ TOOL_FN.keyword=function(el){
 
 /* ---- HR Q&A ---- */
 TOOL_FN.hrqa=function(el){
+ /* Har sawal: [category, sawal, sujhaya samay second, jawab ka framework, kya na karein].
+    Ye aam HR sawalon ke framework hain — kisi company ke asal sawal ya pakke
+    jawab nahi. Apni asal kahani hi bolo; jhoothi strength/project/salary vaada
+    interview mein pakda jata hai. */
  const QA=[
-  ['"Tell me about yourself."','Structure: Present → Past → Future. "Main abhi final-year B.Tech CSE student hun (present). Maine college mein X project aur Y internship kiya (past). Ab main aisi role dhoondh raha hun jahan main Z skill ko aur gehra kar sakoon (future)." 60–90 second mein khatam karo, resume dobara mat padho.'],
-  ['"Tumhari sabse badi weakness kya hai?"','Asli weakness batao + uspar kya kar rahe ho. Jaise: "Pehle main public speaking mein hesitate karta tha — isiliye maine college fest mein anchoring aur do presentations lead ki, ab kaafi comfortable hun." "Main perfectionist hun" wala ghisa-pita jawab avoid karo.'],
-  ['"Hum tumhe hi kyun hire karein?"','Apni 2–3 strengths ko JD ki needs se jodo. "Is role ko Java aur SQL chahiye — mere dono projects isi stack par hain, aur maine DBMS mein distinction score kiya hai." Apne baare mein nahi, unki problem ke baare mein baat karo.'],
-  ['"5 saal baad khud ko kaha dekhte ho?"','Growth + commitment dono dikhao: "5 saal mein main is domain mein ek strong engineer banna chahta hun jo poora module own kare — aur usi ke liye main aaj se DSA aur system design par kaam kar raha hun." "Apni company kholunga" mat bolo.'],
-  ['"Tumhare koi sawal hain humse?"','Hamesha 2 sawal ready rakho: "Is role mein pehle 6 mahine mein success kaisa dikhega?" aur "Team ka structure aur mentorship kaisa hota hai?" Sawal na poochhna = interest ki kami lagti hai.'],
-  ['"Salary expectation kya hai?"','Fresher ke liye: "Main company ke fresher band ke hisaab se comfortable hun; mere liye pehle role aur seekhne ka scope zyada important hai." Agar number dena pade to pehle us company ka fresher package research karke range do.'],
-  ['"Backlog / kam CGPA ke baare mein poochha to?"','Bahana mat banao. Sach batao, wajah ek line mein, aur phir sudhaar ka proof: "Us semester personal reasons se ek backlog aaya tha, lekin agle semester mein maine use clear karke CGPA 7.2 se 8.4 tak sudhara." Improvement ki kahani kamzori se zyada strong hoti hai.']
+  ['Shuruaat','"Tell me about yourself."',90,'Structure: Present → Past → Future. "Main abhi final-year B.Tech student hun (present). College mein maine ek project aur ek internship/training kiya (past). Ab main aisi role dhoondh raha hun jahan main apni skill aur gehra kar sakoon (future)." Naam, branch, ek project, ek skill — bas itna.','Poora resume dobara mat padho, aur ghar-parivar ki lambi kahani mat sunao.'],
+  ['Shuruaat','"Hum tumhe hi kyun hire karein?"',90,'Apni 2–3 strengths ko JD (job description) ki needs se jodo: "Is role ko Java aur SQL chahiye — mere dono projects isi stack par hain, aur DBMS mein mere acche marks aaye hain." Apne baare mein nahi, unki problem ke baare mein baat karo.','"Main bahut mehnati hun" jaisi bina-proof baat mat bolo — har daave ke peeche ek example rakho.'],
+  ['Shuruaat','"Isi company mein kyun aana chahte ho?"',60,'Company ke baare mein 2 asal baatein pehle se padh kar jao — woh kya banati hai, kis technology/domain mein kaam karti hai — phir use apni skill se jodo: "Aapki team fintech par kaam karti hai aur mera project bhi payment system par tha."','"Badi company hai, salary acchi hai" mat bolo; bina research ke gaya jawab turant pakda jata hai.'],
+  ['Taakat-Kamzori','"Tumhari sabse badi strength kya hai?"',60,'Ek strength + ek chhota proof: "Main nayi cheez jaldi seekhta hun — pichhle semester maine khud se React seekh kar project ka frontend banaya tha." Strength wahi chuno jo role ke kaam aaye.','Teen-chaar strengths ki list mat ginnao; ek strength, ek example — yahi yaad rehta hai.'],
+  ['Taakat-Kamzori','"Tumhari sabse badi weakness kya hai?"',60,'Asli kamzori batao + uspar kya kar rahe ho: "Pehle main public speaking mein hesitate karta tha — isiliye maine college fest mein anchoring aur do presentations lead ki, ab kaafi comfortable hun." Sudhaar ki kahani kamzori se zyada strong hoti hai.','"Main perfectionist hun" wala ghisa-pita jawab, ya role ke liye zaroori skill ko hi kamzori batana — dono se bacho.'],
+  ['Taakat-Kamzori','"Apni sabse badi achievement batao."',90,'STAR tareeka: Situation (kya haalat thi) → Task (tumhara kaam) → Action (tumne kya kiya) → Result (kya nikla, number mein ho to aur accha). Jaise hackathon, project, ya mushkil subject mein sudhaar.','Sirf "maine project banaya" mat bolo — tumhari apni bhoomika aur result saaf batao, team ka kaam apna mat batao.'],
+  ['Anubhav','"Apne project ke baare mein batao."',120,'Kram rakho: problem kya thi → technology kyun chuni → tumne khud kya banaya → sabse mushkil hissa aur uska hal → aage kya sudharoge. Interviewer aksar yahi se technical sawal nikalta hai, isliye apne project ki har line samajh kar jao.','Jo technology asal mein use nahi ki, use project mein mat jodo — ek gehra sawal aur jhooth pakda jayega.'],
+  ['Anubhav','"Team mein kisi se matbhed ho to kya karoge?"',60,'Pehle dusre ki baat poori suno, kaam ko vyakti se alag rakho, data/example se apni baat rakho, phir bhi na bane to team lead se faisla karwao. Ek chhota asal example ho to woh bhi do — jaise project mein design par behes aur aakhir mein test karke faisla.','"Main apni baat manwa kar rehta hun" ya purane saathi ki burai — dono galat sanket dete hain.'],
+  ['Anubhav','"Kabhi fail hue ho? Usse kya seekha?"',90,'Ek asal chhoti nakami chuno, zimmedari lo, aur seekh batao: "Pehle hackathon mein humne scope bahut bada rakha aur kuch poora nahi hua — tabse main kaam ko chhote hisso mein baant kar pehle chalta-hua version banata hun."','Bahana mat banao aur dusron ko dosh mat do; "kabhi fail hi nahi hua" bhi vishwas nahi dilata.'],
+  ['Anubhav','"Deadline paas ho aur kaam bacha ho to?"',60,'Pehle kaam ko priority mein baanto — jo sabse zaroori hai woh pehle, phir team/lead ko samay par batao ki kya ho jayega aur kya nahi, taaki aakhri ghante mein surprise na mile. Chup chaap raat bhar jaagna hi ekmatra jawab nahi hai.','"Main bina soye kaam poora kar dunga" wala vaada mat karo — samay par batana bhi ek skill hai.'],
+  ['Bhavishya','"5 saal baad khud ko kahan dekhte ho?"',60,'Growth + commitment dono dikhao: "5 saal mein main is domain mein ek strong engineer banna chahta hun jo poora module own kare — usi ke liye main aaj se DSA aur system design par kaam kar raha hun."','"Apni company kholunga" ya "2 saal mein job badal lunga" mat bolo.'],
+  ['Bhavishya','"Aage padhai (M.Tech/MBA) ka plan hai?"',60,'Jo sach hai wahi bolo. Plan nahi hai to: "Abhi mera dhyaan kaam seekhne par hai; aage zarurat padi to job ke saath padhai sochunga." Plan hai to samay aur wajah saaf batao, taaki company ko lage nahi ki tum turant chhod doge.','Jhootha "kabhi nahi padhunga" mat bolo — baad mein baat ulta padti hai.'],
+  ['Salary-Location','"Salary expectation kya hai?"',60,'Fresher ke liye: "Main company ke fresher band ke hisaab se comfortable hun; mere liye pehle role aur seekhne ka scope zyada important hai." Number dena pade to pehle us company ka fresher package research karke ek range do, ek hi number par mat ado.','Bina research ke bahut bada ya bahut chhota number mat bolo, aur pehle hi sawal mein salary mat poochho.'],
+  ['Salary-Location','"Dusre sheher jaakar kaam kar sakte ho?"',30,'Jo sach mein chalega wahi bolo. Chalega to saaf haan bolo; koi asal rukawat hai (ghar ki zimmedari, ilaaj) to imaandari se batao aur ye bhi ki kab tak sambhav hoga.','Jhoothi haan bolkar joining ke samay mana karna sabse bura hota hai — offer bhi jata hai, bharosa bhi.'],
+  ['Salary-Location','"Night shift / bond chalega?"',30,'Shift, bond aur notice period ki shartein pehle poori samjho — kitne saal ka bond, beech mein chhodne par kya hoga — phir jo sach mein nibha sakte ho wahi haan bolo. Samajh na aaye to wahi poochh lo, ye galat nahi lagta.','Bina padhe/samjhe kisi shart par haan mat bolo; baad mein wahi shart sabse badi pareshani banti hai.'],
+  ['Mushkil Sawal','"Backlog / kam CGPA ke baare mein poochha to?"',90,'Bahana mat banao. Sach ek line mein, wajah ek line mein, phir sudhaar ka proof: "Us semester personal reasons se ek backlog aaya tha, lekin agle semester mein maine use clear karke CGPA 7.2 se 8.4 tak sudhara." Improvement ki kahani kamzori se zyada strong hoti hai.','Marks chhupao mat aur teacher/college ko dosh mat do — marksheet waise bhi saamne aayegi.'],
+  ['Mushkil Sawal','"Experience nahi hai / gap kyun hai?"',90,'Gap ki wajah saaf aur chhoti rakho, phir batao us samay mein kya seekha — course, project, taiyaari. Fresher ho to project/internship ko hi experience ki tarah batao: kya banaya, kya seekha, kya result aaya.','Gap ko chhupane ke liye jhoothi internship ya nakli certificate kabhi mat banao — background check mein pakda jata hai aur offer radd ho jata hai.'],
+  ['Mushkil Sawal','"Tumhare koi sawal hain humse?"',60,'Hamesha 2 sawal ready rakho: "Is role mein pehle 6 mahine mein success kaisa dikhega?" aur "Team ka structure aur mentorship kaisa hota hai?" Ye sawal dikhate hain ki tum kaam ko lekar gambhir ho.','"Koi sawal nahi" mat bolo — interest ki kami lagti hai. Salary/chhutti wala sawal yahan pehla sawal mat banao.']
  ];
- el.innerHTML=QA.map(([q,a])=>`
-  <details class="hrqa">
-   <summary>${esc(q)}</summary>
-   <p>${esc(a)}</p>
-  </details>`).join('')+
-  '<p class="note">Tip: Har jawab ko awaaz mein bolkar 2–3 baar practice karo. Interview se pehle Pomodoro timer laga kar 25 minute sirf HR practice — kaam karega.</p>';
+ const CATS=['Sab','Shuruaat','Taakat-Kamzori','Anubhav','Bhavishya','Salary-Location','Mushkil Sawal'];
+ const st=window._hrState||(window._hrState={cat:'Sab',filter:'sab',marks:{},pos:0,shuffle:false,seed:3,search:'',show:false,mode:'practice',dur:90,open:{}});
+ const key=it=>it.i;
+ const allItems=()=>QA.map((r,i)=>({i:i,cat:r[0],q:r[1],sec:r[2],a:r[3],avoid:r[4]}));
+ const list=()=>{
+  let a=allItems().filter(it=>st.cat==='Sab'||it.cat===st.cat);
+  if(st.filter==='baaki')a=a.filter(it=>!st.marks[key(it)]);
+  else if(st.filter==='dobara')a=a.filter(it=>st.marks[key(it)]==='dobara');
+  else if(st.filter==='taiyaar')a=a.filter(it=>st.marks[key(it)]==='taiyaar');
+  const q=st.search.trim().toLowerCase();
+  if(q)a=a.filter(it=>(it.q+' '+it.a+' '+it.avoid+' '+it.cat).toLowerCase().indexOf(q)>=0);
+  if(st.shuffle){let seed=st.seed;a=a.slice();for(let i=a.length-1;i>0;i--){seed=(seed*1103515245+12345)%2147483648;const j=seed%(i+1);const t=a[i];a[i]=a[j];a[j]=t;}}
+  return a;
+ };
+ el.innerHTML=`
+ <div class="modechips" id="hrCats" role="group" aria-label="HR sawal category chuno"></div>
+ <div class="modechips" id="hrFilters" role="group" aria-label="Sawal filter" style="margin-top:6px"></div>
+ <div class="frow" style="margin-top:6px"><div class="fld" style="flex:1"><label for="hrSearch">Sawal khojo (jaise salary, backlog, weakness)</label><input id="hrSearch" type="search" placeholder="Khoj shabd likho…" autocomplete="off"></div></div>
+ <div class="btnrow" style="justify-content:center">
+  <button class="btn btn-ghost" id="hrModeP" type="button" aria-pressed="true">Practice Mode</button>
+  <button class="btn btn-ghost" id="hrModeL" type="button" aria-pressed="false">Saare Sawal List</button>
+ </div>
+ <div id="hrPractice">
+  <div style="background:var(--navy);color:#fff;border-radius:18px;padding:24px;text-align:center">
+   <span style="font-size:.68rem;letter-spacing:.14em;font-weight:800;text-transform:uppercase;color:var(--gold)">HR Sawal · <span id="hrCatName"></span></span>
+   <p id="hrQ" style="font-size:1.28rem;font-weight:700;font-family:'Bricolage Grotesque',sans-serif;margin-top:12px;line-height:1.35"></p>
+   <p id="hrCount" style="color:var(--navy-muted);font-weight:700;font-size:.85rem;margin-top:10px"></p>
+   <div role="progressbar" id="hrBar" aria-label="HR taiyaari progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:8px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:12px;overflow:hidden"><div id="hrBarFill" style="height:100%;width:0%;background:var(--gold);border-radius:99px"></div></div>
+   <p id="hrProg" style="color:var(--navy-muted);font-weight:700;font-size:.85rem;margin-top:8px"></p>
+  </div>
+  <div class="result" id="hrA" aria-live="polite" style="display:none"></div>
+  <div class="btnrow" style="justify-content:center">
+   <button class="btn btn-ghost" id="hrPrev" type="button">← Pichhla</button>
+   <button class="btn btn-accent" id="hrShow" type="button">Framework Dekho</button>
+   <button class="btn btn-ghost" id="hrNext" type="button">Agla →</button>
+  </div>
+  <div class="btnrow" style="justify-content:center">
+   <button class="btn btn-ghost" id="hrKnown" type="button">✓ Taiyaar Hai</button>
+   <button class="btn btn-ghost" id="hrAgain" type="button">↻ Abhi Nahi — Dobara</button>
+   <button class="btn btn-ghost" id="hrShuffle" type="button" aria-pressed="false">Shuffle: Band</button>
+  </div>
+  <div style="background:var(--surface2);border:1.5px solid var(--line);border-radius:13px;padding:14px 16px;margin-top:10px;text-align:center">
+   <p style="font-weight:800;margin:0 0 4px">Bolkar Practice Timer</p>
+   <p id="hrSug" style="color:var(--muted);font-weight:700;font-size:.87rem;margin:0 0 8px"></p>
+   <p id="hrClock" style="font-size:2rem;font-weight:800;margin:0" aria-live="off">1:30</p>
+   <div role="progressbar" id="hrTBar" aria-label="Practice timer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" style="height:8px;border-radius:99px;background:var(--line);margin:10px 0;overflow:hidden"><div id="hrTBarFill" style="height:100%;width:100%;background:var(--teal);border-radius:99px"></div></div>
+   <div class="btnrow" style="justify-content:center;margin:0">
+    <button class="btn btn-ghost" type="button" data-hrdur="60">60 Second</button>
+    <button class="btn btn-ghost" type="button" data-hrdur="90">90 Second</button>
+    <button class="btn btn-ghost" type="button" data-hrdur="120">2 Minute</button>
+    <button class="btn btn-ghost" id="hrSugBtn" type="button">Is Sawal Ka Samay</button>
+   </div>
+   <div class="btnrow" style="justify-content:center">
+    <button class="btn btn-brand" id="hrTBtn" type="button">Timer Shuru Karo</button>
+    <button class="btn btn-ghost" id="hrTReset" type="button">Timer Reset</button>
+   </div>
+   <p id="hrTMsg" style="color:var(--muted);font-weight:700;font-size:.87rem;margin:6px 0 0">Timer chalakar jawab awaaz mein bolo — mann mein sochna aur bolna alag hota hai. Timer sirf samay batata hai, awaaz record nahi karta.</p>
+  </div>
+ </div>
+ <div id="hrList" style="display:none"></div>
+ <div class="btnrow" style="justify-content:center">
+  <button class="btn btn-ghost" id="hrCopy" type="button">Baaki Sawal Copy Karo</button>
+  <button class="btn btn-ghost" id="hrReset" type="button">Nishan Saaf Karo</button>
+ </div>
+ <p class="note">Ye aam HR sawalon ke <b>framework</b> hain — kisi company ke asal sawal ya ratne wale pakke jawab nahi. Har jawab mein apni asal kahani, apna project aur apne number rakho; jhoothi strength, nakli internship ya jhootha vaada (relocate/shift/bond) interview aur background check mein pakda jata hai. Keyboard: ← → sawal badlo, Space framework dikhao/chhupao. Nishan aur khoj sirf is session mein rehte hain — page band/refresh par reset ho jayenge.</p>`;
+ const FILTERS=[['sab','Sab'],['baaki','Baaki'],['dobara','Dobara'],['taiyaar','Taiyaar Hai']];
+ /* ---- bolkar practice timer ---- */
+ let left=st.dur,running=false,endAt=0;
+ const fmtT=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const drawTimer=()=>{
+  $('hrClock').textContent=fmtT(Math.max(0,left));
+  const pct=st.dur?Math.round(Math.max(0,left)/st.dur*100):0;
+  $('hrTBar').setAttribute('aria-valuenow',String(pct));
+  $('hrTBarFill').style.width=pct+'%';
+  $('hrTBtn').textContent=running?'Timer Roko':(left<st.dur&&left>0?'Timer Aage Chalao':'Timer Shuru Karo');
+ };
+ const stopTimer=reset=>{
+  running=false;endAt=0;
+  if(window._hrInt){clearInterval(window._hrInt);window._hrInt=null;}
+  if(reset)left=st.dur;
+  if($('hrClock'))drawTimer();
+ };
+ const tick=()=>{
+  if(!$('hrClock')){stopTimer(false);return;}
+  left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  if(left<=0){
+   stopTimer(false);left=0;drawTimer();
+   $('hrTMsg').textContent='Samay poora ho gaya — ab "Framework Dekho" dabakar apna jawab milao, phir Taiyaar ya Dobara nishan lagao.';
+   toast('Practice samay poora ho gaya');
+   return;
+  }
+  drawTimer();
+ };
+ const draw=()=>{
+  const hadFocus=$('hrCats').contains(document.activeElement)||$('hrFilters').contains(document.activeElement);
+  const focusId=document.activeElement&&document.activeElement.id;
+  $('hrCats').innerHTML=CATS.map(c=>`<button class="${c===st.cat?'on':''}" aria-pressed="${c===st.cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  $('hrCats').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.cat=b.dataset.c;st.pos=0;st.show=false;stopTimer(true);draw();});
+  $('hrFilters').innerHTML=FILTERS.map(f=>`<button class="${f[0]===st.filter?'on':''}" aria-pressed="${f[0]===st.filter}" data-f="${f[0]}">${f[1]}</button>`).join('');
+  $('hrFilters').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.filter=b.dataset.f;st.pos=0;st.show=false;stopTimer(true);draw();});
+  if(hadFocus&&focusId){const b=$(focusId).querySelector('button.on');if(b)b.focus();}
+  $('hrModeP').setAttribute('aria-pressed',String(st.mode==='practice'));
+  $('hrModeL').setAttribute('aria-pressed',String(st.mode==='list'));
+  $('hrModeP').className='btn '+(st.mode==='practice'?'btn-brand':'btn-ghost');
+  $('hrModeL').className='btn '+(st.mode==='list'?'btn-brand':'btn-ghost');
+  $('hrPractice').style.display=st.mode==='practice'?'block':'none';
+  $('hrList').style.display=st.mode==='list'?'block':'none';
+  const scope=allItems().filter(it=>st.cat==='Sab'||it.cat===st.cat);
+  const known=scope.filter(it=>st.marks[key(it)]==='taiyaar').length;
+  const again=scope.filter(it=>st.marks[key(it)]==='dobara').length;
+  const pct=scope.length?Math.round(known/scope.length*100):0;
+  $('hrBar').setAttribute('aria-valuenow',String(pct));
+  $('hrBarFill').style.width=pct+'%';
+  $('hrProg').textContent='Taiyaari: '+known+'/'+scope.length+' taiyaar hai ('+pct+'%) · dobara wale '+again+' · baaki '+(scope.length-known-again);
+  $('hrShuffle').textContent='Shuffle: '+(st.shuffle?'Chalu':'Band');
+  $('hrShuffle').setAttribute('aria-pressed',String(st.shuffle));
+  const a=list();
+  if(st.pos>=a.length)st.pos=Math.max(0,a.length-1);
+  const emptyMsg=st.search.trim()?'Is khoj par koi sawal nahi mila — shabd badal kar dekho.':(st.filter==='baaki'?'Baaki koi sawal nahi — is hisse ki taiyaari poori!':st.filter==='dobara'?'Dobara wala koi sawal nahi — pehle kisi sawal par "Abhi Nahi" lagao.':st.filter==='taiyaar'?'Abhi koi sawal "Taiyaar Hai" nahi laga hai.':'Koi sawal nahi hai.');
+  if(st.mode==='list'){
+   $('hrList').innerHTML=a.length?a.map(it=>{
+    const mk=st.marks[key(it)];
+    return `<details class="hrqa" data-hrk="${it.i}"${st.open[it.i]?' open':''}>
+     <summary>${esc(it.q)} <span style="color:var(--muted);font-size:.8rem;font-weight:700">${esc(it.cat)}${mk==='taiyaar'?' · ✓ Taiyaar':mk==='dobara'?' · ↻ Dobara':''}</span></summary>
+     <p><b>Framework:</b> ${esc(it.a)}<br/><br/><b style="color:var(--danger)">Kya na karein:</b> ${esc(it.avoid)}<br/><span style="color:var(--muted);font-weight:700">Sujhaya samay: lagbhag ${it.sec} second mein jawab khatam karo.</span></p>
+     <div class="btnrow" style="padding-bottom:12px">
+      <button class="btn btn-ghost" type="button" data-hrmark="taiyaar" data-hrk="${it.i}">✓ Taiyaar Hai</button>
+      <button class="btn btn-ghost" type="button" data-hrmark="dobara" data-hrk="${it.i}">↻ Abhi Nahi — Dobara</button>
+     </div>
+    </details>`;
+   }).join(''):'<div class="result" style="display:block">'+esc(emptyMsg)+'</div>';
+   $('hrList').querySelectorAll('details').forEach(d=>{d.ontoggle=()=>{st.open[d.dataset.hrk]=d.open;};});
+   $('hrList').querySelectorAll('[data-hrmark]').forEach(b=>b.onclick=()=>{st.marks[b.dataset.hrk]=b.dataset.hrmark;draw();});
+   return;
+  }
+  const dis=a.length===0;
+  ['hrPrev','hrNext','hrShow','hrKnown','hrAgain','hrTBtn','hrTReset','hrSugBtn'].forEach(id=>{$(id).disabled=dis;});
+  el.querySelectorAll('[data-hrdur]').forEach(b=>{b.disabled=dis;});
+  if(dis){
+   $('hrCatName').textContent=st.cat;
+   $('hrQ').textContent=emptyMsg;
+   $('hrCount').textContent='';
+   $('hrSug').textContent='';
+   $('hrA').style.display='none';$('hrShow').textContent='Framework Dekho';
+   drawTimer();
+   return;
+  }
+  const it=a[st.pos],mk=st.marks[key(it)];
+  $('hrCatName').textContent=it.cat+(mk==='taiyaar'?' · ✓ Taiyaar Hai':mk==='dobara'?' · ↻ Dobara':'');
+  $('hrQ').textContent=it.q;
+  $('hrCount').textContent='Sawal '+(st.pos+1)+' / '+a.length+(st.shuffle?' (shuffle kram)':'');
+  $('hrSug').textContent='Is sawal ka sujhaya samay: lagbhag '+it.sec+' second. Timer abhi '+fmtT(st.dur)+' par set hai.';
+  if(st.show){
+   $('hrA').innerHTML='<b>Framework:</b> '+esc(it.a)+'<br/><br/><b style="color:var(--danger)">Kya na karein:</b> '+esc(it.avoid);
+   $('hrA').style.display='block';$('hrShow').textContent='Framework Chhupao';
+  }else{$('hrA').style.display='none';$('hrShow').textContent='Framework Dekho';}
+  drawTimer();
+ };
+ const step=d=>{const a=list();if(!a.length)return;st.pos=(st.pos+d+a.length)%a.length;st.show=false;stopTimer(true);draw();};
+ const mark=v=>{
+  const a=list();if(!a.length)return;
+  st.marks[key(a[st.pos])]=v;st.show=false;stopTimer(true);
+  /* Baaki/Dobara filter mein nishan lagte hi sawal list se hat sakta hai —
+     pos wahi rakho taaki agla sawal apne aap saamne aaye. */
+  if(st.filter==='sab'||st.filter==='taiyaar')st.pos=Math.min(st.pos+1,Math.max(0,list().length-1));
+  draw();
+ };
+ $('hrShow').onclick=()=>{st.show=!st.show;draw();};
+ $('hrPrev').onclick=()=>step(-1);
+ $('hrNext').onclick=()=>step(1);
+ $('hrKnown').onclick=()=>mark('taiyaar');
+ $('hrAgain').onclick=()=>mark('dobara');
+ $('hrShuffle').onclick=()=>{st.shuffle=!st.shuffle;if(st.shuffle)st.seed=(st.seed*31+7)%2147483647||1;st.pos=0;st.show=false;stopTimer(true);draw();};
+ $('hrModeP').onclick=()=>{st.mode='practice';draw();};
+ $('hrModeL').onclick=()=>{st.mode='list';stopTimer(true);draw();};
+ $('hrSearch').value=st.search;
+ $('hrSearch').oninput=e=>{st.search=e.target.value;st.pos=0;st.show=false;stopTimer(true);draw();};
+ el.querySelectorAll('[data-hrdur]').forEach(b=>b.onclick=()=>{st.dur=+b.dataset.hrdur;stopTimer(true);$('hrTMsg').textContent='Timer '+fmtT(st.dur)+' par set ho gaya — "Timer Shuru Karo" dabakar bolna shuru karo.';draw();});
+ $('hrSugBtn').onclick=()=>{
+  const a=list();if(!a.length)return;
+  st.dur=a[st.pos].sec;stopTimer(true);
+  $('hrTMsg').textContent='Is sawal ke sujhaye samay ('+fmtT(st.dur)+') par timer set ho gaya.';
+  draw();
+ };
+ $('hrTBtn').onclick=()=>{
+  if(running){left=Math.max(0,Math.ceil((endAt-Date.now())/1000));stopTimer(false);$('hrTMsg').textContent='Timer ruka hai — '+fmtT(left)+' bacha hai. "Timer Aage Chalao" se wahi se chalega.';drawTimer();return;}
+  if(left<=0)left=st.dur;
+  running=true;endAt=Date.now()+left*1000;
+  if(window._hrInt)clearInterval(window._hrInt);
+  window._hrInt=setInterval(tick,250);
+  $('hrTMsg').textContent='Timer chal raha hai — jawab awaaz mein bolo, framework baad mein dekho.';
+  drawTimer();
+ };
+ $('hrTReset').onclick=()=>{stopTimer(true);$('hrTMsg').textContent='Timer reset ho gaya — '+fmtT(st.dur)+' se dobara shuru kar sakte ho.';drawTimer();};
+ $('hrCopy').onclick=()=>{
+  const rest=allItems().filter(it=>(st.cat==='Sab'||it.cat===st.cat)&&st.marks[key(it)]!=='taiyaar');
+  if(!rest.length){toast('Baaki koi sawal nahi — sab taiyaar hai ✓');return;}
+  copyText('HR interview baaki sawal ('+st.cat+', '+rest.length+'):\n'+rest.map((it,i)=>(i+1)+'. ['+it.cat+'] '+it.q+(st.marks[key(it)]==='dobara'?' (dobara)':'')).join('\n'),'Baaki sawal copy ho gaye ✓');
+ };
+ let resetArm=false;
+ $('hrReset').onclick=()=>{
+  if(!resetArm){resetArm=true;$('hrReset').textContent='Pakka? Saare nishan hat jayenge';setTimeout(()=>{resetArm=false;if($('hrReset'))$('hrReset').textContent='Nishan Saaf Karo';},3000);return;}
+  resetArm=false;$('hrReset').textContent='Nishan Saaf Karo';st.marks={};st.pos=0;st.show=false;stopTimer(true);draw();toast('Nishan saaf ho gaye');
+ };
+ el.onkeydown=e=>{
+  if(st.mode!=='practice')return;
+  if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight'){e.preventDefault();step(1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}
+  else if(e.key===' '&&!(e.target&&e.target.tagName==='BUTTON')){e.preventDefault();st.show=!st.show;draw();}
+ };
+ draw();
 };
 </script>
 <script>
@@ -10522,63 +11568,158 @@ TOOL_FN.viva=function(el){
    ["ACID properties batao.","Atomicity — transaction ya poora hoga ya bilkul nahi. Consistency — data hamesha valid state mein. Isolation — transactions ek-dusre ko disturb nahi karti. Durability — commit ke baad data permanent safe."],
    ["SQL aur NoSQL mein antar?","SQL relational hota hai — fixed schema, tables, majboot ACID, vertical scaling. NoSQL document/key-value based — flexible schema, horizontal scaling, bade aur unstructured data ke liye behtar."],
    ["Index kya karta hai?","Index (aam taur par B+ Tree) data dhoondhna fast karta hai — bilkul book ke index ki tarah. Badle mein extra space lagta hai aur insert/update thoda slow ho jata hai."],
-   ["DDL, DML, DCL aur TCL kya hain?","DDL structure ke liye (CREATE, ALTER, DROP), DML data ke liye (INSERT, UPDATE, DELETE), DCL permission ke liye (GRANT, REVOKE), TCL transaction control ke liye (COMMIT, ROLLBACK)."]],
+   ["DDL, DML, DCL aur TCL kya hain?","DDL structure ke liye (CREATE, ALTER, DROP), DML data ke liye (INSERT, UPDATE, DELETE), DCL permission ke liye (GRANT, REVOKE), TCL transaction control ke liye (COMMIT, ROLLBACK)."],
+   ["JOIN ke prakar batao.","INNER JOIN sirf dono table ke matching rows deta hai. LEFT JOIN left table ki saari rows (match na ho to NULL), RIGHT JOIN uska ulta, FULL JOIN dono taraf ki saari rows, aur CROSS JOIN har row ka har row se combination (Cartesian product)."],
+   ["DELETE, TRUNCATE aur DROP mein antar?","DELETE ek-ek row shart (WHERE) ke saath hatata hai aur rollback ho sakta hai. TRUNCATE poori table ek saath khaali karta hai — tez hai, par aam taur par rollback mushkil. DROP table ka structure samet sab kuch mita deta hai."],
+   ["Deadlock DBMS mein kab hota hai aur kaise rokte hain?","Jab do transactions ek-dusre ke lock kiye hue resource ka intezaar karein. Rokne ke tareeke: resources ko hamesha ek hi kram mein lock karo, lock timeout rakho, ya wound-wait / wait-die jaise timestamp tareeke apnao. DBMS khud deadlock pehchan kar ek transaction ko rollback kar deta hai."],
+   ["Candidate Key, Super Key aur Foreign Key?","Super Key columns ka woh set hai jo row ko uniquely pehchane. Candidate Key sabse chhoti super key hai (koi column hatao to uniqueness khatam) — inhi mein se ek Primary Key banti hai. Foreign Key dusri table ki primary key ki taraf ishara karke relationship aur referential integrity banaye rakhti hai."]],
   OS:[
    ["Deadlock ki 4 shartein kaun si hain?","Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait — chaaron ek saath hon, tabhi deadlock banta hai. Koi ek tod do, deadlock khatam."],
    ["Paging aur Segmentation mein antar?","Paging memory ko fixed-size pages mein todti hai — internal fragmentation hota hai. Segmentation logical hisso (code, data, stack) mein todti hai — variable size, external fragmentation ka risk."],
    ["Process aur Thread mein antar?","Process apni alag memory space wala independent program hai. Thread ek hi process ke andar chalta hai, memory share karta hai — isliye halka hai aur context switch fast hota hai."],
    ["Virtual Memory kya hoti hai?","Disk ko RAM ka extension bana kar RAM se bade programs chalane ki technique. Ye paging ke saath kaam karti hai — jo page chahiye wahi RAM mein aata hai."],
    ["Semaphore aur Mutex mein antar?","Mutex ek lock hai — ek samay mein ek hi thread andar. Semaphore ek counter hai — N threads ya resources ko ek saath allow kar sakta hai."],
-   ["FCFS aur Round Robin scheduling?","FCFS mein jo pehle aaya wahi pehle chala — convoy effect ka risk. Round Robin har process ko barabar time quantum deta hai — interactive systems ke liye behtar."]],
+   ["FCFS aur Round Robin scheduling?","FCFS mein jo pehle aaya wahi pehle chala — convoy effect ka risk. Round Robin har process ko barabar time quantum deta hai — interactive systems ke liye behtar."],
+   ["Context Switching kya hai?","CPU ka ek process ki haalat (registers, program counter) save karke dusre process ki haalat load karna. Ye overhead hai — is dauran koi asal kaam nahi hota, isliye bahut chhota time quantum ulta slow kar sakta hai."],
+   ["Thrashing kya hota hai?","Jab system asal kaam se zyada samay page faults aur page badalne mein laga de — RAM kam padne par hota hai. Hal: working set model, page fault frequency par nazar, ya multiprogramming ki degree kam karna."],
+   ["Kernel aur Shell mein antar?","Kernel OS ka dil hai — hardware, memory aur processes ko seedha sambhalta hai. Shell user ka interface hai jo commands lekar kernel se kaam karwata hai (jaise bash ya PowerShell)."],
+   ["Race Condition kya hai?","Jab result is baat par nirbhar kare ki do threads/processes kis kram mein chale — bina synchronization ke shared data bigad sakta hai. Hal: mutex, semaphore ya atomic operations se critical section ki raksha."]],
   CN:[
    ["TCP aur UDP mein antar?","TCP connection-based, reliable aur ordered delivery deta hai — web, email, file transfer. UDP connectionless aur fast hai, guarantee nahi — video call, gaming, DNS."],
    ["OSI model ki 7 layers batao.","Physical, Data Link, Network, Transport, Session, Presentation, Application. Yaad rakhne ki trick: Please Do Not Throw Sausage Pizza Away."],
    ["DNS kya karta hai?","DNS domain name ko IP address mein badalta hai — internet ki phone book. Pehle browser/OS cache, phir resolver, phir authoritative server se jawab milta hai."],
    ["HTTP aur HTTPS mein antar?","HTTPS = HTTP + TLS encryption. Data raste mein padha ya badla nahi ja sakta, aur certificate se server ki asli pehchan bhi verify hoti hai."],
    ["Router aur Switch mein antar?","Switch ek hi network ke andar MAC address dekh kar forward karta hai. Router alag-alag networks ko IP address ke basis par jodta hai."],
-   ["IP address aur MAC address?","IP ek logical address hai — network badalne par badal sakta hai. MAC device ka physical address hai jo factory mein set hota hai aur aam taur par nahi badalta."]],
+   ["IP address aur MAC address?","IP ek logical address hai — network badalne par badal sakta hai. MAC device ka physical address hai jo factory mein set hota hai aur aam taur par nahi badalta."],
+   ["IPv4 aur IPv6 mein antar?","IPv4 32-bit hai (lagbhag 4.3 arab address, khatam ho chuke). IPv6 128-bit hai — address lagbhag aseemit, header saral, aur NAT ki zarurat nahi padti."],
+   ["Three-way Handshake kya hai?","TCP connection banane ke 3 kadam: client SYN bhejta hai, server SYN-ACK se jawab deta hai, client ACK bhejta hai — phir data chalta hai. Isse dono taraf sequence numbers par sehmati ho jati hai."],
+   ["Subnetting kyun karte hain?","Bade network ko chhote hisso mein baantne se broadcast traffic kam hota hai, suraksha aur prabandhan asaan hota hai, aur IP address barbaad nahi hote."],
+   ["SMTP, POP3 aur IMAP mein antar?","SMTP email bhejta hai. POP3 email device par download karke aam taur par server se hata deta hai. IMAP email server par hi rakhta hai aur sab devices par sync karta hai — aaj IMAP hi aam hai."]],
   DSA:[
    ["Array aur Linked List mein antar?","Array contiguous memory mein hota hai — index se access O(1), par insert/delete slow. Linked List nodes aur pointers se banti hai — insert/delete fast, par kisi element tak pahunchna O(n)."],
    ["Binary Search kab kaam karta hai? Complexity?","Sirf sorted data par. Har step mein search area aadha ho jata hai, isliye time O(log n) aur iterative version ki space O(1)."],
    ["Stack aur Queue mein antar?","Stack LIFO hai — jo last mein gaya wahi pehle bahar (undo, recursion). Queue FIFO hai — jo pehle gaya wahi pehle bahar (scheduling, BFS)."],
    ["Hashing mein collision kaise handle karte hain?","Do tareeke: Chaining — usi bucket mein linked list laga do. Open Addressing — agla khaali slot dhoondo (linear ya quadratic probing)."],
    ["BST ka worst case kab hota hai?","Jab sorted data insert ho jaye to tree ek seedhi line (skewed) ban jata hai aur operations O(n) ho jate hain. Isi problem ka hal AVL aur Red-Black jaise self-balancing trees hain."],
-   ["Kaun se sorting algorithms O(n log n) hain?","Merge Sort aur Heap Sort hamesha O(n log n) dete hain. Quick Sort average mein O(n log n) hai, par bura pivot mile to worst case O(n²) ho jata hai."]]
+   ["Kaun se sorting algorithms O(n log n) hain?","Merge Sort aur Heap Sort hamesha O(n log n) dete hain. Quick Sort average mein O(n log n) hai, par bura pivot mile to worst case O(n²) ho jata hai."],
+   ["BFS aur DFS mein antar?","BFS queue se level-by-level chalta hai — bina wazan wale graph mein sabse chhota rasta deta hai. DFS stack/recursion se ek raaste mein gehra jaata hai — cycle pakadne aur topological sort mein kaam aata hai."],
+   ["Recursion aur Iteration mein antar?","Recursion function ka khud ko chhoti problem par bulana hai — code saaf, par har call stack par jagah leta hai (gehra ho to stack overflow). Iteration loop se chalta hai — memory kam, par kuch problems mein code lamba ho jata hai."],
+   ["Time Complexity aur Space Complexity?","Time complexity batati hai ki input badhne par samay kitna badhega (Big-O mein), space complexity kitni extra memory lagegi. Dono mein trade-off aam hai — zyada memory dekar samay bachaya ja sakta hai."],
+   ["Heap kya hai aur kahan use hota hai?","Heap ek complete binary tree hai jisme parent hamesha children se bada (max-heap) ya chhota (min-heap) hota hai. Priority queue, Heap Sort aur k sabse bade/chhote element nikalne mein kaam aata hai — insert/delete O(log n)."]],
+  OOP:[
+   ["OOP ke 4 pillars batao.","Encapsulation (data + methods ek class mein bandhna), Abstraction (andar ki complexity chhupana), Inheritance (parent ki cheezein reuse), Polymorphism (ek naam, kai roop). Har ek ka real-life example taiyaar rakho."],
+   ["Class aur Object mein antar?","Class ek blueprint/template hai — kya data aur kya kaam hoga. Object us blueprint se bana asal instance hai jiski apni values hoti hain. Ek class ke kai objects ban sakte hain."],
+   ["Overloading aur Overriding mein antar?","Overloading: ek hi class mein same naam, alag parameters — compile-time par tay hota hai. Overriding: child class parent ke method ko apne tareeke se likhti hai — runtime par tay hota hai."],
+   ["Abstract Class aur Interface mein antar?","Abstract class mein aadhe bane method aur apna data dono ho sakte hain, aur ek class sirf ek ko extend karti hai. Interface aam taur par sirf vaada (method ke naam) deta hai aur ek class kai interfaces implement kar sakti hai."],
+   ["Constructor kya hai?","Object bante hi apne aap chalne wala khaas method jo shuruaati values set karta hai. Iska naam class ke naam jaisa hota hai aur iska koi return type nahi hota."],
+   ["Encapsulation ka fayda kya hai?","Data private rakhkar sirf getter/setter se pahunch dene se galat values andar nahi ja sakti, aur andar ka tareeka badalne par bahar ka code nahi tootta — suraksha aur maintenance dono behtar."]]
  };
- let sub='DBMS',idx=0;
+ const st=window._vvState||(window._vvState={sub:'DBMS',filter:'sab',marks:{},pos:0,shuffle:false,seed:1,search:'',show:false});
+ const key=it=>it.s+'#'+it.i;
+ const allItems=()=>{let a=[];Object.keys(BANK).forEach(s=>BANK[s].forEach((qa,i)=>a.push({s:s,i:i,q:qa[0],a:qa[1]})));return a;};
+ const list=()=>{
+  let a=allItems().filter(it=>st.sub==='Sab Mix'||it.s===st.sub);
+  if(st.filter==='baaki')a=a.filter(it=>!st.marks[key(it)]);
+  else if(st.filter==='dobara')a=a.filter(it=>st.marks[key(it)]==='dobara');
+  else if(st.filter==='aata')a=a.filter(it=>st.marks[key(it)]==='aata');
+  const q=st.search.trim().toLowerCase();
+  if(q)a=a.filter(it=>(it.q+' '+it.a+' '+it.s).toLowerCase().indexOf(q)>=0);
+  if(st.shuffle){let seed=st.seed;a=a.slice();for(let i=a.length-1;i>0;i--){seed=(seed*1103515245+12345)%2147483648;const j=seed%(i+1);const t=a[i];a[i]=a[j];a[j]=t;}}
+  return a;
+ };
  el.innerHTML=`
  <div class="modechips" id="vvSubs" role="group" aria-label="Viva subject chuno"></div>
+ <div class="modechips" id="vvFilters" role="group" aria-label="Sawal filter" style="margin-top:6px"></div>
+ <div class="frow" style="margin-top:6px"><div class="fld" style="flex:1"><label for="vvSearch">Sawal khojo (jaise deadlock, join, heap)</label><input id="vvSearch" type="search" placeholder="Khoj shabd likho…" autocomplete="off"></div></div>
  <div style="background:var(--navy);color:#fff;border-radius:18px;padding:24px;text-align:center">
   <span style="font-size:.68rem;letter-spacing:.14em;font-weight:800;text-transform:uppercase;color:var(--gold)">Viva Sawal · <span id="vvSubName">DBMS</span></span>
   <p id="vvQ" style="font-size:1.28rem;font-weight:700;font-family:'Bricolage Grotesque',sans-serif;margin-top:12px;line-height:1.35"></p>
   <p id="vvCount" style="color:var(--navy-muted);font-weight:700;font-size:.85rem;margin-top:10px"></p>
+  <div role="progressbar" id="vvBar" aria-label="Viva taiyaari progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:8px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:12px;overflow:hidden"><div id="vvBarFill" style="height:100%;width:0%;background:var(--gold);border-radius:99px"></div></div>
+  <p id="vvProg" style="color:var(--navy-muted);font-weight:700;font-size:.85rem;margin-top:8px"></p>
  </div>
  <div class="result" id="vvA" aria-live="polite" style="display:none"></div>
  <div class="btnrow" style="justify-content:center">
-  <button class="btn btn-ghost" id="vvPrev">← Pichhla</button>
-  <button class="btn btn-accent" id="vvShow">Jawab Dekho</button>
-  <button class="btn btn-ghost" id="vvNext">Agla →</button>
+  <button class="btn btn-ghost" id="vvPrev" type="button">← Pichhla</button>
+  <button class="btn btn-accent" id="vvShow" type="button">Jawab Dekho</button>
+  <button class="btn btn-ghost" id="vvNext" type="button">Agla →</button>
  </div>
- <p class="note">Tip: Pehle jawab khud bolkar try karo, phir "Jawab Dekho" dabao — viva mein bolne ki practice hi sabse zyada kaam aati hai.</p>`;
+ <div class="btnrow" style="justify-content:center">
+  <button class="btn btn-ghost" id="vvKnown" type="button">✓ Aata Hai</button>
+  <button class="btn btn-ghost" id="vvAgain" type="button">↻ Abhi Nahi — Dobara</button>
+  <button class="btn btn-ghost" id="vvShuffle" type="button" aria-pressed="false">Shuffle: Band</button>
+ </div>
+ <div class="btnrow" style="justify-content:center">
+  <button class="btn btn-ghost" id="vvCopy" type="button">Baaki Sawal Copy Karo</button>
+  <button class="btn btn-ghost" id="vvReset" type="button">Nishan Saaf Karo</button>
+ </div>
+ <p class="note">Tip: Pehle jawab khud bolkar try karo, phir "Jawab Dekho" dabao — viva mein bolne ki practice hi sabse zyada kaam aati hai. Keyboard: ← → sawal badlo, Space jawab dikhao/chhupao. Ye aam viva sawal hain, kisi college ke asal paper ke sawal nahi.</p>`;
+ const FILTERS=[['sab','Sab'],['baaki','Baaki'],['dobara','Dobara'],['aata','Aata Hai']];
  const draw=()=>{
-  /* Subject chips dobara bante hain — chip dabane par keyboard focus body
-     par gir jata tha. Focus chips mein tha to chune hue chip par wapas
-     rakho; Pichhla/Agla dabane par focus wahi rehne do. */
-  const hadFocus=$('vvSubs').contains(document.activeElement);
-  $('vvSubs').innerHTML=Object.keys(BANK).map(s=>`<button class="${s===sub?'on':''}" aria-pressed="${s===sub}" data-s="${s}">${s}</button>`).join('');
-  $('vvSubs').querySelectorAll('button').forEach(b=>b.onclick=()=>{sub=b.dataset.s;idx=0;draw();});
-  if(hadFocus){const b=$('vvSubs').querySelector('button.on');if(b)b.focus();}
-  const qa=BANK[sub][idx];
-  $('vvSubName').textContent=sub;
-  $('vvQ').textContent=qa[0];
-  $('vvCount').textContent='Sawal '+(idx+1)+' / '+BANK[sub].length;
-  $('vvA').style.display='none';$('vvShow').textContent='Jawab Dekho';
+  const hadFocus=$('vvSubs').contains(document.activeElement)||$('vvFilters').contains(document.activeElement);
+  const focusId=document.activeElement&&document.activeElement.id;
+  $('vvSubs').innerHTML=['DBMS','OS','CN','DSA','OOP','Sab Mix'].map(s=>`<button class="${s===st.sub?'on':''}" aria-pressed="${s===st.sub}" data-s="${s}">${s}</button>`).join('');
+  $('vvSubs').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.sub=b.dataset.s;st.pos=0;st.show=false;draw();});
+  $('vvFilters').innerHTML=FILTERS.map(f=>`<button class="${f[0]===st.filter?'on':''}" aria-pressed="${f[0]===st.filter}" data-f="${f[0]}">${f[1]}</button>`).join('');
+  $('vvFilters').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.filter=b.dataset.f;st.pos=0;st.show=false;draw();});
+  if(hadFocus&&focusId){const b=$(focusId).querySelector('button.on');if(b)b.focus();}
+  const scope=allItems().filter(it=>st.sub==='Sab Mix'||it.s===st.sub);
+  const known=scope.filter(it=>st.marks[key(it)]==='aata').length;
+  const again=scope.filter(it=>st.marks[key(it)]==='dobara').length;
+  const pct=scope.length?Math.round(known/scope.length*100):0;
+  $('vvBar').setAttribute('aria-valuenow',String(pct));
+  $('vvBarFill').style.width=pct+'%';
+  $('vvProg').textContent='Taiyaari: '+known+'/'+scope.length+' aata hai ('+pct+'%) · dobara wale '+again+' · baaki '+(scope.length-known-again);
+  $('vvShuffle').textContent='Shuffle: '+(st.shuffle?'Chalu':'Band');
+  $('vvShuffle').setAttribute('aria-pressed',String(st.shuffle));
+  const a=list();
+  if(st.pos>=a.length)st.pos=Math.max(0,a.length-1);
+  const dis=a.length===0;
+  ['vvPrev','vvNext','vvShow','vvKnown','vvAgain'].forEach(id=>{$(id).disabled=dis;});
+  if(dis){
+   $('vvSubName').textContent=st.sub;
+   $('vvQ').textContent=st.search.trim()?'Is khoj par koi sawal nahi mila — shabd badal kar dekho.':(st.filter==='baaki'?'Baaki koi sawal nahi — is hisse ki taiyaari poori!':st.filter==='dobara'?'Dobara wala koi sawal nahi — pehle sawal par "Abhi Nahi" lagao.':st.filter==='aata'?'Abhi koi sawal "Aata Hai" nahi laga hai.':'Koi sawal nahi hai.');
+   $('vvCount').textContent='';
+   $('vvA').style.display='none';$('vvShow').textContent='Jawab Dekho';
+   return;
+  }
+  const it=a[st.pos],mk=st.marks[key(it)];
+  $('vvSubName').textContent=it.s+(mk==='aata'?' · ✓ Aata Hai':mk==='dobara'?' · ↻ Dobara':'');
+  $('vvQ').textContent=it.q;
+  $('vvCount').textContent='Sawal '+(st.pos+1)+' / '+a.length+(st.shuffle?' (shuffle kram)':'');
+  if(st.show){$('vvA').innerHTML='<b>Jawab:</b> '+esc(it.a);$('vvA').style.display='block';$('vvShow').textContent='Jawab Chhupao';}
+  else{$('vvA').style.display='none';$('vvShow').textContent='Jawab Dekho';}
  };
- $('vvShow').onclick=()=>{const a=$('vvA');
-  if(a.style.display==='none'){a.innerHTML='<b>Jawab:</b> '+esc(BANK[sub][idx][1]);a.style.display='block';$('vvShow').textContent='Jawab Chhupao';}
-  else{a.style.display='none';$('vvShow').textContent='Jawab Dekho';}};
- $('vvPrev').onclick=()=>{idx=(idx-1+BANK[sub].length)%BANK[sub].length;draw();};
- $('vvNext').onclick=()=>{idx=(idx+1)%BANK[sub].length;draw();};
+ const step=d=>{const a=list();if(!a.length)return;st.pos=(st.pos+d+a.length)%a.length;st.show=false;draw();};
+ const mark=v=>{const a=list();if(!a.length)return;const it=a[st.pos];st.marks[key(it)]=v;st.show=false;
+  /* Baaki/Dobara filter mein nishan lagte hi sawal list se hat sakta hai —
+     pos wahi rakho taaki agla sawal apne aap saamne aaye. */
+  if(st.filter==='sab'||st.filter==='aata')st.pos=Math.min(st.pos+1,Math.max(0,list().length-1));
+  draw();};
+ $('vvShow').onclick=()=>{st.show=!st.show;draw();};
+ $('vvPrev').onclick=()=>step(-1);
+ $('vvNext').onclick=()=>step(1);
+ $('vvKnown').onclick=()=>mark('aata');
+ $('vvAgain').onclick=()=>mark('dobara');
+ $('vvShuffle').onclick=()=>{st.shuffle=!st.shuffle;if(st.shuffle)st.seed=(st.seed*31+7)%2147483647||1;st.pos=0;st.show=false;draw();};
+ $('vvSearch').value=st.search;
+ $('vvSearch').oninput=e=>{st.search=e.target.value;st.pos=0;st.show=false;draw();};
+ $('vvCopy').onclick=()=>{
+  const rest=allItems().filter(it=>(st.sub==='Sab Mix'||it.s===st.sub)&&st.marks[key(it)]!=='aata');
+  if(!rest.length){toast('Baaki koi sawal nahi — sab aata hai ✓');return;}
+  copyText('Viva baaki sawal ('+st.sub+', '+rest.length+'):\n'+rest.map((it,i)=>(i+1)+'. ['+it.s+'] '+it.q+(st.marks[key(it)]==='dobara'?' (dobara)':'')).join('\n'),'Baaki sawal copy ho gaye ✓');
+ };
+ let resetArm=false;
+ $('vvReset').onclick=()=>{
+  if(!resetArm){resetArm=true;$('vvReset').textContent='Pakka? Saare nishan hat jayenge';setTimeout(()=>{resetArm=false;$('vvReset').textContent='Nishan Saaf Karo';},3000);return;}
+  resetArm=false;$('vvReset').textContent='Nishan Saaf Karo';st.marks={};st.pos=0;st.show=false;draw();toast('Nishan saaf ho gaye');
+ };
+ el.onkeydown=e=>{
+  if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight'){e.preventDefault();step(1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}
+  else if(e.key===' '&&!(e.target&&e.target.tagName==='BUTTON')){e.preventDefault();st.show=!st.show;draw();}
+ };
  draw();
 };
 
@@ -10768,45 +11909,158 @@ TOOL_FN.markscgpa=function(el){
 
 /* ---- LAST-DAY REVISION PLANNER ---- */
 TOOL_FN.revision=function(el){
+ const st=window._rvState||(window._rvState={start:'09:00',hrs:'6',subs:'DBMS *\nOperating Systems\nComputer Networks\nDSA #',brk:'10',final:true});
  el.innerHTML=`
- <div class="frow">
-  <div class="field"><label for="rvStart">Padhai Shuru (Time)</label><input class="ti" id="rvStart" type="time" value="09:00"/></div>
-  <div class="field"><label for="rvHrs">Kul Kitne Ghante Hain?</label><input class="ti" id="rvHrs" type="number" min="1" max="16" step="0.5" value="6"/></div>
+ <div class="btnrow" style="flex-wrap:wrap;margin-bottom:4px">
+  <button class="btn btn-ghost" type="button" data-rvpreset="kal">Kal Exam · 4 Subject · 6 Ghante</button>
+  <button class="btn btn-ghost" type="button" data-rvpreset="do">Sirf 2 Ghante · 2 Subject</button>
+  <button class="btn btn-ghost" type="button" data-rvpreset="poora">Poora Din · 5 Subject · 8 Ghante</button>
+  <button class="btn btn-ghost" type="button" data-rvpreset="ek">Ek Subject · 90 Minute</button>
  </div>
- <label class="lbl" for="rvSubs">Subjects (ek line mein ek — pehle sabse weak)</label>
- <textarea class="ta" id="rvSubs" style="min-height:96px">DBMS
-Operating Systems
-Computer Networks
-DSA</textarea>
- <div class="btnrow"><button class="btn btn-brand" onclick="rvGo()">Aaj Ka Plan Banao</button></div>
- <div id="rvOut" aria-live="polite"></div>`;
+ <div class="frow">
+  <div class="field"><label for="rvStart">Padhai Shuru (Time)</label><input class="ti" id="rvStart" type="time" value="${esc(st.start)}"/></div>
+  <div class="field"><label for="rvHrs">Kul Samay — 6, 6 ghante, 90 minute, 1.5 ghanta ya ६</label><input class="ti" id="rvHrs" value="${esc(st.hrs)}" autocomplete="off" inputmode="decimal" placeholder="jaise 6 ya 90 minute"/></div>
+  <div class="field"><label for="rvBrk">Har Block Ke Baad Break</label><select class="ti" id="rvBrk"><option value="0">Break nahi</option><option value="5">5 minute</option><option value="10">10 minute</option><option value="15">15 minute</option></select></div>
+ </div>
+ <label class="lbl" for="rvSubs">Subjects (ek line mein ek — weak ke aakhir mein * aur mazboot ke aakhir mein # lagao, weak ko zyada aur mazboot ko kam samay milega)</label>
+ <textarea class="ta" id="rvSubs" style="min-height:96px" placeholder="DBMS *&#10;Operating Systems&#10;DSA #">${esc(st.subs)}</textarea>
+ <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700"><input type="checkbox" id="rvFinal" ${st.final?'checked':''}/> Aakhir mein Final Quick Revision rakho (kul samay ka lagbhag 10%, 10–30 minute)</label>
+ <div class="btnrow"><button class="btn btn-brand" id="rvGo" type="button">Aaj Ka Plan Banao</button><button class="btn btn-ghost" id="rvCopy" type="button">Plan Copy Karo</button><button class="btn btn-ghost" id="rvDl" type="button">Plan Download Karo (.txt)</button><button class="btn btn-ghost" id="rvClear" type="button">Saaf Karo</button></div>
+ <div id="rvOut" aria-live="polite"></div>
+ <p class="note">Ye plan samay baantne ka andaz hai — asal padhai mein koi topic zyada samay le to agle block se adjust kar lo. Raat bhar jaagne se yaad kam hota hai; exam se pehle neend bhi revision ka hissa hai.</p>`;
+ $('rvBrk').value=st.brk;
+ const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
  const fmtT=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');};
- window.rvGo=function(){
-  const seen=new Set(),subs=[];
-  $('rvSubs').value.split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>{const k=s.toLowerCase();if(!seen.has(k)){seen.add(k);subs.push(s);}}); /* ek hi subject do baar (DBMS/dbms) = do block aur ek faltu break nahi */
-  const hrs=num($('rvHrs').value);const stv=$('rvStart').value;
-  if(!subs.length||hrs===null||hrs<=0||hrs>16||!stv){$('rvOut').innerHTML='<div class="result">Kam se kam ek subject, shuru ka time aur 1–16 ghante ke beech samay daalo.</div>';return false;}
-  const st=stv.split(':');let cur=(+st[0])*60+(+st[1]||0);
-  const totalMin=Math.round(hrs*60);
-  const breakMin=10*(subs.length-1);
-  const per=Math.floor((totalMin-breakMin)/subs.length/5)*5;
-  if(per<10){$('rvOut').innerHTML='<div class="result">Itne samay mein '+subs.length+' subjects nahi samayenge — har subject ko kam se kam 10 minute aur beech mein break chahiye. Subjects kam karo ya ghante badhao.</div>';return false;}
+ const fmtDur=m=>m<60?m+' minute':(Math.floor(m/60)+' ghanta '+(m%60?m%60+' minute':'')).trim();
+ function parseSamay(raw){
+  let t=hindiDigits(String(raw==null?'':raw)).trim().toLowerCase();
+  if(!t)return{error:'Kul samay khaali hai — kitne ghante hain daalo, jaise 6 ya 90 minute.'};
+  if(/^[+-]?\d+,\d+$/.test(t))return{error:'Samay mein "'+t+'" likha hai — decimal ke liye comma ki jagah dot use karo, jaise 1.5 ghanta.'};
+  if(/^[+-]?[\d.]+e[+-]?\d+$/.test(t))return{error:'Samay mein scientific roop mat likho — seedha likho, jaise 6 ghante ya 90 minute.'};
+  let mins=null;
+  const hm=t.match(/^(\d{1,2}):([0-5]\d)$/);
+  if(hm)mins=(+hm[1])*60+(+hm[2]);
+  else{
+   const m=t.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*(ghante|ghanta|ghanton|hours|hour|hrs|hr|h|minute|minutes|min|mint|m)?$/);
+   if(!m)return{error:'Kul samay sahi nahi lagta ("'+t+'") — jaise 6, 6 ghante, 90 minute ya 1.5 ghanta likho.'};
+   const v=Number(m[1]),unit=m[2]||'';
+   mins=/^(minute|minutes|min|mint|m)$/.test(unit)?v:v*60;
+  }
+  if(!Number.isFinite(mins))return{error:'Kul samay bahut bada hai — sahi samay daalo, jaise 6 ghante.'};
+  if(mins<0)return{error:'Kul samay negative nahi hota — bacha hua samay daalo, jaise 6 ghante.'};
+  if(mins===0)return{error:'Kul samay 0 hai — kam se kam 20 minute daalo, jaise 90 minute.'};
+  if(mins<20)return{error:'Sirf '+fmtNum(mins,2)+' minute mein block-wise plan nahi banta — kam se kam 20 minute rakho, ya ek hi subject ke one-page notes palat lo.'};
+  if(mins>960)return{error:'Kul samay 16 ghante se zyada hai ('+fmtDur(Math.round(mins))+') — ek din ka plan 16 ghante tak rakho, baaki kal ke plan mein daalo. Neend bhi zaroori hai.'};
+  return{mins:Math.round(mins)};
+ }
+ function parseSubjects(raw){
+  const seen=new Map(),subs=[];let dup=0;
+  String(raw==null?'':raw).split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean).forEach(s=>{
+   let w=1,tag='';
+   const weak=s.match(/^(.*?)\s*(?:\*|!|\(\s*(?:weak|kamzor)\s*\))$/i);
+   const strong=s.match(/^(.*?)\s*(?:#|\(\s*(?:strong|mazboot)\s*\))$/i);
+   if(weak&&weak[1].trim()){s=weak[1].trim();w=1.5;tag='Weak';}
+   else if(strong&&strong[1].trim()){s=strong[1].trim();w=0.7;tag='Mazboot';}
+   const k=s.toLowerCase();
+   if(seen.has(k)){dup++;const prev=seen.get(k);if(w>prev.w){prev.w=w;prev.tag=tag;}return;}
+   const item={n:s,w,tag};seen.set(k,item);subs.push(item);
+  });
+  return{subs,dup};
+ }
+ let lastText='';
+ function fail(msg){lastText='';$('rvOut').innerHTML='<div class="result" style="display:block"><span style="color:var(--danger)">'+esc(msg)+'</span></div>';return false;}
+ function calc(){
+  st.start=$('rvStart').value;st.hrs=$('rvHrs').value;st.subs=$('rvSubs').value;st.brk=$('rvBrk').value;st.final=!!$('rvFinal').checked;
+  const ps=parseSamay(st.hrs);if(ps.error)return fail(ps.error);
+  const totalMin=ps.mins;
+  if(!st.start||!/^\d{2}:\d{2}$/.test(st.start))return fail('Padhai shuru ka time chuno — jaise subah 09:00.');
+  const sp=st.start.split(':');let cur=(+sp[0])*60+(+sp[1]);
+  const startMin=cur;
+  const parsed=parseSubjects(st.subs),subs=parsed.subs;
+  if(!subs.length)return fail('Kam se kam ek subject likho — ek line mein ek, weak ke aakhir mein * lagao.');
+  if(subs.length>10)return fail(subs.length+' subjects bahut zyada hain — ek din ke plan mein 10 tak rakho, sabse zaroori pehle rakho.');
+  const longSub=subs.find(s=>s.n.length>60);
+  if(longSub)return fail('Ek subject ka naam bahut lamba hai ("'+longSub.n.slice(0,40)+'…") — chhota naam likho, jaise DBMS.');
+  const brk=Number(st.brk)||0;
+  let finalMin=0;
+  if(st.final&&totalMin>=90)finalMin=Math.min(30,Math.max(10,Math.round(totalMin*0.1/5)*5));
+  const breakCount=(subs.length-1)+(finalMin?1:0);
+  const breakTotal=brk*breakCount;
+  const pool=totalMin-breakTotal-finalMin;
+  if(pool<subs.length*15){
+   const need=subs.length*15+breakTotal+finalMin;
+   return fail('Itne samay ('+fmtDur(totalMin)+') mein '+subs.length+' subjects nahi samayenge — har subject ko kam se kam 15 minute, beech mein break'+(finalMin?' aur final revision':'')+' milakar lagbhag '+fmtDur(need)+' chahiye. Subjects kam karo, break chhota karo ya samay badhao.');
+  }
+  /* 5-minute ke block mein baanto: har subject ko pehle 15 minute pakke,
+     baaki weak (1.5) / aam (1) / mazboot (0.7) ke hisaab se. */
+  const units=Math.floor(pool/5),buffer=pool-units*5;
+  const wSum=subs.reduce((a,s)=>a+s.w,0);
+  let leftUnits=units-subs.length*3;
+  subs.forEach(s=>{const raw=leftUnits*s.w/wSum;s.extra=Math.floor(raw);s.frac=raw-s.extra;});
+  let given=subs.reduce((a,s)=>a+s.extra,0);
+  [...subs].sort((a,b)=>(b.frac-a.frac)||(b.w-a.w)).forEach(s=>{if(given<leftUnits){s.extra++;given++;}});
+  subs.forEach(s=>{s.mins=(3+s.extra)*5;});
+  const studyTotal=subs.reduce((a,s)=>a+s.mins,0);
   const tips=['Pehle PYQ ke repeat sawal','Formula aur definitions likhkar','Ek purana paper time par','Galtiyon ki list dubara dekho','Viva one-liners bolkar revise karo','Diagrams bana kar samjho'];
-  let rows='',used=0;const lines=['Aaj ka Revision Plan'];
-  subs.forEach((s,i)=>{rows+=`<tr><td class="mono">${fmtT(cur)} – ${fmtT(cur+per)}</td><td><b>${esc(s)}</b></td><td>${tips[i%tips.length]}</td></tr>`;lines.push(fmtT(cur)+' – '+fmtT(cur+per)+'  '+s+' ('+per+' min) — '+tips[i%tips.length]);cur+=per;used+=per;
-   if(i<subs.length-1){rows+=`<tr><td class="mono">${fmtT(cur)} – ${fmtT(cur+10)}</td><td colspan="2" style="color:var(--muted)">Break — paani piyo, phone door rakho</td></tr>`;lines.push(fmtT(cur)+' – '+fmtT(cur+10)+'  Break (10 min)');cur+=10;used+=10;}});
-  const left=totalMin-used;
-  if(left>=10){rows+=`<tr><td class="mono">${fmtT(cur)} – ${fmtT(cur+left)}</td><td><b>Final Quick Revision</b></td><td>Sab subjects ki one-page sheets palto</td></tr>`;lines.push(fmtT(cur)+' – '+fmtT(cur+left)+'  Final Quick Revision ('+left+' min) — sab subjects ki one-page sheets palto');}
-  else if(left>0)lines.push('Aakhir mein '+left+' min buffer bacha hai.');
-  $('rvOut').innerHTML=`<table class="mini"><tr><th>Samay</th><th>Subject</th><th>Focus</th></tr>${rows}</table>${left>0&&left<10?'<p class="note">Aakhir mein '+left+' minute buffer bacha hai — paani/aram ke liye rakho.</p>':''}
-  <div class="btnrow"><button class="btn btn-ghost" onclick="rvDl()">Plan Download Karo (.txt)</button></div>`;
-  window._rvText=lines.join('\n');return true;
+  let rows='';const lines=['Aaj ka Revision Plan ('+fmtT(startMin)+' se, kul '+fmtDur(totalMin)+')'];
+  subs.forEach((s,i)=>{
+   const label=s.n+(s.tag?' ('+s.tag+')':'');
+   rows+='<tr><td class="mono">'+fmtT(cur)+' – '+fmtT(cur+s.mins)+'</td><td><b>'+esc(s.n)+'</b>'+(s.tag?' <span style="color:var(--muted)">('+s.tag+')</span>':'')+'</td><td>'+s.mins+' min</td><td>'+tips[i%tips.length]+'</td></tr>';
+   lines.push(fmtT(cur)+' – '+fmtT(cur+s.mins)+'  '+label+' ('+s.mins+' min) — '+tips[i%tips.length]);
+   cur+=s.mins;
+   if(brk&&(i<subs.length-1||finalMin)){
+    rows+='<tr><td class="mono">'+fmtT(cur)+' – '+fmtT(cur+brk)+'</td><td colspan="3" style="color:var(--muted)">Break — paani piyo, phone door rakho</td></tr>';
+    lines.push(fmtT(cur)+' – '+fmtT(cur+brk)+'  Break ('+brk+' min)');
+    cur+=brk;
+   }
+  });
+  if(finalMin){
+   rows+='<tr><td class="mono">'+fmtT(cur)+' – '+fmtT(cur+finalMin)+'</td><td><b>Final Quick Revision</b></td><td>'+finalMin+' min</td><td>Sab subjects ki one-page sheets palto</td></tr>';
+   lines.push(fmtT(cur)+' – '+fmtT(cur+finalMin)+'  Final Quick Revision ('+finalMin+' min) — sab subjects ki one-page sheets palto');
+   cur+=finalMin;
+  }
+  const crosses=cur>=1440;
+  const endTxt=fmtT(cur)+(crosses?' (agle din)':'');
+  const notes=[];
+  if(parsed.dup)notes.push(parsed.dup+' duplicate subject hataya gaya — ek subject ek hi baar rakho, weak ho to usi par * lagao.');
+  if(subs.some(s=>s.tag==='Weak')||subs.some(s=>s.tag==='Mazboot'))notes.push('Weak (*) subject ko aam se lagbhag dedh guna aur mazboot (#) ko kam samay mila hai — isiliye block barabar nahi hain.');
+  if(totalMin>600)notes.push('<b>Dhyaan do:</b> '+fmtDur(totalMin)+' ka plan bahut lamba hai — beech mein khana aur aaram rakho, aur exam se pehle kam se kam 5–6 ghante ki neend lo.');
+  if(crosses)notes.push('<b>Dhyaan do:</b> plan aadhi raat ke paar ja raha hai — khatam '+endTxt+' par hoga. Shuru ka time pehle rakho ya samay kam karo.');
+  if(buffer>0)notes.push('Aakhir mein '+buffer+' minute buffer bacha hai — paani/aram ke liye rakho.');
+  if(st.final&&!finalMin)notes.push('Kul samay 90 minute se kam hai, isliye alag Final Quick Revision block nahi rakha — saara samay subjects ko diya hai.');
+  if(!brk&&subs.length>1)notes.push('Break band rakha hai — lagatar padhai mein dhyaan girta hai, 5 minute ka break bhi madad karta hai.');
+  lines.push('Kul: padhai '+fmtDur(studyTotal+finalMin)+', break '+fmtDur(breakTotal)+', plan khatam '+endTxt+'.');
+  $('rvOut').innerHTML='<div class="outrow" style="margin-top:12px">'
+   +'<div class="outbox"><span>Kul Samay</span><b class="bl">'+fmtDur(totalMin)+'</b></div>'
+   +'<div class="outbox"><span>Padhai</span><b class="or">'+fmtDur(studyTotal+finalMin)+'</b></div>'
+   +'<div class="outbox"><span>Break</span><b>'+fmtDur(breakTotal)+'</b></div>'
+   +'<div class="outbox"><span>Plan Khatam</span><b>'+endTxt+'</b></div></div>'
+   +'<table class="mini" style="margin-top:10px"><tr><th>Samay</th><th>Subject</th><th>Kitna</th><th>Focus</th></tr>'+rows+'</table>'
+   +notes.map(n=>'<br/><span style="color:var(--muted);font-size:.87rem">'+n+'</span>').join('');
+  lastText=lines.join('\n');
+  return true;
+ }
+ window.rvGo=calc;
+ el.querySelectorAll('[data-rvpreset]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.rvpreset;
+  if(k==='kal'){st.start='09:00';st.hrs='6';st.subs='DBMS *\nOperating Systems\nComputer Networks\nDSA #';st.brk='10';st.final=true;}
+  else if(k==='do'){st.start='19:00';st.hrs='2';st.subs='DBMS *\nOperating Systems';st.brk='5';st.final=true;}
+  else if(k==='poora'){st.start='08:00';st.hrs='8';st.subs='DBMS *\nOperating Systems *\nComputer Networks\nDSA\nMaths-IV #';st.brk='15';st.final=true;}
+  else{st.start='10:00';st.hrs='90 minute';st.subs='DBMS *';st.brk='10';st.final=true;}
+  $('rvStart').value=st.start;$('rvHrs').value=st.hrs;$('rvSubs').value=st.subs;$('rvBrk').value=st.brk;$('rvFinal').checked=st.final;calc();
+ });
+ ['rvStart','rvHrs','rvSubs','rvBrk','rvFinal'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ $('rvGo').onclick=calc;
+ $('rvCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi plan banao — galat plan copy nahi hoga');return;}copyText(lastText,'Plan copy ho gaya ✓');};
+ $('rvDl').onclick=()=>{calc();if(!lastText){toast('Pehle sahi plan banao — galat plan download nahi hoga');return;}download('revision-plan.txt',lastText);};
+ $('rvClear').onclick=()=>{
+  st.start='09:00';st.hrs='';st.subs='';st.brk='10';st.final=true;
+  $('rvStart').value=st.start;$('rvHrs').value='';$('rvSubs').value='';$('rvBrk').value=st.brk;$('rvFinal').checked=true;lastText='';
+  $('rvOut').innerHTML='<div class="result" style="display:block">Saaf kar diya — shuru ka time, kul samay (jaise 6 ghante) aur subjects likho (weak par *); plan turant ban jayega.</div>';
  };
- /* Download hamesha current time/ghante/subjects se fresh plan banata hai — fields badal kar purana plan nahi jayega. */
- window.rvDl=function(){if(rvGo())download('revision-plan.txt',window._rvText);};
- ['rvStart','rvHrs','rvSubs'].forEach(id=>$(id).addEventListener('input',()=>{window._rvText='';if($('rvOut').innerHTML)$('rvOut').innerHTML='<div class="result">Detail badal gayi hai — purana plan hata diya, "Aaj Ka Plan Banao" dobara dabao.</div>';}));
- rvGo();
+ calc();
 };
+
 
 /* ---- CITATION FORMATTER ---- */
 TOOL_FN.citation=function(el){
