@@ -1334,10 +1334,10 @@ const TOOLS=[
  {id:'password',name:'Password Generator',desc:'Strong password — random akshar ya yaadgar passphrase, site ke mana akshar rok kar, taakat ke andaz ke saath',cat:'dev',color:'c-org',icon:P.lock,kw:'password generator strong random secure passphrase pin wifi yaadgar shabd exclude symbols entropy'},
  {id:'uuid',name:'UUID Generator',desc:'UUID v4 aur v7 (samay-kram wala) bulk mein 1000 tak — JSON/SQL/CSV/JS output, uppercase/braces/URN format, aur kai UUID ek saath check karke v1/v6/v7 ka chhupa samay bhi',cat:'dev',color:'c-teal',icon:P.key,kw:'uuid guid generator v4 v7 random id validator check version variant braces urn timestamp sortable database json sql csv bulk'},
  {id:'color',name:'Color Converter',desc:'HEX ↔ RGB ↔ HSL ↔ HSV ↔ CMYK — alpha slider, shades/tints, harmony rang, Hindi naam, CSS/Tailwind/Flutter/Android copy',cat:'dev',color:'c-org',icon:P.drop,kw:'color hex rgb hsl hsv cmyk hwb picker converter css tailwind flutter android shades tints complementary rang'},
- {id:'regex',name:'Regex Tester',desc:'Pattern test karo — matches highlight aur count',cat:'dev',color:'c-gold',icon:P.search,kw:'regex regular expression tester match'},
+ {id:'regex',name:'Regex Tester',desc:'Regex pattern live test — match highlight, groups, replace preview, match extract copy/download, preset (mobile/email/PIN) aur pattern ka matlab Hindi mein',cat:'dev',color:'c-gold',icon:P.search,kw:'regex regular expression tester match replace extract preset mobile email pin validation groups named capture javascript pattern'},
  {id:'jwt',name:'JWT Decoder',desc:'JWT decode + HS signature verify, expiry aur claim ka matlab Hindi mein',cat:'dev',color:'c-blue',icon:P.shield,kw:'jwt token decoder verify signature hs256 auth json web token expiry claims bearer'},
  {id:'qr',name:'QR Code Generator',desc:'Link, Wi-Fi, Call, WhatsApp ya Email ka QR banao — size, rang aur error correction chun kar PNG download karo',cat:'media',color:'c-navy',icon:P.qr,kw:'qr code generator link wifi password call whatsapp email print png'},
- {id:'imgpdf',name:'Image → PDF',desc:'Photos ko ek PDF mein — assignments ke liye perfect',cat:'media',color:'c-org',icon:P.pdf,kw:'image to pdf photo assignment jpg png convert'},
+ {id:'imgpdf',name:'Image → PDF',desc:'Assignment photos se PDF — drag-drop/paste, order ghumao, A4/Letter/A5, kinara, halki file, page number',cat:'media',color:'c-org',icon:P.pdf,kw:'image to pdf photo assignment jpg png webp convert a4 page number compress halki file drag drop paste rotate ghumao'},
  {id:'imgcompress',name:'Image Compressor',desc:'Form photo 50 KB / signature 20 KB target tak — preset, JPG/WebP/PNG, pehle-baad preview aur size hisaab; photo browser mein hi rehti hai',cat:'media',color:'c-teal',icon:P.img,kw:'image compress resize photo size reduce kb target 50kb 20kb form signature passport jpg png webp'},
  {id:'stopwatch',name:'Stopwatch + Laps',desc:'Lap split, average, sabse tez/dheere + laps copy/download',cat:'study',color:'c-navy',icon:P.clock,kw:'stopwatch timer laps split average time practice'},
  {id:'resume',name:'Resume Builder',desc:'Fresher resume live preview ke saath — LinkedIn/GitHub link, projects, experience, achievements, kitna poora hai checklist, ek-page chetaavni, print/PDF aur ATS plain-text copy',cat:'career',color:'c-blue',icon:P.doc,kw:'resume builder cv fresher ats placement linkedin github portfolio project experience achievement print pdf plain text ek page'},
@@ -1348,13 +1348,13 @@ const TOOLS=[
  {id:'gradechart',name:'AKTU Grade Chart',desc:'O se Ab tak grade points — credits daal kar subject ka SGPA asar, ek grade upar-neeche ka farq, CGPA se division aur chart khoj ke saath',cat:'study',color:'c-gold',icon:P.chart,kw:'grade chart aktu o e a b c d f ab absent points division honours credit points backlog sgpa asar'},
  {id:'calculator',name:'Calculator',desc:'Roz ka hisaab — expression line, Indian comma, history tape, memory (M+/MR), x²/√/1/x/Ans, percent aur keyboard',cat:'calc',color:'c-navy',icon:P.calc,kw:'calculator hisaab maths add subtract multiply divide percent square root memory history ans indian comma keyboard'},
  {id:'numwords',name:'Number → Words',desc:'Number ko English/Hindi shabdon mein — lakh/crore, cheque line aur paise ke saath',cat:'calc',color:'c-teal',icon:P.text,kw:'number to words lakh crore rupees cheque paise hindi shabdon mein amount in words'},
- {id:'datediff',name:'Date Difference',desc:'Do dates ke beech kitne din, mahine, saal',cat:'calc',color:'c-blue',icon:P.cal,kw:'date difference days between calculator gap'},
+ {id:'datediff',name:'Date Difference',desc:'Do dates ke beech din/mahine/saal, kaam ke din, weekday ginti, aur pehli date mein calendar ya kaam ke din jod-ghata kar nayi date',cat:'calc',color:'c-blue',icon:P.cal,kw:'date difference days between calculator gap working days business days add days subtract date deadline weekday'},
  {id:'linetools',name:'Line Tools',desc:'Lines sort (Hindi/English, lambai, number value), duplicates hatao ya sirf duplicate dekho, shuffle, number/bullet hatao ya lagao, aage-peeche jodo, shabd se filter, .txt file lao/download',cat:'dev',color:'c-teal',icon:P.check,kw:'sort lines remove duplicates text list reverse shuffle number length download filter prefix suffix bullet hindi file'},
  {id:'numconv',name:'Number Base Converter',desc:'Decimal ↔ Binary ↔ Octal ↔ Hex + dashamlav, apna base 2–36, two\'s complement aur exam steps — DSA ke liye',cat:'dev',color:'c-gold',icon:P.swap,kw:'binary decimal hex octal base converter number system fraction twos complement 0x 0b ascii bits'},
  {id:'hash',name:'Hash Generator (SHA)',desc:'Text ya file ka MD5/SHA-1/256/384/512 checksum banao, HMAC ke saath bhi, aur mili hui checksum line se verify karo',cat:'dev',color:'c-navy',icon:P.shield,kw:'hash sha256 sha512 sha384 sha1 md5 generator checksum verify compare file hmac base64 text secure'},
  {id:'dice',name:'Dice & Coin Flip',desc:'1–5 dice (d4–d100) aur coin flip — naam wala decision, best of 3/5, history aur stats ke saath',cat:'study',color:'c-org',icon:P.pct,kw:'dice coin flip random toss decision d20 best of three heads tails'},
  {id:'lorem',name:'Lorem Ipsum Generator',desc:'Paragraph, vakya, shabd, exact akshar ya list — Latin/Hindi/Hinglish dummy text, seed se wahi text dobara, HTML/Markdown/JSON roop',cat:'dev',color:'c-blue',icon:P.text,kw:'lorem ipsum dummy text placeholder generator paragraph sentence words characters list hindi seed html markdown json'},
- {id:'tutor',name:'Offline Concept Tutor',desc:'DBMS, OS, CN, DSA ke taiyaar explanations — Hindi + English, viva line ke saath (online AI nahi)',cat:'smart',color:'c-blue',icon:P.bot,kw:'ai tutor samjhao explain concept hindi english dbms os viva doubt'},
+ {id:'tutor',name:'Offline Concept Tutor',desc:'DBMS, OS, CN, DSA ke 20 taiyaar explanations — Hindi/English, subject filter, Hindi/Hinglish sawal aur viva line ke saath (online AI nahi, jawab page ke andar se)',cat:'smart',color:'c-blue',icon:P.bot,kw:'offline tutor samjhao explain concept hindi english dbms os cn dsa viva doubt deadlock normalization paging tcp udp semaphore dns stack queue bfs dfs'},
  {id:'ocr',name:'Photo → Text (OCR)',desc:'Notes/book page ki photo se English+Hindi text — paste/drag, ghumaav, saaf/kala-safed photo, page dhancha, confidence aur text saaf karne ke button; photo browser mein hi rehti hai',cat:'smart',color:'c-org',icon:P.scan,kw:'ocr photo se text image to text notes scan extract hindi devanagari paste drag rotate confidence'},
  {id:'bgremove',name:'Background Remover',desc:'Kinare se juda solid background hatao — andar ka wahi rang bachta hai, transparent PNG ya safed/apna rang JPG, subject crop ke saath; photo browser mein hi rehti hai',cat:'media',color:'c-teal',icon:P.layers,kw:'background remover transparent png photo bg remove white background safed passport form crop'},
  {id:'hackathon',name:'Hackathon Radar',desc:'SIH, e-Yantra, HackWithInfy, Solution Challenge, Imagine Cup — mahina chun kar aam season, khoj/filter, meri list, team role plan aur checklist progress (exact date official site par)',cat:'career',color:'c-gold',icon:P.trophy,kw:'hackathon sih smart india eyantra hackwithinfy solution challenge imagine cup competition radar team season checklist'},
@@ -1384,9 +1384,9 @@ const TOOLS=[
  {id:'slug',name:'Slug Generator',desc:'Title se URL slug — ek saath 100 title, hyphen/underscore, lambai hadd, chhote shabd hatao, dohre slug par -2/-3 aur poora URL preview',cat:'dev',color:'c-teal',icon:P.link,kw:'slug url friendly title permalink seo blog bulk underscore max length stop words duplicate url preview'},
  {id:'htmlentity',name:'HTML Entity Tool',desc:'HTML entity encode/decode — sirf zaroori, naam wala (&copy;), number (&#8377;) ya hex roop, pehle se bani entity bachakar, galat entity ki saaf list ke saath',cat:'dev',color:'c-gold',icon:P.code,kw:'html entity encode decode escape special characters amp lt gt quot copy nbsp rupee numeric hex double encode'},
  {id:'binarytext',name:'Text ↔ Binary',desc:'Text ↔ binary — auto pehchan, space/bina-space/0b roop, byte table (decimal/hex/octal), Hindi ank aur underscore wala binary bhi',cat:'dev',color:'c-navy',icon:P.braces,kw:'binary text converter 01 bits encode decode dsa byte table hex octal utf8 ascii'},
- {id:'morse',name:'Morse Code Tool',desc:'Text ↔ Morse code — sun kar bhi practice karo',cat:'dev',color:'c-org',icon:P.morse,kw:'morse code dot dash sos signal convert audio'},
+ {id:'morse',name:'Morse Code Tool',desc:'Text ↔ Morse code live apne aap pehchan kar — raftaar (WPM) aur awaaz badal kar suno, chart se akshar jodo, SOS prosign bhi',cat:'dev',color:'c-org',icon:P.morse,kw:'morse code dot dash sos prosign signal convert audio suno wpm speed pitch chart download practice'},
  {id:'gradient',name:'CSS Gradient Generator',desc:'2–5 rangon ka linear/radial/conic gradient — position, alpha, repeating stripes, preset, text contrast hisaab, CSS/Tailwind output aur PNG download',cat:'dev',color:'c-blue',icon:P.palette,kw:'css gradient generator color background web design linear radial conic repeating alpha tailwind png preset contrast'},
- {id:'boxshadow',name:'CSS Box Shadow Generator',desc:'Sliders se shadow banao — live preview aur ready CSS',cat:'dev',color:'c-teal',icon:P.shadow,kw:'css box shadow generator design card ui'},
+ {id:'boxshadow',name:'CSS Box Shadow Generator',desc:'Sliders + number box se shadow banao, purani box-shadow paste karke badlo, halka/gehra preview, CSS/CSS variable/Tailwind output aur .css download',cat:'dev',color:'c-teal',icon:P.shadow,kw:'css box shadow generator design card ui tailwind inset glow elevation paste import'},
  {id:'palette',name:'Color Palette Generator',desc:'3–8 rangon ki palette — 8 scheme, lock, import/share link, contrast jodi, rang-andhapan jaanch, CSS/Tailwind/JSON copy, PNG download',cat:'dev',color:'c-org',icon:P.palette,kw:'color palette generator scheme hex design combination complementary triadic monochromatic contrast tailwind css png share import'},
  {id:'billsplit',name:'Bill Splitter',desc:'Bill doston mein banto — naam ke hisaab se hissa, tip/GST/discount, kam-zyada ratio, kisne pay kiya use kitna lautana hai',cat:'daily',color:'c-org',icon:P.users,kw:'bill split tip dost canteen khana per person share naam ratio discount gst service charge round up hisaab'},
  {id:'fuel',name:'Fuel Cost Calculator',desc:'Petrol/diesel/CNG kharcha — distance, mileage, wapsi, mahine ke safar aur doston mein hissa',cat:'daily',color:'c-teal',icon:P.fuel,kw:'fuel petrol diesel cng trip cost mileage bike car yatra kharcha tank range per km'},
@@ -1411,8 +1411,8 @@ const TOOLS=[
  {id:'cron',name:'Cron Expression Explainer',desc:'Cron schedule ko simple bhasha mein samjho + agle 5 run times',cat:'dev',color:'c-navy',icon:P.clock,kw:'cron expression schedule crontab explainer job timing linux'},
  {id:'subnet',name:'Subnet Calculator',desc:'IP + CIDR se network, broadcast, host range aur usable hosts',cat:'dev',color:'c-blue',icon:P.hashI,kw:'subnet calculator ip cidr network broadcast host mask networking'},
  {id:'chmod',name:'chmod Calculator',desc:'755, rwxr-xr-x ya u+x — permission se octal, symbolic aur command, ulta hisaab bhi',cat:'dev',color:'c-org',icon:P.lock,kw:'chmod calculator permissions linux octal 755 644 600 777 rwx symbolic setuid setgid sticky u+x ls -l file folder'},
- {id:'sqlfmt',name:'SQL Formatter',desc:'Gandi SQL query ko saaf format mein — keywords bade aksharon mein',cat:'dev',color:'c-teal',icon:P.braces,kw:'sql formatter beautify query format database select'},
- {id:'metatag',name:'Meta Tag Generator',desc:'Website ke title/description se SEO + Open Graph tags ready',cat:'dev',color:'c-gold',icon:P.code,kw:'meta tag generator seo open graph og twitter card website'},
+ {id:'sqlfmt',name:'SQL Formatter',desc:'Gandi SQL query saaf format mein — keyword bade/chhote/jaise-likhe, indent, har column alag line, ek-line minify, .sql download aur bina-WHERE DELETE/UPDATE chetaavni',cat:'dev',color:'c-teal',icon:P.braces,kw:'sql formatter beautify query format database select minify download indent keyword case delete where warning'},
+ {id:'metatag',name:'Meta Tag Generator',desc:'Title/description se SEO + Open Graph + Twitter tags live banao, purane tags paste karke badlo, Google/share preview, Next.js/JSON output',cat:'dev',color:'c-gold',icon:P.code,kw:'meta tag generator seo open graph og twitter card website nextjs metadata canonical robots theme-color share preview'},
  {id:'aspect',name:'Aspect Ratio Calculator',desc:'Video/image ka ratio nikalo aur ratio rakhkar resize hisaab karo',cat:'dev',color:'c-blue',icon:P.img,kw:'aspect ratio calculator 16:9 resize video image dimensions'},
  {id:'keycode',name:'Keycode Finder',desc:'Keyboard ki key dabao ya lookup karo — e.key, e.code, keyCode, shortcut aur JS snippet',cat:'dev',color:'c-teal',icon:P.kb,kw:'keycode finder keyboard key code event.key event.code shortcut javascript press lookup enter escape'},
  {id:'httpcodes',name:'HTTP Status Code Guide',desc:'200, 404, 500… har status code ka matlab — search ke saath',cat:'dev',color:'c-gold',icon:P.search,kw:'http status code guide 404 500 200 301 error meaning'},
@@ -5587,48 +5587,169 @@ TOOL_FN.color=function(el){
 /* ---- REGEX ---- */
 TOOL_FN.regex=function(el){
  el.innerHTML=`
+ <div class="modechips" style="justify-content:flex-start" role="group" aria-label="Taiyaar pattern chuno">
+  <button type="button" onclick="rxPreset('mobile')">Mobile Number</button>
+  <button type="button" onclick="rxPreset('email')">Email (saada)</button>
+  <button type="button" onclick="rxPreset('pin')">PIN Code</button>
+  <button type="button" onclick="rxPreset('date')">Date DD/MM/YYYY</button>
+  <button type="button" onclick="rxPreset('hex')">Hex Rang</button>
+  <button type="button" onclick="rxPreset('username')">Username</button>
+ </div>
+ <p class="note">Preset dabane se pattern ke saath <b>namuna test text bhi badal jayega</b> — apna text chahiye to pehle kahin copy kar lo. Email wala pattern saada hai: aam galti pakadta hai, har sahi-galat email ki guarantee nahi deta.</p>
  <label class="lbl" for="rxPat">Pattern (bina / / ke)</label>
  <input class="ti mono" id="rxPat" value="\\d{10}" placeholder="Jaise: \\d{10} ya [A-Z][a-z]+" autocapitalize="off" autocorrect="off" spellcheck="false"/>
  <label class="lbl" for="rxFlags">Flags</label>
  <input class="ti mono" id="rxFlags" value="g" placeholder="g, i, m, s, u…" autocapitalize="off" autocorrect="off" spellcheck="false"/>
- <p class="note" style="margin-top:6px">Pattern /\\d{10}/gi jaisa poora paste karoge to bhi chalega. Flags: g = saare match, i = bade-chhote akshar ek jaise, m = har line ki shuruaat/aakhir, s = . nayi line ko bhi mile, u = Unicode.</p>
+ <p class="note" style="margin-top:6px">Pattern /\\d{10}/gi, "\\d{10}" ya new RegExp("\\d{10}","gi") jaisa code se poora paste karoge to bhi chalega. Flags: g = saare match, i = bade-chhote akshar ek jaise, m = har line ki shuruaat/aakhir, s = . nayi line ko bhi mile, u = Unicode. Yahan saare match dikhane ke liye <b>g apne aap lag jata hai</b> — apne code mein bina g sirf pehla match milega.</p>
  <label class="lbl" for="rxText">Test text</label>
  <textarea class="ta" id="rxText" autocapitalize="off" autocorrect="off" spellcheck="false">Mera number 9876543210 hai aur dost ka 9123456780. Email: student@example.com</textarea>
- <div class="btnrow"><button class="btn btn-brand" onclick="rxGo()">Test Karo</button></div>
- <div class="result" id="rxOut" aria-live="polite"></div>`;
- window.rxGo=function(){let re;
+ <label class="lbl" for="rxRepl">Replace karke dekho (chaaho to) — $1 = pehla group, $&amp; = poora match, $$ = ek $</label>
+ <input class="ti mono" id="rxRepl" placeholder="Jaise: [chhupaya] ya $1-**** ya \\n nayi line ke liye" autocapitalize="off" autocorrect="off" spellcheck="false"/>
+ <div class="btnrow"><button class="btn btn-brand" type="button" onclick="rxGo()">Test Karo</button>
+ <button class="btn btn-ghost" type="button" onclick="rxExample()">Udaharan</button>
+ <button class="btn btn-ghost" type="button" id="rxClearBtn" onclick="rxClear()">Saaf Karo</button></div>
+ <div class="btnrow">
+ <button class="btn btn-ghost" type="button" id="rxCopyM" onclick="rxCopyMatches()" disabled>Match Copy (har line ek)</button>
+ <button class="btn btn-ghost" type="button" id="rxCopyJ" onclick="rxCopyJson()" disabled>Match JSON Copy</button>
+ <button class="btn btn-ghost" type="button" id="rxDlM" onclick="rxDlMatches()" disabled>Match .txt Download</button>
+ <button class="btn btn-ghost" type="button" id="rxCopyR" onclick="rxCopyReplaced()" disabled>Badla Text Copy</button></div>
+ <div class="frow"><div class="field"><label for="rxPatFmt">Pattern kis roop mein copy ho</label>
+ <select class="ti" id="rxPatFmt"><option value="lit">JavaScript literal — /pattern/gi</option>
+ <option value="ctor">new RegExp("pattern","gi")</option><option value="plain">Sirf pattern</option></select></div>
+ <button class="btn btn-ghost" type="button" id="rxCopyP" onclick="rxCopyPattern()" disabled>Pattern Copy</button></div>
+ <div class="result" id="rxOut" aria-live="polite"></div>
+ <p class="note">Pattern, test text aur replace wala hissa <b>save nahi hota</b> — sirf flags is browser session mein yaad rehte hain, server par kuch nahi jata. Regex validation akela kaafi nahi hota: mobile/email jaisi cheez mein asal pushti (OTP, confirmation link) alag se hoti hai.</p>`;
+ let cur=null,deb=null,clearArm=false,clearTimer=null;
+ const PRESETS={
+  mobile:{pat:'[6-9]\\d{9}',flags:'g',text:'Call karo 9876543210 ya 6123456789 par. Galat wale: 1234567890, 98765, +91-9123456780'},
+  email:{pat:'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}',flags:'g',text:'Email: student@example.com, galat: student@, @example.com, b@c.i'},
+  pin:{pat:'\\b[1-9]\\d{5}\\b',flags:'g',text:'Jaunpur 222001, Delhi 110001, galat 012345 aur 2220011'},
+  date:{pat:'\\b(0[1-9]|[12]\\d|3[01])/(0[1-9]|1[0-2])/(\\d{4})\\b',flags:'g',text:'Exam 15/12/2026, form 01/01/2027, galat 32/13/2026 aur 5/6/26'},
+  hex:{pat:'#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\\b',flags:'gi',text:'Rang: #D32F2F, #fff, #12, laal, #GGGGGG'},
+  username:{pat:'^[a-zA-Z0-9_]{3,16}$',flags:'gm',text:'ankit_2026\nab\nbahut_lamba_username_123\nnaam-with-dash'}
+ };
+ try{const sv=JSON.parse(sessionStorage.getItem('rxState')||'null');
+  if(sv&&typeof sv.flags==='string'&&/^[dgimsuvy]*$/.test(sv.flags))$('rxFlags').value=sv.flags;}catch(e){}
+ const setBtns=()=>{const has=!!(cur&&cur.matches.length);
+  $('rxCopyM').disabled=!has;$('rxCopyJ').disabled=!has;$('rxDlM').disabled=!has;
+  $('rxCopyR').disabled=!(has&&cur.replaced!=null);
+  $('rxCopyP').disabled=!cur;};
+ const copyRaw=(txt,msg)=>{if(navigator.clipboard&&navigator.clipboard.writeText)
+   navigator.clipboard.writeText(txt).then(()=>toast(msg)).catch(()=>fallbackCopy(txt,msg));
+  else fallbackCopy(txt,msg);};
+ /* Pattern ke hisso ka Hindi matlab — sirf jo hisse pattern mein hain
+    wahi, taaki student apna pattern padhna seekhe. Class ke andar ke
+    nishan alag matlab rakhte hain, isliye class poori ek token hai. */
+ const explain=pat=>{const seen=new Map();const add=(k,v)=>{if(!seen.has(k))seen.set(k,v);};
+  let i=0;
+  while(i<pat.length){const c=pat[i];
+   if(c==='\\'){const n=pat[i+1]||'';
+    if(n==='p'||n==='P'){const m=pat.slice(i).match(/^\\[pP]\{[^}]+\}/);
+     if(m){add(m[0],'Unicode ki is kism ke akshar');i+=m[0].length;continue;}}
+    if(n==='u'&&pat[i+2]==='{'){const m=pat.slice(i).match(/^\\u\{[0-9a-fA-F]+\}/);
+     if(m){add(m[0],'is code wala Unicode akshar');i+=m[0].length;continue;}}
+    if(n==='k'&&pat[i+2]==='<'){const m=pat.slice(i).match(/^\\k<[^>]+>/);
+     if(m){add(m[0],'usi naam wale group jaisa hi text dobara');i+=m[0].length;continue;}}
+    const MEAN={d:'koi ek ank 0–9',D:'ank ke alawa koi akshar',w:'akshar, ank ya _ (English)',W:'akshar/ank/_ ke alawa',
+     s:'khaali jagah (space, tab, nayi line)',S:'khaali jagah ke alawa',b:'shabd ki seema (kinara)',B:'shabd ke beech wali jagah',
+     n:'nayi line',t:'tab',r:'carriage return'};
+    if(MEAN[n])add('\\'+n,MEAN[n]);
+    else if(/[1-9]/.test(n))add('\\'+n,'group $'+n+' jaisa hi text dobara');
+    else if(n)add('\\'+n,'asal "'+n+'" nishan (khaas matlab band)');
+    i+=2;continue;}
+   if(c==='['){let j=i+1;if(pat[j]==='^')j++;if(pat[j]===']')j++;
+    while(j<pat.length&&pat[j]!==']'){if(pat[j]==='\\')j++;j++;}
+    const tok=pat.slice(i,Math.min(j+1,pat.length));
+    add(tok.length>24?tok.slice(0,24)+'…':tok,tok[1]==='^'?'in aksharon ke alawa koi ek':'inmein se koi ek akshar');
+    i=j+1;continue;}
+   if(c==='('){const rest=pat.slice(i);
+    if(rest.startsWith('(?:')){add('(?:…)','group, par $ number nahi milta');i+=3;continue;}
+    if(rest.startsWith('(?=')){add('(?=…)','aage ye hona chahiye, match mein shaamil nahi');i+=3;continue;}
+    if(rest.startsWith('(?!')){add('(?!…)','aage ye nahi hona chahiye');i+=3;continue;}
+    if(rest.startsWith('(?<=')){add('(?<=…)','peeche ye hona chahiye, match mein shaamil nahi');i+=4;continue;}
+    if(rest.startsWith('(?<!')){add('(?<!…)','peeche ye nahi hona chahiye');i+=4;continue;}
+    const nm=rest.match(/^\(\?<([A-Za-z_$][\w$]*)>/);
+    if(nm){add('(?<'+nm[1]+'>…)','naam wala group "'+nm[1]+'"');i+=nm[0].length;continue;}
+    add('(...)','group — andar wala hissa $ number se milta hai');i++;continue;}
+   if(c==='|'){add('|','ya — iske pehle ya baad wala');i++;continue;}
+   if(c==='^'){add('^','shuruaat (m flag par har line ki)');i++;continue;}
+   if(c==='$'){add('$','aakhir (m flag par har line ka)');i++;continue;}
+   if(c==='.'){add('.','koi ek akshar (nayi line nahi, s flag par wo bhi)');i++;continue;}
+   if(c==='*'||c==='+'||c==='?'){let tok=c;if(pat[i+1]==='?')tok+='?';
+    add(tok,c==='*'?'pichhli cheez 0 ya zyada baar':c==='+'?'pichhli cheez 1 ya zyada baar':'pichhli cheez ho ya na ho (0 ya 1 baar)');
+    if(tok.length===2)seen.set(tok,seen.get(tok)+' — kam se kam wala (lazy)');
+    i+=tok.length;continue;}
+   if(c==='{'){const m=pat.slice(i).match(/^\{(\d+)(,(\d*))?\}(\?)?/);
+    if(m){add(m[0],m[2]==null?'pichhli cheez bilkul '+m[1]+' baar'
+      :m[3]===''?'pichhli cheez kam se kam '+m[1]+' baar'
+      :'pichhli cheez '+m[1]+' se '+m[3]+' baar');i+=m[0].length;continue;}}
+   i++;}
+  if(!seen.size)return '';
+  return '<br/><span style="color:var(--muted)"><b>Pattern ka matlab:</b> '
+   +[...seen.entries()].slice(0,14).map(([k,v])=>'<span class="mono">'+esc(k)+'</span> = '+esc(v)).join(' · ')
+   +(seen.size>14?' · …aur hisse bhi hain':'')+'</span>';};
+ const errHint=(pat,e)=>{const msg=String(e&&e.message||'');
+  if(/(^|[^\\])(\\\\)*\\$/.test(pat))return 'Pattern aakhir mein akela \\ reh gaya hai — \\ ke baad kya aayega wo likho, ya asal backslash ke liye \\\\ likho.';
+  const q=pat.match(/\{(\d+),(\d+)\}/);
+  if(q&&+q[1]>+q[2])return '{'+q[1]+','+q[2]+'} ulta hai — pehli sankhya (kam se kam) dusri (zyada se zyada) se badi nahi ho sakti.';
+  if(/nothing to repeat/i.test(msg))return '* + ya ? se pehle kuch hona chahiye jise dohrana hai — shuruaat mein ya ( / | ke turant baad ye nahi lag sakta.';
+  if(/unterminated group|unmatched|invalid group/i.test(msg))return 'Koi ( band nahi hua hai, ya (?…) wala group galat likha hai — har ( ka ) gin kar dekho.';
+  if(/unterminated character class/i.test(msg))return '[ wala hissa band nahi hua hai — ] lagana bhool gaye lagta hai.';
+  if(/invalid quantifier|quantifier/i.test(msg))return '{…} wali ginti galat hai — roop {3}, {3,} ya {3,5} hota hai.';
+  if(/duplicate capture group/i.test(msg))return 'Ek hi naam ke do group hain — har (?<naam>…) ka naam alag rakho.';
+  if(/invalid capture group name|invalid named/i.test(msg))return 'Group ka naam galat hai — naam akshar ya _ se shuru ho, beech mein space/ank-shuruaat nahi.';
+  if(/invalid escape/i.test(msg))return 'Koi \\ wala hissa galat hai — \\d \\w \\s \\b ya asal nishan ke liye \\. \\+ jaisa likho.';
+  if(/invalid regular expression/i.test(msg))return 'Bracket ( ) [ ] { } band hue hain ya nahi, check karo.';
+  return 'Bracket ( ) [ ] { } band hue hain ya nahi, check karo.';};
+ window.rxGo=function(){let re;cur=null;setBtns();
   let pat=$('rxPat').value;
-  if(!pat){$('rxOut').innerHTML='Pattern khaali hai — pehle pattern likho.';return;}
+  if(!pat){$('rxOut').innerHTML='Pattern khaali hai — pehle pattern likho, ya upar se preset chuno.';return;}
   if(pat.length>1000){$('rxOut').innerHTML='Pattern bahut lamba hai ('+pat.length+' akshar) — 1,000 akshar tak rakho.';return;}
   const text=$('rxText').value;
   if(text.length>20000){$('rxOut').innerHTML='Test text bahut lamba hai ('+text.length+' akshar) — 20,000 akshar tak rakho, warna browser atak sakta hai.';return;}
-  /* /pattern/gi jaisa poora literal paste ho to andar wala pattern aur
-     uske flags alag kar lo — student aksar code se waisa hi copy karta hai. */
+  /* Code se copy kiye aam roop: new RegExp("\\d{10}","gi"), "\\d{10}"
+     ya /pattern/gi — andar wala pattern aur flags alag kar lo. Code
+     ki string mein \\d likha hota hai, asal pattern mein \d. */
   let litNote='',flagRaw=$('rxFlags').value;
-  const lit=pat.match(/^\/([\s\S]+)\/([a-zA-Z]*)$/);
-  if(lit&&/^[dgimsuvy]*$/i.test(lit[2])){pat=lit[1];flagRaw+=' '+lit[2];
-   litNote='<br/><span style="color:var(--muted)">/…/ wala format pehchana — pattern "'+esc(pat)+'" use hua.</span>';}
-  /* Flags saaf karo: bade akshar, space/comma aur dohre flag (gg) chalein;
-     galat flag par English error ki jagah saaf Hindi hint do. */
+  const ctor=pat.trim().match(/^new RegExp\(\s*(['"])((?:\\.|(?!\1)[\s\S])*)\1\s*(?:,\s*(['"])([a-zA-Z]*)\3)?\s*\)$/);
+  const quoted=!ctor&&pat.trim().match(/^(['"])((?:\\.|(?!\1)[\s\S])*)\1$/);
+  if(ctor){pat=ctor[2].replace(/\\\\/g,'\\');if(ctor[4])flagRaw+=' '+ctor[4];
+   litNote='<br/><span style="color:var(--muted)">new RegExp(…) wala code pehchana — pattern "'+esc(pat)+'" use hua.</span>';}
+  else if(quoted&&/[\\^$.*+?()[\]{}|]/.test(quoted[2])){pat=quoted[2].replace(/\\\\/g,'\\');
+   litNote='<br/><span style="color:var(--muted)">Quotes wala code-string pehchana — pattern "'+esc(pat)+'" use hua (code mein \\\\d, yahan \\d).</span>';}
+  else{const lit=pat.match(/^\/([\s\S]+)\/([a-zA-Z]*)$/);
+   if(lit&&/^[dgimsuvy]*$/i.test(lit[2])){pat=lit[1];flagRaw+=' '+lit[2];
+    litNote='<br/><span style="color:var(--muted)">/…/ wala format pehchana — pattern "'+esc(pat)+'" use hua.</span>';}}
   const flagChars=[...new Set(flagRaw.toLowerCase().replace(/[\s,]/g,''))];
   const badFlags=flagChars.filter(c=>'dgimsuvy'.indexOf(c)<0);
   if(badFlags.length){$('rxOut').innerHTML='<span style="color:var(--danger)">Flag "'+esc(badFlags.join(''))+'" sahi nahi hai.</span> Sahi flags: g (saare match), i (bade-chhote ek jaise), m (har line), s (. nayi line ko bhi), u (Unicode), v, y, d.';return;}
   if(flagChars.includes('u')&&flagChars.includes('v')){$('rxOut').innerHTML='<span style="color:var(--danger)">u aur v flag ek saath nahi chal sakte</span> — dono mein se ek rakho.';return;}
-  let flags=flagChars.join('');if(!flags.includes('g'))flags+='g';
+  let flags=flagChars.join('');const gAdded=!flags.includes('g');if(gAdded)flags+='g';
+  try{sessionStorage.setItem('rxState',JSON.stringify({flags:flagChars.join('')}));}catch(e){}
   const flagMean={g:'saare match',i:'bade-chhote ek jaise',m:'har line ki shuruaat/aakhir',s:'. nayi line ko bhi mile',u:'Unicode',v:'Unicode sets',y:'wahi jagah se match',d:'indices'};
-  const flagLine='<br/><span style="color:var(--muted)">Flags: <b>'+esc(flags)+'</b> ('+[...flags].map(c=>c+' = '+flagMean[c]).join(' · ')+')</span>';
-  /* Bina u/v flag ke \p{…} error nahi deta, chup-chaap aam akshar ban
-     jata hai aur galat match deta hai — pehle hi rok kar saaf bolo. */
+  const flagLine='<br/><span style="color:var(--muted)">Flags: <b>'+esc(flags)+'</b> ('+[...flags].map(c=>c+' = '+flagMean[c]).join(' · ')+')'
+   +(gAdded?' — g yahan apne aap laga hai, code mein bina g sirf pehla match milega':'')+'</span>';
   if((pat.indexOf('\\p{')>=0||pat.indexOf('\\u{')>=0)&&!flags.includes('u')&&!flags.includes('v')){
    $('rxOut').innerHTML='<span style="color:var(--danger)">\\p{…} / \\u{…} ke liye u flag lagao</span> — bina u ke ye aam akshar ban jata hai aur sahi match nahi milega.'+flagLine;return;}
-  try{re=new RegExp(pat,flags);}
-  catch(e){let hint=' Bracket ( ) [ ] { } band hue hain ya nahi, check karo.';
-   if(pat.indexOf('\\p{')>=0&&!flags.includes('u')&&!flags.includes('v'))hint=' \\p{…} ke liye u flag lagao.';
-   $('rxOut').innerHTML='<span style="color:var(--danger)">Galat pattern:</span> '+esc(e.message)+hint;return;}
+  /* d flag andar se lagao taaki har group ki jagah (index) bhi dikhe;
+     purana browser na maane to bina d ke chalao. */
+  try{re=new RegExp(pat,flags.includes('d')?flags:flags+'d');}
+  catch(e){try{re=new RegExp(pat,flags);}catch(e2){
+   $('rxOut').innerHTML='<span style="color:var(--danger)">Galat pattern:</span> '+esc(errHint(pat,e2))
+    +'<br/><span style="color:var(--muted)">Browser ka sandesh: '+esc(e2.message)+'</span>'+flagLine;return;}}
   const matches=[];let more=false;
   for(const m of text.matchAll(re)){if(matches.length>=1000){more=true;break;}matches.push(m);}
   const nestedWarn=/\([^()]*[+*][^()]*\)\s*(?:[+*]|\{\d)/.test(pat)?'<br/><span style="color:var(--danger)">Dhyaan do:</span> pattern mein group par dohra quantifier hai — lambe text par browser atak sakta hai, pehle chhote text par test karo.':'';
-  if(!matches.length){
+  const dblWarn=/\\\\[dwsbDWSB]/.test(pat)?'<br/><span style="color:var(--danger)">Dhyaan do:</span> pattern mein dohra backslash (\\\\d jaisa) hai — ye asal \\ ke baad d dhoondhta hai. Yahan \\d likho; \\\\d sirf code ki string ke andar likha jata hai.':'';
+  const lbWarn=/\(\?<[=!]/.test(pat)?'<br/><span style="color:var(--muted)">Lookbehind (?&lt;=…) kuch purane Safari/browser mein nahi chalta — wahan ye pattern error dega.</span>':'';
+  /* Poora text match (form validation wala sawaal) — ^…$ mein lapet kar.
+     Lamba text ho to ye dusri jaanch chhod do. */
+  let fullLine='';
+  if(text&&text.length<=5000){try{const full=new RegExp('^(?:'+pat+')$',flags.replace(/[gymd]/g,'')).test(text);
+   fullLine='<br/><span style="color:var(--muted)">Poora text pattern se match: <b>'+(full?'Haan ✓':'Nahi')+'</b>'
+    +(full?'':' — beech mein match milna aur poora text sahi hona alag baat hai; form validation ke liye pattern ^ se shuru aur $ par khatam rakho')+'</span>';}catch(e){}}
+  const expl=explain(pat);
+  if(!matches.length){cur={pat,flags,matches,replaced:null};setBtns();
    const hints=[];
    if(!text)hints.push('Test text khaali hai — pehle text likho.');
    if(text&&!flags.includes('i')&&/[A-Za-z]/.test(pat)){try{if(new RegExp(pat,flags+'i').test(text))hints.push('i flag lagao to match milega — bade-chhote akshar ka farak hai.');}catch(e){}}
@@ -5636,10 +5757,9 @@ TOOL_FN.regex=function(el){
    if(text.indexOf('\n')>=0&&!flags.includes('s')&&/(^|[^\\])\./.test(pat))hints.push('. nayi line ko nahi milta — poora text ek saath chahiye to s flag lagao.');
    if(text.indexOf('\n')>=0&&!flags.includes('m')&&/(^|[^\\])[\^$]/.test(pat))hints.push('^ aur $ abhi sirf poore text ki shuruaat/aakhir par hain — har line ke liye m flag lagao.');
    if(flags.includes('y'))hints.push('y flag sirf wahi jagah se match karta hai jahan pichhla match ruka tha — aam test ke liye y hata do.');
-   $('rxOut').innerHTML='Koi match nahi mila.'+flagLine+litNote+nestedWarn+(hints.length?'<br/>'+hints.map(esc).join('<br/>'):'');
+   if(/^\^/.test(pat)&&/\$$/.test(pat)&&text.length>0)hints.push('Pattern ^…$ wala hai — ye tabhi match karega jab poora text (ya m flag par poori line) sahi ho; beech mein dhoondhna hai to ^ aur $ hata do.');
+   $('rxOut').innerHTML='Koi match nahi mila.'+flagLine+litNote+fullLine+expl+nestedWarn+dblWarn+lbWarn+(hints.length?'<br/>'+hints.map(esc).join('<br/>'):'');
    return;}
-  /* Highlight preview: match text ke andar hi rang kar dikhao, khaali
-     match par │ nishan. Lamba text ho to preview chhodo, list rahegi. */
   let preview='';
   if(text.length<=5000){let hl='',pos=0;
    for(const m of matches){if(m.index<pos)continue;
@@ -5649,18 +5769,81 @@ TOOL_FN.regex=function(el){
    preview='<div class="mono" style="white-space:pre-wrap;word-break:break-word;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.9rem">'+hl+'</div>';}
   else preview='<br/><span style="color:var(--muted)">Text lamba hai — highlight preview nahi dikhaya, neeche match list hai.</span>';
   const trunc=(v,n)=>v.length>n?v.slice(0,n)+'…':v;
+  const emptyN=matches.filter(m=>!m[0]).length;
+  const uniq=new Set(matches.map(m=>m[0])).size;
+  const longest=Math.max(...matches.map(m=>m[0].length));
+  const covered=matches.reduce((a,m)=>a+m[0].length,0);
+  const stats='<br/><span style="color:var(--muted)">Alag-alag match: '+uniq
+   +(emptyN?' · khaali match: '+emptyN+' (│ se dikhaye — pattern bina akshar khaye bhi match karta hai)':'')
+   +' · sabse lamba match: '+longest+' akshar'
+   +(text.length?' · text ka lagbhag '+Math.round(covered/text.length*100)+'% hissa match mein aaya':'')+'</span>';
   const rows=matches.slice(0,20).map((m,i)=>{
    const before=text.slice(0,m.index);
    const line=before.split('\n').length,col=m.index-before.lastIndexOf('\n');
    let g='';
-   if(m.length>1)g='<br/><span style="color:var(--muted)">Groups: '+m.slice(1).map((v,j)=>'$'+(j+1)+'='+(v===undefined?'(match nahi hua)':'"'+esc(trunc(v,100))+'"')).join(' · ')+'</span>';
-   if(m.groups){const ng=Object.entries(m.groups).map(([k,v])=>k+'='+(v===undefined?'(match nahi hua)':'"'+esc(trunc(v,100))+'"')).join(' · ');
+   if(m.length>1)g='<br/><span style="color:var(--muted)">Groups: '+m.slice(1).map((v,j)=>{
+     const ix=m.indices&&m.indices[j+1];
+     return '$'+(j+1)+'='+(v===undefined?'(match nahi hua)':'"'+esc(trunc(v,100))+'"'+(ix?' (index '+ix[0]+'–'+ix[1]+')':''));}).join(' · ')+'</span>';
+   if(m.groups){const ng=Object.entries(m.groups).map(([k,v])=>{
+     const ix=m.indices&&m.indices.groups&&m.indices.groups[k];
+     return k+'='+(v===undefined?'(match nahi hua)':'"'+esc(trunc(v,100))+'"'+(ix?' (index '+ix[0]+'–'+ix[1]+')':''));}).join(' · ');
     if(ng)g+='<br/><span style="color:var(--muted)">Named groups: '+ng+'</span>';}
    return '<div style="margin-top:8px"><b>#'+(i+1)+'</b> <span class="mono" style="background:var(--brand-soft);padding:2px 8px;border-radius:6px">'+(m[0]?esc(trunc(m[0],200)):'(khaali match)')+'</span> <span style="color:var(--muted)">index '+m.index+' · line '+line+', column '+col+(m[0].length>200?' · kul '+m[0].length+' akshar':'')+'</span>'+g+'</div>';
   }).join('');
-  $('rxOut').innerHTML='<b>'+(more?'1000 se zyada':matches.length)+' match mile:</b>'+flagLine+litNote+nestedWarn+preview+rows+(more?'<br/>…aur bhi matches hain (pehle 20 dikhaye)':matches.length>20?'<br/>…aur '+(matches.length-20)+' matches':'');
+  /* Replace preview — $1, $&, $$ JavaScript wale hi niyam; \n aur \t
+     yahan asal nayi line/tab bante hain (ek line ke box se aasaan). */
+  let replaced=null,replHtml='';
+  const replRaw=$('rxRepl').value;
+  if(replRaw!==''){const repl=replRaw.replace(/\\n/g,'\n').replace(/\\t/g,'\t');
+   try{replaced=text.replace(new RegExp(pat,flags),repl);}catch(e){replaced=null;}
+   if(replaced!=null){const gCount=matches[0].length-1;const notes=[];
+    const bad=[...replRaw.matchAll(/\$(\d{1,2})/g)].map(x=>+x[1]).filter(n=>n>gCount);
+    if(bad.length)notes.push('$'+bad[0]+' wala group hai hi nahi (kul '+gCount+' group hain) — wo hissa waise ka waisa reh jayega.');
+    if(replRaw.includes('$0'))notes.push('$0 koi group nahi hota — poore match ke liye $& likho.');
+    replHtml='<div style="margin-top:12px"><b>Badla hua text (replace preview):</b>'
+     +(notes.length?'<br/><span style="color:var(--danger)">'+notes.map(esc).join(' ')+'</span>':'')
+     +'<div class="mono" style="white-space:pre-wrap;word-break:break-word;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:.9rem">'
+     +esc(replaced.length>2000?replaced.slice(0,2000)+'…':replaced)+'</div>'
+     +(replaced.length>2000?'<span style="color:var(--muted)">Preview kata hai — "Badla Text Copy" mein poora milega.</span>':'')+'</div>';}}
+  cur={pat,flags,matches,replaced,more};setBtns();
+  $('rxOut').innerHTML='<b>'+(more?'1000 se zyada':matches.length)+' match mile:</b>'+flagLine+litNote+fullLine+stats+expl+nestedWarn+dblWarn+lbWarn+preview+rows
+   +(more?'<br/>…aur bhi matches hain (pehle 20 dikhaye, copy/download mein pehle 1000)':matches.length>20?'<br/>…aur '+(matches.length-20)+' matches (copy/download mein saare)':'')
+   +replHtml;
  };
- ['rxPat','rxFlags','rxText'].forEach(id=>$(id).addEventListener('input',()=>{$('rxOut').innerHTML='Input badal gaya hai — purana result hata diya, "Test Karo" dobara dabao.';}));
+ window.rxPreset=function(k){const p=PRESETS[k];if(!p)return;
+  $('rxPat').value=p.pat;$('rxFlags').value=p.flags;$('rxText').value=p.text;$('rxRepl').value='';
+  rxGo();toast('Preset bhar gaya — pattern aur namuna text dono badal gaye');};
+ window.rxExample=function(){$('rxPat').value='\\d{10}';$('rxFlags').value='g';
+  $('rxText').value='Mera number 9876543210 hai aur dost ka 9123456780. Email: student@example.com';
+  $('rxRepl').value='';rxGo();};
+ window.rxClear=function(){if(!clearArm){clearArm=true;$('rxClearBtn').textContent='Pakka Saaf Karo?';
+   clearTimeout(clearTimer);clearTimer=setTimeout(()=>{clearArm=false;$('rxClearBtn').textContent='Saaf Karo';},4000);return;}
+  clearArm=false;$('rxClearBtn').textContent='Saaf Karo';
+  $('rxPat').value='';$('rxFlags').value='g';$('rxText').value='';$('rxRepl').value='';
+  cur=null;setBtns();$('rxOut').innerHTML='Saaf ho gaya — naya pattern likho ya preset chuno.';};
+ window.rxCopyMatches=function(){if(!cur||!cur.matches.length)return;
+  copyRaw(cur.matches.map(m=>m[0]).join('\n'),'Match copy ho gaye ✓'+(cur.more?' (pehle 1000)':''));};
+ window.rxCopyJson=function(){if(!cur||!cur.matches.length)return;
+  copyRaw(JSON.stringify(cur.matches.map(m=>m[0]),null,2),'Match JSON copy ho gaya ✓'+(cur.more?' (pehle 1000)':''));};
+ window.rxDlMatches=function(){if(!cur||!cur.matches.length)return;
+  download('regex-matches.txt',cur.matches.map(m=>m[0]).join('\n')+'\n');toast('Match .txt download ho gaya ✓');};
+ window.rxCopyReplaced=function(){if(!cur||cur.replaced==null)return;
+  copyRaw(cur.replaced,'Badla hua text copy ho gaya ✓');};
+ window.rxCopyPattern=function(){if(!cur)return;
+  const fmt=$('rxPatFmt').value;
+  const out=fmt==='plain'?cur.pat:fmt==='ctor'
+   ?'new RegExp('+JSON.stringify(cur.pat)+', '+JSON.stringify(cur.flags)+')'
+   :'/'+cur.pat.replace(/\//g,'\\/')+'/'+cur.flags;
+  copyRaw(out,'Pattern copy ho gaya ✓');};
+ /* Likhte hi live test — par dohra-quantifier wala khatarnak pattern ya
+    lamba text ho to khud mat chalao, button dabane par hi chalega. */
+ ['rxPat','rxFlags','rxText','rxRepl'].forEach(id=>$(id).addEventListener('input',()=>{
+  cur=null;setBtns();clearTimeout(deb);
+  const risky=/\([^()]*[+*][^()]*\)\s*(?:[+*]|\{\d)/.test($('rxPat').value);
+  if(risky||$('rxText').value.length>5000){
+   $('rxOut').innerHTML='Input badal gaya hai — purana result hata diya. '+(risky?'Pattern mein dohra quantifier hai, isliye live test band hai — chhote text par "Test Karo" dabao.':'Text lamba hai, isliye live test band hai — "Test Karo" dabao.');
+   return;}
+  deb=setTimeout(rxGo,300);}));
  rxGo();
 };
 
@@ -6042,81 +6225,278 @@ TOOL_FN.qr=function(el){
 
 /* ---- IMAGE TO PDF ---- */
 TOOL_FN.imgpdf=function(el){
+ const st=window._ipState||(window._ipState={page:'a4',orient:'auto',margin:'8',fit:'contain',quality:'print',stamp:false});
+ if(!st._loaded){st._loaded=true;try{const sv=JSON.parse(sessionStorage.getItem('ipState')||'null');if(sv){['page','orient','margin','fit','quality'].forEach(k=>{if(typeof sv[k]==='string')st[k]=sv[k];});st.stamp=!!sv.stamp;}}catch(e){}}
+ let items=[],running=false,runSeq=0,lastUrl='',lastName='',clearArm=false,clearTimer=null;
  el.innerHTML=`
- <p style="color:var(--ink2);font-size:.93rem">Assignment ki photos select karo — order waisa hi rahega jaisa list mein dikhega. Sab kuch browser mein banta hai, photo kahin upload nahi hoti.</p>
- <label class="lbl" for="ipFiles">Photos chuno (multiple)</label>
+ <p style="color:var(--ink2);font-size:.93rem">Assignment ki photos select karo, yahan kheench kar (drag-drop) lao ya copy ki hui photo chipkao (Ctrl+V) — order waisa hi rahega jaisa list mein dikhega. Sab kuch browser mein banta hai, photo kahin upload nahi hoti.</p>
+ <label class="lbl" for="ipFiles">Photos chuno (multiple — JPG, PNG ya WebP best)</label>
  <input class="ti" id="ipFiles" type="file" accept="image/*" multiple/>
  <div id="ipList" style="margin-top:10px"></div>
- <div class="btnrow"><button class="btn btn-brand" id="ipGo" onclick="ipGo()">PDF Banao & Download Karo</button></div>
+ <p class="note" id="ipSummary" aria-live="polite"></p>
+ <div class="frow">
+  <div class="field"><label for="ipPage">Page size</label><select class="ti" id="ipPage">
+   <option value="a4">A4 — assignment / print ke liye</option>
+   <option value="letter">Letter</option>
+   <option value="a5">A5 — chhota page</option>
+  </select></div>
+  <div class="field"><label for="ipOrient">Page ka rukh</label><select class="ti" id="ipOrient">
+   <option value="auto">Auto — chaudi photo ka page chauda</option>
+   <option value="portrait">Hamesha khada (Portrait)</option>
+   <option value="landscape">Hamesha chauda (Landscape)</option>
+  </select></div>
+  <div class="field"><label for="ipMargin">Kinara (margin)</label><select class="ti" id="ipMargin">
+   <option value="0">Bina kinara — photo poore page par</option>
+   <option value="8">Halka kinara (8 mm)</option>
+   <option value="15">Zyada kinara (15 mm)</option>
+  </select></div>
+ </div>
+ <div class="frow">
+  <div class="field"><label for="ipFit">Photo page par kaise baithe</label><select class="ti" id="ipFit">
+   <option value="contain">Poori photo dikhe (kata kuch nahi)</option>
+   <option value="fill">Poora page bhare (kinare kat sakte hain)</option>
+  </select></div>
+  <div class="field"><label for="ipQuality">File size / quality</label><select class="ti" id="ipQuality">
+   <option value="print">Saaf print — santulit size (sifaris)</option>
+   <option value="halki">Halki file — portal upload ke liye</option>
+   <option value="orig">Asal quality — file badi ho sakti hai</option>
+  </select></div>
+  <div class="field"><label for="ipName">PDF ka naam</label><input class="ti" id="ipName" value="assignment" autocomplete="off" placeholder="Jaise DBMS-Assignment-3"/></div>
+ </div>
+ <label class="lbl" style="display:flex;gap:9px;align-items:center;cursor:pointer"><input type="checkbox" id="ipStamp" style="width:19px;height:19px;accent-color:var(--teal)"/> Har page ke neeche page number (1/5, 2/5…) lagao</label>
+ <div class="btnrow" style="flex-wrap:wrap">
+  <button class="btn btn-brand" id="ipGo" type="button">PDF Banao &amp; Download Karo</button>
+  <button class="btn btn-ghost" id="ipCancel" type="button" disabled>Radd Karo</button>
+  <button class="btn btn-ghost" id="ipAgain" type="button" disabled>Download Dobara</button>
+  <button class="btn btn-ghost" id="ipSort" type="button">Naam Se Kram (1, 2, 10)</button>
+  <button class="btn btn-ghost" id="ipRev" type="button">Order Ulta Karo</button>
+  <button class="btn btn-ghost" id="ipClear" type="button">Saari Photos Saaf Karo</button>
+ </div>
  <div class="result" id="ipOut" aria-live="polite"></div>
- <p class="note">JPG, PNG aur WebP best chalte hain. Ek baar mein zyada se zyada 50 photos aur kul 100 MB rakho — phone par badi file se browser slow ho sakta hai. Aur photos chunne par woh list mein jud jayengi; galat photo × se hata sakte ho.</p>`;
- let files=[],running=false,runSeq=0;
- const fmtSize=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
- const draw=()=>{
-  $('ipList').innerHTML=files.length?files.map((f,i)=>`<div class="taskitem"><span style="flex:1;font-weight:600">${i+1}. ${esc(f.name)} <span style="color:var(--muted)">(${fmtSize(f.size)})</span></span>
-   <button class="delbtn" data-mv="-1" data-i="${i}" ${i===0?'disabled':''} style="color:var(--brand)" aria-label="${esc(f.name)} upar karo">↑</button>
-   <button class="delbtn" data-mv="1" data-i="${i}" ${i===files.length-1?'disabled':''} style="color:var(--brand)" aria-label="${esc(f.name)} neeche karo">↓</button>
-   <button class="delbtn" data-del="${i}" aria-label="${esc(f.name)} hatao">×</button></div>`).join('')
-  :'<p style="color:var(--muted);font-weight:700">Abhi koi photo nahi chuni.</p>';
-  $('ipList').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,dir=b.dataset.mv,j=i+(+dir);if(j<0||j>=files.length)return;[files[i],files[j]]=[files[j],files[i]];listChanged();const t=$('ipList').querySelector('[data-mv="'+dir+'"][data-i="'+j+'"]:not([disabled])')||$('ipList').querySelector('[data-del="'+j+'"]');if(t)t.focus();});
-  $('ipList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const i=+b.dataset.del;files.splice(i,1);listChanged();const dels=$('ipList').querySelectorAll('[data-del]');const t=dels[Math.min(i,dels.length-1)]||$('ipFiles');if(t)t.focus();});
- };
- /* PDF bante waqt list badle to chal raha kaam radd — pehle badlaav chup-chaap
-    ignore ho jata tha aur purani list ki PDF download ho jati thi. */
- const listChanged=()=>{const was=running;runSeq++;running=false;const b=$('ipGo');if(b)b.disabled=false;draw();
-  $('ipOut').innerHTML=was?'List badal gayi hai — chal raha PDF radd kar diya. Nayi list ke liye PDF Banao phir dabao.':'';};
- $('ipFiles').addEventListener('change',e=>{if(e.target.files.length){files.push(...e.target.files);listChanged();}e.target.value='';});
- const loadImage=file=>new Promise((resolve,reject)=>{
-  const url=URL.createObjectURL(file),img=new Image();
-  img.onload=()=>{URL.revokeObjectURL(url);if(img.naturalWidth&&img.naturalHeight)resolve(img);else reject(new Error(file.name+' photo padhi nahi gayi'));};
-  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error(file.name+' photo khul nahi payi — file kharab ho sakti hai ya browser is format ko support nahi karta. JPG/PNG/WebP try karo'));};
-  img.src=url;
- });
+ <p class="note">Ek baar mein zyada se zyada 50 photos aur kul 100 MB — isse zyada par phone browser atak sakta hai, isliye zyada wali photo list mein judti hi nahi aur wajah upar bata di jati hai. Wahi photo (wahi naam + size) dobara nahi judti. Phone se li photo mein chhupa ghumaav (EXIF) PDF mein seedha karke dala jata hai, taaki page par photo tedhi na aaye; phir bhi koi photo ghumi dikhe to uske ↻ button se ghuma lo. GIF ho to sirf pehla frame jayega, SVG photo ban kar (raster) jayegi, aur HEIC (kuch iPhone photo) browser khol nahi pata — use pehle JPG bana kar lao. 'Poora page bhare' mein photo ke kinare kat sakte hain, isliye assignment ke liye 'Poori photo dikhe' safe hai. Setting sirf is browser session mein rehti hai; photos aur PDF ka naam kabhi save nahi hote.</p>`;
+ $('ipPage').value=['a4','letter','a5'].includes(st.page)?st.page:'a4';
+ $('ipOrient').value=['auto','portrait','landscape'].includes(st.orient)?st.orient:'auto';
+ $('ipMargin').value=['0','8','15'].includes(st.margin)?st.margin:'8';
+ $('ipFit').value=['contain','fill'].includes(st.fit)?st.fit:'contain';
+ $('ipQuality').value=['print','halki','orig'].includes(st.quality)?st.quality:'print';
+ $('ipStamp').checked=!!st.stamp;
+ const fmtSize=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':n>=1024?Math.max(1,Math.round(n/1024))+' KB':n+' byte';
+ const PAGES={a4:[210,297],letter:[215.9,279.4],a5:[148,210]};
+ function layout(w,h,rot,page,orient,margin,fit){
+  const ew=(rot===90||rot===270)?h:w,eh=(rot===90||rot===270)?w:h;
+  const base=PAGES[page]||PAGES.a4;
+  const landscape=orient==='landscape'||(orient==='auto'&&ew>eh);
+  const pw=landscape?base[1]:base[0],ph=landscape?base[0]:base[1];
+  const aw=Math.max(10,pw-margin*2),ah=Math.max(10,ph-margin*2);
+  const scale=fit==='fill'?Math.max(aw/ew,ah/eh):Math.min(aw/ew,ah/eh);
+  const fw=ew*scale,fh=eh*scale;
+  return{pw:pw,ph:ph,landscape:landscape,aw:aw,ah:ah,fw:fw,fh:fh,x:(pw-fw)/2,y:(ph-fh)/2,ew:ew,eh:eh};}
+ function sanitizeName(raw){
+  let s=String(raw==null?'':raw).trim().replace(/\.pdf$/i,'').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').replace(/\s+/g,' ').replace(/^[-. ]+|[-. ]+$/g,'').slice(0,60).trim();
+  return (s||'assignment')+'.pdf';}
+ /* JPEG ke andar chhupa EXIF ghumaav (orientation tag) padho. Phone photo
+    aksar asal mein chaudi save hoti hai aur ghumaav sirf is tag mein hota
+    hai — use seedha embed karne par PDF mein photo tedhi aati thi. */
+ function exifOrientation(buf){
+  try{
+   const v=new DataView(buf);
+   if(buf.byteLength<4||v.getUint16(0)!==0xFFD8)return 1;
+   let off=2;
+   while(off+4<=buf.byteLength){
+    const marker=v.getUint16(off);
+    if((marker&0xFF00)!==0xFF00)break;
+    const len=v.getUint16(off+2);
+    if(len<2)break;
+    if(marker===0xFFE1&&off+10<=buf.byteLength&&v.getUint32(off+4)===0x45786966){
+     const t=off+10,le=v.getUint16(t)===0x4949;
+     const ifd=t+v.getUint32(t+4,le);
+     if(ifd+2>buf.byteLength)return 1;
+     const n=v.getUint16(ifd,le);
+     for(let i=0;i<n;i++){
+      const e=ifd+2+i*12;
+      if(e+12>buf.byteLength)break;
+      if(v.getUint16(e,le)===0x0112){const o=v.getUint16(e+8,le);return o>=1&&o<=8?o:1;}
+     }
+     return 1;
+    }
+    off+=2+len;
+   }
+  }catch(e){}
+  return 1;}
+ function save(){st.page=$('ipPage').value;st.orient=$('ipOrient').value;st.margin=$('ipMargin').value;st.fit=$('ipFit').value;st.quality=$('ipQuality').value;st.stamp=$('ipStamp').checked;
+  try{sessionStorage.setItem('ipState',JSON.stringify({page:st.page,orient:st.orient,margin:st.margin,fit:st.fit,quality:st.quality,stamp:st.stamp}));}catch(e){}}
+ const totalSize=()=>items.reduce((a,it)=>a+it.file.size,0);
+ function summary(){
+  const s=$('ipSummary');if(!s)return;
+  if(!items.length){s.textContent='Abhi koi photo nahi chuni.';return;}
+  const bad=items.filter(it=>it.err).length;
+  const land=items.filter(it=>it.w&&((it.rot===90||it.rot===270)?it.h>it.w:it.w>it.h)).length;
+  s.textContent=items.length+' photo — kul '+fmtSize(totalSize())+', PDF mein '+items.length+' page banege'+(land?' ('+land+' chaudi photo)':'')+(bad?'. '+bad+' photo khul nahi payi — use × se hatao, warna PDF nahi banega.':'.');}
+ function draw(){
+  $('ipList').innerHTML=items.length?items.map((it,i)=>{
+   const warn=it.err?'<span style="color:var(--danger,#c62828)"> — khul nahi payi, hatao</span>'
+    :it.file.type==='image/gif'?'<span style="color:var(--muted)"> — GIF, sirf pehla frame jayega</span>'
+    :it.file.type==='image/svg+xml'?'<span style="color:var(--muted)"> — SVG, photo ban kar jayegi</span>'
+    :(it.w&&Math.max(it.w,it.h)<800)?'<span style="color:var(--muted)"> — chhoti photo, print mein dhundhli ho sakti hai</span>'
+    :(it.w&&Math.max(it.w,it.h)/Math.max(1,Math.min(it.w,it.h))>3)?'<span style="color:var(--muted)"> — bahut lambi photo, page par chhoti dikhegi</span>':'';
+   return `<div class="taskitem"><img src="${it.url}" alt="" style="width:46px;height:46px;object-fit:cover;border-radius:8px;flex:none;transform:rotate(${it.rot}deg)"/>
+   <span style="flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600">${i+1}. ${esc(it.file.name)} <span style="color:var(--muted)">(${fmtSize(it.file.size)}${it.w?', '+it.w+'×'+it.h+' px':''})</span>${warn}</span>
+   <button class="delbtn" data-mv="-1" data-i="${i}" ${i===0?'disabled':''} style="color:var(--brand)" aria-label="${esc(it.file.name)} upar karo">↑</button>
+   <button class="delbtn" data-mv="1" data-i="${i}" ${i===items.length-1?'disabled':''} style="color:var(--brand)" aria-label="${esc(it.file.name)} neeche karo">↓</button>
+   <button class="delbtn" data-rot="${i}" style="color:var(--brand)" aria-label="${esc(it.file.name)} ghumao">↻</button>
+   <button class="delbtn" data-del="${i}" aria-label="${esc(it.file.name)} hatao">×</button></div>`;}).join('')
+  :'<p style="color:var(--muted);font-weight:700">Abhi koi photo nahi chuni — upar se chuno, kheench kar lao ya Ctrl+V se chipkao.</p>';
+  $('ipList').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,dir=b.dataset.mv,j=i+(+dir);if(j<0||j>=items.length)return;[items[i],items[j]]=[items[j],items[i]];changed();const t=$('ipList').querySelector('[data-mv="'+dir+'"][data-i="'+j+'"]:not([disabled])')||$('ipList').querySelector('[data-del="'+j+'"]');if(t)t.focus();});
+  $('ipList').querySelectorAll('[data-rot]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rot;items[i].rot=(items[i].rot+90)%360;changed();const t=$('ipList').querySelector('[data-rot="'+i+'"]');if(t)t.focus();});
+  $('ipList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const i=+b.dataset.del;URL.revokeObjectURL(items[i].url);items.splice(i,1);changed();const dels=$('ipList').querySelectorAll('[data-del]');const t=dels[Math.min(i,dels.length-1)]||$('ipFiles');if(t)t.focus();});
+  summary();}
+ /* List ya setting badle to chal raha kaam radd aur purani PDF ka
+    Download Dobara band — warna purani list/setting ki file chali jati thi. */
+ function changed(msg){
+  const was=running;runSeq++;running=false;
+  if(lastUrl){URL.revokeObjectURL(lastUrl);lastUrl='';}
+  const g=$('ipGo'),c=$('ipCancel'),a=$('ipAgain');
+  if(g)g.disabled=false;if(c)c.disabled=true;if(a)a.disabled=true;
+  draw();
+  if(msg!=null)$('ipOut').innerHTML=msg;
+  else if(was)$('ipOut').innerHTML='Badlaav ho gaya hai — chal raha PDF radd kar diya. Nayi haalat ke liye PDF Banao phir dabao.';
+  else $('ipOut').innerHTML='';}
+ function addFiles(list){
+  const notes=[];let added=0;
+  for(const f of Array.from(list||[])){
+   if(items.length>=50){notes.push('50 photos ki hadd poori ho gayi — bachi hui photos nahi judi. Pehle inki PDF banao, phir agli lao.');break;}
+   if(f.size===0){notes.push(esc(f.name)+' khaali (0 byte) hai, nahi judi.');continue;}
+   if(/heic|heif/i.test(f.type||'')||/\.(heic|heif)$/i.test(f.name)){notes.push(esc(f.name)+' HEIC photo hai jo browser khol nahi pata — phone se JPG copy bana kar lao.');continue;}
+   const isImg=(f.type&&f.type.startsWith('image/'))||(!f.type&&/\.(jpe?g|png|webp|gif|bmp|svg)$/i.test(f.name));
+   if(!isImg){notes.push(esc(f.name)+' photo nahi lagti, nahi judi — JPG, PNG ya WebP lao.');continue;}
+   if(items.some(it=>it.file.name===f.name&&it.file.size===f.size&&(it.file.lastModified||0)===(f.lastModified||0))){notes.push(esc(f.name)+' pehle se list mein hai, dobara nahi judi.');continue;}
+   if(totalSize()+f.size>100*1024*1024){notes.push(esc(f.name)+' jodne se kul 100 MB se zyada ho jata — ye nahi judi. Kuch photos kam karke do hisso mein PDF banao.');continue;}
+   const it={file:f,url:URL.createObjectURL(f),w:0,h:0,rot:0,err:false};
+   items.push(it);added++;
+   const img=new Image();
+   img.onload=()=>{it.w=img.naturalWidth;it.h=img.naturalHeight;if(!it.w||!it.h)it.err=true;draw();};
+   img.onerror=()=>{it.err=true;draw();};
+   img.src=it.url;
+  }
+  changed(notes.length?notes.join('<br/>'):(added?added+' photo jud gayi — order list jaisa hi rahega.':''));
+  return added;}
+ $('ipFiles').addEventListener('change',e=>{if(e.target.files.length)addFiles(e.target.files);e.target.value='';});
+ el.addEventListener('paste',e=>{const fs=(e.clipboardData&&e.clipboardData.files)||[];if(fs.length){e.preventDefault();addFiles(fs);}});
+ el.addEventListener('dragover',e=>{e.preventDefault();});
+ el.addEventListener('drop',e=>{const fs=(e.dataTransfer&&e.dataTransfer.files)||[];if(fs.length){e.preventDefault();addFiles(fs);}});
+ ['ipPage','ipOrient','ipMargin','ipFit','ipQuality','ipStamp'].forEach(id=>$(id).addEventListener('change',()=>{save();changed();}));
+ $('ipName').addEventListener('input',()=>changed());
+ $('ipSort').addEventListener('click',()=>{if(items.length<2){toast('Kram badalne ke liye kam se kam 2 photos chahiye');return;}
+  items.sort((a,b)=>a.file.name.localeCompare(b.file.name,undefined,{numeric:true,sensitivity:'base'}));changed('Photos naam ke kram mein lag gayi (1, 2, 10 wala hisaab).');});
+ $('ipRev').addEventListener('click',()=>{if(items.length<2){toast('Order ulta karne ke liye kam se kam 2 photos chahiye');return;}
+  items.reverse();changed('Order ulta ho gaya — aakhiri photo ab pehle page par ayegi.');});
+ $('ipClear').addEventListener('click',()=>{
+  if(!items.length){toast('List pehle se khaali hai');return;}
+  if(!clearArm){clearArm=true;$('ipClear').textContent='Pakka? Saari Photos Hatao';clearTimer=setTimeout(()=>{clearArm=false;const b=$('ipClear');if(b)b.textContent='Saari Photos Saaf Karo';},4000);return;}
+  clearTimeout(clearTimer);clearArm=false;$('ipClear').textContent='Saari Photos Saaf Karo';
+  items.forEach(it=>URL.revokeObjectURL(it.url));items=[];changed('Saari photos hata di.');});
+ $('ipCancel').addEventListener('click',()=>{if(running)changed('PDF banana radd kar diya — list waisi ki waisi hai.');});
+ $('ipAgain').addEventListener('click',()=>{
+  if(!lastUrl)return;
+  const a=document.createElement('a');a.href=lastUrl;a.download=lastName;document.body.appendChild(a);a.click();a.remove();});
+ const loadSource=file=>new Promise((resolve,reject)=>{
+  const done=(img,w,h)=>{if(w&&h)resolve({img:img,w:w,h:h});else reject(new Error(file.name+' photo padhi nahi gayi'));};
+  if(window.createImageBitmap){
+   createImageBitmap(file,{imageOrientation:'from-image'}).then(b=>done(b,b.width,b.height)).catch(()=>{
+    createImageBitmap(file).then(b=>done(b,b.width,b.height)).catch(()=>viaImg());});
+  }else viaImg();
+  function viaImg(){const img=new Image(),url=URL.createObjectURL(file);
+   img.onload=()=>{URL.revokeObjectURL(url);done(img,img.naturalWidth,img.naturalHeight);};
+   img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error(file.name+' photo khul nahi payi — file kharab ho sakti hai ya browser is format ko support nahi karta. JPG/PNG/WebP try karo'));};
+   img.src=url;}});
  const readDataUrl=file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error(file.name+' photo padhi nahi gayi'));r.readAsDataURL(file);});
+ async function encode(it,lay){
+  const file=it.file,quality=$('ipQuality').value,fit=$('ipFit').value;
+  const maxDim=quality==='halki'?1600:quality==='print'?2480:3000;
+  const q=quality==='halki'?0.80:0.92;
+  let exif=1;
+  if(file.type==='image/jpeg'&&file.slice&&file.slice(0,262144).arrayBuffer){
+   try{exif=exifOrientation(await file.slice(0,262144).arrayBuffer());}catch(e){}}
+  const direct=it.rot===0&&fit!=='fill'&&quality==='orig'&&exif===1
+   &&(file.type==='image/jpeg'||file.type==='image/png')
+   &&Math.max(it.w||0,it.h||0)<=3000;
+  if(direct)return{data:await readDataUrl(file),format:file.type==='image/png'?'PNG':'JPEG'};
+  const src=await loadSource(file);
+  const rot=it.rot,swap=rot===90||rot===270;
+  const scale=Math.min(1,maxDim/Math.max(src.w,src.h));
+  const tw=Math.max(1,Math.round(src.w*scale)),th=Math.max(1,Math.round(src.h*scale));
+  const tmp=document.createElement('canvas');
+  tmp.width=swap?th:tw;tmp.height=swap?tw:th;
+  const tc=tmp.getContext('2d');
+  tc.fillStyle='#ffffff';tc.fillRect(0,0,tmp.width,tmp.height);
+  tc.save();tc.translate(tmp.width/2,tmp.height/2);tc.rotate(rot*Math.PI/180);
+  tc.drawImage(src.img,-tw/2,-th/2,tw,th);tc.restore();
+  let out=tmp;
+  if(fit==='fill'){
+   const target=lay.aw/lay.ah,cur=tmp.width/tmp.height;
+   let cw=tmp.width,ch=tmp.height;
+   if(cur>target)cw=Math.max(1,Math.round(tmp.height*target));else ch=Math.max(1,Math.round(tmp.width/target));
+   out=document.createElement('canvas');out.width=cw;out.height=ch;
+   const oc=out.getContext('2d');oc.fillStyle='#ffffff';oc.fillRect(0,0,cw,ch);
+   oc.drawImage(tmp,Math.round((tmp.width-cw)/2),Math.round((tmp.height-ch)/2),cw,ch,0,0,cw,ch);
+  }
+  const asPng=file.type==='image/png'&&quality==='orig'&&fit!=='fill';
+  try{return{data:out.toDataURL(asPng?'image/png':'image/jpeg',q),format:asPng?'PNG':'JPEG'};}
+  catch(e){throw new Error(file.name+' photo PDF mein nahi dali ja saki — JPG/PNG/WebP try karo');}}
  window.ipGo=async function(){
   if(running)return;
   const out=$('ipOut'),btn=$('ipGo');
   const say=html=>{if(out.isConnected)out.innerHTML=html;};
-  if(!files.length){toast('Pehle photos select karo');return;}
-  if(files.length>50){say('Ek baar mein zyada se zyada <b>50 photos</b> rakho — kuch photos hata kar dobara try karo.');return;}
-  const total=files.reduce((a,f)=>a+f.size,0);
-  if(total>100*1024*1024){say('Photos kul <b>'+fmtSize(total)+'</b> hain — 100 MB se zyada par phone browser atak sakta hai. Kuch photos kam karke do hisso mein PDF banao.');return;}
-  const list=files.slice(),seq=++runSeq;
-  running=true;btn.disabled=true;
+  if(!items.length){toast('Pehle photos select karo');$('ipFiles').focus();return;}
+  const bad=items.find(it=>it.err);
+  if(bad){say('<b>'+esc(bad.file.name)+'</b> khul nahi payi — use list se × karke hatao, phir PDF banao. Bina hataye PDF nahi banega, taaki koi page chup-chaap gayab na ho.');return;}
+  const list=items.slice(),seq=++runSeq;
+  const page=$('ipPage').value,orient=$('ipOrient').value,margin=+$('ipMargin').value,fit=$('ipFit').value,stamp=$('ipStamp').checked;
+  const name=sanitizeName($('ipName').value);
+  running=true;btn.disabled=true;$('ipCancel').disabled=false;
   try{
    say('PDF library load ho rahi hai…');
    if(!(await loadLib('jspdf'))){if(seq===runSeq)say('PDF library load nahi hui — net check karke dobara try karo.');return;}
    if(seq!==runSeq)return;
-   const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
+   const {jsPDF}=window.jspdf;
+   let doc=null;
    for(let i=0;i<list.length;i++){
-    const file=list[i];
-    say('PDF ban raha hai… photo <b>'+(i+1)+'/'+list.length+'</b> ('+esc(file.name)+')');
-    const img=await loadImage(file);
+    const it=list[i];
+    say('PDF ban raha hai… photo <b>'+(i+1)+'/'+list.length+'</b> ('+esc(it.file.name)+')');
+    if(!it.w){const s=await loadSource(it.file);it.w=s.w;it.h=s.h;if(seq!==runSeq)return;}
+    const lay=layout(it.w,it.h,it.rot,page,orient,margin,fit);
+    const enc=await encode(it,lay);
     if(seq!==runSeq)return;
-    let data,format;
-    if((file.type==='image/jpeg'||file.type==='image/png')&&Math.max(img.naturalWidth,img.naturalHeight)<=3000){
-     data=await readDataUrl(file);if(seq!==runSeq)return;format=file.type==='image/png'?'PNG':'JPEG';
-    }else{
-     const scale=Math.min(1,2480/Math.max(img.naturalWidth,img.naturalHeight));
-     const c=document.createElement('canvas');
-     c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
-     const ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
-     try{data=c.toDataURL('image/jpeg',0.92);}catch(e){throw new Error(file.name+' photo PDF mein nahi dali ja saki — JPG/PNG/WebP try karo');}
-     format='JPEG';
+    if(i===0)doc=new jsPDF({unit:'mm',format:page,orientation:lay.landscape?'landscape':'portrait'});
+    else doc.addPage(page,lay.landscape?'landscape':'portrait');
+    if(fit==='fill')doc.addImage(enc.data,enc.format,margin,margin,lay.aw,lay.ah);
+    else doc.addImage(enc.data,enc.format,lay.x,lay.y,lay.fw,lay.fh);
+    if(stamp){
+     const label=(i+1)+' / '+list.length;
+     doc.setFontSize(9);doc.setTextColor(90,90,90);
+     const twd=doc.getTextWidth?doc.getTextWidth(label):12;
+     if(doc.setFillColor&&doc.rect){doc.setFillColor(255,255,255);doc.rect((lay.pw-twd)/2-2,lay.ph-8,twd+4,6,'F');}
+     doc.text(label,lay.pw/2,lay.ph-3.5,{align:'center'});
     }
-    const pw=210,ph=297,margin=10,iw=pw-margin*2,ih=img.naturalHeight/img.naturalWidth*iw;
-    const fh=ih>ph-margin*2?(ph-margin*2):ih,fw=ih>ph-margin*2?iw*(ph-margin*2)/ih:iw;
-    if(i>0)doc.addPage();
-    doc.addImage(data,format,(pw-fw)/2,margin,fw,fh);
    }
    if(seq!==runSeq)return;
-   doc.save('assignment.pdf');
-   say('✓ PDF download ho gaya — <b>'+list.length+' pages</b>.');
+   if(doc.setProperties)doc.setProperties({title:name.replace(/\.pdf$/i,''),creator:'AKTU Student Hub'});
+   const blob=doc.output('blob');
+   if(lastUrl)URL.revokeObjectURL(lastUrl);
+   lastUrl=URL.createObjectURL(blob);lastName=name;
+   const a=document.createElement('a');a.href=lastUrl;a.download=name;document.body.appendChild(a);a.click();a.remove();
+   $('ipAgain').disabled=false;
+   let msg='✓ PDF download ho gaya — <b>'+esc(name)+'</b>, '+list.length+' page, '+fmtSize(blob.size)+'. Download Dobara se wahi file phir mil jayegi; list ya setting badalte hi purani file band ho jayegi.';
+   if(blob.size>10*1024*1024)msg+=' File 10 MB se badi hai — portal par upload karna hai to wahan ki size hadd pehle dekh lo, warna \'Halki file\' chun kar dobara banao.';
+   say(msg);
   }catch(e){if(seq===runSeq)say('PDF nahi bana: '+esc(e&&e.message?e.message:'kuch gadbad hui, dobara try karo'));}
-  finally{if(seq===runSeq){running=false;if(btn.isConnected)btn.disabled=false;}}
+  finally{if(seq===runSeq){running=false;if(btn.isConnected)btn.disabled=false;const c=$('ipCancel');if(c)c.disabled=true;}}
  };
+ $('ipGo').addEventListener('click',()=>window.ipGo());
+ window._ipTest={layout:layout,sanitizeName:sanitizeName,exifOrientation:exifOrientation,addFiles:addFiles,items:()=>items};
  draw();
 };
+
 
 /* ---- IMAGE COMPRESSOR ---- */
 TOOL_FN.imgcompress=function(el){
@@ -7629,12 +8009,21 @@ TOOL_FN.datediff=function(el){
  <label class="chk" for="ddIncl"><input type="checkbox" id="ddIncl"/> Dono dates gin kar (inclusive) — jaise chhutti ke kul din; kul din aur kaam ke din mein ek din jud jayega</label>
  <div class="btnrow"><button class="btn btn-brand" onclick="ddGo()">Difference Nikalo</button>
  <button class="btn btn-ghost" onclick="ddSwap()">⇄ Dates Ulta Karo</button>
- <button class="btn btn-ghost" onclick="ddCopy()">Result Copy Karo</button></div>
+ <button class="btn btn-ghost" onclick="ddCopy()">Result Copy Karo</button>
+ <button class="btn btn-ghost" onclick="ddDownload()">.txt Download</button></div>
  <div class="btnrow">
  <button class="btn btn-ghost" onclick="ddPreset('jan')">1 Jan → Aaj</button>
  <button class="btn btn-ghost" onclick="ddPreset('dec')">Aaj → 31 Dec</button>
  <button class="btn btn-ghost" onclick="ddPreset('30')">Aaj → 30 din baad</button>
  <button class="btn btn-ghost" onclick="ddPreset('365')">Aaj → 1 saal baad</button></div>
+ <div class="frow">
+  <div class="field"><label for="ddAddN">Pehli date mein kitne din jodo / ghatao</label><input class="ti" id="ddAddN" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="jaise 45 ya ४५"/></div>
+  <div class="field"><label for="ddAddMode">Din ki kism</label><select class="ti" id="ddAddMode"><option value="cal">Calendar din (har din)</option><option value="work">Kaam ke din (Som–Shukra, chhutti nahi ghati)</option></select></div>
+ </div>
+ <div class="btnrow"><button class="btn btn-brand" onclick="ddAdd(1)">+ Din Jodo</button>
+ <button class="btn btn-ghost" onclick="ddAdd(-1)">− Din Ghatao</button>
+ <button class="btn btn-ghost" id="ddSetB" onclick="ddSetB()" disabled>Nayi Date ko Dusri Date Banao</button></div>
+ <div class="result" id="ddAddOut" aria-live="polite" style="display:none"></div>
  <div class="result" id="ddOut" aria-live="polite"></div>
  <p class="note">Kaam ke din sirf Somvaar–Shukravaar gine jate hain — sarkari chhuttiyaan ismein nahi ghat ti, wo alag se dekhni hongi. Saal-mahine-din wala hisaab calendar ke hisaab se hai (31 Jan se 28 Feb = 1 mahina). Sab kuch browser ke andar hota hai.</p>`;
  const WD=['Ravivaar','Somvaar','Mangalvaar','Budhvaar','Guruvaar','Shukravaar','Shanivaar'];
@@ -7652,7 +8041,8 @@ TOOL_FN.datediff=function(el){
   for(let i=a+full*7;i<=b;i++){const w=((i%7)+11)%7;/* 1970-01-01 Guruvaar: din%7=0 -> w=4 */if(w>=1&&w<=5)c++;}
   return c;};
  const show=d=>d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear()+', '+WD[d.getDay()];
- let lastText='';
+ let lastText='',lastAdd='',lastAddFmt='';
+ try{if(sessionStorage.getItem('ddIncl')==='1')$('ddIncl').checked=true;}catch(e){}
  window.ddGo=function(){lastText='';
   const a=parse($('ddA').value),b=parse($('ddB').value);
   if(!a||!b){$('ddOut').innerHTML=(!$('ddA').value||!$('ddB').value)
@@ -7669,15 +8059,43 @@ TOOL_FN.datediff=function(el){
   const kul=days+(incl?1:0);
   const biz=days===0?(incl?bizIncl(uf,ut):0):(incl?bizIncl(uf,ut):bizIncl(uf+1,ut));
   const wknd=kul-biz,leaps=leapUpTo(to)-leapUpTo(from);
+  const wdCount=w=>{const lo=incl?uf:uf+1;if(lo>ut)return 0;const n=ut-lo+1;let c=Math.floor(n/7);for(let i=lo+Math.floor(n/7)*7;i<=ut;i++){if((((i%7)+11)%7)===w)c++;}return c;};
   const dir=days===0?'Dono dates ek hi din hain.':('Dusri date pehli se <b>'+days.toLocaleString('en-IN')+' din '+(ub>ua?'baad':'pehle')+'</b> hai.');
   const ymd=(y?y+' saal, ':'')+(m||y?m+' mahine, ':'')+dd+' din';
   $('ddOut').innerHTML=show(a)+' → '+show(b)+'<br/>'+dir+
    '<br/>Difference: <b style="font-size:1.2rem">'+ymd+'</b>'+
    '<br/>Kul din'+(incl?' (dono dates gin kar)':'')+': <b>'+kul.toLocaleString('en-IN')+'</b> · Hafte: <b>'+Math.floor(days/7).toLocaleString('en-IN')+' hafte '+((days%7))+' din</b>'+
    '<br/>Kaam ke din (Som–Shukra'+(incl?', dono dates gin kar':'')+'): <b>'+biz.toLocaleString('en-IN')+'</b> · Shanivaar-Ravivaar: <b>'+wknd.toLocaleString('en-IN')+'</b> <span style="color:var(--muted)">(sarkari chhutti nahi ghati hai)</span>'+
-   '<br/>Kul ghante: <b>'+(days*24).toLocaleString('en-IN')+'</b> · Kul minute: <b>'+(days*1440).toLocaleString('en-IN')+'</b>'+
+   '<br/>Kul ghante: <b>'+(days*24).toLocaleString('en-IN')+'</b> · Kul minute: <b>'+(days*1440).toLocaleString('en-IN')+'</b> · Kul second: <b>'+(days*86400).toLocaleString('en-IN')+'</b>'+
+   '<br/>Har din ki ginti'+(incl?' (dono dates gin kar)':' (pehli date chhod kar)')+': '+WD.map((w,i)=>w.slice(0,3)+' <b>'+wdCount(i).toLocaleString('en-IN')+'</b>').join(' · ')+
    (leaps?'<br/>Beech mein <b>'+leaps+'</b> leap din (29 February) pade.':'');
-  lastText=show(a)+' se '+show(b)+' tak: '+ymd+' (kul '+kul.toLocaleString('en-IN')+' din'+(incl?', dono dates gin kar':'')+'; kaam ke din '+biz.toLocaleString('en-IN')+')';};
+  lastText=show(a)+' se '+show(b)+' tak: '+ymd+' (kul '+kul.toLocaleString('en-IN')+' din'+(incl?', dono dates gin kar':'')+'; kaam ke din Som-Shukra '+biz.toLocaleString('en-IN')+', Shanivaar-Ravivaar '+wknd.toLocaleString('en-IN')+'; kul ghante '+(days*24).toLocaleString('en-IN')+')'
+   +'\nHar din ki ginti: '+WD.map((w,i)=>w+' '+wdCount(i)).join(', ')
+   +(lastAdd?'\n'+lastAdd:'');};
+ const clearAdd=()=>{lastAdd='';lastAddFmt='';const o=$('ddAddOut');if(o){o.style.display='none';o.innerHTML='';}const btn=$('ddSetB');if(btn)btn.disabled=true;};
+ window.ddAdd=function(sign){clearAdd();ddGo();
+  const out=$('ddAddOut');out.style.display='block';
+  const a=parse($('ddA').value);
+  if(!a){out.innerHTML='Pehle pehli date sahi chuno — usi mein din judega/ghatega.';return;}
+  const raw=($('ddAddN').value||'').trim().replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+  if(!raw){out.innerHTML='Kitne din jodne/ghatane hain, wo sankhya likho — jaise 45.';return;}
+  if(/^-/.test(raw)){out.innerHTML='Sankhya bina minus ke likho — ghataane ke liye “− Din Ghatao” button hai.';return;}
+  if(/\./.test(raw)){out.innerHTML='Poore din likho — dashamlav (jaise 1.5 din) yahan nahi chalta.';return;}
+  if(!/^\d+$/.test(raw)){out.innerHTML='Sirf ank likho — akshar ya nishan hata do (Hindi ank ४५ bhi chalte hain).';return;}
+  const n=+raw,work=$('ddAddMode').value==='work';
+  if(n>(work?26000:36500)){out.innerHTML='Itne zyada din ek saath nahi — '+(work?'kaam ke din 26,000':'calendar din 36,500')+' (lagbhag 100 saal) tak rakho.';return;}
+  let t=new Date(a.getTime());
+  if(work){let left=n;while(left>0){t.setDate(t.getDate()+sign);const w=t.getDay();if(w>=1&&w<=5)left--;}}
+  else t.setDate(t.getDate()+sign*n);
+  if(t.getFullYear()<1||t.getFullYear()>9999){out.innerHTML='Nayi date calendar ki hadd (saal 1–9999) se bahar ja rahi hai — din kam karo.';return;}
+  lastAddFmt=fmtD(t);
+  lastAdd=show(a)+' mein '+n.toLocaleString('en-IN')+' '+(work?'kaam ke din (Som–Shukra)':'calendar din')+' '+(sign>0?'jodne':'ghataane')+' par: '+show(t)
+   +(n===0?' (0 din — date wahi rahi)':'')+(work?' — sarkari chhuttiyaan nahi ghati hain, asal deadline chhutti dekh kar pakki karo':'');
+  out.innerHTML='<b>'+esc(lastAdd)+'</b>';
+  $('ddSetB').disabled=false;ddGo();};
+ window.ddSetB=function(){if(!lastAddFmt)return;$('ddB').value=lastAddFmt;ddGo();toast('Nayi date dusri date ban gayi ✓');};
+ window.ddDownload=function(){ddGo();if(!lastText){toast('Download karne ko kuch nahi hai — pehle dono sahi dates chuno');return;}
+  download('date-difference.txt',lastText+'\n');};
  window.ddSwap=function(){const t=$('ddA').value;$('ddA').value=$('ddB').value;$('ddB').value=t;ddGo();};
  window.ddPreset=function(k){const n=new Date();n.setHours(0,0,0,0);
   if(k==='jan'){$('ddA').value=n.getFullYear()+'-01-01';$('ddB').value=fmtD(n);}
@@ -7686,7 +8104,8 @@ TOOL_FN.datediff=function(el){
   ddGo();};
  window.ddCopy=function(){ddGo();if(!lastText){toast('Copy karne ko kuch nahi hai — pehle dono sahi dates chuno');return;}
   copyText(lastText,'Result copy ho gaya ✓');};
- ['ddA','ddB','ddIncl'].forEach(id=>$(id).addEventListener('input',ddGo));
+ ['ddA','ddB','ddIncl'].forEach(id=>$(id).addEventListener('input',()=>{try{sessionStorage.setItem('ddIncl',$('ddIncl').checked?'1':'0');}catch(e){}if(id==='ddA')clearAdd();ddGo();}));
+ ['ddAddN','ddAddMode'].forEach(id=>$(id).addEventListener('input',()=>{clearAdd();ddGo();}));
  ddGo();
 };
 
@@ -8620,55 +9039,160 @@ TOOL_FN.tutor=function(el){
   {keys:['index','indexing','b+ tree','btree'],t:'Indexing (DBMS)',
    hi:'Index database ki "book ke peeche wali index" jaisi cheez hai — bina poori table scan kiye row tak seedha pahunchata hai. DBMS aksar B+ Tree index use karta hai: balanced tree, saara data leaf nodes mein sorted order mein, isliye search, range query dono fast. Fayda: SELECT bahut fast. Nuksan: extra storage lagta hai aur INSERT/UPDATE/DELETE slow hote hain (index bhi update karna padta hai). Isiliye har column par index nahi banate — sirf jinpar search hota hai (WHERE/JOIN wale) unpar.',
    en:'An index is like the index at the back of a book — it takes you straight to a row without scanning the whole table. DBMSs usually use a B+ Tree: a balanced tree with all data in sorted leaf nodes, making both search and range queries fast. Benefit: much faster SELECTs. Cost: extra storage, and slower INSERT/UPDATE/DELETE because the index must also be updated. So index only the columns you actually search or join on.',
-   viva:'"Index B+ Tree se search fast karta hai, lekin writes slow aur storage zyada lagta hai."'}
+   viva:'"Index B+ Tree se search fast karta hai, lekin writes slow aur storage zyada lagta hai."'},
+  {keys:['process vs thread','process','thread','multithreading','multiprocessing'],t:'Process vs Thread (OS)',
+   hi:'Process chal raha program hai — uski apni alag memory (address space), files aur resources hote hain, isiliye ek process crash ho to dusra bacha rehta hai. Thread process ke andar chalne wala halka hissa hai — ek hi process ke saare threads ek hi memory share karte hain, isiliye thread banana aur unke beech switch karna sasta padta hai, lekin ek thread ki galti poore process ko gira sakti hai. Browser ke tab aksar alag process hote hain, jabki ek app ke andar download aur UI alag threads par chalte hain.',
+   en:'A process is a running program with its own separate memory, files and resources, so one process crashing does not kill another. A thread is a lightweight path of execution inside a process — threads of the same process share the same memory, so creating and switching threads is cheaper, but one thread\u2019s fault can bring down the whole process. Browser tabs are often separate processes, while downloads and UI inside one app run on different threads.',
+   viva:'"Process ki memory alag hoti hai; thread process ke andar memory share karta hai, isiliye halka hai."'},
+  {keys:['semaphore','mutex','critical section','race condition','synchronization'],t:'Semaphore & Mutex (OS)',
+   hi:'Jab kai process/thread ek hi shared data ko ek saath badalne lagein to Race Condition hoti hai — jawab is baat par nirbhar karta hai ki kaun pehle pahuncha. Isse bachne ke liye woh hissa jahan shared data badalta hai Critical Section kehlata hai, aur ek samay par sirf ek ko andar jaane dena chahiye. Mutex ek taala hai: jisne lock kiya, wahi unlock karega. Semaphore ek counter hai — wait (P) par counter ghata hai, signal (V) par badhta hai; binary semaphore mutex jaisa kaam karta hai, counting semaphore ek saath kai (jaise 3) ko andar jaane deta hai.',
+   en:'When several processes or threads change the same shared data at once, a Race Condition occurs — the result depends on who gets there first. The code that touches shared data is the Critical Section, and only one should enter it at a time. A mutex is a lock: whoever locks it must unlock it. A semaphore is a counter — wait (P) decrements it, signal (V) increments it; a binary semaphore behaves like a mutex, while a counting semaphore lets several (say 3) in at once.',
+   viva:'"Mutex ek ka taala hai; semaphore counter se kitno ko andar jaana hai ye tay karta hai."'},
+  {keys:['dns','domain name','domain name system'],t:'DNS (Computer Networks)',
+   hi:'DNS internet ki phone-book hai: ye yaad rakhne layak naam (jaise aktu.ac.in) ko computer ke kaam ke IP address mein badalta hai. Browser pehle cache dekhta hai, na mile to resolver se poochhta hai, woh root → TLD (.in/.com) → authoritative server tak jaakar asal IP laata hai. Isiliye site ka server badal jaye to bhi naam wahi rehta hai, sirf DNS record badalna padta hai. DNS aam taur par UDP port 53 par chalta hai kyunki sawal-jawab chhote hote hain.',
+   en:'DNS is the phone-book of the internet: it turns a human-friendly name (like aktu.ac.in) into the IP address computers actually use. The browser checks its cache first; if missing, a resolver asks root, then TLD (.in/.com), then the authoritative server to get the real IP. That is why a site can change servers while keeping the same name — only the DNS record changes. DNS usually runs over UDP port 53 because queries are small.',
+   viva:'"DNS domain naam ko IP address mein badalta hai — internet ki phone-book."'},
+  {keys:['http','https','http vs https'],t:'HTTP vs HTTPS (Computer Networks)',
+   hi:'HTTP web par browser aur server ke beech baatcheet ka niyam hai — request/response wala, aur stateless (har request alag, isiliye login yaad rakhne ke liye cookie/session lagta hai). HTTP mein data saaf text mein jata hai, beech wala padh sakta hai. HTTPS wahi HTTP hai lekin TLS encryption ke saath: data band lifafe mein jata hai, server ka certificate uski pehchan pakki karta hai, aur beech mein badlaav pakda jata hai. Password, payment ya form wali har site par HTTPS (taala wala nishan) hona hi chahiye.',
+   en:'HTTP is the rulebook for browser–server talk on the web — request/response based and stateless (each request is separate, hence cookies/sessions to remember logins). In HTTP, data travels as plain text that anyone in between can read. HTTPS is the same HTTP wrapped in TLS encryption: data travels sealed, the server certificate proves its identity, and tampering in transit is detected. Any site with passwords, payments or forms must use HTTPS (the padlock).',
+   viva:'"HTTPS = HTTP + TLS encryption; HTTP mein data saaf dikhta hai, HTTPS mein band lifafe mein jata hai."'},
+  {keys:['stack','queue','lifo','fifo','stack vs queue'],t:'Stack vs Queue (DSA)',
+   hi:'Stack LIFO hai — Last In First Out: jo aakhir mein rakha, wahi pehle niklega, jaise thaaliyon ka dher. Kaam: push, pop, peek — sab ek hi sire (top) se. Function call, undo aur bracket-check stack se hote hain. Queue FIFO hai — First In First Out: jo pehle aaya, wahi pehle niklega, jaise ticket ki line. Kaam: enqueue peeche se, dequeue aage se. Printer ki line, BFS aur task scheduling queue se hote hain. Dono ke aam kaam O(1) samay mein hote hain.',
+   en:'A stack is LIFO — Last In First Out: the last item placed comes out first, like a pile of plates. Push, pop and peek all happen at one end (the top). Function calls, undo and bracket checking use stacks. A queue is FIFO — First In First Out: whoever arrived first leaves first, like a ticket line. Enqueue at the back, dequeue from the front. Printer lines, BFS and task scheduling use queues. The basic operations of both take O(1) time.',
+   viva:'"Stack LIFO hai (thaali ka dher), Queue FIFO hai (ticket ki line)."'},
+  {keys:['bfs','dfs','breadth first','depth first','graph traversal'],t:'BFS vs DFS (DSA)',
+   hi:'Graph/tree ghumne ke do tareeke hain. BFS (Breadth First Search) pehle paas wale saare node, phir door wale — level by level chalta hai aur Queue use karta hai. Bina vajan wale graph mein BFS sabse chhota rasta (kam se kam kinare) deta hai. DFS (Depth First Search) ek raste par gehraai tak jata hai, phir peeche laut-ta hai — Stack ya recursion use karta hai. Maze suljhane, cycle pakadne aur topological sort mein DFS kaam aata hai. Dono ka samay O(V+E) hai.',
+   en:'There are two ways to traverse a graph or tree. BFS (Breadth First Search) visits all nearby nodes first, then farther ones — level by level, using a Queue. In an unweighted graph BFS gives the shortest path (fewest edges). DFS (Depth First Search) goes deep along one path, then backtracks — using a Stack or recursion. DFS helps with mazes, cycle detection and topological sort. Both take O(V+E) time.',
+   viva:'"BFS level-by-level Queue se chalta hai aur chhota rasta deta hai; DFS gehraai tak Stack/recursion se jata hai."'},
+  {keys:['er model','er diagram','entity relationship','entity','relationship set'],t:'ER Model (DBMS)',
+   hi:'ER Model database banane se pehle ki naksha-bandi hai. Entity asal duniya ki cheez hai (Student, Course), Attribute uski khaasiyat (naam, roll number), aur Relationship entities ke beech ka sambandh (Student Course mein enroll hai). Relationship ka ratio — one-to-one, one-to-many, many-to-many — table banate samay sabse kaam aata hai: many-to-many ke liye beech mein alag table banti hai. Key attribute woh hai jo har entity ko alag pehchane (roll number). ER diagram se hi baad mein tables banti hain.',
+   en:'The ER Model is the blueprint drawn before building a database. An Entity is a real-world thing (Student, Course), an Attribute is its property (name, roll number), and a Relationship connects entities (a Student enrolls in a Course). The relationship ratio — one-to-one, one-to-many, many-to-many — matters most when making tables: many-to-many needs a separate middle table. A key attribute uniquely identifies each entity (roll number). Tables are later derived from the ER diagram.',
+   viva:'"ER Model entity, attribute aur relationship se database ka naksha banata hai."'},
+  {keys:['serializability','serializable','conflict serializable','schedule','two phase locking','2pl'],t:'Serializability (DBMS)',
+   hi:'Jab kai transaction ek saath chalein to unke kaam aapas mein ghul jate hain (schedule). Schedule sahi maana jata hai jab uska nateeja kisi ek-ke-baad-ek (serial) kram jaisa ho — isiko Serializability kehte hain. Conflict Serializability mein takraane wale kaamon (ek hi data par read-write ya write-write) ka kram badal kar serial kram ban jaye to schedule surakshit hai; precedence graph mein cycle na ho to yahi pakka hota hai. Two-Phase Locking (2PL) isey amal mein laata hai: pehle sirf lock lo (growing), phir sirf chhodo (shrinking).',
+   en:'When several transactions run together, their operations interleave into a schedule. A schedule is correct if its result matches some one-after-another (serial) order — that property is Serializability. In Conflict Serializability, if swapping non-conflicting operations can produce a serial order, the schedule is safe; equivalently, the precedence graph has no cycle. Two-Phase Locking (2PL) enforces it in practice: first only acquire locks (growing phase), then only release them (shrinking phase).',
+   viva:'"Schedule serializable hai jab uska nateeja kisi serial kram jaisa ho; 2PL isey pakka karta hai."'}
  ];
- let lang='hi';
+ const subjOf=k=>/DBMS/.test(k.t)?'DBMS':/\(OS\)/.test(k.t)?'OS':/Networks\)/.test(k.t)?'CN':'DSA';
+ const st=window._tuState||(window._tuState={lang:'hi',filter:'sab',_loaded:false});
+ if(!st._loaded){st._loaded=true;try{const sv=JSON.parse(sessionStorage.getItem('tuState')||'null');if(sv){if(['hi','en'].includes(sv.lang))st.lang=sv.lang;if(['sab','DBMS','OS','CN','DSA'].includes(sv.filter))st.filter=sv.filter;}}catch(e){}}
+ const save=()=>{try{sessionStorage.setItem('tuState',JSON.stringify({lang:st.lang,filter:st.filter}));}catch(e){}};
+ let lang=st.lang,current=null,clearArm=false;
  el.innerHTML=`
  <div class="modechips" role="group" aria-label="Bhasha chuno">
-   <button class="on" aria-pressed="true" id="tuHi">Hindi mein Samjho</button>
+   <button aria-pressed="false" id="tuHi">Hindi mein Samjho</button>
    <button aria-pressed="false" id="tuEn">English</button>
  </div>
- <p style="color:var(--ink2);font-size:.92rem">Topic chip dabao ya apna sawal likho — jaise "deadlock kya hai", "TCP vs UDP", "normalization samjhao". Tutor isi page ke taiyaar explanations se jawab deta hai; sawal kahin upload nahi hota.</p>
+ <p style="color:var(--ink2);font-size:.92rem">Ye <b>online AI nahi hai</b> — is page ke andar rakhe <b>${KB.length} taiyaar explanations</b> (DBMS, OS, Computer Networks, DSA) mein se jawab milta hai, isiliye bina net ke bhi chalta hai aur sawal kahin upload/save nahi hota (sirf bhasha aur subject filter is session mein yaad rehte hain). Topic chip dabao ya apna sawal likho — Hindi/Hinglish bhi chalega, jaise "डेडलॉक kya hai", "TCP vs UDP", "normalization samjhao".</p>
+ <div class="modechips" role="group" aria-label="Subject filter" id="tuFilters" style="justify-content:flex-start">
+   ${[['sab','Sab Subject'],['DBMS','DBMS'],['OS','OS'],['CN','Computer Networks'],['DSA','DSA / OOP']].map(f=>`<button type="button" data-tuf="${f[0]}" aria-pressed="false">${f[1]}</button>`).join('')}
+ </div>
  <div class="tutor-q" id="tuChips"></div>
  <label class="lbl" for="tuQ">Apna sawal likho</label>
  <div class="frow">
-   <div class="field"><input class="ti" id="tuQ" placeholder="Jaise: paging kya hota hai?"/></div>
+   <div class="field"><input class="ti" id="tuQ" maxlength="500" placeholder="Jaise: paging kya hota hai? / डेडलॉक samjhao" autocomplete="off"/></div>
    <button class="btn btn-brand" id="tuAsk">Samjhao →</button>
  </div>
- <div class="result" id="tuOut" aria-live="polite" style="display:block">Namaste! Upar se koi topic chuno ya apna sawal likho — DBMS, OS, Computer Networks aur DSA ke core concepts main simple bhasha mein samjhata hun, viva ki ek-line ke saath.</div>`;
- let current=null;
- const show=k=>{current=k;
-  $('tuOut').innerHTML=`<b style="font-size:1.05rem">${esc(k.t)}</b><br/><br/>${esc(lang==='hi'?k.hi:k.en)}<br/><br/><span style="background:var(--brand-soft);border-radius:10px;padding:9px 12px;display:block"><b>Viva ek-line:</b> ${esc(k.viva)}</span>
-  <div class="btnrow"><button class="btn btn-ghost btn-sm" onclick="openTool('flashcards')">Flashcards Se Revise Karo</button><button class="btn btn-ghost btn-sm" onclick="openTool('mocktest')">Mock Test Do</button></div>`;
+ <div class="btnrow"><button class="btn btn-ghost btn-sm" type="button" id="tuEx">Udaharan Sawal</button><button class="btn btn-ghost btn-sm" type="button" id="tuClear">Saaf Karo</button></div>
+ <div class="result" id="tuOut" aria-live="polite" style="display:block"></div>
+ <p class="note">Jawab taiyaar explanation hai, har sawal ka naya jawab nahi banta — topic list mein na ho to tutor saaf bol dega aur paas ke topics sujhaye ga, andaz se galat jawab nahi dega. Viva ek-line ratne ke liye hai, samajhne ke liye upar wala poora explanation padho.</p>`;
+ const welcome=()=>{current=null;$('tuOut').innerHTML='Namaste! Upar se koi topic chuno ya apna sawal likho — '+KB.length+' taiyaar topics hain, har ek ke saath viva ki ek-line. Do topic ek saath bhi poochh sakte ho, jaise "deadlock aur semaphore mein antar".';};
+ const chipBtn=(k,label)=>`<button type="button" data-tui="${KB.indexOf(k)}">${esc(label||k.t)}</button>`;
+ const bindChips=box=>{box.querySelectorAll('[data-tui]').forEach(b=>b.onclick=()=>show(KB[+b.dataset.tui]));};
+ const renderChips=()=>{
+  const list=KB.filter(k=>st.filter==='sab'||subjOf(k)===st.filter);
+  $('tuChips').innerHTML=list.map(k=>chipBtn(k)).join('')||'<p class="note">Is subject mein abhi koi topic nahi hai.</p>';
+  bindChips($('tuChips'));
+  el.querySelectorAll('[data-tuf]').forEach(b=>{const on=b.dataset.tuf===st.filter;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
  };
- $('tuChips').innerHTML=KB.map((k,i)=>`<button data-i="${i}">${esc(k.t)}</button>`).join('');
- $('tuChips').querySelectorAll('button').forEach(b=>b.onclick=()=>show(KB[+b.dataset.i]));
- $('tuHi').onclick=()=>{lang='hi';$('tuHi').classList.add('on');$('tuHi').setAttribute('aria-pressed','true');$('tuEn').classList.remove('on');$('tuEn').setAttribute('aria-pressed','false');if(current)show(current);toast('Ab jawab Hindi mein milenge');};
- $('tuEn').onclick=()=>{lang='en';$('tuEn').classList.add('on');$('tuEn').setAttribute('aria-pressed','true');$('tuHi').classList.remove('on');$('tuHi').setAttribute('aria-pressed','false');if(current)show(current);toast('Answers will now be in English');};
- const matchTopic=q=>{
-  const words=q.split(/[^a-z0-9+]+/).filter(Boolean);
+ const syncLang=()=>{
+  $('tuHi').classList.toggle('on',lang==='hi');$('tuHi').setAttribute('aria-pressed',lang==='hi');
+  $('tuEn').classList.toggle('on',lang==='en');$('tuEn').setAttribute('aria-pressed',lang==='en');
+ };
+ const show=(k,also)=>{
+  current=k;clearArm=false;$('tuClear').textContent='Saaf Karo';
+  const body=lang==='hi'?k.hi:k.en;
+  const rel=KB.filter(x=>x!==k&&x!==also&&subjOf(x)===subjOf(k)).slice(0,3);
+  $('tuOut').innerHTML=`<b style="font-size:1.05rem">${esc(k.t)}</b> <span style="color:var(--muted);font-size:.82rem">· taiyaar offline explanation (online AI nahi)</span><br/><br/>${esc(body)}<br/><br/><span style="background:var(--brand-soft);border-radius:10px;padding:9px 12px;display:block"><b>Viva ek-line:</b> ${esc(k.viva)}</span>`
+   +(also?`<br/>Sawal mein dusra topic bhi mila: <span class="tutor-q" style="display:inline-flex">${chipBtn(also,also.t+' bhi samjhao')}</span>`:'')
+   +(rel.length?`<br/><span style="color:var(--muted);font-weight:700">Isi subject ke aur topic:</span> <span class="tutor-q" style="display:inline-flex;flex-wrap:wrap">${rel.map(x=>chipBtn(x)).join('')}</span>`:'')
+   +`<div class="btnrow"><button class="btn btn-ghost btn-sm" type="button" id="tuCopy">Jawab Copy Karo</button><button class="btn btn-ghost btn-sm" type="button" id="tuDl">.txt Download</button><button class="btn btn-ghost btn-sm" type="button" onclick="openTool('flashcards')">Flashcards Se Revise Karo</button><button class="btn btn-ghost btn-sm" type="button" onclick="openTool('mocktest')">Mock Test Do</button></div>`;
+  bindChips($('tuOut'));
+  const text=k.t+'\n\n'+body+'\n\nViva ek-line: '+k.viva;
+  $('tuCopy').onclick=()=>{if(current===k)copyText(text,'Jawab copy ho gaya ✓');};
+  $('tuDl').onclick=()=>{
+   if(current!==k)return;
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+   a.download=k.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.txt';
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+   toast('Jawab .txt mein download ho gaya ✓');
+  };
+ };
+ el.querySelectorAll('[data-tuf]').forEach(b=>b.onclick=()=>{st.filter=b.dataset.tuf;save();renderChips();});
+ $('tuHi').onclick=()=>{lang='hi';st.lang=lang;save();syncLang();if(current)show(current);toast('Ab jawab Hindi mein milenge');};
+ $('tuEn').onclick=()=>{lang='en';st.lang=lang;save();syncLang();if(current)show(current);toast('Answers will now be in English');};
+ const DEV={'डेडलॉक':'deadlock','नॉर्मलाइजेशन':'normalization','नॉर्मलाइज़ेशन':'normalization','पेजिंग':'paging','सॉर्टिंग':'sorting','जॉइन':'join','इंडेक्सिंग':'indexing','शेड्यूलिंग':'scheduling','थ्रेड':'thread','प्रोसेस':'process','सेमाफोर':'semaphore','म्यूटेक्स':'mutex','स्टैक':'stack','क्यू':'queue','ग्राफ':'graph','ट्रैवर्सल':'traversal','की':'key','कुंजी':'key','तालिका':'table'};
+ const SYN={'starvation':'scheduling','thrashing':'paging','redundancy':'normalization','cartesian':'join','lifo':'stack','fifo':'queue'};
+ const normQ=raw=>{
+  let q=String(raw||'').toLowerCase();
+  Object.keys(DEV).forEach(d=>{q=q.split(d).join(' '+DEV[d]+' ');});
+  q=q.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+  const words=q.split(/[^a-z0-9+]+/).filter(Boolean).map(w=>SYN[w]||w);
+  return{q:' '+words.join(' ')+' ',words};
+ };
+ const lev1=(a,b)=>{ /* ek akshar ka antar (typo) hai ya nahi */
+  if(Math.abs(a.length-b.length)>1)return false;
+  let i=0,j=0,diff=0;
+  while(i<a.length&&j<b.length){
+   if(a[i]===b[j]){i++;j++;}
+   else{diff++;if(diff>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}}
+  }
+  return diff+(a.length-i)+(b.length-j)<=1;
+ };
+ const matchTopics=raw=>{
+  const {q,words}=normQ(raw);
   const has=w=>words.some(t=>t===w||t===w+'s'||w===t+'s');
-  let best=null,bestScore=0;
-  KB.forEach(k=>{let score=0;
+  const near=w=>w.length>=6&&words.some(t=>t.length>=5&&(lev1(t,w)||w.startsWith(t)));
+  const scored=KB.map(k=>{
+   let score=0;
    k.keys.forEach(key=>{
     const kw=key.split(' ');
-    if(kw.length===1){if(has(key))score+=10+key.length;}
-    else if(q.includes(key))score+=30+key.length;
+    if(kw.length===1){if(has(key))score+=10+key.length;else if(near(key))score+=6+key.length/2;}
+    else if(q.includes(' '+key+' '))score+=30+key.length;
     else if(kw.every(w=>has(w)))score+=20+key.length;
    });
-   if(score>bestScore){bestScore=score;best=k;}
-  });
-  return best;
+   return{k,score};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+  return{scored,words};
  };
  const ask=()=>{
-  const q=($('tuQ').value||'').toLowerCase().trim();
-  if(!q){toast('Pehle sawal likho');return;}
-  const hit=matchTopic(q);
-  if(hit)show(hit);
-  else $('tuOut').innerHTML=`Is topic ka taiyaar explanation abhi mere paas nahi hai. Ye topics ready hain: <b>${KB.map(k=>esc(k.t)).join(' · ')}</b><br/><br/>Apne topic ke notes ke liye AKTU Hub ka Study Map dekho, ya sawal ko in keywords se likho — jaise "deadlock", "join", "paging", "sorting".`;
+  const raw=($('tuQ').value||'').trim();
+  if(!raw){toast('Pehle sawal likho — jaise "deadlock kya hai"');$('tuQ').focus();return;}
+  const {scored,words}=matchTopics(raw);
+  if(scored.length){
+   const top=scored[0],second=scored[1];
+   const dono=/\b(vs|versus|aur|and|antar|difference|fark)\b/.test(raw.toLowerCase())||(second&&second.score>=top.score*0.6);
+   show(top.k,(second&&second.score>=10&&dono)?second.k:null);
+   return;
+  }
+  current=null;
+  const sug=KB.filter(k=>k.keys.some(key=>key.split(' ').some(w=>w.length>=4&&words.some(t=>t.length>=4&&(w.startsWith(t.slice(0,4))||t.startsWith(w.slice(0,4))))))).slice(0,4);
+  $('tuOut').innerHTML='Is topic ka taiyaar explanation abhi is tutor ke paas nahi hai — ye online AI nahi hai, isiliye andaz se jawab nahi banayega. Kul <b>'+KB.length+' topics</b> ready hain (upar subject filter se dekho).'
+   +(sug.length?'<br/><br/>Sawal se paas ke topic shayad ye hain: <span class="tutor-q" style="display:inline-flex;flex-wrap:wrap">'+sug.map(k=>chipBtn(k)).join('')+'</span>':'')
+   +'<br/><br/>Apne topic ke notes ke liye AKTU Hub ka Study Map dekho, ya sawal in keywords se likho — jaise "deadlock", "join", "paging", "semaphore", "bfs".';
+  bindChips($('tuOut'));
  };
  $('tuAsk').onclick=ask;
  $('tuQ').addEventListener('keydown',e=>{if(e.key==='Enter')ask();});
+ $('tuQ').addEventListener('input',()=>{clearArm=false;$('tuClear').textContent='Saaf Karo';});
+ $('tuEx').onclick=()=>{$('tuQ').value='डेडलॉक aur semaphore mein antar kya hai?';ask();};
+ $('tuClear').onclick=()=>{
+  if(!clearArm&&($('tuQ').value||current)){clearArm=true;$('tuClear').textContent='Pakka Saaf Karo?';toast('Ek baar aur dabao to sawal aur jawab saaf ho jayega');return;}
+  clearArm=false;$('tuClear').textContent='Saaf Karo';$('tuQ').value='';welcome();$('tuQ').focus();
+ };
+ syncLang();renderChips();welcome();
 };
 
 /* ---- OCR ---- */
@@ -13931,83 +14455,191 @@ TOOL_FN.binarytext=function(el){
 TOOL_FN.morse=function(el){
  const MAP={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..','0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.','.':'.-.-.-',',':'--..--','?':'..--..','!':'-.-.--','/':'-..-.','\'':'.----.','-':'-....-','(':'-.--.',')':'-.--.-','&':'.-...',':':'---...',';':'-.-.-.','=':'-...-','+':'.-.-.','_':'..--.-','"':'.-..-.','$':'...-..-','@':'.--.-.',' ':'/'};
  const REV={};Object.keys(MAP).forEach(k=>{if(k!==' ')REV[MAP[k]]=k;});
+ /* Bina ruke bheje jaane wale prosign — SOS sabse mashhoor hai. */
+ const PRO={'...---...':'SOS','...-.-':'SK'};
+ const st=window._moState||(window._moState={wpm:12,pitch:700,sep:'slash'});
+ if(!st._loaded){st._loaded=true;try{const sv=JSON.parse(sessionStorage.getItem('moState')||'null');
+  if(sv){if(+sv.wpm>=5&&+sv.wpm<=30)st.wpm=+sv.wpm;
+   if(+sv.pitch>=400&&+sv.pitch<=900)st.pitch=+sv.pitch;
+   if(['slash','space','newline'].includes(sv.sep))st.sep=sv.sep;}}catch(e){}}
+ const save=()=>{try{sessionStorage.setItem('moState',JSON.stringify({wpm:st.wpm,pitch:st.pitch,sep:st.sep}));}catch(e){}};
  el.innerHTML=`
- <label class="lbl" for="moIn">Text ya Morse code</label>
+ <label class="lbl" for="moIn">Text ya Morse code — likhte hi apne aap badal jayega</label>
  <textarea class="ta mono" id="moIn" autocapitalize="off" autocorrect="off" spellcheck="false">SOS AKTU</textarea>
+ <p class="note" id="moDir" aria-live="polite" style="margin:6px 0 0"></p>
  <div class="btnrow">
   <button class="btn btn-brand" onclick="moGo(true)">Text → Morse</button>
   <button class="btn btn-ghost" onclick="moGo(false)">Morse → Text</button>
-  <button class="btn btn-accent" onclick="moPlay()">🔊 Morse Suno</button>
-  <button class="btn btn-ghost" onclick="moCopy()">Output Copy Karo</button>
+  <button class="btn btn-accent" id="moPlayBtn" onclick="moPlay()">🔊 Morse Suno</button>
+  <button class="btn btn-ghost" id="moStopBtn" onclick="moStop(true)" disabled>⏹ Roko</button>
+  <button class="btn btn-ghost" onclick="moCopy()">Copy Karo</button>
+  <button class="btn btn-ghost" onclick="moDl()">.txt Download</button>
+  <button class="btn btn-ghost" id="moExBtn" onclick="moExample()">Udaharan</button>
+  <button class="btn btn-ghost" id="moClearBtn" onclick="moClear()">Saaf Karo</button>
+ </div>
+ <div class="frow">
+  <div class="field"><label for="moWpm">Sunne ki raftaar — <b id="moWpmVal"></b> WPM (shabd prati minute)</label>
+   <input type="range" id="moWpm" min="5" max="30" step="1" aria-label="Morse raftaar WPM"/></div>
+  <div class="field"><label for="moPitch">Awaaz ki unchai — <b id="moPitchVal"></b> Hz</label>
+   <input type="range" id="moPitch" min="400" max="900" step="50" aria-label="Morse awaaz Hz"/></div>
+  <div class="field"><label for="moSep">Shabdon ke beech kya lage (Text → Morse mein)</label><select class="ti" id="moSep">
+   <option value="slash"> / (slash — sabse aam)</option>
+   <option value="space">Teen space</option>
+   <option value="newline">Har shabd nayi line par</option></select></div>
  </div>
  <label class="lbl" for="moOut">Output</label>
  <textarea class="ta mono" id="moOut" readonly placeholder="Result yaha aayega…"></textarea>
+ <p class="note"><span id="moFlash" aria-hidden="true" style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--line);vertical-align:-2px;margin-right:6px"></span><span id="moPlayNote" aria-live="polite"></span></p>
  <p class="note" id="moNote" aria-live="polite"></p>
- <p class="note">Morse mein akshar space se, shabd " / " se alag hote hain. Kahin se copy kiya code jisme dot ki jagah • aur dash ki jagah – ya — ho, woh bhi chalega. SOS (... --- ...) duniya bhar ka madad ka signal hai. Suno dobara dabane par awaaz shuru se chalegi, tool band karne par ruk jayegi.</p>`;
- let lastEnc=true,lastIn=null;
- const moNote=function(m){$('moNote').textContent=m||'';};
+ <div id="moMsg" aria-live="polite" style="color:var(--danger);font-size:.9rem;margin-top:8px;font-weight:700"></div>
+ <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">Morse chart — akshar dabao, upar jud jayega</summary>
+ <div id="moChart" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"></div></details>
+ <p class="note">Morse mein akshar space se, shabd " / " se alag hote hain. Kahin se copy kiya code jisme dot ki jagah • aur dash ki jagah – ya — ho, woh bhi chalega; nayi line bhi shabd ka antar maani jayegi. SOS (... --- ... ya bina ruke ...---...) duniya bhar ka madad ka signal hai. Suno dobara dabane par awaaz shuru se chalegi, Roko se wahin ruk jayegi, aur tool band karne par bhi ruk jati hai. Sirf raftaar/awaaz/shabd-antar ki setting is session mein yaad rehti hai — tumhara text ya code kabhi save nahi hota.</p>`;
+ let lastEnc=true,lastIn=null,clearArm=false,exArm=false,playing=false;
+ const moNote=m=>{$('moNote').textContent=m||'';};
+ const moMsg=m=>{$('moMsg').textContent=m||'';};
  /* Copy kiye Morse mein dot aksar •/· aur dash –/—/− ban jata hai —
     pehle inhe aam ./- mein badlo, warna sahi code bhi galat lagta tha. */
- const moNorm=function(v){return v.replace(/[•·●∙]/g,'.').replace(/[–—−_]/g,'-');};
- const moEncode=function(v){
-  if(v.length>5000){toast('Text bahut lamba hai — 5,000 akshar tak rakho');return null;}
+ const moNorm=v=>v.replace(/[•·●∙]/g,'.').replace(/[–—−_]/g,'-');
+ const isMorse=v=>{const t=moNorm(v).trim();return !!t&&/^[.\-\/|\s]+$/.test(t)&&/[.\-]/.test(t);};
+ const sepJoin=()=>st.sep==='space'?'   ':st.sep==='newline'?'\n':' / ';
+ const durText=units=>{const sec=units*1.2/st.wpm;
+  return sec<60?'lagbhag '+Math.max(1,Math.round(sec))+' second':'lagbhag '+(sec/60).toFixed(1)+' minute';};
+ const stats=(letters,words,dots,dashes)=>{
+  const units=dots+dashes*3+(dots+dashes-letters)+3*Math.max(0,letters-words)+7*Math.max(0,words-1);
+  return letters+' akshar, '+words+' shabd · '+dots+' dot, '+dashes+' dash · '+st.wpm+' WPM par sunne mein '+durText(units)+'.';};
+ const moEncode=(v,quiet)=>{
+  const fail=m=>{if(quiet)moMsg(m);else toast(m);return null;};
+  if(v.length>5000)return fail('Text bahut lamba hai — 5,000 akshar tak rakho');
   /* Hindi ank, accent wale akshar (é = E) aur ghumavdar quote bhi chalein. */
   const t=v.replace(/[०-९]/g,d=>String('०१२३४५६७८९'.indexOf(d)))
    .normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
    .replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...')
    .toUpperCase().replace(/\s+/g,' ').trim();
-  if(!t){toast('Pehle text likho');return null;}
+  if(!t)return fail('Pehle text likho');
   const bad=[...new Set(t.split('').filter(c=>!MAP[c]))];
-  if(bad.length){toast('Morse mein ye akshar nahi chalte: '+bad.join(' '));return null;}
-  const words=t.split(' ').length;
-  moNote(t.replace(/ /g,'').length+' akshar, '+words+' shabd ka Morse bana.');
-  return t.split('').map(c=>MAP[c]).join(' ');};
- const moDecode=function(v){
-  if(v.length>20000){toast('Morse code bahut lamba hai — 20,000 akshar tak rakho');return null;}
+  if(bad.length)return fail('Morse mein ye akshar nahi chalte: '+bad.join(' ')+' — Hindi akshar Morse mein nahi hote, angrezi mein likho');
+  const words=t.split(' ');
+  const code=words.map(w=>w.split('').map(c=>MAP[c]).join(' ')).join(sepJoin());
+  const syms=code.replace(/[^.\-]/g,'');
+  moNote(stats(t.replace(/ /g,'').length,words.length,(syms.match(/\./g)||[]).length,(syms.match(/-/g)||[]).length));
+  return code;};
+ const moTokens=v=>moNorm(v).replace(/\r\n?/g,'\n').split('\n').map(line=>line.replace(/[\/|]/g,' / ').split(/\s+/).filter(Boolean)).filter(a=>a.length)
+  .reduce((acc,a,i)=>i?acc.concat(['/'],a):a,[]);
+ const moDecode=(v,quiet)=>{
+  const fail=m=>{if(quiet)moMsg(m);else toast(m);return null;};
+  if(v.length>20000)return fail('Morse code bahut lamba hai — 20,000 akshar tak rakho');
   const t=moNorm(v).trim();
-  if(!t){toast('Pehle Morse code likho');return null;}
-  if(/[A-Za-z]/.test(t)){toast('Ye text lagta hai, Morse nahi — upar "Text → Morse" dabao');return null;}
-  const toks=t.replace(/[\/|]/g,' / ').split(/\s+/).filter(Boolean);
-  const bad=toks.find(tok=>tok!=='/'&&!REV[tok]);
+  if(!t)return fail('Pehle Morse code likho');
+  if(/[A-Za-z]/.test(t))return fail('Ye text lagta hai, Morse nahi — upar "Text → Morse" dabao');
+  const toks=moTokens(v);
+  const bad=toks.find(tok=>tok!=='/'&&!REV[tok]&&!PRO[tok]);
   if(bad!==undefined){
-   if(/^[.-]+$/.test(bad)&&bad.length>7)toast('Bina space ke code samajh nahi aata — har akshar ke beech space rakho, jaise ... --- ...');
-   else toast('Ye Morse hissa samajh nahi aaya: '+bad);
-   return null;}
-  const out=toks.map(tok=>tok==='/'?' ':REV[tok]).join('').replace(/\s+/g,' ').trim();
-  if(!out){toast('Pehle Morse code likho');return null;}
-  moNote(toks.filter(tok=>tok!=='/').length+' Morse akshar se '+out.split(' ').length+' shabd bane.');
+   if(/^[.-]+$/.test(bad)&&bad.length>7)return fail('Bina space ke code samajh nahi aata — har akshar ke beech space rakho, jaise ... --- ...');
+   return fail('Ye Morse hissa samajh nahi aaya: '+bad);}
+  const pros=toks.filter(tok=>PRO[tok]);
+  const out=toks.map(tok=>tok==='/'?' ':PRO[tok]||REV[tok]).join('').replace(/\s+/g,' ').trim();
+  if(!out)return fail('Pehle Morse code likho');
+  const syms=toks.join('').replace(/[^.\-]/g,'');
+  const letters=toks.filter(tok=>tok!=='/').reduce((n,tok)=>n+(PRO[tok]?PRO[tok].length:1),0);
+  moNote(stats(letters,out.split(' ').length,(syms.match(/\./g)||[]).length,(syms.match(/-/g)||[]).length)
+   +(pros.length?' Bina ruke wala prosign pehchana: '+[...new Set(pros.map(p=>PRO[p]))].join(', ')+'.':''));
   return out;};
- window.moGo=function(enc){const v=$('moIn').value;
-  const out=enc?moEncode(v):moDecode(v);
+ const moConvert=(enc,quiet)=>{
+  const v=$('moIn').value;moMsg('');
+  $('moDir').textContent=v.trim()?(enc?'Pehchan: ye text hai — Morse ban raha hai.':'Pehchan: ye Morse code hai — text ban raha hai.'):'';
+  const out=enc?moEncode(v,quiet):moDecode(v,quiet);
   if(out!==null){$('moOut').value=out;lastEnc=enc;lastIn=v;}
- };
- window.moCopy=function(){if($('moIn').value!==lastIn){moGo(lastEnc);if($('moIn').value!==lastIn)return;}
-  copyText($('moOut').value,'Copy ho gaya ✓');};
- window.moPlay=function(){const isMorse=s=>/^[.\-\/\|\s]+$/.test(s)&&/[.\-]/.test(s);
-  const inp=moNorm($('moIn').value).trim();
-  let code;
-  if(isMorse(inp)){const toks=inp.replace(/[\/|]/g,' / ').split(/\s+/).filter(Boolean),bad=toks.find(tok=>tok!=='/'&&!REV[tok]);
-   if(bad!==undefined){
-    if(/^[.-]+$/.test(bad)&&bad.length>7)toast('Bina space ke code samajh nahi aata — har akshar ke beech space rakho, jaise ... --- ...');
-    else toast('Ye Morse hissa samajh nahi aaya: '+bad);
-    return;}
-   code=toks.join(' ');}
-  else{code=moEncode(inp);if(code!==null){$('moOut').value=code;lastEnc=true;lastIn=$('moIn').value;}}
-  if(!code)return;
-  const syms=code.replace(/\//g,'   ').split('');
-  if(syms.length>600){toast('Suno ke liye Morse bahut lamba hai — chhota hissa rakho');return;}
-  /* Pehle se baj rahi Morse awaaz roko — dobara Suno dabane par do
-     awaazein overlap hoti thi, aur tool band karne ke baad bhi
-     scheduled beep bajti rehti thi (stopAllTimers ab inhe saaf
-     karta hai). */
+  else if(quiet){$('moOut').value='';moNote('');lastIn=null;}
+  return out;};
+ /* Copy/download/suno hamesha current input ka — purana output kabhi nahi.
+    Button se chuni disha tabhi maani jayegi jab input wahi ho. */
+ const moCurrent=()=>{
+  const v=$('moIn').value;
+  const enc=(v===lastIn)?lastEnc:isMorse(v)?false:true;
+  return moConvert(enc,false);};
+ window.moGo=enc=>{moConvert(enc,false);};
+ window.moCopy=()=>{const out=moCurrent();if(out!==null)copyText(out,'Copy ho gaya ✓');};
+ window.moDl=()=>{const out=moCurrent();if(out!==null){download(lastEnc?'morse-code.txt':'morse-text.txt',out,'text/plain;charset=utf-8');toast('Download ho gaya ✓');}};
+ window.moExample=()=>{
+  const ex='HELLO AKTU 2026';
+  if($('moIn').value.trim()&&$('moIn').value!==ex&&!exArm){exArm=true;$('moExBtn').textContent='Pakka Udaharan? Dobara Dabao';
+   setTimeout(()=>{exArm=false;const b=$('moExBtn');if(b)b.textContent='Udaharan';},3500);return;}
+  exArm=false;$('moExBtn').textContent='Udaharan';
+  $('moIn').value=ex;moConvert(true,true);$('moIn').focus();};
+ window.moClear=()=>{
+  if($('moIn').value.trim()&&!clearArm){clearArm=true;$('moClearBtn').textContent='Pakka Saaf? Dobara Dabao';
+   setTimeout(()=>{clearArm=false;const b=$('moClearBtn');if(b)b.textContent='Saaf Karo';},3500);return;}
+  clearArm=false;$('moClearBtn').textContent='Saaf Karo';
+  window.moStop(false);
+  $('moIn').value='';$('moOut').value='';moNote('');moMsg('');$('moDir').textContent='';lastIn=null;$('moIn').focus();};
+ window.moStop=announce=>{
   if(window._moTimers)window._moTimers.forEach(clearTimeout);
-  window._moTimers=[];
-  let delay=0;
-  syms.forEach(s=>{if(s==='.'){window._moTimers.push(setTimeout(()=>beep(700,.12),delay));delay+=220;}
-   else if(s==='-'){window._moTimers.push(setTimeout(()=>beep(700,.34),delay));delay+=440;}
-   else delay+=160;});};
- $('moIn').addEventListener('input',()=>{$('moOut').value='';moNote('');$('moOut').placeholder=$('moIn').value.trim()?'Input badal gaya hai — purana result hata diya, upar wala button dobara dabao.':'Result yaha aayega…';});
- moGo(true);
+  window._moTimers=[];playing=false;
+  const f=$('moFlash');if(f)f.style.background='var(--line)';
+  const sb=$('moStopBtn');if(sb)sb.disabled=true;
+  const pn=$('moPlayNote');if(pn)pn.textContent=announce?'Awaaz rok di gayi.':'';
+ };
+ window.moPlay=()=>{
+  const v=$('moIn').value;
+  const enc=(v===lastIn)?lastEnc:isMorse(v)?false:true;
+  let code;
+  if(enc){code=moConvert(true,false);}
+  else{const out=moConvert(false,false);if(out===null)return;
+   code=moTokens(v).join(' ');}
+  if(!code)return;
+  /* Bajane ke liye hamesha slash-wala roop, chahe output kisi bhi roop mein ho. */
+  if(enc&&st.sep!=='slash')code=code.split(sepJoin()).join(' / ');
+  const words=code.split(' / ').filter(Boolean);
+  const letters=words.reduce((n,w)=>n+w.split(' ').filter(Boolean).length,0);
+  const unit=1200/st.wpm;
+  let totalUnits=0;
+  words.forEach((w,wi)=>{w.split(' ').filter(Boolean).forEach((tok,li)=>{
+   totalUnits+=tok.split('').reduce((n,s)=>n+(s==='-'?3:1),0)+(tok.length-1);
+   if(li<w.split(' ').filter(Boolean).length-1)totalUnits+=3;});
+   if(wi<words.length-1)totalUnits+=7;});
+  if(totalUnits*unit>180000){toast('Suno ke liye Morse bahut lamba hai — 3 minute se chhota hissa rakho');return;}
+  /* Pehle se baj rahi awaaz roko — dobara Suno par do awaazein
+     overlap hoti thi; tool band karne par stopAllTimers inhe saaf karta hai. */
+  window.moStop(false);
+  playing=true;$('moStopBtn').disabled=false;
+  let delay=0,letterNo=0;
+  const flash=(on,at)=>window._moTimers.push(setTimeout(()=>{const f=$('moFlash');if(f)f.style.background=on?'var(--brand,#ff6b1a)':'var(--line)';},at));
+  words.forEach((w,wi)=>{
+   w.split(' ').filter(Boolean).forEach(tok=>{
+    letterNo++;const ln=letterNo;
+    window._moTimers.push(setTimeout(()=>{const pn=$('moPlayNote');if(pn)pn.textContent='Baj raha hai… akshar '+ln+'/'+letters+' ('+st.wpm+' WPM)';},delay));
+    tok.split('').forEach(s=>{
+     const dur=s==='-'?3*unit:unit;
+     window._moTimers.push(setTimeout(()=>beep(st.pitch,dur/1000),delay));
+     flash(true,delay);flash(false,delay+dur);
+     delay+=dur+unit;});
+    delay+=2*unit;});
+   if(wi<words.length-1)delay+=4*unit;});
+  window._moTimers.push(setTimeout(()=>{playing=false;$('moStopBtn').disabled=true;
+   $('moPlayNote').textContent='Ho gaya — '+letters+' akshar sunaye.';},delay));
+ };
+ /* Chart: akshar dabane se input ke aakhir mein judta hai. */
+ $('moChart').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split('')
+  .map(c=>'<button class="btn btn-ghost btn-sm mono" onclick="moTap(\''+c+'\')" aria-label="'+c+' jodo">'+c+' '+MAP[c]+'</button>').join('');
+ window.moTap=c=>{const inp=$('moIn');
+  inp.value=(isMorse(inp.value)?(moDecode(inp.value,true)||''):inp.value)+c;moConvert(true,true);inp.focus();};
+ const syncSettings=()=>{
+  $('moWpm').value=st.wpm;$('moWpmVal').textContent=st.wpm;
+  $('moPitch').value=st.pitch;$('moPitchVal').textContent=st.pitch;
+  $('moSep').value=st.sep;};
+ $('moWpm').addEventListener('input',()=>{st.wpm=+$('moWpm').value;save();syncSettings();
+  if($('moIn').value.trim())moConvert(lastEnc,true);});
+ $('moPitch').addEventListener('input',()=>{st.pitch=+$('moPitch').value;save();syncSettings();});
+ $('moSep').addEventListener('change',()=>{st.sep=$('moSep').value;save();
+  if($('moIn').value.trim())moConvert(true,true);});
+ $('moIn').addEventListener('input',()=>{clearArm=false;exArm=false;
+  $('moClearBtn').textContent='Saaf Karo';$('moExBtn').textContent='Udaharan';
+  const v=$('moIn').value;
+  if(!v.trim()){$('moOut').value='';moNote('');moMsg('');$('moDir').textContent='';lastIn=null;return;}
+  moConvert(!isMorse(v),true);});
+ syncSettings();
+ moConvert(true,true);
 };
 
 /* ---- CSS GRADIENT ---- */
@@ -14327,27 +14959,55 @@ TOOL_FN.gradient=function(el){
 /* ---- CSS BOX SHADOW ---- */
 TOOL_FN.boxshadow=function(el){
  el.innerHTML=`
- <div style="background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:34px;display:grid;place-items:center;margin-bottom:6px">
-  <div id="bsBox" style="width:150px;height:96px;background:var(--surface);border-radius:14px"></div>
+ <div id="bsStage" style="background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:34px;display:grid;place-items:center;margin-bottom:6px">
+  <div id="bsBox" style="width:150px;height:96px;background:var(--surface);border-radius:14px;display:grid;place-items:center;color:var(--ink2);font-weight:700">Card</div>
+ </div>
+ <div class="btnrow" style="margin:4px 0 10px" role="group" aria-label="Preview background chuno">
+  <button class="btn btn-ghost" id="bsBgL" aria-pressed="true" onclick="bsBg(false)">Halka Background</button>
+  <button class="btn btn-ghost" id="bsBgD" aria-pressed="false" onclick="bsBg(true)">Gehra Background</button>
  </div>
  <div class="btnrow" style="margin:4px 0 10px">
   <button class="btn btn-ghost" onclick="bsPreset('soft')">Soft Card</button>
   <button class="btn btn-ghost" onclick="bsPreset('lift')">Utha Hua</button>
+  <button class="btn btn-ghost" onclick="bsPreset('modal')">Modal (bahut utha)</button>
   <button class="btn btn-ghost" onclick="bsPreset('hard')">Hard (bina blur)</button>
+  <button class="btn btn-ghost" onclick="bsPreset('glow')">Glow (rang wala)</button>
+  <button class="btn btn-ghost" onclick="bsPreset('bottom')">Neeche Bar</button>
   <button class="btn btn-ghost" onclick="bsPreset('inset')">Andar Dabi (Inset)</button>
  </div>
- <label class="lbl" for="bsX">Horizontal (X): <span id="bsXv">0</span>px</label><input type="range" id="bsX" min="-100" max="100" value="0"/>
- <label class="lbl" for="bsY">Vertical (Y): <span id="bsYv">14</span>px</label><input type="range" id="bsY" min="-100" max="100" value="14"/>
- <label class="lbl" for="bsB">Blur: <span id="bsBv">28</span>px</label><input type="range" id="bsB" min="0" max="150" value="28"/>
- <label class="lbl" for="bsS">Spread: <span id="bsSv">-6</span>px</label><input type="range" id="bsS" min="-50" max="80" value="-6"/>
+ <label class="lbl" for="bsImp">Purani box-shadow paste karke badlo (kahin se copy ki hui)</label>
+ <div class="frow"><div class="field"><input class="ti mono" id="bsImp" spellcheck="false" placeholder="box-shadow: 0 14px 28px -6px rgba(8,37,66,0.28);"/></div>
+ <button class="btn btn-ghost" onclick="bsImport()">Paste Se Bharo</button></div>
+ <p class="note">Ek se zyada shadow (comma wali) paste karoge to sirf <b>pehli layer</b> bharegi — baaki chhod di jayegi, ye saaf bata diya jayega. rem/em apne aap px mein badal jayenge (1rem = 16px maana).</p>
+ <label class="lbl" for="bsX">Horizontal (X) — daayein +, baayein −</label>
+ <div class="frow"><input type="range" id="bsX" min="-100" max="100" value="0" style="flex:1"/><div class="field" style="max-width:110px"><input class="ti" id="bsXn" value="0" inputmode="numeric" aria-label="X px number mein"/></div></div>
+ <label class="lbl" for="bsY">Vertical (Y) — neeche +, upar −</label>
+ <div class="frow"><input type="range" id="bsY" min="-100" max="100" value="14" style="flex:1"/><div class="field" style="max-width:110px"><input class="ti" id="bsYn" value="14" inputmode="numeric" aria-label="Y px number mein"/></div></div>
+ <label class="lbl" for="bsB">Blur — jitna zyada, utni naram kinari (negative nahi hota)</label>
+ <div class="frow"><input type="range" id="bsB" min="0" max="150" value="28" style="flex:1"/><div class="field" style="max-width:110px"><input class="ti" id="bsBn" value="28" inputmode="numeric" aria-label="Blur px number mein"/></div></div>
+ <label class="lbl" for="bsS">Spread — shadow ka failaav (− = sikudi hui)</label>
+ <div class="frow"><input type="range" id="bsS" min="-50" max="80" value="-6" style="flex:1"/><div class="field" style="max-width:110px"><input class="ti" id="bsSn" value="-6" inputmode="numeric" aria-label="Spread px number mein"/></div></div>
  <div class="frow" style="margin-top:6px"><div class="field"><label for="bsC">Shadow ka Rang</label><input type="color" id="bsC" value="#082542"/>
   <label class="lbl" for="bsCH">HEX (paste bhi chalega)</label><input class="ti mono" id="bsCH" value="#082542" maxlength="11" spellcheck="false" placeholder="#082542, 082542 ya #08254247"/></div>
  <div class="field"><label for="bsO">Halka-pan (Opacity: 0.28 ya 28%)</label><input class="ti" id="bsO" value="0.28" inputmode="decimal" spellcheck="false"/>
   <label class="lbl" for="bsInset" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="bsInset" style="width:20px;height:20px"/> Inset — shadow box ke andar</label></div></div>
  <div id="bsMsg" aria-live="polite" style="color:var(--danger);font-size:.9rem;margin-top:8px"></div>
+ <p class="note" id="bsNote" aria-live="polite"></p>
+ <div class="field"><label for="bsFmt">Output Format</label><select class="ti" id="bsFmt">
+  <option value="css">CSS — box-shadow: …;</option>
+  <option value="var">CSS Variable — --shadow: …;</option>
+  <option value="tailwind">Tailwind — shadow-[…]</option>
+  <option value="value">Sirf Value — 0 14px …</option>
+ </select></div>
  <label class="lbl" for="bsOut">Ready CSS</label>
  <textarea class="ta mono" id="bsOut" readonly style="min-height:60px;font-size:.88rem"></textarea>
- <div class="btnrow"><button class="btn btn-brand" onclick="bsCopy()">CSS Copy Karo</button></div>`;
+ <div class="btnrow"><button class="btn btn-brand" onclick="bsCopy()">Copy Karo</button>
+ <button class="btn btn-ghost" onclick="bsDownload()">.css Download</button>
+ <button class="btn btn-ghost" onclick="bsReset()">Reset</button></div>
+ <p class="note">Setting sirf is browser session mein rehti hai — server par kuch nahi jata.</p>`;
+ const st={x:0,y:14,b:28,s:-6,hex:'#082542',o:'0.28',inset:false,fmt:'css',dark:false};
+ const LIM={x:[-200,200,'X'],y:[-200,200,'Y'],b:[0,300,'Blur'],s:[-100,200,'Spread']};
+ const dev2en=v=>String(v).replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d));
  /* HEX ke aam roop: #rgb, rrggbb (bina #), bade akshar, quotes.
     Alpha wala #rrggbbaa / #rgba yahan kaam ka hai — alpha seedha
     opacity ban jata hai, chup-chaap kaata nahi jata. */
@@ -14358,18 +15018,51 @@ TOOL_FN.boxshadow=function(el){
   const out={hex:'#'+h.slice(0,6)};
   if(h.length===8)out.alpha=parseInt(h.slice(6,8),16)/255;
   return out;};
- const upd=src=>{const x=$('bsX').value,y=$('bsY').value,b=$('bsB').value,s=$('bsS').value;
-  $('bsXv').textContent=x;$('bsYv').textContent=y;$('bsBv').textContent=b;$('bsSv').textContent=s;
-  const fail=t=>{$('bsMsg').textContent=t+' Upar purani shadow hi hai.';return false;};
-  let hex=$('bsC').value;
-  if(src==='bsCH'){const parsed=parseHex($('bsCH').value);
-   if(!parsed)return fail('HEX sahi nahi hai — #082542, 082542 ya alpha ke saath #08254247 jaisa daalo.');
-   hex=parsed.hex;$('bsC').value=hex;
-   if(parsed.alpha!==undefined)$('bsO').value=String(Math.round(parsed.alpha*1000)/1000);}
-  else $('bsCH').value=hex;
-  /* Opacity: 0.28 bhi chalega aur 28% bhi. Sirf 28 likha ho to
-     chup-chaap andaza nahi — percent wala roop saaf bataya jata hai. */
-  const oRaw=$('bsO').value.trim().replace(/,/g,'.');
+ let lastVal='';
+ const save=()=>{try{sessionStorage.setItem('bsState',JSON.stringify(st));}catch(e){}};
+ const fail=t=>{$('bsMsg').textContent=t+' Upar purani shadow hi hai.';return false;};
+ function render(){
+  $('bsX').value=Math.max(-100,Math.min(100,st.x));$('bsY').value=Math.max(-100,Math.min(100,st.y));
+  $('bsB').value=Math.min(150,st.b);$('bsS').value=Math.max(-50,Math.min(80,st.s));
+  $('bsXn').value=st.x;$('bsYn').value=st.y;$('bsBn').value=st.b;$('bsSn').value=st.s;
+  $('bsC').value=st.hex;$('bsCH').value=st.hex;$('bsO').value=st.o;
+  $('bsInset').checked=st.inset;$('bsFmt').value=st.fmt;
+  $('bsBgL').setAttribute('aria-pressed',String(!st.dark));
+  $('bsBgD').setAttribute('aria-pressed',String(st.dark));
+  $('bsStage').style.background=st.dark?'#0b1220':'var(--surface2)';
+  $('bsBox').style.background=st.dark?'#16233c':'var(--surface)';
+  $('bsBox').style.color=st.dark?'#dbe7ff':'var(--ink2)';
+  const r=parseInt(st.hex.slice(1,3),16),g=parseInt(st.hex.slice(3,5),16),bl=parseInt(st.hex.slice(5,7),16);
+  const oTxt=String(Math.round(parseFloat(st.o)*1000)/1000);
+  const val=(st.inset?'inset ':'')+st.x+'px '+st.y+'px '+st.b+'px '+st.s+'px rgba('+r+', '+g+', '+bl+', '+oTxt+')';
+  lastVal=val;$('bsBox').style.boxShadow=val;
+  $('bsOut').value=st.fmt==='var'?'--shadow: '+val+';'
+   :st.fmt==='tailwind'?'shadow-['+val.replace(/ /g,'_')+']'
+   :st.fmt==='value'?val:'box-shadow: '+val+';';
+  const notes=[];
+  if(parseFloat(st.o)===0)notes.push('Opacity 0 hai — shadow bilkul nahi dikhegi, halka-pan badhao.');
+  if(st.x===0&&st.y===0&&!st.inset)notes.push('X aur Y dono 0 hain — shadow chaaron taraf barabar failti hai (glow jaisi).');
+  if(st.b===0)notes.push('Blur 0 hai — kinari ekdum sakht (hard shadow) rahegi.');
+  if(st.s<0&&Math.abs(st.s)>st.b)notes.push('Spread blur se zyada negative hai — shadow bahut sikud jayegi, shayad dikhe hi na.');
+  $('bsNote').textContent=notes.join(' ');
+  $('bsMsg').textContent='';save();return true;
+ }
+ /* Number box: Hindi ank chalte hain, decimal/junk/hadd par alag hint —
+    galat likhne par purani shadow chup-chaap nahi badalti. */
+ function numSet(k,raw){
+  const t=dev2en(raw).trim().replace(/px$/i,'').trim();
+  const [lo,hi,name]=LIM[k];
+  if(t==='')return fail(name+' ka number khaali hai — '+lo+' se '+hi+' ke beech ka poora number daalo.');
+  if(!/^-?\d+$/.test(t)){
+   if(/^-?[\d.]+$/.test(t))return fail(name+' mein dashamlav (decimal) nahi chalega — poora number daalo, jaise 14.');
+   return fail(name+' mein sirf number daalo (Hindi ank bhi chalenge), jaise 14 ya -6.');}
+  const n=parseInt(t,10);
+  if(k==='b'&&n<0)return fail('Blur negative nahi hota — CSS mein negative blur wali shadow browser chhod deta hai. 0 ya usse zyada daalo.');
+  if(n<lo||n>hi)return fail(name+' '+lo+' se '+hi+' px ke beech rakho — usse zyada par shadow page se bahar nikal jati hai.');
+  st[k]=n;return render();
+ }
+ function opacitySet(raw){
+  const oRaw=dev2en(raw).trim().replace(/,/g,'.');
   let o;
   if(/%$/.test(oRaw)){const pct=Number(oRaw.slice(0,-1).trim());
    if(oRaw.slice(0,-1).trim()===''||!Number.isFinite(pct)||pct<0||pct>100)return fail('Percent opacity 0% se 100% ke beech daalo (jaise 28%).');
@@ -14377,21 +15070,109 @@ TOOL_FN.boxshadow=function(el){
   else{o=Number(oRaw);
    if(oRaw===''||!Number.isFinite(o)||o<0)return fail('Opacity 0 se 1 ke beech daalo (0 = bilkul halka, 1 = poora gehra) ya 28% jaisa percent likho.');
    if(o>1)return fail(o<=100?'Opacity mein '+oRaw+' likha hai — percent hai to '+oRaw+'% likho, warna '+(o/100)+' jaisa 0–1 wala number daalo.':'Opacity 1 se zyada nahi hoti — 0.28 ya 28% jaisa daalo.');}
-  $('bsMsg').textContent='';
-  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),bl=parseInt(hex.slice(5,7),16);
-  const oTxt=String(Math.round(o*1000)/1000);
-  const css=($('bsInset').checked?'inset ':'')+`${x}px ${y}px ${b}px ${s}px rgba(${r}, ${g}, ${bl}, ${oTxt})`;
-  $('bsBox').style.boxShadow=css;$('bsOut').value='box-shadow: '+css+';';return true;};
- /* Copy hamesha current settings se fresh banta hai — HEX box picker se
-    alag ho to pehle wahi jaancha jata hai, galat ho to purani CSS copy nahi hogi. */
- window.bsCopy=function(){if($('bsCH').value.trim().toLowerCase()!==$('bsC').value&&!upd('bsCH')){toast('HEX/opacity sahi karo — purani CSS copy nahi ki gayi');return;}
-  if(upd())copyText($('bsOut').value,'CSS copy ho gaya ✓');else toast('HEX/opacity sahi karo — purani CSS copy nahi ki gayi');};
+  st.o=String(Math.round(o*1000)/1000);return render();
+ }
+ function hexSet(raw){
+  const parsed=parseHex(raw);
+  if(!parsed)return fail('HEX sahi nahi hai — #082542, 082542 ya alpha ke saath #08254247 jaisa daalo.');
+  st.hex=parsed.hex;
+  if(parsed.alpha!==undefined)st.o=String(Math.round(parsed.alpha*1000)/1000);
+  return render();
+ }
+ /* Paste ki hui shadow samjho: rang aage ya peeche, inset kahin bhi,
+    2–4 lambaiyan (spread na ho to 0), rem/em ×16. Comma wali kai
+    layer hon to pehli lo aur saaf batao — chup-chaap mat kaato. */
+ window.bsImport=function(){
+  let t=$('bsImp').value.trim();
+  if(!t){toast('Pehle purani box-shadow paste karo');return;}
+  t=t.replace(/^box-shadow\s*:/i,'').replace(/;+\s*$/,'').trim();
+  if(/^none$/i.test(t)){$('bsMsg').textContent='Ye "box-shadow: none" hai — matlab koi shadow nahi. Sliders se nayi banao.';return;}
+  /* rgba(...) ke andar ke comma layer nahi todte — bracket gin kar todo */
+  const layers=[];let depth=0,cur='';
+  for(const ch of t){if(ch==='(')depth++;if(ch===')')depth--;
+   if(ch===','&&depth===0){layers.push(cur);cur='';}else cur+=ch;}
+  if(cur.trim())layers.push(cur);
+  let s=(layers[0]||'').trim();
+  const notes=[];
+  if(layers.length>1)notes.push(layers.length+' shadow layer mili — sirf pehli bhari hai, baaki chhod di gayi hain.');
+  let inset=false;
+  if(/\binset\b/i.test(s)){inset=true;s=s.replace(/\binset\b/i,' ');}
+  let hex=null,alpha=null;
+  const rgba=s.match(/rgba?\(\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})(?:\s*[,/]\s*([\d.]+%?))?\s*\)/i);
+  const hexm=s.match(/#([0-9a-f]{3,8})\b/i);
+  if(rgba){
+   const rgb=[+rgba[1],+rgba[2],+rgba[3]];
+   if(rgb.some(v=>v>255)){$('bsMsg').textContent='Rang ke number 0–255 se bade hain — paste dobara check karo, purani shadow hi hai.';return;}
+   hex='#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
+   if(rgba[4]!==undefined)alpha=/%$/.test(rgba[4])?parseFloat(rgba[4])/100:parseFloat(rgba[4]);
+   s=s.replace(rgba[0],' ');
+  }else if(hexm){
+   const p=parseHex(hexm[0]);
+   if(!p){$('bsMsg').textContent='Paste wala HEX rang sahi nahi hai — purani shadow hi hai.';return;}
+   hex=p.hex;if(p.alpha!==undefined)alpha=p.alpha;
+   s=s.replace(hexm[0],' ');
+  }
+  const lens=[...s.matchAll(/(-?[\d.]+)(px|rem|em)?\b/gi)].map(m=>{
+   let v=parseFloat(m[1]);
+   if(m[2]&&/rem|em/i.test(m[2])){v=v*16;notes.push('rem/em ko px mein badla hai (1rem = 16px maana).');}
+   return Math.round(v);});
+  if(lens.length<2){$('bsMsg').textContent='Paste mein X aur Y ki lambai nahi mili — jaise "0 14px 28px -6px rgba(8,37,66,0.28)" paste karo. Purani shadow hi hai.';return;}
+  if(lens.length>4)notes.push('4 se zyada lambaiyan mili — pehli 4 (X, Y, blur, spread) li hain.');
+  const [x,y,b=0,sp=0]=lens;
+  if(b<0){$('bsMsg').textContent='Paste wali shadow mein blur negative hai — CSS mein aisa nahi chalta, browser use chhod deta hai. Purani shadow hi hai.';return;}
+  for(const [k,v] of [['x',x],['y',y],['b',b],['s',sp]]){
+   const [lo,hi,name]=LIM[k];
+   if(v<lo||v>hi){$('bsMsg').textContent='Paste wali '+name+' value '+v+'px hadd ('+lo+' se '+hi+') se bahar hai — purani shadow hi hai.';return;}}
+  st.x=x;st.y=y;st.b=b;st.s=sp;st.inset=inset;
+  if(hex)st.hex=hex;else notes.push('Paste mein rang nahi mila — purana rang hi rakha hai.');
+  if(alpha!==null&&Number.isFinite(alpha))st.o=String(Math.round(Math.max(0,Math.min(1,alpha))*1000)/1000);
+  render();
+  if(notes.length)$('bsNote').textContent=($('bsNote').textContent?$('bsNote').textContent+' ':'')+[...new Set(notes)].join(' ');
+  toast('Paste wali shadow bhar gayi ✓');
+ };
+ /* Copy/download hamesha current settings se fresh — HEX/number box
+    adhoora galat ho to purani CSS copy nahi hogi. */
+ function freshCheck(){
+  if($('bsCH').value.trim().toLowerCase()!==st.hex&&!hexSet($('bsCH').value))return false;
+  for(const [k,id] of [['x','bsXn'],['y','bsYn'],['b','bsBn'],['s','bsSn']]){
+   if(dev2en($(id).value).trim()!==String(st[k])&&!numSet(k,$(id).value))return false;}
+  if($('bsO').value.trim()!==st.o&&!opacitySet($('bsO').value))return false;
+  return render();
+ }
+ window.bsCopy=function(){if(freshCheck())copyText($('bsOut').value,'CSS copy ho gaya ✓');
+  else toast('Galat value sahi karo — purani CSS copy nahi ki gayi');};
+ window.bsDownload=function(){if(!freshCheck()){toast('Galat value sahi karo — purani CSS download nahi ki gayi');return;}
+  const body=(st.fmt==='tailwind'||st.fmt==='value')?'.card {\n  box-shadow: '+lastVal+';\n}\n'
+   :st.fmt==='var'?':root {\n  '+$('bsOut').value+'\n}\n.card {\n  box-shadow: var(--shadow);\n}\n'
+   :'.card {\n  '+$('bsOut').value+'\n}\n';
+  download('box-shadow.css',body,'text/css');toast('.css download ho gayi ✓');};
+ window.bsBg=function(dark){st.dark=!!dark;render();};
+ window.bsReset=function(){Object.assign(st,{x:0,y:14,b:28,s:-6,hex:'#082542',o:'0.28',inset:false,fmt:'css',dark:false});
+  $('bsImp').value='';render();toast('Reset ho gaya — Soft Card wali shadow');};
  window.bsPreset=function(name){const P={soft:[0,14,28,-6,'#082542','0.28',false],
-   lift:[0,24,48,-12,'#082542','0.35',false],hard:[8,8,0,0,'#111827','1',false],
+   lift:[0,24,48,-12,'#082542','0.35',false],modal:[0,32,64,-16,'#082542','0.4',false],
+   hard:[8,8,0,0,'#111827','1',false],glow:[0,0,32,2,'#0b4fd6','0.55',false],
+   bottom:[0,-8,24,-8,'#082542','0.3',false],
    inset:[0,4,14,0,'#082542','0.25',true]}[name];if(!P)return;
-  $('bsX').value=P[0];$('bsY').value=P[1];$('bsB').value=P[2];$('bsS').value=P[3];
-  $('bsC').value=P[4];$('bsO').value=P[5];$('bsInset').checked=P[6];upd();};
- ['bsX','bsY','bsB','bsS','bsC','bsCH','bsO','bsInset'].forEach(id=>{$(id).addEventListener('input',()=>upd(id));$(id).addEventListener('change',()=>upd(id));});upd();
+  [st.x,st.y,st.b,st.s,st.hex,st.o,st.inset]=P;render();};
+ ['bsX','bsY','bsB','bsS'].forEach((id,i)=>{const k=['x','y','b','s'][i];
+  $(id).addEventListener('input',()=>{st[k]=+$(id).value;render();});});
+ [['bsXn','x'],['bsYn','y'],['bsBn','b'],['bsSn','s']].forEach(([id,k])=>{
+  $(id).addEventListener('change',()=>numSet(k,$(id).value));});
+ $('bsC').addEventListener('input',()=>{st.hex=$('bsC').value;render();});
+ $('bsCH').addEventListener('change',()=>hexSet($('bsCH').value));
+ $('bsO').addEventListener('change',()=>opacitySet($('bsO').value));
+ $('bsInset').addEventListener('change',()=>{st.inset=$('bsInset').checked;render();});
+ $('bsFmt').addEventListener('change',()=>{st.fmt=$('bsFmt').value;render();});
+ try{const saved=JSON.parse(sessionStorage.getItem('bsState')||'null');
+  if(saved&&typeof saved==='object'){
+   for(const k of ['x','y','b','s'])if(Number.isInteger(saved[k])&&saved[k]>=LIM[k][0]&&saved[k]<=LIM[k][1])st[k]=saved[k];
+   if(parseHex(saved.hex)&&parseHex(saved.hex).alpha===undefined)st.hex=parseHex(saved.hex).hex;
+   if(typeof saved.o==='string'&&/^\d*\.?\d+$/.test(saved.o)&&+saved.o<=1)st.o=saved.o;
+   st.inset=!!saved.inset;st.dark=!!saved.dark;
+   if(['css','var','tailwind','value'].includes(saved.fmt))st.fmt=saved.fmt;
+  }}catch(e){}
+ render();
 };
 
 /* ---- COLOR PALETTE ---- */
@@ -18536,18 +19317,55 @@ TOOL_FN.sqlfmt=function(el){
  el.innerHTML=`
  <label class="lbl" for="sqIn" style="margin-top:0">SQL query</label>
  <textarea class="ta mono" id="sqIn" style="min-height:120px;font-size:.9rem" autocapitalize="off" autocorrect="off" spellcheck="false">select s.name, c.title from students s join courses c on s.course_id = c.id where s.cgpa > 8 and c.semester = 5 order by s.name limit 10</textarea>
- <div class="btnrow"><button class="btn btn-brand" onclick="sqGo()">Format Karo</button></div>
+ <p class="note" id="sqCount" style="margin-top:6px"></p>
+ <div class="frow">
+  <div class="field"><label for="sqKw">Keywords (SELECT, FROM…)</label>
+   <select class="ti" id="sqKw"><option value="upper">BADE akshar — SELECT</option>
+   <option value="lower">chhote akshar — select</option>
+   <option value="keep">Jaise likhe hain waise</option></select></div>
+  <div class="field"><label for="sqIndent">Indent (AND / WHEN wali line)</label>
+   <select class="ti" id="sqIndent"><option value="2">2 space</option>
+   <option value="4">4 space</option><option value="tab">Tab</option></select></div>
+ </div>
+ <label class="chk" for="sqCols"><input type="checkbox" id="sqCols"/> Har column alag line par (upar wale comma par nayi line — function ke andar wale comma waise hi)</label>
+ <label class="chk" for="sqSemi"><input type="checkbox" id="sqSemi"/> Aakhir mein ; lagao (na ho to)</label>
+ <div class="btnrow"><button class="btn btn-brand" type="button" onclick="sqGo()">Format Karo</button>
+ <button class="btn btn-ghost" type="button" onclick="sqExample()">Udaharan</button>
+ <button class="btn btn-ghost" type="button" id="sqClearBtn" onclick="sqClear()">Saaf Karo</button></div>
  <label class="lbl" for="sqOut">Formatted SQL</label>
  <textarea class="ta mono" id="sqOut" style="min-height:150px;font-size:.9rem" readonly placeholder="Result yaha aayega…"></textarea>
- <div class="btnrow"><button class="btn btn-ghost" onclick="sqCopy()">Copy Karo</button></div>
- <p class="note" id="sqInfo"></p>
- <p class="note">String ('...'), quoted naam ("...", backtick ya [...] wale) aur comment (-- , # ya /* */ wale) waise ke waise rehte hain — unke andar ke shabd bade nahi hote. Ye sirf format saaf karta hai; query sahi hai ya nahi, ye database hi batayega.</p>`;
- let sqLastIn=null;
- window.sqCopy=function(){if($('sqIn').value!==sqLastIn){window.sqGo();if($('sqIn').value!==sqLastIn)return;}
-  copyText($('sqOut').value,'SQL copy ho gaya');};
+ <div class="btnrow"><button class="btn btn-ghost" type="button" onclick="sqCopy()">Copy Karo</button>
+ <button class="btn btn-ghost" type="button" onclick="sqCopyMin()">Ek Line (Minify) Copy</button>
+ <button class="btn btn-ghost" type="button" onclick="sqDownload()">.sql Download</button></div>
+ <p class="note" id="sqInfo" aria-live="polite"></p>
+ <p class="note">String ('...'), quoted naam ("...", backtick ya [...] wale) aur comment (-- , # ya /* */ wale) waise ke waise rehte hain — unke andar ke shabd bade/chhote nahi hote. Ye sirf format saaf karta hai aur aam khatre (bina WHERE wala DELETE/UPDATE, DROP, band na hue bracket) par chetaavni deta hai; query sahi hai ya nahi, ye database hi batayega. Query <b>save nahi hoti</b> — sirf upar wali setting is browser session mein yaad rehti hai, server par kuch nahi jata.</p>`;
+ let sqLastIn=null,sqMin='',clearArm=false,clearTimer=null;
+ try{const sv=JSON.parse(sessionStorage.getItem('sqState')||'null');
+  if(sv){if(['upper','lower','keep'].includes(sv.kw))$('sqKw').value=sv.kw;
+   if(['2','4','tab'].includes(sv.indent))$('sqIndent').value=sv.indent;
+   $('sqCols').checked=!!sv.cols;$('sqSemi').checked=!!sv.semi;}}catch(e){}
+ const sqSave=()=>{try{sessionStorage.setItem('sqState',JSON.stringify({kw:$('sqKw').value,indent:$('sqIndent').value,cols:$('sqCols').checked,semi:$('sqSemi').checked}));}catch(e){}};
+ const sqCount=()=>{const v=$('sqIn').value;
+  $('sqCount').textContent=v.trim()?v.length+' akshar, '+v.split('\n').length+' line':'Khaali hai — SQL query likho ya Udaharan dabao.';};
+ const sqEnsure=()=>{if($('sqIn').value!==sqLastIn){window.sqGo();}
+  return $('sqIn').value===sqLastIn&&$('sqOut').value.trim()!=='';};
+ window.sqCopy=function(){if(sqEnsure())copyText($('sqOut').value,'SQL copy ho gaya ✓');};
+ window.sqCopyMin=function(){if(sqEnsure())copyText(sqMin,'Ek line wali SQL copy ho gayi ✓');};
+ window.sqDownload=function(){if(sqEnsure()){download('query.sql',$('sqOut').value+'\n','text/sql');toast('query.sql download ho gayi ✓');}};
+ window.sqExample=function(){$('sqIn').value="select s.name, case when s.cgpa>=9 then 'Topper -- SELECT wala shabd string mein hai' else 'Regular' end as grade, count(*) as subjects from students s left join results r on r.student_id=s.id where s.semester=5 group by s.name, s.cgpa having count(*)>3 order by s.cgpa desc limit 10;";
+  $('sqIn').dispatchEvent(new Event('input'));window.sqGo();};
+ window.sqClear=function(){const b=$('sqClearBtn');
+  if(!clearArm){clearArm=true;b.textContent='Pakka Saaf Karo?';
+   clearTimer=setTimeout(()=>{clearArm=false;b.textContent='Saaf Karo';},3000);return;}
+  clearTimeout(clearTimer);clearArm=false;b.textContent='Saaf Karo';
+  $('sqIn').value='';$('sqOut').value='';$('sqInfo').innerHTML='';sqLastIn=null;sqMin='';
+  $('sqOut').placeholder='Result yaha aayega…';sqCount();$('sqIn').focus();};
  window.sqGo=function(){
   const rawQ=$('sqIn').value||'';
-  const fail=m=>{$('sqOut').value='';$('sqInfo').innerHTML='';sqLastIn=null;toast(m);};
+  const kwMode=$('sqKw').value,indentMode=$('sqIndent').value;
+  const unit=indentMode==='tab'?'\t':' '.repeat(+indentMode);
+  sqSave();
+  const fail=m=>{$('sqOut').value='';$('sqInfo').innerHTML='';sqLastIn=null;sqMin='';toast(m);};
   if(!rawQ.trim()){fail('Pehle SQL likho — khaali input format nahi hoga');return;}
   if(rawQ.length>50000){fail('SQL bahut lambi hai — 50,000 akshar se chhoti rakho, ek-ek query format karo');return;}
   if(/^[\s;]+$/.test(rawQ)){fail('Sirf ; hai — asal SQL query likho, phir format karo');return;}
@@ -18596,123 +19414,431 @@ TOOL_FN.sqlfmt=function(el){
   const onlyComments=keep.length>0&&keep.every(k=>k.startsWith('--')||k.startsWith('#')||k.startsWith('/*'))&&q.replace(new RegExp(sent+'\\d+'+sent,'g'),'').replace(/[\s;]/g,'')==='';
   const stmts=onlyComments?0:q.split(';').filter(s=>/[A-Za-z0-9]/.test(s)||s.includes(sent)).length;
   const hasKw=/\b(select|insert|update|delete|create|drop|alter|with|grant|revoke|truncate|replace|explain|show|describe)\b/i.test(q);
+  /* Khatre ki jaanch masked q par hoti hai — string/comment ke andar ka
+     DELETE ya bracket gin-ti mein nahi aata. */
+  const warns=[];
+  const openP=(q.match(/\(/g)||[]).length,closeP=(q.match(/\)/g)||[]).length;
+  if(openP!==closeP)warns.push('Bracket band nahi hue: '+openP+' baar ( aur '+closeP+' baar ) hai — gin kar theek karo, warna database error dega.');
+  const stmtList=q.split(';').filter(x=>/[A-Za-z0-9]/.test(x)||x.includes(sent));
+  const qTypes=[];
+  stmtList.forEach(st=>{
+   const first=(st.trim().match(/^[A-Za-z]+/)||[''])[0].toUpperCase();
+   if(first)qTypes.push(first);
+   const hasWhere=/\bwhere\b/i.test(st);
+   if(/\bdelete\b/i.test(st)&&!hasWhere)warns.push('⚠ DELETE bina WHERE ke hai — table ki <b>saari rows</b> ud jayengi. Pakka yahi chahiye to hi chalao, pehle SELECT se wahi WHERE jaanch lena surakshit hai.');
+   if(/\bupdate\b/i.test(st)&&!hasWhere&&!/\binsert\b/i.test(st))warns.push('⚠ UPDATE bina WHERE ke hai — table ki <b>har row</b> badal jayegi. Pehle SELECT se wahi WHERE jaanch lo.');
+   if(/\b(drop\s+(table|database|schema)|truncate)\b/i.test(st))warns.push('⚠ DROP/TRUNCATE hai — table ya uska saara data hamesha ke liye ja sakta hai. Backup hai ya nahi, pehle pakka karo.');
+   if(/\bselect\s+(\w+\.)?\*/i.test(st))warns.push('SELECT * hai — saare column aayenge; kaam ke column ke naam likhna tez aur saaf rehta hai, table badle to code bhi nahi tootta.');
+  });
+  const tables=[];
+  const ddlRe=/\b(?:create|drop|alter|truncate)\s+(?:table\s+)?(?:if\s+(?:not\s+)?exists\s+)?([A-Za-z_][\w$]*(?:\.[A-Za-z_][\w$]*)?)/gi;
+  let dm;while((dm=ddlRe.exec(q))){if(!tables.includes(dm[1]))tables.push(dm[1]);}
+  const tblRe=new RegExp('\\b(?:from|join|into|update)\\s+([A-Za-z_][\\w$]*(?:\\.[A-Za-z_][\\w$]*)?|'+sent+'\\d+'+sent+')','gi');
+  let tm;while((tm=tblRe.exec(q))){
+   if(/duplicate\s+key\s*$/i.test(q.slice(0,tm.index)))continue;
+   let name=tm[1];
+   const ph=name.match(new RegExp('^'+sent+'(\\d+)'+sent+'$'));
+   if(ph)name=keep[+ph[1]];
+   if(/^(select|values|lateral|unnest|json_table|dual)$/i.test(name))continue;
+   if(!tables.includes(name))tables.push(name);
+  }
   const KW=['LEFT OUTER JOIN','RIGHT OUTER JOIN','FULL OUTER JOIN','INNER JOIN','LEFT JOIN','RIGHT JOIN','FULL JOIN','CROSS JOIN','NATURAL JOIN','JOIN','GROUP BY','ORDER BY','PARTITION BY','INSERT IGNORE INTO','INSERT INTO','REPLACE INTO','ON DUPLICATE KEY UPDATE','CREATE TABLE','DROP TABLE','ALTER TABLE','CREATE INDEX','CREATE VIEW','PRIMARY KEY','FOREIGN KEY','UNION ALL','SELECT','FROM','WHERE','HAVING','LIMIT','OFFSET','UNION','INTERSECT','EXCEPT','VALUES','UPDATE','DELETE','SET','ON','USING','RETURNING','WITH','RECURSIVE','WINDOW','OVER','CASE','WHEN','THEN','ELSEIF','ELSE','END','AND','OR','NOT','NULL','IS','EXISTS','IN','BETWEEN','LIKE','ILIKE','DISTINCT','ALL','AS','ASC','DESC','COUNT','SUM','AVG','MAX','MIN','ROW_NUMBER','DENSE_RANK','RANK','COALESCE','NULLIF','CAST','CONCAT','LENGTH','UPPER','LOWER','TRIM','ROUND','ABS','INTO','REFERENCES','UNIQUE','CHECK','DEFAULT','CONSTRAINT','INDEX','VIEW','TABLE','TABLES','BEGIN','COMMIT','ROLLBACK','TRANSACTION','GRANT','REVOKE','TRUNCATE','EXPLAIN','TRUE','FALSE'];
-  KW.forEach(k=>{q=q.replace(new RegExp('\\b'+k.replace(/ /g,'\\s+')+'\\b','gi'),k);});
+  if(kwMode!=='keep')KW.forEach(k=>{q=q.replace(new RegExp('\\b'+k.replace(/ /g,'\\s+')+'\\b','gi'),k);});
   q=q.replace(/\s*\.\s*/g,'.');
   q=q.replace(/\s*,\s*/g,', ').replace(/, \)/g,',)').replace(/\(\s+/g,'(').replace(/\s+\)/g,')');
   /* Operator ke aas-paas space (a=1 → a = 1), lekin ->> , := , => , << ,
      <=> , @> jaise jude operator na tootein — isliye pehle wala akshar
      aur baad wala akshar dono jaanchte hain. */
   q=q.replace(/(^|[^\s\-<>=!:@~?|&^])\s*(<>|!=|>=|<=|=|>|<)\s*(?![<>=@])/g,'$1 $2 ');
-  q=q.replace(/\s+(FROM|WHERE|GROUP BY|ORDER BY|HAVING|LIMIT|OFFSET|UNION ALL|UNION|INTERSECT|EXCEPT|VALUES|RETURNING|WINDOW)\b/g,'\n$1');
-  q=q.replace(/\s+(LEFT OUTER JOIN|RIGHT OUTER JOIN|FULL OUTER JOIN|INNER JOIN|LEFT JOIN|RIGHT JOIN|FULL JOIN|CROSS JOIN|NATURAL JOIN|JOIN)\b/g,'\n$1');
-  q=q.replace(/\b(UNION ALL|UNION|INTERSECT|EXCEPT) SELECT\b/g,'$1\nSELECT');
-  q=q.replace(/\s+(AND|OR)\b/g,'\n  $1');
-  q=q.replace(/\s+(WHEN|ELSE)\b/g,'\n    $1');
-  q=q.replace(/\)\s+(SELECT|INSERT INTO|UPDATE|DELETE)\b/g,')\n$1');
+  q=q.replace(/\s+(FROM|WHERE|GROUP BY|ORDER BY|HAVING|LIMIT|OFFSET|UNION ALL|UNION|INTERSECT|EXCEPT|VALUES|RETURNING|WINDOW)\b/gi,'\n$1');
+  q=q.replace(/\s+(LEFT OUTER JOIN|RIGHT OUTER JOIN|FULL OUTER JOIN|INNER JOIN|LEFT JOIN|RIGHT JOIN|FULL JOIN|CROSS JOIN|NATURAL JOIN|JOIN)\b/gi,'\n$1');
+  q=q.replace(/\b(UNION ALL|UNION|INTERSECT|EXCEPT)\s+(SELECT)\b/gi,'$1\n$2');
+  q=q.replace(/\s+(AND|OR)\b/gi,'\n  $1');
+  q=q.replace(/\s+(WHEN|ELSE)\b/gi,'\n    $1');
+  q=q.replace(/\)\s+(SELECT|INSERT INTO|UPDATE|DELETE)\b/gi,')\n$1');
   q=q.replace(/\s*;\s*/g,';\n').trim();
-  /* Line comment (-- ya #) ke baad newline zaroori hai: whitespace collapse
-     ke baad comment ke peeche wala ON/comma-column usi comment mein ghus
-     jata tha aur query toot jati thi. Comment ke baad kuch aur ho aur
-     agli line pehle se na ho to newline lagao; block comment/string
-     waise ke waise rahen. */
-  q=q.replace(new RegExp(sent+'(\\d+)'+sent+'( *)','g'),(m,idx,sp,off,str)=>{
+  /* Indent setting: AND/OR line 2 space, WHEN/ELSE 4 space se banti hai —
+     chuni unit ke hisaab se badlo (2 space = 1 unit). */
+  q=q.split('\n').map(l=>l.replace(/^( +)/,(m,sp)=>unit.repeat(Math.max(1,Math.round(sp.length/2))))).join('\n');
+  if($('sqCols').checked&&!onlyComments){
+   /* Sirf upar (bracket ke bahar) wale comma par nayi line — COUNT(a, b)
+      jaise function ke andar ke comma nahi tootte. String/comment masked
+      hain, unke comma yaha dikhte hi nahi. */
+   let depth=0,out='';
+   for(let k=0;k<q.length;k++){const ch=q[k];
+    if(ch==='(')depth++;else if(ch===')')depth=Math.max(0,depth-1);
+    if(ch===','&&depth===0&&q[k+1]===' '){out+=',\n'+unit;k++;continue;}
+    out+=ch;}
+   q=out;
+  }
+  if(kwMode==='lower')KW.forEach(k=>{q=q.replace(new RegExp('\\b'+k.replace(/ /g,'\\s+')+'\\b','g'),k.toLowerCase());});
+  if($('sqSemi').checked&&!onlyComments&&!/;\s*$/.test(q)){
+   const tail=q.match(new RegExp(sent+'(\\d+)'+sent+'\\s*$'));
+   if(tail&&(keep[+tail[1]].startsWith('--')||keep[+tail[1]].startsWith('#')||keep[+tail[1]].startsWith('/*')))
+    q=q.slice(0,tail.index).replace(/\s+$/,'')+';\n'+tail[0].trim();
+   else q=q.replace(/\s+$/,'')+';';
+  }
+  const restore=s=>s.replace(new RegExp(sent+'(\\d+)'+sent+'( *)','g'),(m,idx,sp,off,str)=>{
    const k=keep[+idx];
    if(!(k.startsWith('--')||k.startsWith('#')))return k+sp;
    const rest=str.slice(off+m.length);
    return rest&&!rest.startsWith('\n')?k+'\n':k;
   });
+  /* Ek-line roop masked q se banta hai taaki string/comment ke andar ki
+     jagah na badle; line comment ke baad restore khud nayi line lagata hai,
+     warna uske peeche ki query comment ban jati. */
+  sqMin=restore(q.replace(/\s+/g,' ').replace(/ ([,;)])/g,'$1').replace(/\( /g,'(').trim());
+  q=restore(q);
   q=q.trim();
   $('sqOut').value=q;sqLastIn=$('sqIn').value;
   if(onlyComments){$('sqInfo').innerHTML='Sirf comment hai — isme koi SQL query nahi hai. Query likhkar format karo.';return;}
-  let info='Formatted SQL: '+q.split('\n').length+' line, '+stmts+' statement.';
+  let info='Formatted SQL: '+q.split('\n').length+' line, '+stmts+' statement';
+  if(qTypes.length)info+=' ('+qTypes.join(', ')+')';
+  info+='.';
+  if(tables.length)info+=' Table: '+tables.map(esc).join(', ')+'.';
   if(stmts>1)info+=' Har statement alag line se shuru hota hai.';
   if(!hasKw)info+=' Dhyaan do: koi SQL keyword (SELECT/INSERT/UPDATE jaisa) nahi mila — query check kar lo.';
+  if(warns.length)info+='<br/>'+warns.join('<br/>');
   $('sqInfo').innerHTML=info;
  };
- $('sqIn').addEventListener('input',()=>{$('sqOut').value='';$('sqInfo').innerHTML='';sqLastIn=null;$('sqOut').placeholder=$('sqIn').value.trim()?'SQL badal gayi hai — purana formatted SQL hata diya, "Format Karo" dobara dabao.':'Result yaha aayega…';});
+ $('sqIn').addEventListener('input',()=>{$('sqOut').value='';$('sqInfo').innerHTML='';sqLastIn=null;sqMin='';$('sqOut').placeholder=$('sqIn').value.trim()?'SQL badal gayi hai — purana formatted SQL hata diya, "Format Karo" dobara dabao.':'Result yaha aayega…';sqCount();});
+ ['sqKw','sqIndent','sqCols','sqSemi'].forEach(id=>$(id).addEventListener('change',()=>{
+  sqSave();if(sqLastIn!==null)window.sqGo();}));
+ sqCount();
  window.sqGo();
 };
 
 /* ---- META TAG GENERATOR ---- */
 TOOL_FN.metatag=function(el){
  el.innerHTML=`
+ <label class="lbl" for="mtImp">Purane meta tags paste karke badlo (kisi page ke &lt;head&gt; se copy kiye hue)</label>
+ <textarea class="ta mono" id="mtImp" style="min-height:64px;font-size:.82rem" spellcheck="false" placeholder="&lt;title&gt;Meri Site&lt;/title&gt; &lt;meta name=&quot;description&quot; content=&quot;…&quot; /&gt; &lt;meta property=&quot;og:image&quot; content=&quot;https://…/cover.jpg&quot; /&gt;"></textarea>
+ <div class="btnrow"><button class="btn btn-ghost" onclick="mtImport()">Paste Se Bharo</button></div>
+ <p class="note">Paste wale tags se neeche ke box bhar jayenge — phir badal kar naye tags copy karo. Ek hi tag do baar ho to <b>pehla</b> liya jayega aur bata diya jayega. <b>keywords</b> wala purana tag mile to chhod diya jayega, kyunki Google use saalon se ignore karta hai.</p>
  <div class="frow">
   <div class="field"><label for="mtT">Page Title</label><input class="ti" id="mtT" value="AKTU Student Hub — Free Tools"/></div>
+  <div class="field"><label for="mtSite">Site ka Naam (og:site_name)</label><input class="ti" id="mtSite" value="AKTU Student Hub" placeholder="Jaise RK Grocery Mart"/></div>
+ </div>
+ <div class="frow">
   <div class="field"><label for="mtU">Page URL</label><input class="ti" id="mtU" value="https://example.com/" autocapitalize="off" autocorrect="off" spellcheck="false"/></div>
+  <div class="field"><label for="mtTy">Type (og:type)</label><select class="ti" id="mtTy"><option value="website">website — aam page</option><option value="article">article — blog/news</option><option value="product">product — product page</option><option value="profile">profile — vyakti ka page</option></select></div>
  </div>
  <label class="lbl" for="mtD">Description (150–160 characters best)</label>
  <textarea class="ta" id="mtD" style="min-height:70px">AKTU students ke liye free tools, notes study maps aur placement taiyaari — bina login.</textarea>
+ <p class="note" id="mtCount" aria-live="polite"></p>
  <div class="frow">
-  <div class="field"><label for="mtI">Share Image URL (og:image)</label><input class="ti" id="mtI" value="https://example.com/cover.jpg" autocapitalize="off" autocorrect="off" spellcheck="false"/></div>
-  <div class="field"><label for="mtTy">Type</label><select class="ti" id="mtTy"><option value="website">website</option><option value="article">article</option></select></div>
+  <div class="field"><label for="mtI">Share Image URL (og:image — 1200×630 best)</label><input class="ti" id="mtI" value="https://example.com/cover.jpg" autocapitalize="off" autocorrect="off" spellcheck="false"/></div>
+  <div class="field"><label for="mtAlt">Share Image ka Matlab (og:image:alt)</label><input class="ti" id="mtAlt" placeholder="Photo mein kya hai — screen reader ke liye"/></div>
  </div>
- <div class="btnrow"><button class="btn btn-brand" onclick="mtGo()">Tags Banao</button></div>
- <label class="lbl" for="mtOut">Ready Tags — page ke &lt;head&gt; mein lagao</label>
- <textarea class="ta mono" id="mtOut" style="min-height:190px;font-size:.85rem" readonly placeholder="Result yaha aayega…"></textarea>
+ <div class="frow">
+  <div class="field"><label for="mtW">Image Chaudai (px, khaali bhi chalega)</label><input class="ti" id="mtW" value="1200" inputmode="numeric" autocomplete="off"/></div>
+  <div class="field"><label for="mtH">Image Unchai (px)</label><input class="ti" id="mtH" value="630" inputmode="numeric" autocomplete="off"/></div>
+ </div>
+ <div class="frow">
+  <div class="field"><label for="mtAuthor">Author (likhne wala)</label><input class="ti" id="mtAuthor" placeholder="Naam — khaali bhi chalega"/></div>
+  <div class="field"><label for="mtTw">Twitter / X Handle</label><input class="ti" id="mtTw" placeholder="@handle ya x.com/handle" autocapitalize="off" autocorrect="off" spellcheck="false"/></div>
+ </div>
+ <div class="frow">
+  <div class="field"><label for="mtTheme">Theme Rang (mobile browser ki patti)</label><input class="ti mono" id="mtTheme" placeholder="#0b4fd6 — khaali bhi chalega" spellcheck="false"/></div>
+  <div class="field"><label for="mtLocale">Bhasha (og:locale)</label><select class="ti" id="mtLocale"><option value="hi_IN">hi_IN — Hindi (India)</option><option value="en_IN">en_IN — English (India)</option><option value="en_US">en_US — English (US)</option><option value="">Tag mat lagao</option></select></div>
+ </div>
+ <div class="field"><label for="mtRobots">Search Engine (robots)</label><select class="ti" id="mtRobots">
+  <option value="">Default — tag mat lagao (Google page dikhayega)</option>
+  <option value="index, follow">index, follow — saaf taur par dikhao</option>
+  <option value="noindex, follow">noindex, follow — search mein mat dikhao</option>
+  <option value="noindex, nofollow">noindex, nofollow — search mein mat dikhao, link bhi mat ginno</option>
+ </select></div>
+ <div id="mtMsg" aria-live="polite" style="color:var(--danger);font-size:.9rem;margin-top:8px"></div>
+ <p class="note"><b>Google par aisa dikh sakta hai</b> (andaz hai — Google kabhi-kabhi apna title/description khud chun leta hai):</p>
+ <div id="mtPrev" style="border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface)"></div>
+ <p class="note"><b>WhatsApp/Facebook share par aisa dikh sakta hai</b> (photo yahan load nahi ki jati — sirf uska naam/alt dikhta hai):</p>
+ <div id="mtShare" style="border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface2)"></div>
+ <div class="field" style="margin-top:10px"><label for="mtFmt">Output Format</label><select class="ti" id="mtFmt">
+  <option value="html">HTML — &lt;head&gt; mein lagane wale tags</option>
+  <option value="next">Next.js — export const metadata</option>
+  <option value="json">JSON — data ke roop mein</option>
+ </select></div>
+ <label class="lbl" for="mtOut">Ready Tags</label>
+ <textarea class="ta mono" id="mtOut" style="min-height:210px;font-size:.85rem" readonly placeholder="Result yaha aayega…"></textarea>
  <p class="note" id="mtInfo" aria-live="polite"></p>
- <div class="btnrow"><button class="btn btn-ghost" onclick="mtCopy()">Tags Copy Karo</button></div>`;
- let mtLastKey=null;
- const mtKey=()=>[$('mtT').value,$('mtU').value,$('mtD').value,$('mtI').value,$('mtTy').value].join('\u0001');
- window.mtCopy=function(){if(mtLastKey===null){toast('Pehle tags banao — copy karne ko kuch nahi hai');return;}
-  if(mtKey()!==mtLastKey){mtGo();if(mtKey()!==mtLastKey)return;}
-  copyText($('mtOut').value,'Meta tags copy ho gaye');};
- window.mtGo=function(){
-  const clean=v=>v.replace(/\s+/g,' ').trim();
-  const tRaw=clean($('mtT').value),dRaw=clean($('mtD').value);
+ <div class="btnrow"><button class="btn btn-brand" onclick="mtCopy()">Copy Karo</button>
+ <button class="btn btn-ghost" onclick="mtDownload()">Download</button>
+ <button class="btn btn-ghost" id="mtClear" onclick="mtClear()">Saaf Karo</button>
+ <button class="btn btn-ghost" onclick="mtReset()">Reset</button></div>
+ <p class="note">Tags likhte hi bante rehte hain. Sirf setting (type/bhasha/robots/format) is session mein yaad rehti hai — title, description, URL, photo aur naam <b>kabhi save nahi</b> hote, server par kuch nahi jata.</p>`;
+ const dev2en=v=>String(v).replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d));
+ const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
+ const DEF={mtT:'AKTU Student Hub — Free Tools',mtSite:'AKTU Student Hub',mtU:'https://example.com/',mtD:'AKTU students ke liye free tools, notes study maps aur placement taiyaari — bina login.',mtI:'https://example.com/cover.jpg',mtAlt:'',mtW:'1200',mtH:'630',mtAuthor:'',mtTw:'',mtTheme:''};
+ let mtErr='',mtEmpty=false,mtClearArm=false;
+ const save=()=>{try{sessionStorage.setItem('mtState',JSON.stringify({ty:$('mtTy').value,locale:$('mtLocale').value,robots:$('mtRobots').value,fmt:$('mtFmt').value}));}catch(e){}};
+ /* URL saaf karo: bina https:// wala domain pura bane, relative image
+    page URL se jud jaye, javascript:/data: jaisa scheme tag mein na
+    jaye, aur canonical se utm/fbclid jaise tracking hisse hat jayen —
+    warna har share ka alag canonical ban jata hai. */
+ function normUrl(raw,base,label,notes,stripTrack){
+  let v=String(raw||'').trim();if(!v)return '';
+  if(/^(javascript|data|vbscript|file):/i.test(v)){notes.push(label+' ka scheme sahi nahi hai — woh tag chhod diya, pura https:// wala URL daalo.');return '';}
+  if(v.startsWith('//'))v='https:'+v;
+  else if(!/^[a-z][a-z0-9+.-]*:/i.test(v)){
+   const first=v.split(/[/?#]/)[0];
+   const fileExt=/\.(html?|php|aspx?|jpe?g|png|gif|webp|svg|avif|css|js)$/i.test(first);
+   const isDomain=/^www\./i.test(first)||(!fileExt&&/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(first)&&/\.[a-z]{2,}$/i.test(first));
+   if(isDomain){v='https://'+v;notes.push(label+' mein https:// nahi tha — jod diya hai.');}
+   else if(base){try{v=new URL(v,base).href;notes.push(label+' relative tha — page URL se jodkar pura bana diya hai.');}catch(e){notes.push(label+' samajh nahi aaya — woh tag chhod diya.');return '';}}
+   else{notes.push(label+' relative hai aur page URL bhi pura nahi hai — share tag ke liye pura https:// wala URL chahiye, woh tag chhod diya.');return '';}
+  }
+  try{const url=new URL(v);
+   if(url.protocol!=='http:'&&url.protocol!=='https:'){notes.push(label+' sirf http/https ho sakta hai — woh tag chhod diya.');return '';}
+   if(url.protocol==='http:')notes.push(label+' http:// par hai — https:// wala URL behtar rehta hai, share preview kabhi-kabhi http photo rok deta hai.');
+   if(/^(localhost|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(url.hostname))notes.push(label+' localhost/ghar ke network ka lagta hai — bahar ke logon ko ye khulega hi nahi, asal site ka URL daalo.');
+   if(/(^|\.)example\.(com|org|net)$/i.test(url.hostname))notes.push(label+' mein abhi example.com hai — apni asal site ka URL daalna mat bhoolna.');
+   if(url.hostname.includes('xn--'))notes.push(label+' punycode (xn--) wala domain hai — share mein ajeeb dikh sakta hai, spelling ek baar check kar lo.');
+   if(stripTrack){const before=url.search;['fbclid','gclid','msclkid','mc_cid','mc_eid'].forEach(k=>url.searchParams.delete(k));
+    [...url.searchParams.keys()].filter(k=>/^utm_/i.test(k)).forEach(k=>url.searchParams.delete(k));
+    if(url.search!==before)notes.push(label+' se utm/fbclid jaise tracking hisse hata diye hain — canonical hamesha saaf URL hona chahiye.');}
+   if(url.username||url.password)notes.push(label+' mein username/password chhupa hai — use tag mein daalna surakshit nahi, hata kar daalo.');
+   return url.href;
+  }catch(e){notes.push(label+' sahi URL nahi lagta — woh tag chhod diya, spelling check karo.');return '';}
+ }
+ function dimVal(id,name){
+  const t=dev2en($(id).value).trim().replace(/px$/i,'').trim();
+  if(t==='')return {v:null};
+  if(/^-?\d+\.\d+$/.test(t))return {err:name+' poori sankhya mein daalo (dashamlav nahi) — jaise 1200.'};
+  if(!/^\d+$/.test(t))return {err:name+' mein sirf number daalo (Hindi ank bhi chalenge) — jaise 1200.'};
+  const n=+t;
+  if(n<1||n>10000)return {err:name+' 1 se 10,000 px ke beech rakho.'};
+  return {v:n};
+ }
+ function render(){
+  mtErr='';mtEmpty=false;
   const notes=[];
-  /* URL saaf karo: bina https:// wala domain (example.com/page) pura bane,
-     relative image (/cover.jpg) page URL se jud jaye, aur javascript:/data:
-     jaisa galat scheme og tag mein na jaye — scraper use padh hi nahi sakte. */
-  const normUrl=(raw,base,label)=>{
-   let v=raw.trim();if(!v)return '';
-   if(/^(javascript|data|vbscript|file):/i.test(v)){notes.push(label+' ka scheme sahi nahi hai — woh tag chhod diya, pura https:// wala URL daalo.');return '';}
-   if(v.startsWith('//'))v='https:'+v;
-   else if(!/^[a-z][a-z0-9+.-]*:/i.test(v)){
-    const first=v.split(/[/?#]/)[0];
-    const fileExt=/\.(html?|php|aspx?|jpe?g|png|gif|webp|svg|avif|css|js)$/i.test(first);
-    const isDomain=/^www\./i.test(first)||(!fileExt&&/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(first)&&/\.[a-z]{2,}$/i.test(first));
-    if(isDomain){v='https://'+v;notes.push(label+' mein https:// nahi tha — jod diya hai.');}
-    else if(base){try{v=new URL(v,base).href;notes.push(label+' relative tha — page URL se jodkar pura bana diya hai.');}catch(e){notes.push(label+' samajh nahi aaya — woh tag chhod diya.');return '';}}
-    else{notes.push(label+' relative hai aur page URL bhi pura nahi hai — share tag ke liye pura https:// wala URL chahiye, woh tag chhod diya.');return '';}
-   }
-   try{const url=new URL(v);
-    if(url.protocol!=='http:'&&url.protocol!=='https:'){notes.push(label+' sirf http/https ho sakta hai — woh tag chhod diya.');return '';}
-    return url.href;
-   }catch(e){notes.push(label+' sahi URL nahi lagta — woh tag chhod diya, spelling check karo.');return '';}
-  };
-  if(!tRaw&&!dRaw){$('mtOut').value='Pehle Page Title ya Description bharo — phir Tags Banao dabao.';$('mtInfo').innerHTML='';mtLastKey=null;return;}
-  if(tRaw.length>500||dRaw.length>2000||$('mtU').value.trim().length>2048||$('mtI').value.trim().length>2048){
-   $('mtOut').value='Koi ek field bahut lambi hai (Title 500, Description 2,000, URL 2,048 characters tak rakho) — chhota karke dobara Tags Banao dabao.';
-   $('mtInfo').innerHTML='';mtLastKey=null;return;}
-  const uRaw=normUrl($('mtU').value,'','Page URL');
-  const imRaw=normUrl($('mtI').value,uRaw,'Share Image URL');
-  const t=esc(tRaw),d=esc(dRaw),u=esc(uRaw),im=esc(imRaw),ty=esc($('mtTy').value);
-  const lines=[];
-  if(t)lines.push(`<title>${t}</title>`);
-  if(d)lines.push(`<meta name="description" content="${d}" />`);
-  if(u)lines.push(`<link rel="canonical" href="${u}" />`);
-  lines.push(`<meta property="og:type" content="${ty}" />`);
-  if(t)lines.push(`<meta property="og:title" content="${t}" />`);
-  if(d)lines.push(`<meta property="og:description" content="${d}" />`);
-  if(u)lines.push(`<meta property="og:url" content="${u}" />`);
-  if(im)lines.push(`<meta property="og:image" content="${im}" />`);
-  lines.push(`<meta name="twitter:card" content="${im?'summary_large_image':'summary'}" />`);
-  if(t)lines.push(`<meta name="twitter:title" content="${t}" />`);
-  if(d)lines.push(`<meta name="twitter:description" content="${d}" />`);
-  if(im)lines.push(`<meta name="twitter:image" content="${im}" />`);
-  $('mtOut').value=lines.join('\n');mtLastKey=mtKey();
+  const tRaw=clean($('mtT').value),dRaw=clean($('mtD').value),site=clean($('mtSite').value),
+   author=clean($('mtAuthor').value),alt=clean($('mtAlt').value);
   const tLen=[...tRaw].length,dLen=[...dRaw].length;
-  let info='Title: '+tLen+' character'+(tLen>60?' — 60 se lamba hai, Google search mein kat sakta hai':tLen&&tLen<10?' — bahut chhota hai, thoda aur saaf likho':'')+'. ';
-  info+='Description: '+dLen+' character'+(!dLen?' — khaali hai, description wala tag nahi bana':dLen>160?' — 160 se lambi hai, search result mein kat sakti hai':dLen<50?' — bahut chhoti hai, 150–160 best rehta hai':'')+'.';
-  if(!tLen)info+=' Title khaali hai — title wala tag nahi bana.';
-  if(!imRaw)info+=' Share image nahi hai, isliye twitter:card "summary" rakha hai (badi photo ke liye image URL daalo).';
-  if(notes.length)info+=' '+notes.join(' ');
-  $('mtInfo').innerHTML=info;
+  $('mtCount').textContent='Title: '+tLen+' character'+(tLen>60?' — 60 se lamba, Google mein kat sakta hai':tLen&&tLen<10?' — bahut chhota hai':tLen>=30&&tLen<=60?' — sahi lambai':'')
+   +' · Description: '+dLen+' character'+(dLen>160?' — 160 se lambi, kat sakti hai':dLen&&dLen<50?' — bahut chhoti, 150–160 best':dLen>=120&&dLen<=160?' — sahi lambai':'')+'.';
+  if(tRaw.length>500||dRaw.length>2000||$('mtU').value.trim().length>2048||$('mtI').value.trim().length>2048){
+   mtErr='Koi ek field bahut lambi hai (Title 500, Description 2,000, URL 2,048 characters tak rakho) — chhota karo, tabhi copy hoga.';
+   $('mtOut').value='';$('mtInfo').textContent='';$('mtMsg').textContent=mtErr;save();return;}
+  const uRaw=normUrl($('mtU').value,'','Page URL',notes,true);
+  const imRaw=normUrl($('mtI').value,uRaw,'Share Image URL',notes,false);
+  /* Twitter handle: @handle, bina @, ya poora x.com/twitter.com link */
+  let tw='';
+  const twRaw=clean($('mtTw').value);
+  if(twRaw){
+   const m=twRaw.match(/(?:twitter\.com|x\.com)\/@?([A-Za-z0-9_]{1,15})(?:[/?#]|$)/i);
+   const cand=m?m[1]:twRaw.replace(/^@/,'');
+   if(/^[A-Za-z0-9_]{1,15}$/.test(cand))tw='@'+cand;
+   else mtErr='Twitter/X handle sahi nahi hai — @ ke baad 1–15 akshar/ank/underscore hi chalte hain (space ya dash nahi), jaise @rk_grocery. Sahi karo, tabhi copy hoga.';
+  }
+  /* Theme rang: #rgb / #rrggbb / bina # */
+  let theme='';
+  const thRaw=$('mtTheme').value.trim();
+  if(thRaw){
+   const m=thRaw.match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
+   if(m){let h=m[1].toLowerCase();if(h.length===3)h=h.split('').map(c=>c+c).join('');theme='#'+h;}
+   else if(!mtErr)mtErr='Theme rang sahi nahi hai — #0b4fd6 jaisa HEX daalo (ya khaali chhodo). Sahi karo, tabhi copy hoga.';
+  }
+  const dw=dimVal('mtW','Image chaudai'),dh=dimVal('mtH','Image unchai');
+  if(!mtErr&&(dw.err||dh.err))mtErr=(dw.err||dh.err)+' Sahi karo, tabhi copy hoga.';
+  let iw=null,ih=null;
+  if(!dw.err&&!dh.err){
+   if((dw.v===null)!==(dh.v===null))notes.push('Image ki chaudai/unchai mein se ek khaali hai — dono bharo (1200×630 best) warna size wale tag nahi bane.');
+   else if(dw.v!==null){iw=dw.v;ih=dh.v;
+    if(iw<600||ih<315)notes.push('Share image '+iw+'×'+ih+' chhoti hai — WhatsApp/Facebook par dhundli ya chhoti dikh sakti hai, 1200×630 best rehta hai.');
+    else if(Math.abs(iw/ih-1200/630)>0.08)notes.push('Share image ka ratio '+iw+'×'+ih+' hai — 1200×630 (lagbhag 1.91:1) se alag ratio par share mein kinare kat sakte hain.');}
+  }
+  let imgType='';
+  if(imRaw){
+   const ext=(new URL(imRaw).pathname.match(/\.([a-z0-9]+)$/i)||[])[1];
+   const mime={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif'}[String(ext||'').toLowerCase()];
+   if(mime)imgType=mime;
+   else if(String(ext||'').toLowerCase()==='svg')notes.push('Share image SVG hai — WhatsApp/Facebook aksar SVG og:image dikhate hi nahi, JPG/PNG (1200×630) rakho.');
+   else notes.push('Share image ke URL se photo ka type (jpg/png) saaf nahi hua — seedha .jpg ya .png par khatm hone wala URL sabse surakshit rehta hai.');
+   if(!alt)notes.push('Share image ka alt (matlab) khaali hai — bhar doge to screen reader walon ko bhi photo samajh aayegi.');
+  }
+  if(tRaw&&tRaw===tRaw.toUpperCase()&&/[A-Z]/.test(tRaw)&&tLen>8)notes.push('Title poora BADE AKSHARON mein hai — search mein chillata hua lagta hai, aam case behtar rehta hai.');
+  if(tRaw&&dRaw&&tRaw.toLowerCase()===dRaw.toLowerCase())notes.push('Title aur description ek hi hain — description mein page ki alag, kaam ki baat likho.');
+  const words=dRaw.toLowerCase().replace(/[^a-z0-9\u0900-\u097f ]/gi,' ').split(/\s+/).filter(w=>w.length>3);
+  const freq={};words.forEach(w=>freq[w]=(freq[w]||0)+1);
+  const stuffed=Object.keys(freq).find(w=>freq[w]>=5);
+  if(stuffed)notes.push('Description mein "'+stuffed+'" shabd '+freq[stuffed]+' baar aaya hai — ek hi shabd baar-baar bharna (keyword stuffing) Google ko pasand nahi, aam bhasha mein likho.');
+  const robots=$('mtRobots').value,locale=$('mtLocale').value,ty=$('mtTy').value,fmt=$('mtFmt').value;
+  if(/noindex/.test(robots))notes.push('Dhyan do: robots mein noindex chuna hai — ye page Google search mein NAHI aayega. Sirf tab rakho jab sach mein chhupana ho.');
+  if(!tRaw&&!dRaw){mtEmpty=true;$('mtOut').value='';$('mtOut').placeholder='Pehle Page Title ya Description bharo — tags yahi bante jayenge.';}
+  const data={title:tRaw,description:dRaw,url:uRaw,image:imRaw,imageAlt:alt,imageWidth:iw,imageHeight:ih,siteName:site,type:ty,locale:locale,author:author,twitter:tw,themeColor:theme,robots:robots};
+  if(!mtEmpty){
+   if(fmt==='json'){
+    const obj={};Object.keys(data).forEach(k=>{if(data[k]!==''&&data[k]!==null)obj[k]=data[k];});
+    obj.twitterCard=imRaw?'summary_large_image':'summary';
+    $('mtOut').value=JSON.stringify(obj,null,2);
+   }else if(fmt==='next'){
+    const q=s=>JSON.stringify(s);
+    const L=['export const metadata = {'];
+    if(tRaw)L.push('  title: '+q(tRaw)+',');
+    if(dRaw)L.push('  description: '+q(dRaw)+',');
+    if(author)L.push('  authors: [{ name: '+q(author)+' }],');
+    if(uRaw)L.push('  alternates: { canonical: '+q(uRaw)+' },');
+    if(robots){const idx=! /noindex/.test(robots),fol=! /nofollow/.test(robots);
+     L.push('  robots: { index: '+idx+', follow: '+fol+' },');}
+    L.push('  openGraph: {');
+    L.push('    type: '+q(ty)+',');
+    if(tRaw)L.push('    title: '+q(tRaw)+',');
+    if(dRaw)L.push('    description: '+q(dRaw)+',');
+    if(uRaw)L.push('    url: '+q(uRaw)+',');
+    if(site)L.push('    siteName: '+q(site)+',');
+    if(locale)L.push('    locale: '+q(locale)+',');
+    if(imRaw)L.push('    images: [{ url: '+q(imRaw)+(iw?', width: '+iw+', height: '+ih:'')+(alt?', alt: '+q(alt):'')+' }],');
+    L.push('  },');
+    L.push('  twitter: {');
+    L.push('    card: '+q(imRaw?'summary_large_image':'summary')+',');
+    if(tw)L.push('    site: '+q(tw)+',');
+    if(tRaw)L.push('    title: '+q(tRaw)+',');
+    if(dRaw)L.push('    description: '+q(dRaw)+',');
+    if(imRaw)L.push('    images: ['+q(imRaw)+'],');
+    L.push('  },');
+    L.push('};');
+    if(theme)L.push('// theme-color ('+theme+') ke liye Next.js mein alag se: export const viewport = { themeColor: '+q(theme)+' };');
+    $('mtOut').value=L.join('\n');
+   }else{
+    const t=esc(tRaw),d=esc(dRaw),u=esc(uRaw),im=esc(imRaw);
+    const lines=[];
+    if(t)lines.push('<title>'+t+'</title>');
+    if(d)lines.push('<meta name="description" content="'+d+'" />');
+    if(author)lines.push('<meta name="author" content="'+esc(author)+'" />');
+    if(robots)lines.push('<meta name="robots" content="'+esc(robots)+'" />');
+    if(theme)lines.push('<meta name="theme-color" content="'+theme+'" />');
+    if(u)lines.push('<link rel="canonical" href="'+u+'" />');
+    lines.push('<meta property="og:type" content="'+esc(ty)+'" />');
+    if(site)lines.push('<meta property="og:site_name" content="'+esc(site)+'" />');
+    if(locale)lines.push('<meta property="og:locale" content="'+esc(locale)+'" />');
+    if(t)lines.push('<meta property="og:title" content="'+t+'" />');
+    if(d)lines.push('<meta property="og:description" content="'+d+'" />');
+    if(u)lines.push('<meta property="og:url" content="'+u+'" />');
+    if(im)lines.push('<meta property="og:image" content="'+im+'" />');
+    if(im&&imgType)lines.push('<meta property="og:image:type" content="'+imgType+'" />');
+    if(im&&iw)lines.push('<meta property="og:image:width" content="'+iw+'" />');
+    if(im&&ih)lines.push('<meta property="og:image:height" content="'+ih+'" />');
+    if(im&&alt)lines.push('<meta property="og:image:alt" content="'+esc(alt)+'" />');
+    lines.push('<meta name="twitter:card" content="'+(im?'summary_large_image':'summary')+'" />');
+    if(tw)lines.push('<meta name="twitter:site" content="'+esc(tw)+'" />');
+    if(t)lines.push('<meta name="twitter:title" content="'+t+'" />');
+    if(d)lines.push('<meta name="twitter:description" content="'+d+'" />');
+    if(im)lines.push('<meta name="twitter:image" content="'+im+'" />');
+    if(im&&alt)lines.push('<meta name="twitter:image:alt" content="'+esc(alt)+'" />');
+    $('mtOut').value=lines.join('\n');
+   }
+  }
+  /* Preview: Google + share card (photo load nahi hoti) */
+  const trunc=(s,n)=>{const a=[...s];return a.length>n?a.slice(0,n-1).join('').trim()+'…':s;};
+  let host='example.com',path='';
+  if(uRaw){try{const uu=new URL(uRaw);host=uu.hostname;path=uu.pathname==='/'?'':' › '+uu.pathname.replace(/^\/|\/$/g,'').split('/').join(' › ');}catch(e){}}
+  $('mtPrev').innerHTML='<div style="font-size:.85rem;color:var(--ink2)">'+esc(host)+esc(path)+'</div>'
+   +'<div style="font-size:1.15rem;color:#1a0dab;line-height:1.3;margin:2px 0">'+esc(trunc(tRaw||'(title khaali hai)',60))+'</div>'
+   +'<div style="font-size:.92rem;color:var(--ink2)">'+esc(trunc(dRaw||'(description khaali hai — Google page se khud kuch utha lega)',160))+'</div>';
+  const imgName=imRaw?decodeURIComponent((new URL(imRaw).pathname.split('/').pop()||'photo')):'';
+  $('mtShare').innerHTML=(imRaw?'<div style="border:1.5px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--ink2);font-size:.9rem">Share photo: <b>'+esc(imgName)+'</b>'+(iw?' ('+iw+'×'+ih+')':'')+(alt?'<br/>'+esc(alt):'')+'</div>'
+    :'<div style="color:var(--ink2);font-size:.9rem">Share photo nahi hai — link bina badi photo ke jayega.</div>')
+   +'<div style="font-size:.8rem;color:var(--ink2);margin-top:10px;text-transform:uppercase">'+esc(site||host)+'</div>'
+   +'<div style="font-weight:700;line-height:1.35">'+esc(trunc(tRaw||'(title khaali hai)',90))+'</div>'
+   +'<div style="font-size:.92rem;color:var(--ink2)">'+esc(trunc(dRaw,140))+'</div>';
+  let info='';
+  if(!tLen)info+='Title khaali hai — title wala tag nahi bana. ';
+  if(!dLen)info+='Description khaali hai — description wala tag nahi bana. ';
+  if(!imRaw)info+='Share image nahi hai, isliye twitter:card "summary" rakha hai. ';
+  info+=notes.join(' ');
+  $('mtInfo').textContent=info.trim();
+  $('mtMsg').textContent=mtErr;
+  save();
+ }
+ /* Paste kiye hue purane tags samjho: title/meta/link, attribute kisi
+    bhi kram mein, single/double quotes, &amp; jaise entity khol kar. */
+ window.mtImport=function(){
+  const src=$('mtImp').value;
+  if(!src.trim()){toast('Pehle purane meta tags paste karo');return;}
+  const decode=s=>String(s).replace(/&#x([0-9a-f]+);/gi,(m,h)=>String.fromCodePoint(parseInt(h,16)))
+   .replace(/&#(\d+);/g,(m,n)=>String.fromCodePoint(+n))
+   .replace(/&quot;/gi,'"').replace(/&apos;|&#39;/gi,"'")
+   .replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&amp;/gi,'&');
+  const found={},dup=[],unknown=[];
+  const put=(k,v)=>{if(v===undefined||v===null)return;v=decode(String(v)).trim();
+   if(found[k]!==undefined){dup.push(k);return;}found[k]=v;};
+  const tm=src.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  if(tm)put('title',tm[1].replace(/<[^>]+>/g,''));
+  const attr=(tag,name)=>{const m=tag.match(new RegExp(name+'\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))','i'));
+   return m?(m[1]!==undefined?m[1]:m[2]!==undefined?m[2]:m[3]):undefined;};
+  const MAP={'description':'description','author':'author','robots':'robots','theme-color':'theme',
+   'og:title':'ogTitle','og:description':'ogDesc','og:url':'ogUrl','og:image':'image','og:image:alt':'alt',
+   'og:image:width':'iw','og:image:height':'ih','og:site_name':'site','og:type':'type','og:locale':'locale',
+   'twitter:site':'tw','twitter:creator':'tw','twitter:title':'twTitle','twitter:description':'twDesc','twitter:image':'twImage'};
+  for(const m of src.matchAll(/<meta\b[^>]*>/gi)){
+   const key=(attr(m[0],'property')||attr(m[0],'name')||'').toLowerCase();
+   const content=attr(m[0],'content');
+   if(!key||content===undefined)continue;
+   if(key==='keywords'){unknown.push('keywords (Google ignore karta hai)');continue;}
+   if(MAP[key])put(MAP[key],content);else unknown.push(key);
+  }
+  for(const m of src.matchAll(/<link\b[^>]*>/gi)){
+   if(/canonical/i.test(attr(m[0],'rel')||''))put('canonical',attr(m[0],'href'));
+  }
+  const title=found.title||found.ogTitle||found.twTitle;
+  const desc=found.description||found.ogDesc||found.twDesc;
+  const url=found.canonical||found.ogUrl;
+  const image=found.image||found.twImage;
+  if(!title&&!desc&&!url&&!image&&!found.site){
+   $('mtMsg').textContent='Paste mein koi pehchana meta tag nahi mila — <title>…</title> ya <meta name="description" content="…" /> jaisa paste karo. Upar ki detail waisi hi hai.';return;}
+  let n=0;
+  const setF=(id,v)=>{if(v!==undefined&&v!==''){$(id).value=v;n++;}};
+  setF('mtT',title);setF('mtD',desc);setF('mtU',url);setF('mtI',image);
+  setF('mtSite',found.site);setF('mtAlt',found.alt);setF('mtAuthor',found.author);
+  setF('mtTw',found.tw);setF('mtTheme',found.theme);setF('mtW',found.iw);setF('mtH',found.ih);
+  if(found.type&&['website','article','product','profile'].includes(found.type.toLowerCase())){$('mtTy').value=found.type.toLowerCase();n++;}
+  if(found.locale&&['hi_IN','en_IN','en_US'].includes(found.locale)){$('mtLocale').value=found.locale;n++;}
+  if(found.robots){const r=found.robots.toLowerCase();
+   $('mtRobots').value=/noindex/.test(r)&&/nofollow/.test(r)?'noindex, nofollow':/noindex/.test(r)?'noindex, follow':'index, follow';n++;}
+  render();
+  const extra=[];
+  if(dup.length)extra.push('Do baar aaye tag ('+[...new Set(dup)].join(', ')+') mein pehla liya hai.');
+  if(unknown.length)extra.push('Ye tag yahan nahi rakhe gaye: '+[...new Set(unknown)].slice(0,6).join(', ')+'.');
+  if(extra.length)$('mtInfo').textContent=($('mtInfo').textContent?$('mtInfo').textContent+' ':'')+extra.join(' ');
+  toast(n+' cheez paste se bhar gayi ✓');
  };
- ['mtT','mtU','mtD','mtI','mtTy'].forEach(id=>$(id).addEventListener('input',()=>{$('mtOut').value='';$('mtInfo').innerHTML='';mtLastKey=null;$('mtOut').placeholder='Detail badal gayi hai — purane tags hata diye, "Tags Banao" dobara dabao.';}));
- mtGo();
+ window.mtCopy=function(){
+  render();
+  if(mtErr){toast('Galat value sahi karo — purane tags copy nahi kiye gaye');return;}
+  if(mtEmpty||!$('mtOut').value.trim()){toast('Pehle title ya description bharo — copy karne ko kuch nahi hai');return;}
+  copyText($('mtOut').value,'Meta tags copy ho gaye ✓');};
+ window.mtDownload=function(){
+  render();
+  if(mtErr){toast('Galat value sahi karo — purane tags download nahi kiye gaye');return;}
+  if(mtEmpty||!$('mtOut').value.trim()){toast('Pehle title ya description bharo');return;}
+  const fmt=$('mtFmt').value;
+  if(fmt==='next'){download('metadata.js',$('mtOut').value+'\n','text/javascript');}
+  else if(fmt==='json'){download('meta-tags.json',$('mtOut').value+'\n','application/json');}
+  else{download('meta-tags.html','<!doctype html>\n<html lang="hi">\n<head>\n<meta charset="utf-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n'+$('mtOut').value+'\n</head>\n<body>\n<!-- Ye tags apne page ke <head> mein lagao -->\n</body>\n</html>\n','text/html');}
+  toast('Download ho gaya ✓');};
+ window.mtClear=function(){
+  if(!mtClearArm){mtClearArm=true;$('mtClear').textContent='Pakka Saaf Karo?';
+   setTimeout(()=>{mtClearArm=false;const b=$('mtClear');if(b)b.textContent='Saaf Karo';},3000);return;}
+  mtClearArm=false;$('mtClear').textContent='Saaf Karo';
+  ['mtT','mtSite','mtU','mtD','mtI','mtAlt','mtW','mtH','mtAuthor','mtTw','mtTheme','mtImp'].forEach(id=>$(id).value='');
+  render();toast('Sab saaf ho gaya');};
+ window.mtReset=function(){
+  Object.keys(DEF).forEach(id=>$(id).value=DEF[id]);
+  $('mtTy').value='website';$('mtLocale').value='hi_IN';$('mtRobots').value='';$('mtFmt').value='html';$('mtImp').value='';
+  render();toast('Reset ho gaya');};
+ ['mtT','mtSite','mtU','mtD','mtI','mtAlt','mtW','mtH','mtAuthor','mtTw','mtTheme','mtTy','mtLocale','mtRobots','mtFmt']
+  .forEach(id=>$(id).addEventListener('input',render));
+ try{const saved=JSON.parse(sessionStorage.getItem('mtState')||'null');
+  if(saved&&typeof saved==='object'){
+   if(['website','article','product','profile'].includes(saved.ty))$('mtTy').value=saved.ty;
+   if(['hi_IN','en_IN','en_US',''].includes(saved.locale))$('mtLocale').value=saved.locale;
+   if(['','index, follow','noindex, follow','noindex, nofollow'].includes(saved.robots))$('mtRobots').value=saved.robots;
+   if(['html','next','json'].includes(saved.fmt))$('mtFmt').value=saved.fmt;
+  }}catch(e){}
+ render();
 };
+
 
 /* ---- ASPECT RATIO ---- */
 TOOL_FN.aspect=function(el){
