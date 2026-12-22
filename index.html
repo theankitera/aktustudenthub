@@ -1044,7 +1044,7 @@ section.blk{padding-top:72px}.sec-head .kick{padding:6px 12px;border-radius:999p
       </div>
     </div>
     <div class="trend-grid" style="margin-top:16px">
-      <button class="tcard" onclick="openTool('hackathon')"><span class="badge">Radar</span><span class="qi c-gold"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 5h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></span><b>Hackathon Radar</b><p>SIH, e-Yantra, HackWithInfy, Solution Challenge — mahina chun kar aam season dekho, meri list, team role plan aur checklist progress ke saath.</p><span class="go">Radar Kholo →</span></button>
+      <button class="tcard" onclick="openTool('hackathon')"><span class="badge">Radar</span><span class="qi c-gold"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 5h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></span><b>Hackathon Radar</b><p>SIH, e-Yantra, HackWithInfy, Solution Challenge — mahina chun kar aam season dekho, meri list (Undo ke saath), solo se 6 tak team role plan, checklist progress aur copy/.txt download ke saath.</p><span class="go">Radar Kholo →</span></button>
       <button class="tcard" onclick="openTool('jobguide')"><span class="badge">Jobs</span><span class="qi c-teal"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12.5h18"/></svg></span><b>Jobs & Placement Guide</b><p>Year-wise roadmap checklist, TCS/Infosys/Wipro/Accenture aam pattern, target company ke hisaab se hafte ka plan aur eligibility aam salah.</p><span class="go">Roadmap Dekho →</span></button>
       <button class="tcard" onclick="openTool('ocr')"><span class="badge">OCR</span><span class="qi c-org"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M3 12h18"/></svg></span><b>Photo → Text (OCR)</b><p>Notes ya book page ki photo se text nikalo — English aur Hindi dono, ghumaav aur saaf-photo vikalp ke saath. Photo browser se bahar nahi jati.</p><span class="go">Text Nikalo →</span></button>
       <button class="tcard" onclick="openTool('bgremove')"><span class="badge">Naya</span><span class="qi c-blue"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><b>Background Remover</b><p>Kinare se juda solid background hatao — transparent PNG ya safed background JPG, subject ke andar ka rang bachta hai.</p><span class="go">BG Hatao →</span></button>
@@ -1312,7 +1312,7 @@ const P={
 
 /* ================= TOOLS REGISTRY ================= */
 const TOOLS=[
- {id:'cgpa',name:'CGPA Calculator',desc:'CGPA ↔ percentage (dono formula, % se ulta bhi) + 4.0 GPA, division tak doori aur semester SGPA-credits se cumulative CGPA',cat:'calc',color:'c-blue',icon:P.calc,kw:'cgpa percentage gpa convert aktu sgpa ulta reverse semester cumulative credits honours 7.5 division boundary'},
+ {id:'cgpa',name:'CGPA Calculator',desc:'CGPA ↔ percentage (dono formula, % se ulta bhi) + 4.0 GPA, division tak doori, semester SGPA-credits se cumulative CGPA, Undo aur .txt download',cat:'calc',color:'c-blue',icon:P.calc,kw:'cgpa percentage gpa convert aktu sgpa ulta reverse semester cumulative credits honours 7.5 division boundary undo download'},
  {id:'sgpa',name:'SGPA Calculator',desc:'Subject-wise credits aur grades se SGPA — subject table, F-backlog/duplicate chetaavni, kamzor subject what-if, dono percentage formula, result .txt download aur Undo',cat:'calc',color:'c-blue',icon:P.calc,kw:'sgpa semester grade points credits subject table backlog fail f grade what-if kamzor subject percentage download undo duplicate' },
  {id:'attendance',name:'Attendance / Bunk Planner',desc:'Har subject ki attendance % — kitni safe bunk, kitni lagatar attend, bachi classes ka andaz',cat:'calc',color:'c-teal',icon:P.cal,kw:'attendance 75 bunk detained classes subject wise hajiri upasthiti bachi classes semester planner'},
  {id:'pomodoro',name:'Pomodoro Focus Timer',desc:'25/5 cycle, 4 focus ke baad long break, task, kul focus samay, custom time (40 minute / 1 ghanta), Undo aur summary download',cat:'study',color:'c-org',icon:P.timer,kw:'pomodoro focus timer study clock concentration long break cycle task custom undo download summary'},
@@ -1321,7 +1321,7 @@ const TOOLS=[
  {id:'typing',name:'Typing Speed Test',desc:'30 second / 60 second / 2 minute, aam English, code jaisa ya ank-nishan text — sahi-galat akshar live rang mein, Net/Gross WPM, pehli-koshish accuracy, galat akshar report aur session best',cat:'study',color:'c-gold',icon:P.kb,kw:'typing speed wpm test keyboard accuracy net gross code numbers placement'},
  {id:'wordcounter',name:'Word Counter',desc:'Words, characters, word/character limit aur range, reading time — assignment/SOP ke liye',cat:'study',color:'c-teal',icon:P.text,kw:'word counter character counter word limit character limit essay assignment sop abstract shabd ginti'},
  {id:'todo',name:'Study Task List',desc:'Aaj ke study task — zaroor wala nishan, andaz samay, baaki kul samay, filter, edit, upar-neeche kram, Undo aur copy/.txt download ke saath',cat:'study',color:'c-teal',icon:P.check,kw:'todo task list planner study plan aaj ke task revision plan task edit undo download'},
- {id:'emi',name:'EMI Calculator',desc:'Loan EMI, total interest, flat vs reducing rate aur extra payment se bachat',cat:'calc',color:'c-gold',icon:P.rupee,kw:'emi loan finance interest bike laptop flat rate reducing prepayment kist'},
+ {id:'emi',name:'EMI Calculator',desc:'Loan EMI, total interest, flat vs reducing rate, extra payment bachat, Undo aur .txt download ke saath',cat:'calc',color:'c-gold',icon:P.rupee,kw:'emi loan finance interest bike laptop flat rate reducing prepayment kist undo download'},
  {id:'sip',name:'SIP Calculator',desc:'SIP ka andaz value, step-up, goal ke liye kitni SIP aur mehangai ke baad asal keemat',cat:'calc',color:'c-gold',icon:P.chart,kw:'sip mutual fund investment returns step up goal crore compounding'},
  {id:'bmi',name:'BMI Calculator',desc:'Weight-height (kg/lb, cm/m/5\'7") se BMI, WHO + Asian cutoff category, healthy weight range aur result copy/download',cat:'calc',color:'c-teal',icon:P.heart,kw:'bmi health weight fitness body mass index healthy range asian cutoff motapa wazan undo saaf download'},
  {id:'age',name:'Age Calculator',desc:'Exact age — saal/mahine/din, form wali tay date par umar, agla birthday, 18/21 ya apni chuni umar kab puri, dusre vyakti se umar ka antar',cat:'calc',color:'c-org',icon:P.cake,kw:'age calculator birthday date dob umar age as on form 18 21 25 60 saal kab pure janm tithi do vyakti antar bada chhota difference'},
@@ -1352,12 +1352,12 @@ const TOOLS=[
  {id:'linetools',name:'Line Tools',desc:'Lines sort (Hindi/English, lambai, number value), duplicates hatao ya sirf duplicate dekho, shuffle, number/bullet hatao ya lagao, aage-peeche jodo, shabd se filter, .txt file lao/download',cat:'dev',color:'c-teal',icon:P.check,kw:'sort lines remove duplicates text list reverse shuffle number length download filter prefix suffix bullet hindi file'},
  {id:'numconv',name:'Number Base Converter',desc:'Decimal ↔ Binary ↔ Octal ↔ Hex + dashamlav, apna base 2–36, two\'s complement aur exam steps — DSA ke liye',cat:'dev',color:'c-gold',icon:P.swap,kw:'binary decimal hex octal base converter number system fraction twos complement 0x 0b ascii bits'},
  {id:'hash',name:'Hash Generator (SHA)',desc:'Text ya file ka MD5/SHA-1/256/384/512 checksum banao, HMAC ke saath bhi, aur mili hui checksum line se verify karo',cat:'dev',color:'c-navy',icon:P.shield,kw:'hash sha256 sha512 sha384 sha1 md5 generator checksum verify compare file hmac base64 text secure'},
- {id:'dice',name:'Dice & Coin Flip',desc:'1–5 dice (d4–d100) aur coin flip — naam wala decision, best of 3/5, history aur stats ke saath',cat:'study',color:'c-org',icon:P.pct,kw:'dice coin flip random toss decision d20 best of three heads tails'},
- {id:'lorem',name:'Lorem Ipsum Generator',desc:'Paragraph, vakya, shabd, exact akshar ya list — Latin/Hindi/Hinglish dummy text, seed se wahi text dobara, HTML/Markdown/JSON roop',cat:'dev',color:'c-blue',icon:P.text,kw:'lorem ipsum dummy text placeholder generator paragraph sentence words characters list hindi seed html markdown json'},
+ {id:'dice',name:'Dice & Coin Flip',desc:'1–5 dice (d4–d100) aur coin flip — naam wala decision (purane flip ka naam snapshot, baad mein naam badalne se nahi badalta), best of 3/5, history Saaf par Undo, poore stats wali copy/.txt report',cat:'study',color:'c-org',icon:P.pct,kw:'dice coin flip random toss decision d20 best of three heads tails'},
+ {id:'lorem',name:'Lorem Ipsum Generator',desc:'Paragraph, vakya, shabd, exact akshar ya list — Latin/Hindi/Hinglish dummy text, seed se wahi text dobara, HTML/Markdown/JSON roop, Udaharan/Saaf/setting badlaav par Undo',cat:'dev',color:'c-blue',icon:P.text,kw:'lorem ipsum dummy text placeholder generator paragraph sentence words characters list hindi seed html markdown json'},
  {id:'tutor',name:'Offline Concept Tutor',desc:'DBMS, OS, CN, DSA ke 20 taiyaar explanations — Hindi/English, subject filter, Hindi/Hinglish sawal aur viva line ke saath (online AI nahi, jawab page ke andar se)',cat:'smart',color:'c-blue',icon:P.bot,kw:'offline tutor samjhao explain concept hindi english dbms os cn dsa viva doubt deadlock normalization paging tcp udp semaphore dns stack queue bfs dfs'},
  {id:'ocr',name:'Photo → Text (OCR)',desc:'Notes/book page ki photo se English+Hindi text — paste/drag, ghumaav, saaf/kala-safed photo, page dhancha, confidence aur text saaf karne ke button; photo browser mein hi rehti hai',cat:'smart',color:'c-org',icon:P.scan,kw:'ocr photo se text image to text notes scan extract hindi devanagari paste drag rotate confidence'},
  {id:'bgremove',name:'Background Remover',desc:'Kinare se juda solid background hatao — andar ka wahi rang bachta hai, transparent PNG ya safed/apna rang JPG, subject crop ke saath; photo browser mein hi rehti hai',cat:'media',color:'c-teal',icon:P.layers,kw:'background remover transparent png photo bg remove white background safed passport form crop'},
- {id:'hackathon',name:'Hackathon Radar',desc:'SIH, e-Yantra, HackWithInfy, Solution Challenge, Imagine Cup — mahina chun kar aam season, khoj/filter, meri list, team role plan aur checklist progress (exact date official site par)',cat:'career',color:'c-gold',icon:P.trophy,kw:'hackathon sih smart india eyantra hackwithinfy solution challenge imagine cup competition radar team season checklist'},
+ {id:'hackathon',name:'Hackathon Radar',desc:'SIH, e-Yantra, HackWithInfy, Solution Challenge, Imagine Cup — mahina chun kar aam season, khoj/filter, meri list (hatane/saaf par Undo), solo–6 team role plan, checklist progress aur poori list/team/baaki-kaam copy + .txt download (exact date official site par)',cat:'career',color:'c-gold',icon:P.trophy,kw:'hackathon sih smart india eyantra hackwithinfy solution challenge imagine cup competition radar team season checklist'},
  {id:'jobguide',name:'Jobs & Placement Guide',desc:'Year-wise roadmap checklist + TCS/Infosys/Wipro/Accenture aam pattern, target company ke hisaab se hafte ka plan aur eligibility aam salah (pakki eligibility official notification mein)',cat:'career',color:'c-teal',icon:P.brief,kw:'jobs placement guide roadmap checklist tcs infosys wipro accenture pattern internship weekly plan target company eligibility backlog cgpa'},
  {id:'aptitude',name:'Aptitude Practice Test',desc:'Quant, Reasoning, Verbal ke 30 sawal — category/samay/negative marking chunav, har jawab ki wajah, category-wise result aur review',cat:'study',color:'c-org',icon:P.target,kw:'aptitude test quant reasoning verbal logic placement practice mcq negative marking explanation review'},
  {id:'planner',name:'Study Planner Generator',desc:'Din ya exam date se timetable — weak subject ko zyada session, Sunday off/halka, revision din, shuru samay aur progress nishan ke saath',cat:'study',color:'c-blue',icon:P.cal,kw:'study planner timetable schedule plan revision exam date weak subject sunday off session break progress padhai'},
@@ -1365,8 +1365,8 @@ const TOOLS=[
  {id:'tts',name:'Notes Reader (Sun Kar Padho)',desc:'Notes vakya-dar-vakya suno — Hindi/Hinglish/English, device ki awaaz chunav, speed/pitch, pichhla-agla vakya, progress aur sunne ke samay ka andaz (recording nahi banti)',cat:'study',color:'c-teal',icon:P.volume,kw:'text to speech notes reader suno audio bolkar padho hindi hinglish awaaz voice speed pitch vakya revision sun kar'},
  {id:'markdown',name:'Markdown Editor',desc:'Markdown likho ya .md file kholo — table/task-list ke saath live preview, heading-naam se HTML/.md download, Saaf par Undo',cat:'dev',color:'c-navy',icon:P.doc,kw:'markdown editor preview readme html notes table task list file kholo drag drop undo download'},
  {id:'diff',name:'Text Diff Checker',desc:'Do text/file ka antar — badli line ke andar badle shabd, jagah-badli line, chhupa antar (CRLF/zero-width) aur asal unified .diff',cat:'dev',color:'c-gold',icon:P.swap,kw:'diff compare text difference checker lines unified git file moved crlf'},
- {id:'jsoncsv',name:'JSON ↔ CSV Converter',desc:'JSON array ko CSV aur CSV ko JSON mein badlo',cat:'dev',color:'c-teal',icon:P.braces,kw:'json csv converter array excel data'},
- {id:'pwdstrength',name:'Password Strength Checker',desc:'Password kitna strong hai — entropy aur crack-time estimate',cat:'dev',color:'c-org',icon:P.shield,kw:'password strength checker entropy secure crack'},
+ {id:'jsoncsv',name:'JSON ↔ CSV Converter',desc:'JSON array ↔ CSV — delimiter auto-pehchan, nested flatten, Excel formula suraksha, file kholo, Udaharan/Saaf/swap par Undo aur fresh copy/download',cat:'dev',color:'c-teal',icon:P.braces,kw:'json csv converter array excel data tsv file download undo saaf flatten delimiter'},
+ {id:'pwdstrength',name:'Password Strength Checker',desc:'Password kitna strong hai — entropy, crack-time andaz aur bina-password report copy/download (kuch save nahi hota)',cat:'dev',color:'c-org',icon:P.shield,kw:'password strength checker entropy secure crack report download saaf'},
  {id:'randompicker',name:'Random Picker & Groups',desc:'Ek saath kai naam bina dohraaye chuno, elimination mode, group size ya group sankhya se balanced groups leader ke saath, shuffle, pick history aur copy/download',cat:'study',color:'c-org',icon:P.shuffle,kw:'random picker groups naam chuno shuffle team maker leader elimination viva order class'},
  {id:'gst',name:'GST Calculator',desc:'GST jodo ya GST-samet price se base nikalo — GST 2.0 slabs 0/3/5/18/40%, CGST+SGST ya IGST, quantity ke saath',cat:'finance',color:'c-gold',icon:P.pct,kw:'gst tax calculator add remove inclusive exclusive cgst sgst igst 3% 5% 18% 40% gst 2.0 bill quantity'},
  {id:'incometax',name:'Income Tax Estimator',desc:'FY 2026-27 naya regime estimate — salary/mahina ya saalana, dusri income, slab-wise tax, 87A rebate, marginal relief, TDS refund andaz, salary-badhe scenario, Undo aur .txt download',cat:'finance',color:'c-gold',icon:P.rupee,kw:'income tax salary slab new regime fy 2026-27 in hand stipend itr 87a rebate marginal relief tds refund advance tax undo download'},
@@ -1377,20 +1377,20 @@ const TOOLS=[
  {id:'calorie',name:'Calorie & TDEE Calculator',desc:'BMR/TDEE, activity table, lose/gain target, macro (protein/fat/carbs) aur goal weight tak ka samay',cat:'health',color:'c-teal',icon:P.pulse,kw:'calorie tdee bmr diet weight lose gain khana fitness protein macro goal weight katch mcardle body fat'},
  {id:'water',name:'Water Intake Calculator',desc:'Roz kitna paani — weight, exercise aur garmi par range target, pehle piya hua aur bottle plan',cat:'health',color:'c-blue',icon:P.drop,kw:'water intake paani hydration roz kitna litre glass bottle garmi pasina exercise dehydration'},
  {id:'sleep',name:'Sleep Cycle Calculator',desc:'Uthne/sone ke time se 90-minute cycles, taiyaari ka time, umar ke hisaab se neend aur pichli raat ka karz',cat:'health',color:'c-navy',icon:P.moon,kw:'sleep cycle neend uthna sona bedtime fresh 90 minute alarm jhapki nap'},
- {id:'period',name:'Period Date Calculator',desc:'Agli period dates (aane wale 4 cycle), din baaki, aaj cycle ka din, ovulation/fertile estimate, badlav range aur exam/trip date jaanch — estimate only',cat:'health',color:'c-org',icon:P.cal,kw:'period date cycle mahila ovulation next mahwari fertile window pms exam trip din baaki aniyamit'},
+ {id:'period',name:'Period Date Calculator',desc:'Agli period dates (aane wale 4 cycle), din baaki, aaj cycle ka din, ovulation/fertile estimate, badlav range, exam/trip date jaanch, copy/.txt download aur Undo — estimate only, dates save nahi hoti',cat:'health',color:'c-org',icon:P.cal,kw:'period date cycle mahila ovulation next mahwari fertile window pms exam trip din baaki aniyamit'},
  {id:'steps',name:'Steps → Distance & Calories',desc:'Steps (8k/8 hazaar) se km, calories, speed/pace/cadence aur goal tak baaki — height ya apne kadam se',cat:'health',color:'c-org',icon:P.gauge,kw:'steps walk chalna distance km mile calories pedometer fitness kadam stride pace cadence goal 10000'},
  {id:'idealweight',name:'Ideal Weight Calculator',desc:'Height (170/1.7 m/5\'7") se healthy range, sakht Asia band, chaar formula, abhi ke weight se farq aur target jaanch',cat:'health',color:'c-teal',icon:P.scale,kw:'ideal weight height sahi wazan bmi range healthy target kamar waist devine robinson miller hamwi'},
  {id:'timestamp',name:'Timestamp Converter',desc:'Unix timestamp ↔ date-time — bulk 100 tak, unit majboor karo, IST/UTC/local timezone, log/JSON line se timestamp khud, CSV download, live clock ke saath',cat:'dev',color:'c-blue',icon:P.clock,kw:'timestamp unix epoch date time convert milliseconds microseconds nanoseconds seconds bulk ist utc timezone log json csv'},
- {id:'slug',name:'Slug Generator',desc:'Title se URL slug — ek saath 100 title, hyphen/underscore, lambai hadd, chhote shabd hatao, dohre slug par -2/-3 aur poora URL preview',cat:'dev',color:'c-teal',icon:P.link,kw:'slug url friendly title permalink seo blog bulk underscore max length stop words duplicate url preview'},
+ {id:'slug',name:'Slug Generator',desc:'Title se URL slug — ek saath 100 title, hyphen/underscore, lambai hadd (dohre slug ke -2/-3 par bhi), chhote shabd hatao, poora URL preview aur Udaharan/Saaf par Undo',cat:'dev',color:'c-teal',icon:P.link,kw:'slug url friendly title permalink seo blog bulk underscore max length stop words duplicate url preview'},
  {id:'htmlentity',name:'HTML Entity Tool',desc:'HTML entity encode/decode — sirf zaroori, naam wala (&copy;), number (&#8377;) ya hex roop, pehle se bani entity bachakar, galat entity ki saaf list ke saath',cat:'dev',color:'c-gold',icon:P.code,kw:'html entity encode decode escape special characters amp lt gt quot copy nbsp rupee numeric hex double encode'},
- {id:'binarytext',name:'Text ↔ Binary',desc:'Text ↔ binary — auto pehchan, space/bina-space/0b roop, byte table (decimal/hex/octal), Hindi ank aur underscore wala binary bhi',cat:'dev',color:'c-navy',icon:P.braces,kw:'binary text converter 01 bits encode decode dsa byte table hex octal utf8 ascii'},
+ {id:'binarytext',name:'Text ↔ Binary',desc:'Text ↔ binary — auto pehchan, space/bina-space/0b roop, byte table (decimal/hex/octal) copy/download, .txt file kholo, Undo, Hindi ank aur underscore wala binary bhi',cat:'dev',color:'c-navy',icon:P.braces,kw:'binary text converter 01 bits encode decode dsa byte table hex octal utf8 ascii undo file download'},
  {id:'morse',name:'Morse Code Tool',desc:'Text ↔ Morse code live apne aap pehchan kar — raftaar (WPM) aur awaaz badal kar suno, chart se akshar jodo, SOS prosign bhi',cat:'dev',color:'c-org',icon:P.morse,kw:'morse code dot dash sos prosign signal convert audio suno wpm speed pitch chart download practice'},
  {id:'gradient',name:'CSS Gradient Generator',desc:'2–5 rangon ka linear/radial/conic gradient — position, alpha, repeating stripes, preset, text contrast hisaab, CSS/Tailwind output aur PNG download',cat:'dev',color:'c-blue',icon:P.palette,kw:'css gradient generator color background web design linear radial conic repeating alpha tailwind png preset contrast'},
  {id:'boxshadow',name:'CSS Box Shadow Generator',desc:'Sliders + number box se shadow banao, purani box-shadow paste karke badlo, halka/gehra preview, CSS/CSS variable/Tailwind output aur .css download',cat:'dev',color:'c-teal',icon:P.shadow,kw:'css box shadow generator design card ui tailwind inset glow elevation paste import'},
  {id:'palette',name:'Color Palette Generator',desc:'3–8 rangon ki palette — 8 scheme, lock, import/share link, contrast jodi, rang-andhapan jaanch, CSS/Tailwind/JSON copy, PNG download',cat:'dev',color:'c-org',icon:P.palette,kw:'color palette generator scheme hex design combination complementary triadic monochromatic contrast tailwind css png share import'},
  {id:'billsplit',name:'Bill Splitter',desc:'Bill doston mein banto — naam ke hisaab se hissa, tip/GST/discount, kam-zyada ratio, kisne pay kiya use kitna lautana hai',cat:'daily',color:'c-org',icon:P.users,kw:'bill split tip dost canteen khana per person share naam ratio discount gst service charge round up hisaab'},
  {id:'fuel',name:'Fuel Cost Calculator',desc:'Petrol/diesel/CNG kharcha — distance, mileage, wapsi, mahine ke safar, doston mein hissa, Undo aur .txt download',cat:'daily',color:'c-teal',icon:P.fuel,kw:'fuel petrol diesel cng trip cost mileage bike car yatra kharcha tank range per km undo download txt bantwara'},
- {id:'electricity',name:'Electricity Bill Estimator',desc:'Slab rate, duty, fixed charge aur appliance unit ke saath bijli bill estimate — roommate hissa bhi',cat:'daily',color:'c-gold',icon:P.bolt,kw:'electricity bill bijli units rate kharcha meter slab duty fixed charge appliance watt ac pankha roommate hissa'},
+ {id:'electricity',name:'Electricity Bill Estimator',desc:'Slab rate, duty, fixed charge aur appliance unit ke saath bijli bill estimate — roommate ka exact paise-hissa, 30-din andaz, preset/Saaf par Undo aur poora breakdown copy/.txt download ke saath',cat:'daily',color:'c-gold',icon:P.bolt,kw:'electricity bill bijli units rate kharcha meter slab duty fixed charge appliance watt ac pankha roommate hissa undo download'},
  {id:'speed',name:'Speed · Distance · Time',desc:'Speed/distance/time + do hisso ki average speed — km/h, m/s, mph, pace, 1:30 wala time bhi',cat:'daily',color:'c-blue',icon:P.gauge,kw:'speed distance time train average velocity pace km/h m/s mph raftaar doori samay hisaab'},
  {id:'randnum',name:'Random Number Generator',desc:'Range mein random numbers — roke jaane wale number, kram, stats aur history ke saath',cat:'daily',color:'c-navy',icon:P.hashI,kw:'random number generator range lucky draw lottery'},
  {id:'roman',name:'Roman Numeral Converter',desc:'Number ↔ Roman (2026 = MMXXVI, 5000 = V̅ upar line wala) — 1-20 list/range, jagah-wise breakdown, galti ki asal wajah (IL/ghadi wala IIII kyun alag), Hindi ank bhi',cat:'daily',color:'c-teal',icon:P.text,kw:'roman numeral converter number xiv mmxxvi vinculum 5000 range list chapter history ank saal year ad bc'},
@@ -1421,7 +1421,7 @@ const TOOLS=[
  {id:'rotateflip',name:'Image Rotate & Flip',desc:'Ulti photo 90° ghumao, mirror/flip karo, tedhi photo fine angle se seedhi karo — PNG/JPG/WebP download',cat:'media',color:'c-teal',icon:P.rotate,kw:'image rotate flip ghumao mirror photo seedhi karo tedhi straighten angle selfie ulta'},
  {id:'textpdf',name:'Text → PDF',desc:'Notes likho ya .txt/.md file lao — heading-bullet, page number, A4/A5, font aur margin chun kar saaf PDF download karo',cat:'media',color:'c-navy',icon:P.pdf,kw:'text to pdf notes likho document banao pdf download txt md file heading bullet page number a4'},
  {id:'signature',name:'Signature Pad',desc:'Sign banao — undo/redo, kata hua ya poora, transparent/safed PNG, form size mein download',cat:'media',color:'c-org',icon:P.pen,kw:'signature pad sign hastakshar draw doodle png form upload transparent safed background undo size 300 600'},
- {id:'weekday',name:'Weekday & Date Facts',desc:'Kisi bhi date ka din, saal ka kaun sa din aur zodiac sign',cat:'daily',color:'c-blue',icon:P.cal,kw:'weekday finder date din kya tha birthday zodiac din konsa'},
+ {id:'weekday',name:'Weekday & Date Facts',desc:'Kisi bhi date ka din, saal ka kaun sa din, ISO week, umar/agla janmdin aur zodiac — copy/.txt download aur Undo ke saath',cat:'daily',color:'c-blue',icon:P.cal,kw:'weekday finder date din kya tha birthday zodiac din konsa undo download copy janmdin umar'},
  {id:'countdown',name:'Countdown Timer',desc:'Ghante-minute set karo ya 1h 30m likho — badi ghadi, progress, beep, Undo/Saaf aur summary copy/download ke saath exam-style timer',cat:'daily',color:'c-org',icon:P.timer,kw:'countdown timer ghadi minutes exam alarm beep samay mock test undo summary'},
  {id:'bestdeal',name:'Best Deal Comparator',desc:'Do packs ki per-100g/per-100ml/per-piece price, badi quantity par bachat aur kitna chahiye uske hisaab se pack-ginti — sasta kaunsa padega?',cat:'daily',color:'c-teal',icon:P.pct,kw:'best deal comparator per unit price per kg per 100g per ml sasta compare pack shopping bachat kitna chahiye pack ginti expiry kirana tel pieces quantity'},
  {id:'worldclock',name:'World Clock',desc:'Delhi, Dubai, London, New York — live samay + meeting ka samay sab shehron mein milao',cat:'daily',color:'c-navy',icon:P.globe,kw:'world clock samay time zones london new york dubai tokyo live meeting converter interview time'},
@@ -1849,9 +1849,9 @@ TOOL_FN.cgpa=function(el){
  <p style="color:var(--ink2);font-size:.9rem;margin:14px 0 0"><b>Semesters se cumulative CGPA (optional):</b> har semester ka SGPA aur credits daalo — khaali chhoda hua semester hisaab mein nahi gina jayega.</p>
  <div id="cgSemRows"></div>
  <div class="btnrow"><button class="btn btn-ghost" id="cgAddSem" type="button">+ Semester Add Karo</button></div>
- <div class="btnrow"><button class="btn btn-brand" id="cgGo" type="button">Convert Karo</button><button class="btn btn-ghost" id="cgCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="cgClear" type="button">Saaf Karo</button></div>
+ <div class="btnrow" style="flex-wrap:wrap"><button class="btn btn-brand" id="cgGo" type="button">Convert Karo</button><button class="btn btn-ghost" id="cgCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="cgDl" type="button">.txt Download</button><button class="btn btn-ghost" id="cgUndo" type="button" disabled>Undo</button><button class="btn btn-ghost" id="cgClear" type="button">Saaf Karo</button></div>
  <div class="result" id="cgOut" aria-live="polite" style="display:block"></div>
- <p class="note">AKTU grading: O=10, E=9, A=8, B=7, C=6, D=5, F=0. Percentage ke do chalan wale formula — <b>CGPA × 9.5</b> aur <b>CGPA × 10 − 7.5</b> — dono dikhte hain; form ya company jo maange wahi use karo. 4.0 GPA sirf <b>andaz</b> hai (CGPA ÷ 10 × 4) — asal conversion university/company ke niyam par nirbhar karta hai. Semester wala cumulative CGPA <b>credits-weighted average</b> hai (Σ SGPA × credits ÷ kul credits); backlog, repeat ya carry-over wala semester ho to asal CGPA result sheet se hi confirm karo — ye tool result sheet ka badal nahi hai.</p>`;
+ <p class="note">AKTU grading: O=10, E=9, A=8, B=7, C=6, D=5, F=0. Percentage ke do chalan wale formula — <b>CGPA × 9.5</b> aur <b>CGPA × 10 − 7.5</b> — dono dikhte hain; form ya company jo maange wahi use karo. 4.0 GPA sirf <b>andaz</b> hai (CGPA ÷ 10 × 4) — asal conversion university/company ke niyam par nirbhar karta hai. Semester wala cumulative CGPA <b>credits-weighted average</b> hai (Σ SGPA × credits ÷ kul credits); backlog, repeat ya carry-over wala semester ho to asal CGPA result sheet se hi confirm karo — ye tool result sheet ka badal nahi hai. CGPA aur semester values kahin save nahi hote — page refresh karte hi chale jayenge, isliye kaam ka result .txt download karke rakh lo.</p>`;
  const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
  function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim();}
  function parseCg(s,label,ex){
@@ -1877,6 +1877,8 @@ TOOL_FN.cgpa=function(el){
  function syncSems(){st.sems=[...$('cgSemRows').querySelectorAll('.cg-sem-row')].map(r=>({s:r.querySelector('.cg-sg').value,c:r.querySelector('.cg-cr').value}));}
  window.cgSemDel=function(i){
   syncSems();
+  if(st.sems.length<=1&&!clean(st.sems[0].s)&&!clean(st.sems[0].c)){toast('Ye semester pehle se khaali hai — hatane ko kuch nahi');return;}
+  disarm();takeSnap();
   if(st.sems.length<=1){st.sems=[{s:'',c:''}];}
   else st.sems.splice(i,1);
   renderSems();calc();
@@ -1884,8 +1886,12 @@ TOOL_FN.cgpa=function(el){
  function updLabel(){
   $('cgValLbl').textContent=$('cgMode').value==='pct'?'Apni percentage daalo (0–100) — 80, 80% ya ८०':'Apna CGPA daalo (0–10) — 8.45, ८.४५ ya 7.5';
  }
- let lastText='';
- function fail(html){lastText='';$('cgOut').innerHTML=html;return false;}
+ let lastText='',undoSnap=null,focusSnap=null,focusUsed=false,clearArm=0;
+ const snap=()=>{syncSems();return{val:$('cgVal').value,mode:$('cgMode').value,sems:st.sems.map(r=>({s:r.s,c:r.c}))};};
+ const syncBtns=()=>{const c=$('cgCopy'),d=$('cgDl'),u=$('cgUndo');if(c)c.disabled=!lastText;if(d)d.disabled=!lastText;if(u)u.disabled=!undoSnap;};
+ const takeSnap=()=>{undoSnap=snap();syncBtns();};
+ const disarm=()=>{clearArm=0;const b=$('cgClear');if(b)b.textContent='Saaf Karo';};
+ function fail(html){lastText='';$('cgOut').innerHTML=html;syncBtns();return false;}
  const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
  const danger=t=>'<span style="color:var(--danger)">'+t+'</span>';
  function calc(){
@@ -1962,32 +1968,54 @@ TOOL_FN.cgpa=function(el){
    const rows=filled.map(r=>'<tr><td>Semester '+r.n+'</td><td>'+fmtNum(r.sg,2)+'</td><td>'+fmtNum(r.cr,1)+'</td><td>'+fmtNum(r.sg*r.cr,2)+'</td></tr>').join('');
    semHtml='<table class="mini" style="margin-top:10px"><tr><th>Semester</th><th>SGPA</th><th>Credits</th><th>SGPA × Credits</th></tr>'+rows+'<tr><td><b>Kul</b></td><td>—</td><td><b>'+fmtNum(tc,1)+'</b></td><td><b>'+fmtNum(tp,2)+'</b></td></tr></table>'
     +note('Semesters se cumulative CGPA: <b>'+cum.toFixed(2)+'</b> / 10 (kul '+fmtNum(tc,1)+' credits) → '+fmtNum(cum*9.5,2)+'% (×9.5) / '+fmtNum(Math.max(0,cum*10-7.5),2)+'% (×10−7.5).');
-   copySem=' Semesters se cumulative CGPA '+cum.toFixed(2)+' (kul '+fmtNum(tc,1)+' credits).';
-   if(st.mode==='cgpa'&&mainV!==null&&Math.abs(cum-mainV)>0.005)semHtml+=note('<b>Dhyaan do:</b> semesters se bana CGPA ('+cum.toFixed(2)+') tumhare daale CGPA ('+mainV.toFixed(2)+') se alag hai — asal result sheet se match karo; koi semester ya credits galat bhara ho to theek karo.');
-   else if(st.mode==='pct')semHtml+=note('Semesters se bana CGPA grade aur credits wala asal hisaab hai — upar wale percentage-andaz se iska mel zaroori nahi.');
+   copySem='\nSemesters (SGPA × credits):\n'+filled.map(r=>'Semester '+r.n+': SGPA '+fmtNum(r.sg,2)+' × '+fmtNum(r.cr,1)+' credits = '+fmtNum(r.sg*r.cr,2)).join('\n')+'\nKul credits '+fmtNum(tc,1)+' · kul points '+fmtNum(tp,2)+'\nSemesters se cumulative CGPA: '+cum.toFixed(2)+' / 10 → '+fmtNum(cum*9.5,2)+'% (×9.5) / '+fmtNum(Math.max(0,cum*10-7.5),2)+'% (×10−7.5).';
+   if(st.mode==='cgpa'&&mainV!==null&&Math.abs(cum-mainV)>0.005){semHtml+=note('<b>Dhyaan do:</b> semesters se bana CGPA ('+cum.toFixed(2)+') tumhare daale CGPA ('+mainV.toFixed(2)+') se alag hai — asal result sheet se match karo; koi semester ya credits galat bhara ho to theek karo.');copySem+='\nDhyaan do: semesters se bana CGPA ('+cum.toFixed(2)+') daale gaye CGPA ('+mainV.toFixed(2)+') se alag hai — asal result sheet se match karo.';}
+   else if(st.mode==='pct'){semHtml+=note('Semesters se bana CGPA grade aur credits wala asal hisaab hai — upar wale percentage-andaz se iska mel zaroori nahi.');copySem+='\nSemesters se bana CGPA grade aur credits wala asal hisaab hai — upar wale percentage-andaz se iska mel zaroori nahi.';}
   }
   $('cgOut').innerHTML=`<div class="outrow" style="margin-top:0">${boxes}</div>`+note(head)+lines.map(note).join('')+semHtml;
-  lastText=copyMain+copySem;
+  const plainLines=lines.map(t=>t.replace(/<[^>]+>/g,''));
+  lastText='CGPA Calculator\n'+copyMain+(plainLines.length?'\n'+plainLines.join('\n'):'')+copySem+'\nAKTU grading: O=10, E=9, A=8, B=7, C=6, D=5, F=0. Backlog/repeat ho to asal CGPA result sheet se confirm karo.';
+  syncBtns();
   return true;
  }
  el.querySelectorAll('[data-cgpreset]').forEach(b=>b.onclick=()=>{
+  if($('cgMode').value==='cgpa'&&$('cgVal').value===b.dataset.cgpreset&&lastText){toast('Yahi preset pehle se chala hua hai');return;}
+  disarm();takeSnap();
   st.mode='cgpa';st.val=b.dataset.cgpreset;
   $('cgMode').value='cgpa';$('cgVal').value=st.val;updLabel();calc();
  });
  $('cgAddSem').onclick=()=>{
   syncSems();
   if(st.sems.length>=8){toast('Degree mein 8 semester hote hain — isse zyada semester nahi jod sakte');return;}
+  disarm();takeSnap();
   st.sems.push({s:'',c:''});renderSems();calc();
  };
- ['cgVal','cgMode'].forEach(id=>{$(id).addEventListener('input',()=>{updLabel();calc();});$(id).addEventListener('change',()=>{updLabel();calc();});});
- $('cgSemRows').addEventListener('input',calc);
- $('cgSemRows').addEventListener('change',calc);
+ const onManualEdit=()=>{disarm();if(focusSnap&&!focusUsed&&JSON.stringify(snap())!==JSON.stringify(focusSnap)){undoSnap=focusSnap;focusUsed=true;syncBtns();}};
+ ['cgVal','cgMode'].forEach(id=>{
+  $(id).addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});
+  $(id).addEventListener('input',()=>{onManualEdit();updLabel();calc();});
+  $(id).addEventListener('change',()=>{onManualEdit();updLabel();calc();});
+ });
+ $('cgSemRows').addEventListener('focusin',e=>{if(e.target.classList&&(e.target.classList.contains('cg-sg')||e.target.classList.contains('cg-cr'))){focusSnap=snap();focusUsed=false;}});
+ $('cgSemRows').addEventListener('input',()=>{onManualEdit();calc();});
+ $('cgSemRows').addEventListener('change',()=>{onManualEdit();calc();});
  $('cgGo').onclick=calc;
  $('cgCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi CGPA ya percentage daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
+ $('cgDl').onclick=()=>{calc();if(!lastText){toast('Pehle sahi CGPA ya percentage daalo — galat hisaab download nahi hoga');return;}download('cgpa-calculator.txt',lastText+'\n');toast('CGPA hisaab .txt mein download ho gaya ✓');};
+ $('cgUndo').onclick=()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}const u=undoSnap;undoSnap=null;disarm();
+  st.val=u.val;st.mode=u.mode;st.sems=u.sems.map(r=>({s:r.s,c:r.c}));
+  $('cgVal').value=u.val;$('cgMode').value=u.mode;updLabel();renderSems();
+  if(!clean(u.val)&&u.sems.every(r=>!clean(r.s)&&!clean(r.c)))fail('Saaf kar diya — CGPA daalo (jaise 8.45), ya upar mode badal kar percentage daalo; hisaab turant ban jayega. Semesters khaali chhodo to cumulative hissa nahi dikhega.');
+  else calc();
+  syncBtns();toast('Undo ho gaya — purana hisaab wapas aa gaya');};
  $('cgClear').onclick=()=>{
+  syncSems();
+  if(!clean($('cgVal').value)&&$('cgMode').value==='cgpa'&&st.sems.every(r=>!clean(r.s)&&!clean(r.c))){toast('Pehle se saaf hai — kuch mitana nahi hai');return;}
+  if(Date.now()-clearArm>3000){clearArm=Date.now();$('cgClear').textContent='Pakka Saaf Karo?';setTimeout(()=>{if(Date.now()-clearArm>=3000)disarm();},3100);toast('Ek baar phir dabao to hisaab saaf ho jayega (Undo se wapas milega)');return;}
+  disarm();takeSnap();
   st.val='';st.mode='cgpa';st.sems=[{s:'',c:''},{s:'',c:''}];
-  $('cgVal').value='';$('cgMode').value='cgpa';updLabel();renderSems();lastText='';
-  $('cgOut').innerHTML='Saaf kar diya — CGPA daalo (jaise 8.45), ya upar mode badal kar percentage daalo; hisaab turant ban jayega. Semesters khaali chhodo to cumulative hissa nahi dikhega.';
+  $('cgVal').value='';$('cgMode').value='cgpa';updLabel();renderSems();
+  fail('Saaf kar diya — CGPA daalo (jaise 8.45), ya upar mode badal kar percentage daalo; hisaab turant ban jayega. Semesters khaali chhodo to cumulative hissa nahi dikhega. Galti ho to Undo dabao.');
  };
  renderSems();updLabel();calc();
 };
@@ -3659,9 +3687,9 @@ TOOL_FN.emi=function(el){
   <div class="field"><label for="emX">Har mahine extra payment (₹, optional)</label><input class="ti" id="emX" value="${esc(st.x)}" autocomplete="off" inputmode="decimal" placeholder="jaise 1000"/></div>
  </div>
  <div class="field"><label class="chk" for="emFlat"><input type="checkbox" id="emFlat" ${st.flat?'checked':''}/> Ye <b>flat rate</b> hai (dealer/showroom wala — bank wala reducing nahi)</label></div>
- <div class="btnrow"><button class="btn btn-brand" id="emGo" type="button">EMI Nikalo</button><button class="btn btn-ghost" id="emCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="emClear" type="button">Saaf Karo</button></div>
+ <div class="btnrow"><button class="btn btn-brand" id="emGo" type="button">EMI Nikalo</button><button class="btn btn-ghost" id="emCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="emDl" type="button">.txt Download</button><button class="btn btn-ghost" id="emUndo" type="button" disabled>Undo</button><button class="btn btn-ghost" id="emClear" type="button">Saaf Karo</button></div>
  <div class="result" id="emOut" aria-live="polite" style="display:block"></div>
- <p class="note">Hisab <b>reducing balance</b> par hai — har mahine interest bache hue loan par lagta hai, isliye shuru ki kiston mein interest ka hissa zyada aur baad mein kam hota hai. <b>Flat rate</b> mein interest poore asal loan par har saal lagta hai, isliye 10% flat asal mein lagbhag 18% reducing ke barabar padta hai — dealer rate bole to pehle ye pakka karo ki flat hai ya reducing. Bank ki processing fee, insurance aur GST is hisaab mein nahi hai; floating rate samay ke saath badal sakta hai. Ye estimate hai — final rakam bank ke sanction letter wali hi hogi.</p>`;
+ <p class="note">Hisab <b>reducing balance</b> par hai — har mahine interest bache hue loan par lagta hai, isliye shuru ki kiston mein interest ka hissa zyada aur baad mein kam hota hai. <b>Flat rate</b> mein interest poore asal loan par har saal lagta hai, isliye 10% flat asal mein lagbhag 18% reducing ke barabar padta hai — dealer rate bole to pehle ye pakka karo ki flat hai ya reducing. Bank ki processing fee, insurance aur GST is hisaab mein nahi hai; floating rate samay ke saath badal sakta hai. Ye estimate hai — final rakam bank ke sanction letter wali hi hogi. Values is tab ke session mein hi rehti hain, server par nahi jaati.</p>`;
  const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
  function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim().replace(/^["“”]+|["“”]+$/g,'').trim();}
  function parsePlain(s,label){
@@ -3733,8 +3761,12 @@ TOOL_FN.emi=function(el){
   if(months>600)return{error:'Time 50 saal se zyada hai — sahi time daalo; ghar ka loan bhi aam taur par 30 saal tak hota hai.'};
   return{months};
  }
- let lastText='';
- function fail(html){lastText='';$('emOut').innerHTML=html;return false;}
+ let lastText='',undoSnap=null,focusSnap=null,focusUsed=false,clearArm=0;
+ const snap=()=>({p:$('emP').value,r:$('emR').value,y:$('emY').value,x:$('emX').value,flat:$('emFlat').checked});
+ const syncBtns=()=>{$('emCopy').disabled=!lastText;$('emDl').disabled=!lastText;$('emUndo').disabled=!undoSnap;};
+ const takeSnap=()=>{undoSnap=snap();syncBtns();};
+ const disarm=()=>{clearArm=0;const b=$('emClear');if(b)b.textContent='Saaf Karo';};
+ function fail(html){lastText='';$('emOut').innerHTML=html;syncBtns();return false;}
  const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
  const timeTxt=n=>{const y=Math.floor(n/12),mo=n%12;return (y?y+' saal':'')+(y&&mo?' ':'')+(mo?mo+' mahine':'')||'0 mahine';};
  function calc(){
@@ -3787,20 +3819,41 @@ TOOL_FN.emi=function(el){
   if(R>0&&R<1)lines.push('Rate 1% se kam hai — pakka karo ki 11% ko galti se 0.11 to nahi likha; rate seedha % mein likho, jaise 11.');
   if(R>36)lines.push('Rate 36% se zyada hai — ye credit-card jaisa mehenga karz hai; kul interest upar dekho aur sasta vikalp zaroor khojo.');
   if(Math.abs(emiP*n-total)>=0.01)lines.push('EMI paise tak round hai, isliye aakhri kist mein chhota sa adjustment hoga — kul bhugtan upar wala hi rahega.');
-  lastText='EMI: '+inrP(emiP)+' / mahina — loan '+inrP(P)+', rate '+fmtNum(R,2)+'% '+(st.flat?'flat':'reducing')+', time '+timeTxt(n)+' ('+n+' kistein). Total interest '+inrP(interest)+', total payment '+inrP(total)+'. '+(extra>0&&!st.flat?'Har mahine '+inrP(extra)+' extra ke saath upar wala hisaab dekho. ':'')+'Ye estimate hai; bank ki fee/insurance alag hogi.';
+  const plain=lines.map(t=>t.replace(/<[^>]+>/g,''));
+  lastText='EMI Calculator — loan '+inrP(P)+', rate '+fmtNum(R,2)+'% / saal '+(st.flat?'(flat)':'(reducing)')+', time '+timeTxt(n)+' ('+n+' kistein)'+(extra>0?', har mahine extra '+inrP(extra):'')+'.\nMonthly EMI: '+inrP(emiP)+'\nTotal Interest: '+inrP(interest)+'\nTotal Payment: '+inrP(total)+'\n'+plain.join('\n')+'\nYe estimate hai; bank ki processing fee, insurance aur GST alag hogi, floating rate badal sakta hai.';
   $('emOut').innerHTML='Monthly EMI: <b style="font-size:1.25rem">'+inrP(emiP)+'</b><br/>Total Interest: <b>'+inrP(interest)+'</b> · Total Payment: <b>'+inrP(total)+'</b> · Kul kistein: <b>'+n+'</b>'
    +lines.map(note).join('');
+  syncBtns();
   return true;
  }
  el.querySelectorAll('[data-empreset]').forEach(b=>b.onclick=()=>{
-  const p=b.dataset.empreset.split('|');st.p=p[0];st.r=p[1];st.y=p[2];st.x='';st.flat=false;
+  const p=b.dataset.empreset.split('|');
+  if($('emP').value===p[0]&&$('emR').value===p[1]&&$('emY').value===p[2]&&!$('emX').value&&!$('emFlat').checked&&lastText){toast('Yahi preset pehle se chala hua hai');return;}
+  disarm();takeSnap();
+  st.p=p[0];st.r=p[1];st.y=p[2];st.x='';st.flat=false;
   $('emP').value=st.p;$('emR').value=st.r;$('emY').value=st.y;$('emX').value='';$('emFlat').checked=false;calc();
  });
+ const focusUndo=id=>{$(id).addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});
+  const onEdit=()=>{disarm();if(focusSnap&&!focusUsed&&JSON.stringify(snap())!==JSON.stringify(focusSnap)){undoSnap=focusSnap;focusUsed=true;syncBtns();}};
+  $(id).addEventListener('input',onEdit);$(id).addEventListener('change',onEdit);};
+ ['emP','emR','emY','emX'].forEach(focusUndo);
  ['emP','emR','emY','emX'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
- $('emFlat').addEventListener('change',calc);
+ $('emFlat').addEventListener('change',()=>{disarm();const u=snap();u.flat=!$('emFlat').checked;undoSnap=u;syncBtns();calc();});
  $('emGo').onclick=calc;
  $('emCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi loan detail daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
- $('emClear').onclick=()=>{st.p='';st.r='';st.y='';st.x='';st.flat=false;$('emP').value='';$('emR').value='';$('emY').value='';$('emX').value='';$('emFlat').checked=false;lastText='';$('emOut').innerHTML='Saaf kar diya — loan amount, rate aur time daalo, jaise 1.5 lakh, 11, 3 saal; EMI turant banti jayegi.';};
+ $('emDl').onclick=()=>{calc();if(!lastText){toast('Pehle sahi loan detail daalo — galat hisaab download nahi hoga');return;}download('emi-calculator.txt',lastText+'\n');toast('EMI hisaab .txt mein download ho gaya ✓');};
+ $('emUndo').onclick=()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}const u=undoSnap;undoSnap=null;disarm();
+  st.p=u.p;st.r=u.r;st.y=u.y;st.x=u.x;st.flat=u.flat;
+  $('emP').value=u.p;$('emR').value=u.r;$('emY').value=u.y;$('emX').value=u.x;$('emFlat').checked=u.flat;
+  if(!u.p&&!u.r&&!u.y&&!u.x&&!u.flat)fail('Saaf kar diya — loan amount, rate aur time daalo, jaise 1.5 lakh, 11, 3 saal; EMI turant banti jayegi.');
+  else calc();
+  syncBtns();toast('Undo ho gaya — purana hisaab wapas aa gaya');};
+ $('emClear').onclick=()=>{
+  if(!$('emP').value&&!$('emR').value&&!$('emY').value&&!$('emX').value&&!$('emFlat').checked){toast('Pehle se saaf hai — kuch mitana nahi hai');return;}
+  if(Date.now()-clearArm>3000){clearArm=Date.now();$('emClear').textContent='Pakka Saaf Karo?';setTimeout(()=>{if(Date.now()-clearArm>=3000)disarm();},3100);toast('Ek baar phir dabao to hisaab saaf ho jayega (Undo se wapas milega)');return;}
+  disarm();takeSnap();
+  st.p='';st.r='';st.y='';st.x='';st.flat=false;$('emP').value='';$('emR').value='';$('emY').value='';$('emX').value='';$('emFlat').checked=false;
+  fail('Saaf kar diya — loan amount, rate aur time daalo, jaise 1.5 lakh, 11, 3 saal; EMI turant banti jayegi. Galti ho to Undo dabao.');};
  $('emP').value=st.p;$('emR').value=st.r;$('emY').value=st.y;$('emX').value=st.x;$('emFlat').checked=st.flat;calc();
 };
 
@@ -9382,7 +9435,11 @@ TOOL_FN.hash=function(el){
 };
 /* ---- DICE & COIN ---- */
 TOOL_FN.dice=function(el){
- const st=window._dcState||(window._dcState={rolls:[],flips:[],rollN:0,flipN:0,seq:0,hName:'',tName:'',diceCount:1,sides:6,flipCount:1});
+ const st=window._dcState||(window._dcState={rolls:[],flips:[],rollN:0,flipN:0,seq:0,hName:'',tName:'',diceCount:1,sides:6,flipCount:1,dropped:0});
+ if(st.dropped==null)st.dropped=0;
+ /* Purane session ke flip mein naam snapshot nahi tha — us samay ke naam
+    ek baar bandh do, taaki baad mein naam badalne se purana result na badle. */
+ st.flips.forEach(f=>{if(f.hName==null){f.hName=(st.hName||'').trim();f.tName=(st.tName||'').trim();}});
  el.innerHTML=`
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px">
   <div style="background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:20px;text-align:center">
@@ -9412,16 +9469,17 @@ TOOL_FN.dice=function(el){
   <button class="btn btn-ghost" id="dcCopy">History Copy Karo</button>
   <button class="btn btn-ghost" id="dcDl">.txt Download</button>
   <button class="btn btn-ghost" id="dcReset">History Saaf Karo</button>
+  <button class="btn btn-ghost" id="dcUndo" disabled>Undo — Saaf History Wapas</button>
  </div>
  <div id="dcHist" style="margin-top:8px"></div>
- <p class="note">Har roll/flip browser ke crypto random se banta hai — pichhla result agle ko bilkul nahi badalta, isliye "ab to Heads aana hi chahiye" wali soch galat hai; lambe samay mein hi hisaab aadha-aadha ke paas jaata hai. Ye sirf chhote-mote fun decisions ke liye hai (group study mein pehle kaun padhayega) — padhai ka faisla ya paisa is par mat lagao. Tool band karke dobara kholne par history is session mein bachi rahegi; page refresh par saaf ho jayegi.</p>`;
+ <p class="note">Har roll/flip browser ke crypto random se banta hai — pichhla result agle ko bilkul nahi badalta, isliye "ab to Heads aana hi chahiye" wali soch galat hai; lambe samay mein hi hisaab aadha-aadha ke paas jaata hai. Ye sirf chhote-mote fun decisions ke liye hai (group study mein pehle kaun padhayega) — padhai ka faisla ya paisa is par mat lagao. Naam flip ke samay bandh jata hai — baad mein naam badalne se purane flip ka jeeta-naam nahi badalta. History Saaf karne par Undo se wapas aa jati hai (Saaf ke baad ke naye roll/flip bhi bache rehte hain). Har tarah ke pichhle 1,000 result bachte hain, usse purane apne aap hat-te hain aur report mein ye likha aata hai. Tool band karke dobara kholne par history is session mein bachi rahegi; page refresh par saaf ho jayegi.</p>`;
  const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
- const sideLabel=heads=>{const nm=(heads?st.hName:st.tName).trim();return nm||(heads?'Heads':'Tails');};
+ const sideLabel=(heads,f)=>{const nm=((heads?(f&&f.hName!=null?f.hName:st.hName):(f&&f.tName!=null?f.tName:st.tName))||'').trim();return nm||(heads?'Heads':'Tails');};
  const rollText=r=>r.dice.length===1?String(r.dice[0]):r.dice.join(' + ')+' = '+r.total;
  const flipText=f=>{const h=f.res.filter(Boolean).length,t=f.res.length-h;
-  if(f.res.length===1)return (f.res[0]?'Heads':'Tails')+((f.res[0]?st.hName:st.tName).trim()?' — '+sideLabel(f.res[0]):'');
+  if(f.res.length===1)return (f.res[0]?'Heads':'Tails')+(sideLabel(f.res[0],f)!==(f.res[0]?'Heads':'Tails')?' — '+sideLabel(f.res[0],f):'');
   let s=f.res.map(x=>x?'H':'T').join(' ')+' · Heads '+h+'–'+t+' Tails';
-  if(h!==t)s+=' · jeeta: '+sideLabel(h>t);else s+=' · barabar (tie)';
+  if(h!==t)s+=' · jeeta: '+sideLabel(h>t,f);else s+=' · barabar (tie)';
   return s;};
  const drawRange=()=>{const c=+$('dcCount').value,s=+$('dcSides').value;
   $('dcRange').textContent=c+'d'+s+': total '+c+' se '+(c*s)+' tak aa sakta hai'+(c>1?' · beech wala total sabse zyada sambhav hai':' · har number ki sambhavna barabar hai');};
@@ -9442,18 +9500,29 @@ TOOL_FN.dice=function(el){
    ...st.flips.map(f=>({seq:f.seq,txt:'Flip '+(f.res.length>1?'set ':'')+f.n+': <b>'+esc(flipText(f))+'</b>'}))]
    .sort((a,b)=>b.seq-a.seq).slice(0,10);
   $('dcHist').innerHTML=items.length?'<p style="font-weight:800;margin:6px 0">Pichhle result (naya upar)</p>'+items.map(i=>'<div class="result" style="display:block">'+i.txt+'</div>').join(''):'';};
- const drawAll=()=>{drawRange();drawDiceStats();drawCoinStats();drawHist();};
+ let undoSnap=null,resetArm=0;
+ const drawAll=()=>{drawRange();drawDiceStats();drawCoinStats();drawHist();
+  const khaali=!st.rolls.length&&!st.flips.length;
+  $('dcCopy').disabled=khaali;$('dcDl').disabled=khaali;$('dcUndo').disabled=!undoSnap;};
+ const drawLast=()=>{const lastR=st.rolls[st.rolls.length-1],lastF=st.flips[st.flips.length-1];
+  if(lastR){$('dcDice').textContent=lastR.sides===6?lastR.dice.map(d=>faces[d-1]).join(' '):lastR.dice.join(' · ');
+   $('dcDice').style.fontSize=(lastR.dice.length>2||lastR.sides!==6)?'2.2rem':'3.4rem';
+   $('dcDiceVal').textContent=rollText(lastR)+' (roll '+lastR.n+')';}
+  else{$('dcDice').textContent='?';$('dcDice').style.fontSize='3.4rem';$('dcDiceVal').textContent='Roll karo';}
+  if(lastF){$('dcCoinFace').textContent=lastF.res[lastF.res.length-1]?'H':'T';
+   $('dcCoinVal').textContent=flipText(lastF)+' (flip '+(lastF.res.length>1?'set ':'')+lastF.n+')';}
+  else{$('dcCoinFace').textContent='₹';$('dcCoinVal').textContent='Flip karo';}};
  /* Roll/flip count result ke saath isliye: wahi number ya wahi Heads dobara
     aane par aria-live ka text badalta hi nahi tha, screen reader chup reh
     jata tha aur lagta tha button kaam nahi kiya. Count har baar text badal
     deta hai, ghoshna har baar hoti hai. */
- window.dcRoll=function(){const count=+$('dcCount').value,sides=+$('dcSides').value;
+ window.dcRoll=function(){resetArm=0;const count=+$('dcCount').value,sides=+$('dcSides').value;
   st.diceCount=count;st.sides=sides;
   const dice=[];for(let i=0;i<count;i++)dice.push(1+randBelow(sides));
   const total=dice.reduce((a,b)=>a+b,0);
   st.rollN++;st.seq++;
   st.rolls.push({n:st.rollN,seq:st.seq,dice:dice,sides:sides,total:total});
-  if(st.rolls.length>1000)st.rolls.shift();
+  if(st.rolls.length>1000){st.rolls.shift();st.dropped++;}
   const big=$('dcDice');
   big.textContent=sides===6?dice.map(d=>faces[d-1]).join(' '):dice.join(' · ');
   big.style.fontSize=(count>2||sides!==6)?'2.2rem':'3.4rem';
@@ -9462,43 +9531,63 @@ TOOL_FN.dice=function(el){
   else if(total===count*sides)msg+=' — sabse bada sambhav total!';
   else if(total===count)msg+=' — sabse chhota sambhav total';
   $('dcDiceVal').textContent=msg;
-  drawDiceStats();drawHist();beep(520,.12);};
+  drawAll();beep(520,.12);};
  window.dcFlip=function(){st.hName=$('dcHName').value;st.tName=$('dcTName').value;
   if(st.hName.trim()&&st.hName.trim().toLowerCase()===st.tName.trim().toLowerCase()){
    toast('Dono taraf ek hi naam hai — alag naam rakho taaki result saaf rahe');return;}
-  const n=+$('dcFlipCount').value;st.flipCount=n;
+  resetArm=0;const n=+$('dcFlipCount').value;st.flipCount=n;
   const res=[];for(let i=0;i<n;i++)res.push(randBelow(2)===0);
   st.flipN++;st.seq++;
-  const f={n:st.flipN,seq:st.seq,res:res};
-  st.flips.push(f);if(st.flips.length>1000)st.flips.shift();
+  const f={n:st.flipN,seq:st.seq,res:res,hName:st.hName.trim(),tName:st.tName.trim()};
+  st.flips.push(f);if(st.flips.length>1000){st.flips.shift();st.dropped++;}
   $('dcCoinFace').textContent=res[res.length-1]?'H':'T';
   $('dcCoinVal').textContent=flipText(f)+' (flip '+(n>1?'set ':'')+st.flipN+')';
-  drawCoinStats();drawHist();beep(res[res.length-1]?740:440,.12);};
+  drawAll();beep(res[res.length-1]?740:440,.12);};
  const report=()=>{st.hName=$('dcHName').value;st.tName=$('dcTName').value;
   if(!st.rolls.length&&!st.flips.length)return null;
   const lines=['Dice & Coin Flip — history'];
   if(st.hName.trim()||st.tName.trim())lines.push('Heads: '+(st.hName.trim()||'Heads')+' · Tails: '+(st.tName.trim()||'Tails'));
   const items=[
    ...st.rolls.map(r=>({seq:r.seq,txt:'Roll '+r.n+' ('+r.dice.length+'d'+r.sides+'): '+rollText(r)})),
-   ...st.flips.map(f=>({seq:f.seq,txt:'Flip '+(f.res.length>1?'set ':'')+f.n+': '+flipText(f)}))]
+   ...st.flips.map(f=>({seq:f.seq,txt:'Flip '+(f.res.length>1?'set ':'')+f.n+((f.hName||f.tName)?' (Heads: '+(f.hName||'Heads')+' · Tails: '+(f.tName||'Tails')+')':'')+': '+flipText(f)}))]
    .sort((a,b)=>a.seq-b.seq);
   items.forEach(i=>lines.push(i.txt));
   const all=st.flips.flatMap(f=>f.res);
   if(all.length){const h=all.filter(Boolean).length;
-   lines.push('Coin kul: '+all.length+' flip · Heads '+h+' · Tails '+(all.length-h));}
-  if(st.rolls.length)lines.push('Dice kul: '+st.rolls.length+' roll');
+   let streak=1;for(let i=all.length-2;i>=0&&all[i]===all[all.length-1];i--)streak++;
+   let longest=1,run=1;for(let i=1;i<all.length;i++){run=all[i]===all[i-1]?run+1:1;if(run>longest)longest=run;}
+   lines.push('Coin kul: '+all.length+' flip · Heads '+h+' ('+Math.round(h/all.length*100)+'%) · Tails '+(all.length-h)+' ('+Math.round((all.length-h)/all.length*100)+'%) · abhi '+(all[all.length-1]?'Heads':'Tails')+' lagatar '+streak+' · sabse lambi lagatar kataar '+longest);}
+  if(st.rolls.length){lines.push('Dice kul: '+st.rolls.length+' roll');
+   [...new Set(st.rolls.map(r=>r.sides))].sort((a,b)=>a-b).forEach(sd=>{
+    const mine=st.rolls.filter(r=>r.sides===sd);
+    const dice=mine.reduce((a,r)=>a+r.dice.length,0),sum=mine.reduce((a,r)=>a+r.total,0);
+    const hi=mine.reduce((a,r)=>r.total>a.total?r:a),lo=mine.reduce((a,r)=>r.total<a.total?r:a);
+    lines.push('d'+sd+': '+mine.length+' roll · per-dice average '+(sum/dice).toFixed(2)+' (ummeed '+((sd+1)/2)+') · sabse bada total '+hi.total+' ('+hi.dice.length+' dice) · sabse chhota '+lo.total+' ('+lo.dice.length+' dice)');});}
+  if(st.dropped)lines.push('Note: 1,000-result hadd ki wajah se '+st.dropped+' sabse purane result is history se hat chuke hain.');
   return lines.join('\n');};
- let resetArm=0;
  $('dcCopy').onclick=()=>{const r=report();if(!r){toast('Pehle roll ya flip karo — khaali history copy nahi hogi');return;}
   copyText(r,'History copy ho gayi ✓');};
  $('dcDl').onclick=()=>{const r=report();if(!r){toast('Pehle roll ya flip karo — khaali file download nahi hogi');return;}
   download('dice-coin-history.txt',r+'\n');toast('History ki .txt file download ho gayi ✓');};
  $('dcReset').onclick=()=>{if(!st.rolls.length&&!st.flips.length){toast('History pehle se khaali hai');return;}
   if(Date.now()-resetArm>4000){resetArm=Date.now();toast('Pakka saaf karein? Saari roll/flip history mit jayegi — 4 second ke andar dobara dabao');return;}
-  resetArm=0;st.rolls=[];st.flips=[];st.rollN=0;st.flipN=0;
-  $('dcDice').textContent='?';$('dcDice').style.fontSize='3.4rem';
-  $('dcDiceVal').textContent='Roll karo';$('dcCoinFace').textContent='₹';$('dcCoinVal').textContent='Flip karo';
-  drawAll();toast('History saaf ho gayi');};
+  resetArm=0;
+  undoSnap=JSON.parse(JSON.stringify({rolls:st.rolls,flips:st.flips,rollN:st.rollN,flipN:st.flipN,seq:st.seq,dropped:st.dropped}));
+  st.rolls=[];st.flips=[];st.rollN=0;st.flipN=0;st.seq=0;st.dropped=0;
+  drawLast();drawAll();toast('History saaf ho gayi — galti ho to Undo dabao');};
+ $('dcUndo').onclick=()=>{if(!undoSnap){toast('Wapas laane ke liye kuch nahi hai');return;}
+  const naye=st.rolls.length+st.flips.length;
+  st.rolls.forEach(r=>{r.n+=undoSnap.rollN;r.seq+=undoSnap.seq;});
+  st.flips.forEach(f=>{f.n+=undoSnap.flipN;f.seq+=undoSnap.seq;});
+  st.rolls=undoSnap.rolls.concat(st.rolls);st.flips=undoSnap.flips.concat(st.flips);
+  st.rollN=st.rolls.reduce((a,r)=>Math.max(a,r.n),0);
+  st.flipN=st.flips.reduce((a,f)=>Math.max(a,f.n),0);
+  st.seq=Math.max(0,...st.rolls.map(r=>r.seq),...st.flips.map(f=>f.seq));
+  st.dropped=undoSnap.dropped+st.dropped;
+  while(st.rolls.length>1000){st.rolls.shift();st.dropped++;}
+  while(st.flips.length>1000){st.flips.shift();st.dropped++;}
+  undoSnap=null;resetArm=0;drawLast();drawAll();
+  toast(naye?'Purani history wapas aa gayi, Saaf ke baad ke naye result bhi bache hain ✓':'Saaf ki hui history wapas aa gayi ✓');};
  $('dcCount').value=String(st.diceCount);$('dcSides').value=String(st.sides);
  $('dcFlipCount').value=String(st.flipCount);
  $('dcHName').value=st.hName;$('dcTName').value=st.tName;
@@ -9507,13 +9596,7 @@ TOOL_FN.dice=function(el){
  $('dcFlipCount').addEventListener('change',()=>{st.flipCount=+$('dcFlipCount').value;});
  $('dcHName').addEventListener('input',()=>{st.hName=$('dcHName').value;drawHist();});
  $('dcTName').addEventListener('input',()=>{st.tName=$('dcTName').value;drawHist();});
- const lastR=st.rolls[st.rolls.length-1],lastF=st.flips[st.flips.length-1];
- if(lastR){$('dcDice').textContent=lastR.sides===6?lastR.dice.map(d=>faces[d-1]).join(' '):lastR.dice.join(' · ');
-  $('dcDice').style.fontSize=(lastR.dice.length>2||lastR.sides!==6)?'2.2rem':'3.4rem';
-  $('dcDiceVal').textContent=rollText(lastR)+' (roll '+lastR.n+')';}
- if(lastF){$('dcCoinFace').textContent=lastF.res[lastF.res.length-1]?'H':'T';
-  $('dcCoinVal').textContent=flipText(lastF)+' (flip '+(lastF.res.length>1?'set ':'')+lastF.n+')';}
- drawAll();
+ drawLast();drawAll();
 };
 
 /* ---- LOREM ---- */
@@ -9532,13 +9615,14 @@ TOOL_FN.lorem=function(el){
  <label class="lbl" for="loFmt">Output roop</label>
  <select class="ti" id="loFmt"><option value="plain">Saada text</option><option value="html">HTML (&lt;p&gt; / &lt;ul&gt;&lt;li&gt;)</option><option value="md">Markdown</option><option value="json">JSON list</option></select>
  <label class="lbl" for="loSeed">Seed (optional) — wahi seed = wahi text dobara</label>
- <input class="ti" id="loSeed" type="text" placeholder="jaise: mera-project-1 (khaali = har baar naya random)"/>
+ <input class="ti" id="loSeed" type="text" maxlength="60" placeholder="jaise: mera-project-1 (khaali = har baar naya random)"/>
  <label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="loStart" checked/> <span id="loStartLbl">"Lorem ipsum dolor sit amet…" se shuru karo</span></label>
  <div class="btnrow"><button class="btn btn-brand" onclick="loGo()">Generate Karo</button>
- <button class="btn btn-ghost" onclick="loCopy()">Copy Karo</button>
- <button class="btn btn-ghost" onclick="loDl()">Download</button>
+ <button class="btn btn-ghost" id="loCopy" onclick="loCopy()" disabled>Copy Karo</button>
+ <button class="btn btn-ghost" id="loDl" onclick="loDl()" disabled>Download</button>
  <button class="btn btn-ghost" id="loEx" onclick="loExample()">Udaharan</button>
- <button class="btn btn-ghost" id="loClr" onclick="loClear()">Saaf Karo</button></div>
+ <button class="btn btn-ghost" id="loClr" onclick="loClear()">Saaf Karo</button>
+ <button class="btn btn-ghost" id="loUndo" type="button" disabled>Undo — purana wapas</button></div>
  <p id="loStats" aria-live="polite" style="font-weight:600;margin:8px 0"></p>
  <p id="loWarn" aria-live="polite" style="margin:4px 0"></p>
  <label class="lbl" for="loOut">Output</label>
@@ -9556,23 +9640,24 @@ TOOL_FN.lorem=function(el){
  const st={loaded:false};
  if(!st.loaded){st.loaded=true;try{const sv=JSON.parse(sessionStorage.getItem('loState')||'null');if(sv){if(LIM[sv.mode])$('loMode').value=sv.mode;if(typeof sv.n==='string'&&sv.n)$('loN').value=sv.n;if(POOL[sv.lang])$('loLang').value=sv.lang;if(LEN[sv.len])$('loLen').value=sv.len;if(['auto','3','5','8'].includes(sv.per))$('loPer').value=sv.per;if(['plain','html','md','json'].includes(sv.fmt))$('loFmt').value=sv.fmt;if(typeof sv.seed==='string')$('loSeed').value=sv.seed.slice(0,60);if(typeof sv.start==='boolean')$('loStart').checked=sv.start;}}catch(e){}}
  const save=()=>{try{sessionStorage.setItem('loState',JSON.stringify({mode:$('loMode').value,n:$('loN').value,lang:$('loLang').value,len:$('loLen').value,per:$('loPer').value,fmt:$('loFmt').value,seed:$('loSeed').value.slice(0,60),start:$('loStart').checked}));}catch(e){}};
- const key=()=>[$('loMode').value,$('loN').value.trim(),$('loLang').value,$('loLen').value,$('loPer').value,$('loFmt').value,$('loSeed').value.trim(),$('loStart').checked].join('|');
+ const key=()=>{const m=$('loMode').value;return[m,$('loN').value.trim(),$('loLang').value,m==='words'?'madhyam':$('loLen').value,m==='para'?$('loPer').value:'auto',$('loFmt').value,$('loSeed').value.trim(),$('loStart').checked].join('|');};
  const syncLbl=()=>{$('loNLbl').textContent=LBL[$('loMode').value];$('loStartLbl').textContent='"'+POOL[$('loLang').value].start.split(',')[0]+'…" se shuru karo';};
  /* Seed se repeatable random (mulberry32); seed khaali ho to Math.random. */
  const rng=seed=>{if(!seed)return Math.random;let h=2166136261;for(let i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619);}let a=h>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};};
+ const loFail=msg=>{$('loCopy').disabled=true;$('loDl').disabled=true;$('loWarn').textContent=msg;toast(msg);return false;};
  window.loGo=function(){
   const mode=$('loMode').value,lang=$('loLang').value,pool=POOL[lang];
   const rawIn=$('loN').value.trim();
   const raw=rawIn.replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d));
-  if(!rawIn){toast('Sankhya khaali hai — '+LBL[mode]);return false;}
-  if(/^-/.test(raw)){toast('Sankhya negative nahi ho sakti — 1 ya usse zyada likho');return false;}
-  if(/^\d+\.\d+$/.test(raw)||/^\d+\.$/.test(raw)){toast('Dashamlav (decimal) nahi chalega — poori sankhya likho, jaise 3');return false;}
-  if(/^\d+e[+-]?\d+$/i.test(raw)){toast('Scientific roop (1e3 jaisa) nahi chalega — poori sankhya ankon mein likho');return false;}
-  if(!/^\d+$/.test(raw)){toast('Sankhya sirf ankon mein likho — jaise 3 ya ३, akshar ya nishan nahi');return false;}
+  if(!rawIn){return loFail('Sankhya khaali hai — '+LBL[mode] );}
+  if(/^-/.test(raw)){return loFail('Sankhya negative nahi ho sakti — 1 ya usse zyada likho' );}
+  if(/^\d+\.\d+$/.test(raw)||/^\d+\.$/.test(raw)){return loFail('Dashamlav (decimal) nahi chalega — poori sankhya likho, jaise 3' );}
+  if(/^\d+e[+-]?\d+$/i.test(raw)){return loFail('Scientific roop (1e3 jaisa) nahi chalega — poori sankhya ankon mein likho' );}
+  if(!/^\d+$/.test(raw)){return loFail('Sankhya sirf ankon mein likho — jaise 3 ya ३, akshar ya nishan nahi' );}
   const n=+raw;
-  if(n===0){toast('Zero se kuch nahi banega — kam se kam '+(mode==='chars'?'10 akshar':'1')+' likho');return false;}
-  if(mode==='chars'&&n<10){toast('Exact akshar kam se kam 10 rakho, taaki vakya jaisa lage');return false;}
-  if(n>LIM[mode]){toast('Hadd se zyada hai — '+LBL[mode]);return false;}
+  if(n===0){return loFail('Zero se kuch nahi banega — kam se kam '+(mode==='chars'?'10 akshar':'1')+' likho' );}
+  if(mode==='chars'&&n<10){return loFail('Exact akshar kam se kam 10 rakho, taaki vakya jaisa lage' );}
+  if(n>LIM[mode]){return loFail('Hadd se zyada hai — '+LBL[mode] );}
   const rand=rng($('loSeed').value.trim());
   const pickW=prev=>{let w;do{w=pool.words[Math.floor(rand()*pool.words.length)];}while(w===prev);return w;};
   const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -9604,7 +9689,7 @@ TOOL_FN.lorem=function(el){
    let txt=$('loStart').checked?pool.start+' ':'';
    while(txt.length<n+60)txt+=sentence()+' ';
    txt=txt.slice(0,n-1).replace(/[\s,]+$/,'');
-   while(txt.length<n-1)txt+='a';
+   while(txt.length<n-1)txt+=(lang==='hindi'?'अ':'a');
    txt+=ender;
    units=[txt];
    warns.push('Exact ginti saada (plain) text ki hai — HTML/Markdown/JSON roop mein tag/nishan extra judenge. Aakhiri shabd kata hua ho sakta hai, kyunki ginti exact rakhni thi.');
@@ -9629,6 +9714,7 @@ TOOL_FN.lorem=function(el){
   if(mode==='words'&&wc!==n)warns.push('Shabd ginti '+wc+' aayi hai, '+n+' maangi thi — kuch gadbad hui, dobara Generate karo.');
   if(n>=LIM[mode])warns.push('Ye is mode ki sabse badi hadd hai — isse zyada chahiye to do baar bana kar jod lo.');
   $('loWarn').textContent=warns.join(' ');
+  $('loCopy').disabled=false;$('loDl').disabled=false;
   return true;};
  /* Copy/Download hamesha current setting ka text dete hain — setting badal kar purana text nahi jayega. */
  const fresh=()=>{if(loKey!==key()||!$('loOut').value.trim())return loGo();return true;};
@@ -9636,17 +9722,39 @@ TOOL_FN.lorem=function(el){
  window.loDl=function(){if(!fresh())return;const fmt=$('loFmt').value;
   const ext=fmt==='html'?'html':fmt==='md'?'md':fmt==='json'?'json':'txt';
   download('dummy-text.'+ext,$('loOut').value+'\n',fmt==='html'?'text/html':fmt==='json'?'application/json':'text/plain');};
+ let undoSnap=null,focusSnap=null,focusUsed=false;
+ const snap=()=>({mode:$('loMode').value,n:$('loN').value,lang:$('loLang').value,len:$('loLen').value,per:$('loPer').value,fmt:$('loFmt').value,seed:$('loSeed').value,start:$('loStart').checked,out:$('loOut').value,stats:$('loStats').textContent,warn:$('loWarn').textContent,loKey:loKey});
+ const takeSnap=()=>{undoSnap=snap();$('loUndo').disabled=false;};
+ const disarm=()=>{const e=$('loEx'),c=$('loClr');delete e.dataset.arm;delete c.dataset.arm;e.textContent='Udaharan';c.textContent='Saaf Karo';};
+ $('loUndo').onclick=()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=undoSnap;undoSnap=null;$('loUndo').disabled=true;disarm();
+  $('loMode').value=u.mode;$('loN').value=u.n;$('loLang').value=u.lang;$('loLen').value=u.len;$('loPer').value=u.per;$('loFmt').value=u.fmt;$('loSeed').value=u.seed;$('loStart').checked=u.start;
+  syncLbl();loKey=u.loKey;$('loOut').value=u.out;$('loStats').textContent=u.stats;$('loWarn').textContent=u.warn;
+  const ok=!!u.out.trim()&&u.loKey===key();$('loCopy').disabled=!ok;$('loDl').disabled=!ok;save();
+  toast('Purani setting aur text wapas aa gaye ✓');};
+ const EXAMPLE={mode:'para',n:'2',lang:'hindi',len:'madhyam',per:'auto',fmt:'plain',seed:'udahaaran-1',start:true};
  window.loExample=function(){const b=$('loEx');
-  if(b.dataset.arm&&Date.now()-+b.dataset.arm<3000){delete b.dataset.arm;b.textContent='Udaharan';
-   $('loMode').value='para';$('loN').value='2';$('loLang').value='hindi';$('loLen').value='madhyam';$('loPer').value='auto';$('loFmt').value='plain';$('loSeed').value='udahaaran-1';$('loStart').checked=true;
-   syncLbl();loGo();toast('Udaharan bhar diya — Hindi dummy, 2 paragraph, seed ke saath');}
-  else{b.dataset.arm=Date.now();b.textContent='Pakka? Udaharan bharun?';setTimeout(()=>{if(b.dataset.arm&&Date.now()-+b.dataset.arm>=3000){delete b.dataset.arm;b.textContent='Udaharan';}},3100);}};
+  const cur=snap();
+  if(cur.mode===EXAMPLE.mode&&cur.n===EXAMPLE.n&&cur.lang===EXAMPLE.lang&&cur.len===EXAMPLE.len&&cur.per===EXAMPLE.per&&cur.fmt===EXAMPLE.fmt&&cur.seed===EXAMPLE.seed&&cur.start===EXAMPLE.start&&cur.out.trim()){toast('Udaharan pehle se bhara hai');return;}
+  if(b.dataset.arm&&Date.now()-+b.dataset.arm<3000){disarm();takeSnap();
+   $('loMode').value=EXAMPLE.mode;$('loN').value=EXAMPLE.n;$('loLang').value=EXAMPLE.lang;$('loLen').value=EXAMPLE.len;$('loPer').value=EXAMPLE.per;$('loFmt').value=EXAMPLE.fmt;$('loSeed').value=EXAMPLE.seed;$('loStart').checked=EXAMPLE.start;
+   syncLbl();loGo();toast('Udaharan bhar diya — Hindi dummy, 2 paragraph, seed ke saath (Undo se purana wapas)');}
+  else{b.dataset.arm=Date.now();b.textContent='Pakka? Udaharan bharun?';setTimeout(()=>{if(b.dataset.arm&&Date.now()-+b.dataset.arm>=3000)disarm();},3100);}};
  window.loClear=function(){const b=$('loClr');
-  if(b.dataset.arm&&Date.now()-+b.dataset.arm<3000){delete b.dataset.arm;b.textContent='Saaf Karo';
+  if(!$('loOut').value.trim()&&!$('loSeed').value){toast('Pehle se saaf hai');return;}
+  if(b.dataset.arm&&Date.now()-+b.dataset.arm<3000){disarm();takeSnap();
    $('loOut').value='';$('loStats').textContent='';$('loWarn').textContent='';$('loSeed').value='';loKey=null;save();
-   $('loOut').placeholder='Saaf ho gaya — "Generate Karo" dabane par naya text banega.';toast('Output saaf ho gaya');}
-  else{b.dataset.arm=Date.now();b.textContent='Pakka saaf karun?';setTimeout(()=>{if(b.dataset.arm&&Date.now()-+b.dataset.arm>=3000){delete b.dataset.arm;b.textContent='Saaf Karo';}},3100);}};
- ['loMode','loN','loLang','loLen','loPer','loFmt','loSeed','loStart'].forEach(id=>$(id).addEventListener('input',()=>{syncLbl();loKey=null;$('loOut').value='';$('loStats').textContent='';$('loWarn').textContent='';$('loOut').placeholder='Setting badal gayi hai — purana text hata diya, "Generate Karo" dobara dabao.';save();}));
+   $('loCopy').disabled=true;$('loDl').disabled=true;
+   $('loOut').placeholder='Saaf ho gaya — "Generate Karo" dabane par naya text banega.';toast('Output saaf ho gaya — galti ho to Undo dabao');}
+  else{b.dataset.arm=Date.now();b.textContent='Pakka saaf karun?';setTimeout(()=>{if(b.dataset.arm&&Date.now()-+b.dataset.arm>=3000)disarm();},3100);}};
+ ['loMode','loN','loLang','loLen','loPer','loFmt','loSeed','loStart'].forEach(id=>{const node=$(id);
+  node.addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});
+  const onEdit=()=>{disarm();
+   /* Jo setting is mode mein kaam ki nahi, use badalne se bana text nahi mit-ta. */
+   if((id==='loPer'&&$('loMode').value!=='para')||(id==='loLen'&&$('loMode').value==='words')){save();return;}
+   if(focusSnap&&!focusUsed&&JSON.stringify(snap())!==JSON.stringify(focusSnap)){undoSnap=focusSnap;$('loUndo').disabled=false;focusUsed=true;}
+   syncLbl();loKey=null;$('loOut').value='';$('loStats').textContent='';$('loWarn').textContent='';$('loCopy').disabled=true;$('loDl').disabled=true;$('loOut').placeholder='Setting badal gayi hai — purana text hata diya, "Generate Karo" dobara dabao (Undo se purana wapas).';save();};
+  node.addEventListener('input',onEdit);node.addEventListener('change',onEdit);});
  syncLbl();
  loGo();
 };
@@ -10346,6 +10454,7 @@ TOOL_FN.hackathon=function(el){
   'Event ke baad ka plan: GitHub par code saaf karke demo video ke saath rakho'
  ];
  const ROLES={
+  1:['Solo — backend, frontend/UI aur presenter teeno tum; scope ekdum chhota rakho aur ready boilerplate (login/dashboard/database) pehle se rakho, warna demo adhoora reh jayega'],
   2:['Coder 1 — backend + data','Coder 2 — frontend/UI + presenter (pitch bhi yahi sambhale)'],
   3:['Coder 1 — backend + data','Coder 2 — frontend/UI','Presenter + tester — pitch, demo aur galti pakadna'],
   4:['Coder 1 — backend','Coder 2 — frontend/UI','Coder 3 — feature + testing','Presenter — pitch, demo aur sawalon ke jawab'],
@@ -10354,8 +10463,9 @@ TOOL_FN.hackathon=function(el){
  };
  const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
  const st=window._hkState||(window._hkState={month:0,filter:'sab',search:'',sort:'nazdeek',saved:{},checks:{},team:4});
- if(!st._loaded){st._loaded=true;try{const sv=JSON.parse(sessionStorage.getItem('hkState')||'null');if(sv){st.month=+sv.month||0;st.filter=sv.filter||'sab';st.search=sv.search||'';st.sort=sv.sort||'nazdeek';st.saved=sv.saved||{};st.checks=sv.checks||{};st.team=+sv.team||4;}}catch(e){}}
+ if(!st._loaded){st._loaded=true;try{const sv=JSON.parse(sessionStorage.getItem('hkState')||'null');if(sv&&typeof sv==='object'){st.month=Number.isInteger(+sv.month)&&+sv.month>=0&&+sv.month<=12?+sv.month:0;st.filter=['sab','now','soon','saal','saved'].includes(sv.filter)?sv.filter:'sab';st.search=typeof sv.search==='string'?sv.search.slice(0,80):'';st.sort=['nazdeek','naam'].includes(sv.sort)?sv.sort:'nazdeek';st.saved={};if(sv.saved&&typeof sv.saved==='object'&&!Array.isArray(sv.saved))H.forEach(h=>{if(sv.saved[h.id])st.saved[h.id]=1;});st.checks={};if(sv.checks&&typeof sv.checks==='object'&&!Array.isArray(sv.checks))CHECKS.forEach((c,i)=>{if(sv.checks[i])st.checks[i]=1;});st.team=+sv.team||4;}}catch(e){}}
  if(!ROLES[st.team])st.team=4;
+ if(typeof st.search!=='string')st.search='';
  const save=()=>{try{sessionStorage.setItem('hkState',JSON.stringify({month:st.month,filter:st.filter,search:st.search,sort:st.sort,saved:st.saved,checks:st.checks,team:st.team}));}catch(e){}};
  const effMonth=()=>st.month>=1&&st.month<=12?st.month:new Date().getMonth()+1;
  const status=(h,m)=>{
@@ -10371,7 +10481,7 @@ TOOL_FN.hackathon=function(el){
   else if(st.filter==='soon')a=a.filter(x=>x.s.key==='soon'&&x.s.dist<=3);
   else if(st.filter==='saal')a=a.filter(x=>x.s.key==='saal');
   else if(st.filter==='saved')a=a.filter(x=>st.saved[x.h.id]);
-  if(q)a=a.filter(x=>(x.h.name+' '+x.h.tag+' '+x.h.level+' '+x.h.skills.join(' ')+' '+x.h.desc+' '+x.h.prep).toLowerCase().includes(q));
+  if(q){const terms=q.split(/\s+/);a=a.filter(x=>{const hay=(x.h.name+' '+x.h.tag+' '+x.h.season+' '+x.h.team+' '+x.h.level+' '+x.h.skills.join(' ')+' '+x.h.desc+' '+x.h.prep).toLowerCase();return terms.every(t=>hay.includes(t));});}
   if(st.sort==='naam')a.sort((x,y)=>x.h.name.localeCompare(y.h.name));
   else a.sort((x,y)=>(x.s.dist-y.s.dist)||x.h.name.localeCompare(y.h.name));
   return a;
@@ -10382,26 +10492,41 @@ TOOL_FN.hackathon=function(el){
  <div class="frow">
   <div class="field"><label for="hkMonth">Kis mahine ke hisaab se dekho</label><select class="ti" id="hkMonth"><option value="0">Aaj ka mahina (auto)</option>${MONTHS.map((mn,i)=>`<option value="${i+1}">${mn}</option>`).join('')}</select></div>
   <div class="field"><label for="hkSort">Kram (sort)</label><select class="ti" id="hkSort"><option value="nazdeek">Season nazdeek pehle</option><option value="naam">Naam ke kram mein</option></select></div>
-  <div class="field"><label for="hkSearch">Khojo (naam, skill, robotics…)</label><input class="ti" id="hkSearch" autocomplete="off" placeholder="jaise robotics, DSA, pitch"/></div>
+  <div class="field"><label for="hkSearch">Khojo (naam, skill, robotics…)</label><input class="ti" id="hkSearch" autocomplete="off" maxlength="80" placeholder="jaise robotics pitch (dono shabd milne chahiye)"/></div>
  </div>
  <div class="modechips" id="hkFilters" role="group" aria-label="Hackathon filter" style="justify-content:flex-start;margin-top:12px">
   ${[['sab','Saare'],['now','Is mahine season'],['soon','Agle 3 mahine mein shuru'],['saal','Saal bhar / date fix nahi'],['saved','Meri list']].map(f=>`<button type="button" data-hkfilter="${f[0]}" aria-pressed="false">${f[1]}</button>`).join('')}
  </div>
  <p id="hkSummary" aria-live="polite" style="color:var(--muted);font-weight:700"></p>
  <div id="hkList"></div>
- <div class="btnrow"><button class="btn btn-ghost" id="hkCopy" type="button">Dikh Rahi List Copy Karo</button></div>
+ <div class="btnrow"><button class="btn btn-ghost" id="hkCopy" type="button">Dikh Rahi List Copy Karo</button><button class="btn btn-ghost" id="hkDl" type="button">List .txt Download</button><button class="btn btn-ghost" id="hkClearSaved" type="button">Meri List Saaf Karo</button><button class="btn btn-ghost hkUndoBtn" type="button" disabled>Undo</button></div>
  <div class="lbl">Team Role Plan</div>
  <div class="frow">
-  <div class="field"><label for="hkTeam">Team mein kitne log hain</label><select class="ti" id="hkTeam">${[2,3,4,5,6].map(n=>`<option value="${n}">${n} log</option>`).join('')}</select></div>
+  <div class="field"><label for="hkTeam">Team mein kitne log hain</label><select class="ti" id="hkTeam">${[1,2,3,4,5,6].map(n=>`<option value="${n}">${n===1?'1 log (solo)':n+' log'}</option>`).join('')}</select></div>
  </div>
  <div class="result" id="hkRoles" style="display:block"></div>
- <div class="btnrow"><button class="btn btn-ghost" id="hkCopyTeam" type="button">Team Plan Copy Karo</button></div>
+ <div class="btnrow"><button class="btn btn-ghost" id="hkCopyTeam" type="button">Team Plan Copy Karo</button><button class="btn btn-ghost" id="hkDlTeam" type="button">Team Plan .txt Download</button></div>
  <div class="lbl">Team Taiyaari Checklist</div>
  <div role="progressbar" id="hkBar" aria-label="Checklist taiyaari" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:10px;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;overflow:hidden"><div id="hkBarFill" style="height:100%;width:0%;background:var(--brand)"></div></div>
  <p id="hkProg" aria-live="polite" style="color:var(--muted);font-weight:700;margin-top:6px"></p>
  <div id="hkChecks"></div>
- <div class="btnrow"><button class="btn btn-ghost" id="hkCopyLeft" type="button">Baaki Kaam Copy Karo</button><button class="btn btn-ghost" id="hkReset" type="button">Checklist Saaf Karo</button></div>
- <p style="color:var(--muted);font-size:.85rem;font-weight:600">Meri list aur checklist is browser session mein bachte hain — server par kuch nahi jata.</p>`;
+ <div class="btnrow"><button class="btn btn-ghost" id="hkCopyLeft" type="button">Baaki Kaam Copy Karo</button><button class="btn btn-ghost" id="hkDlLeft" type="button">Baaki Kaam .txt Download</button><button class="btn btn-ghost" id="hkReset" type="button">Checklist Saaf Karo</button><button class="btn btn-ghost hkUndoBtn" type="button" disabled>Undo</button></div>
+ <p style="color:var(--muted);font-size:.85rem;font-weight:600">Meri list aur checklist is browser session mein bachte hain — server par kuch nahi jata. Meri list se hatana, meri list/checklist saaf karna ya khoj/filter saaf karna galti se ho jaye to Undo se wapas mil jayega (saaf ke baad jode naye nishan bhi bache rehte hain). Copy/download hamesha abhi dikh rahi list/current hisaab ka hota hai — dikh rahi list khaali ho to list wale button band rehte hain.</p>`;
+ /* Undo sirf wahi hissa wapas lata hai jo badla tha; saaf ke baad jode
+    naye nishan merge hokar bache rehte hain. */
+ let undoSnap=null,resetArmAt=0,savedArmAt=0;
+ const syncUndo=()=>{el.querySelectorAll('.hkUndoBtn').forEach(b=>b.disabled=!undoSnap);};
+ const disarmReset=()=>{resetArmAt=0;const b=$('hkReset');if(b)b.textContent='Checklist Saaf Karo';};
+ const disarmSaved=()=>{savedArmAt=0;const b=$('hkClearSaved');if(b)b.textContent='Meri List Saaf Karo';};
+ const FILTER_LBL={sab:'Saare',now:'Is mahine season',soon:'Agle 3 mahine mein shuru',saal:'Saal bhar / date fix nahi',saved:'Meri list'};
+ const listText=()=>{const a=list();if(!a.length)return '';
+  return 'Hackathon Radar ('+MONTHS[effMonth()-1]+' ke hisaab se, filter: '+FILTER_LBL[st.filter]+(st.search.trim()?', khoj: "'+st.search.trim()+'"':'')+') — aam season, exact date official site par confirm karo\n'+
+  a.map((x,i)=>(i+1)+'. '+x.h.name+(st.saved[x.h.id]?' [Meri list mein hai]':'')+' — '+x.s.label+' · '+x.h.season+'\n   '+x.h.tag+'\n   '+x.h.desc+'\n   Team: '+x.h.team+'\n   Kiske liye: '+x.h.level+'\n   Skills: '+x.h.skills.join(' · ')+'\n   Taiyaari: '+x.h.prep).join('\n')+
+  '\nNote: ye aam season hain, live date nahi — registration se pehle official website par date aur team-size rule confirm karo.';};
+ const teamText=()=>{const done=CHECKS.filter((c,i)=>st.checks[i]).length;
+  return 'Hackathon team plan ('+(st.team===1?'1 log, solo':st.team+' log')+') — AKTU Student Hub\n'+ROLES[st.team].map((r,i)=>(i+1)+'. '+r).join('\n')+'\nTaiyaari checklist: '+done+'/'+CHECKS.length+' ho gaya\nNote: team size ka official rule pehle pakka karo (jaise SIH mein 6), ye baant sirf sujhaav hai.';};
+ const leftText=()=>{const left=CHECKS.filter((c,i)=>!st.checks[i]),done=CHECKS.filter((c,i)=>st.checks[i]);
+  return 'Hackathon taiyaari — '+done.length+'/'+CHECKS.length+' ho gaya'+(left.length?'\nBaaki kaam ('+left.length+'):\n'+left.map((c,i)=>(i+1)+'. '+c).join('\n'):'\nBaaki kuch nahi — checklist poori hai 🎉')+(done.length?'\nHo gaya ('+done.length+'):\n'+done.map((c,i)=>(i+1)+'. '+c).join('\n'):'');};
  const draw=()=>{
   save();
   const m=effMonth(),a=list();
@@ -10410,7 +10535,8 @@ TOOL_FN.hackathon=function(el){
   el.querySelectorAll('[data-hkfilter]').forEach(b=>{const on=b.dataset.hkfilter===st.filter;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   const nowCount=H.filter(h=>status(h,m).key==='now').length;
   const savedCount=H.filter(h=>st.saved[h.id]).length;
-  $('hkSummary').textContent=MONTHS[m-1]+' ke hisaab se: '+a.length+' hackathon dikh rahe hain · is mahine aam season wale '+nowCount+' · meri list mein '+savedCount;
+  $('hkSummary').textContent=MONTHS[m-1]+' ke hisaab se: '+a.length+' hackathon dikh rahe hain · is mahine aam season wale '+nowCount+' · meri list mein '+savedCount+(st.search.trim()?' · khoj: "'+st.search.trim()+'"':'');
+  $('hkCopy').disabled=!a.length;$('hkDl').disabled=!a.length;$('hkClearSaved').disabled=!savedCount;syncUndo();
   $('hkList').innerHTML=a.length?a.map(x=>{
    const h=x.h,saved=!!st.saved[h.id];
    return `<div style="background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:15px 17px;margin-top:11px">
@@ -10420,35 +10546,46 @@ TOOL_FN.hackathon=function(el){
    <p style="color:var(--ink2);font-size:.9rem;margin-top:7px"><b>Team:</b> ${esc(h.team)}<br/><b>Kiske liye:</b> ${esc(h.level)}<br/><b>Skills:</b> ${esc(h.skills.join(' · '))}<br/><b>Taiyaari focus:</b> ${esc(h.prep)}</p>
    <div class="btnrow" style="margin-top:10px"><button class="btn btn-ghost btn-sm" type="button" data-hksave="${h.id}" aria-pressed="${saved}">${saved?'✓ Meri List Mein Hai — Hatao':'Meri List Mein Rakho'}</button></div></div>`;
   }).join(''):`<div class="result" style="display:block">${st.filter==='saved'&&!st.search.trim()?'Meri list khaali hai — kisi hackathon par "Meri List Mein Rakho" dabao.':'Is khoj/filter par koi hackathon nahi mila — shabd ya filter badal kar dekho.'}<div class="btnrow"><button class="btn btn-ghost" id="hkClearFilter" type="button">Khoj/Filter Saaf Karo</button></div></div>`;
-  $('hkList').querySelectorAll('[data-hksave]').forEach(b=>b.onclick=()=>{const id=b.dataset.hksave;if(st.saved[id])delete st.saved[id];else st.saved[id]=1;draw();const nb=$('hkList').querySelector('[data-hksave="'+id+'"]');if(nb)nb.focus();});
-  const cf=$('hkClearFilter');if(cf)cf.onclick=()=>{st.search='';st.filter='sab';draw();};
-  $('hkRoles').innerHTML='<b>'+st.team+' logon ki team — bhoomika baant:</b><br/>'+ROLES[st.team].map((r,i)=>(i+1)+'. '+esc(r)).join('<br/>')+'<br/><span style="color:var(--muted)">Note: kuch event mein team size fix hota hai (jaise SIH mein 6) — official rule pehle pakka karo, ye baant sirf sujhaav hai.</span>';
+  $('hkList').querySelectorAll('[data-hksave]').forEach(b=>b.onclick=()=>{const id=b.dataset.hksave;disarmSaved();if(st.saved[id]){undoSnap={kind:'saved',saved:Object.assign({},st.saved)};delete st.saved[id];draw();toast('Meri list se hat gaya — galti hui ho to Undo dabao');}else{st.saved[id]=1;draw();}const nb=$('hkList').querySelector('[data-hksave="'+id+'"]');if(nb)nb.focus();});
+  const cf=$('hkClearFilter');if(cf)cf.onclick=()=>{undoSnap={kind:'filter',search:st.search,filter:st.filter};st.search='';st.filter='sab';draw();toast('Khoj/filter saaf ho gaya — Undo se wapas milega');const sb=$('hkSearch');if(sb)sb.focus();};
+  $('hkRoles').innerHTML='<b>'+(st.team===1?'Solo (1 log) — bhoomika baant:':st.team+' logon ki team — bhoomika baant:')+'</b><br/>'+ROLES[st.team].map((r,i)=>(i+1)+'. '+esc(r)).join('<br/>')+'<br/><span style="color:var(--muted)">Note: kuch event mein team size fix hota hai (jaise SIH mein 6) — official rule pehle pakka karo, ye baant sirf sujhaav hai.</span>';
   const done=CHECKS.filter((c,i)=>st.checks[i]).length;
   const pct=Math.round(done/CHECKS.length*100);
   $('hkBar').setAttribute('aria-valuenow',String(pct));$('hkBarFill').style.width=pct+'%';
   $('hkProg').textContent='Taiyaari: '+done+'/'+CHECKS.length+' ho gaya ('+pct+'%)'+(done===CHECKS.length?' — poori checklist taiyaar!':' · baaki '+(CHECKS.length-done));
   $('hkChecks').innerHTML=CHECKS.map((c,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;margin-top:8px;font-weight:600;cursor:pointer"><input type="checkbox" data-hkcheck="${i}" ${st.checks[i]?'checked':''} style="width:20px;height:20px;flex:none;margin-top:1px"/><span>${esc(c)}</span></label>`).join('');
-  $('hkChecks').querySelectorAll('[data-hkcheck]').forEach(cb=>cb.onchange=()=>{const i=cb.dataset.hkcheck;if(cb.checked)st.checks[i]=1;else delete st.checks[i];draw();const nb=$('hkChecks').querySelector('[data-hkcheck="'+i+'"]');if(nb)nb.focus();});
+  $('hkChecks').querySelectorAll('[data-hkcheck]').forEach(cb=>cb.onchange=()=>{const i=cb.dataset.hkcheck;disarmReset();if(cb.checked)st.checks[i]=1;else delete st.checks[i];draw();const nb=$('hkChecks').querySelector('[data-hkcheck="'+i+'"]');if(nb)nb.focus();});
  };
  $('hkMonth').onchange=e=>{st.month=+e.target.value;draw();};
  $('hkSort').onchange=e=>{st.sort=e.target.value;draw();};
- $('hkSearch').oninput=e=>{st.search=e.target.value;draw();};
+ $('hkSearch').oninput=e=>{st.search=e.target.value.slice(0,80);draw();};
  $('hkTeam').onchange=e=>{st.team=+e.target.value;draw();};
  el.querySelectorAll('[data-hkfilter]').forEach(b=>b.onclick=()=>{st.filter=b.dataset.hkfilter;draw();});
- $('hkCopy').onclick=()=>{
-  const a=list();if(!a.length){toast('Dikh rahi list khaali hai — pehle khoj/filter badlo');return;}
-  copyText('Hackathon Radar ('+MONTHS[effMonth()-1]+' ke hisaab se, aam season — exact date official site par confirm karo)\n'+a.map((x,i)=>(i+1)+'. '+x.h.name+' — '+x.s.label+' · '+x.h.season+'\n   Team: '+x.h.team+'\n   Taiyaari: '+x.h.prep).join('\n'),'List copy ho gayi ✓');
+ $('hkCopy').onclick=()=>{const t=listText();if(!t){toast('Dikh rahi list khaali hai — pehle khoj/filter badlo');return;}copyText(t,'List copy ho gayi ✓');};
+ $('hkDl').onclick=()=>{const t=listText();if(!t){toast('Dikh rahi list khaali hai — pehle khoj/filter badlo');return;}download('hackathon-radar.txt',t,'text/plain;charset=utf-8');toast('List .txt download ho gayi ✓');};
+ $('hkCopyTeam').onclick=()=>copyText(teamText(),'Team plan copy ho gaya ✓');
+ $('hkDlTeam').onclick=()=>{download('hackathon-team-plan.txt',teamText(),'text/plain;charset=utf-8');toast('Team plan .txt download ho gaya ✓');};
+ $('hkCopyLeft').onclick=()=>copyText(leftText(),'Taiyaari report copy ho gayi ✓');
+ $('hkDlLeft').onclick=()=>{download('hackathon-taiyaari.txt',leftText(),'text/plain;charset=utf-8');toast('Taiyaari report .txt download ho gayi ✓');};
+ el.querySelectorAll('.hkUndoBtn').forEach(b=>b.onclick=()=>{
+  if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=undoSnap;undoSnap=null;disarmReset();disarmSaved();
+  if(u.kind==='saved')st.saved=Object.assign({},u.saved,st.saved);
+  else if(u.kind==='checks')st.checks=Object.assign({},u.checks,st.checks);
+  else if(u.kind==='filter'){st.search=u.search;st.filter=u.filter;}
+  draw();toast('Undo ho gaya — purana wapas aa gaya');
+ });
+ $('hkClearSaved').onclick=()=>{
+  const n=H.filter(h=>st.saved[h.id]).length;
+  if(!n){toast('Meri list pehle se khaali hai');return;}
+  if(Date.now()-savedArmAt>3000){savedArmAt=Date.now();$('hkClearSaved').textContent='Pakka? Meri list ke '+n+' hat jayenge';const btn=$('hkClearSaved');setTimeout(()=>{if(Date.now()-savedArmAt>=3000&&$('hkClearSaved')===btn)disarmSaved();},3100);toast('Ek baar phir dabao to meri list saaf hogi (Undo se wapas milegi)');return;}
+  disarmSaved();undoSnap={kind:'saved',saved:Object.assign({},st.saved)};st.saved={};draw();toast('Meri list saaf ho gayi — galti hui ho to Undo dabao');
  };
- $('hkCopyTeam').onclick=()=>copyText('Hackathon team plan ('+st.team+' log) — AKTU Student Hub\n'+ROLES[st.team].map((r,i)=>(i+1)+'. '+r).join('\n')+'\nNote: team size ka official rule pehle pakka karo.','Team plan copy ho gaya ✓');
- $('hkCopyLeft').onclick=()=>{
-  const left=CHECKS.filter((c,i)=>!st.checks[i]);
-  if(!left.length){toast('Checklist poori hai — baaki kuch nahi 🎉');return;}
-  copyText('Hackathon taiyaari — baaki kaam ('+left.length+'):\n'+left.map((c,i)=>(i+1)+'. '+c).join('\n'),'Baaki kaam copy ho gaya ✓');
- };
- let resetArm=false;
  $('hkReset').onclick=()=>{
-  if(!resetArm){resetArm=true;$('hkReset').textContent='Pakka? Checklist ke nishan hat jayenge';setTimeout(()=>{resetArm=false;if($('hkReset'))$('hkReset').textContent='Checklist Saaf Karo';},3000);return;}
-  resetArm=false;$('hkReset').textContent='Checklist Saaf Karo';st.checks={};draw();toast('Checklist saaf ho gayi');
+  const n=CHECKS.filter((c,i)=>st.checks[i]).length;
+  if(!n){toast('Checklist pehle se saaf hai — koi nishan nahi hai');return;}
+  if(Date.now()-resetArmAt>3000){resetArmAt=Date.now();$('hkReset').textContent='Pakka? Checklist ke '+n+' nishan hat jayenge';const btn=$('hkReset');setTimeout(()=>{if(Date.now()-resetArmAt>=3000&&$('hkReset')===btn)disarmReset();},3100);toast('Ek baar phir dabao to checklist saaf hogi (Undo se wapas milegi)');return;}
+  disarmReset();undoSnap={kind:'checks',checks:Object.assign({},st.checks)};st.checks={};draw();toast('Checklist saaf ho gayi — galti hui ho to Undo dabao');
  };
  draw();
 };
@@ -12036,9 +12173,10 @@ TOOL_FN.diff=function(el){
 
 /* ---- JSON <-> CSV ---- */
 TOOL_FN.jsoncsv=function(el){
+ const JC_EX='[{"name":"Aman","branch":"CSE","cgpa":8.4},{"name":"Priya","branch":"ECE","cgpa":9.1}]';
  el.innerHTML=`
  <label class="lbl" for="jcIn">Input</label>
- <textarea class="ta mono" id="jcIn" style="min-height:140px;font-size:.88rem" autocapitalize="off" autocorrect="off" spellcheck="false">[{"name":"Aman","branch":"CSE","cgpa":8.4},{"name":"Priya","branch":"ECE","cgpa":9.1}]</textarea>
+ <textarea class="ta mono" id="jcIn" style="min-height:140px;font-size:.88rem" autocapitalize="off" autocorrect="off" spellcheck="false">${JC_EX}</textarea>
  <div class="grid2">
   <div class="field"><label for="jcDelim">Alag karne wala nishaan (delimiter)</label><select class="ti" id="jcDelim"><option value="auto" selected>Auto pehchano (CSV padhte waqt)</option><option value=",">Comma , (aam CSV)</option><option value=";">Semicolon ; (kuch Excel)</option><option value="tab">Tab (Excel/Sheets se paste)</option><option value="|">Pipe |</option></select></div>
   <div class="field"><label class="chk" for="jcTypes" style="margin-top:26px"><input type="checkbox" id="jcTypes"/> CSV → JSON mein number/true/false/null pehchano</label></div>
@@ -12050,16 +12188,31 @@ TOOL_FN.jsoncsv=function(el){
   <button class="btn btn-ghost" id="jcToJson">CSV → JSON</button>
   <button class="btn btn-ghost" id="jcSwap">Output ⇅ Input</button>
   <button class="btn btn-ghost" id="jcCopy">Output Copy Karo</button>
+  <button class="btn btn-ghost" id="jcDl">Output Download Karo</button>
+ </div>
+ <div class="btnrow">
+  <button class="btn btn-ghost" id="jcFileBtn">.json/.csv File Kholo</button>
+  <input type="file" id="jcFile" accept=".json,.csv,.tsv,.txt,application/json,text/csv,text/tab-separated-values,text/plain" style="display:none"/>
+  <button class="btn btn-ghost" id="jcExample">Udaharan Bharo</button>
+  <button class="btn btn-ghost" id="jcClear">Saaf Karo</button>
+  <button class="btn btn-ghost" id="jcUndo" disabled>Undo</button>
  </div>
  <label class="lbl" for="jcOut">Output</label>
  <textarea class="ta mono" id="jcOut" style="min-height:140px;font-size:.88rem" readonly placeholder="Result yaha aayega…"></textarea>
  <div class="result" id="jcStats" aria-live="polite" style="display:block">Convert karne par rows/columns ki ginti yaha dikhegi.</div>
- <div class="btnrow"><button class="btn btn-ghost" id="jcDl">Output Download Karo</button></div>
- <p class="note">CSV → JSON mein bina tick ke saari values text rehti hain (number bhi). Tick lagane par bhi aage zero wala number (jaise roll no 00123), bahut bada number aur date text hi rehte hain, taaki data bigde nahi; khaali cell khaali text ("") rehta hai, null nahi banta. JSON → CSV mein nested object/array bina tick ke apne JSON text ke roop mein cell mein jata hai; tick lagane par nested object ke alag column bante hain, array phir bhi JSON text rehta hai. CSV download mein Excel ke liye shuru mein BOM judta hai taaki Hindi naam sahi khulein — copy mein nahi judta.</p>`;
- let ext='csv',jcLastIn=null,jcLastMode=null;
+ <p class="note">CSV → JSON mein bina tick ke saari values text rehti hain (number bhi). Tick lagane par bhi aage zero wala number (jaise roll no 00123), bahut bada number aur date text hi rehte hain, taaki data bigde nahi; khaali cell khaali text ("") rehta hai, null nahi banta. JSON → CSV mein nested object/array bina tick ke apne JSON text ke roop mein cell mein jata hai; tick lagane par nested object ke alag column bante hain, array phir bhi JSON text rehta hai. CSV download mein Excel ke liye shuru mein BOM judta hai taaki Hindi naam sahi khulein — copy mein nahi judta. Input ya setting badalte hi aakhri disha mein output apne aap fresh banta hai; galat/khaali input par copy/download/swap button band rehte hain. .json/.csv/.tsv/.txt file kholo ya box par kheench kar chhodo — disha file se apne aap pehchani jayegi. Udaharan, Saaf, Output-ko-Input, file kholne ya haath se badalne par purana input/setting/output Undo se wapas mil jayega; Saaf do-tap hai. Input aur setting sirf isi browser session mein bachte hain, server par kuch nahi jata.</p>`;
+ let ext='csv',jcLastIn=null,jcLastMode=null,jcOk=false,jcLastSig=null;
+ let jcUndoSnap=null,jcFocusSnap=null,jcArmClear=0,jcArmEx=0;
  const MAXC=500000,MAXR=20000,MAXCOL=200;
  const delimName=d=>d===','?'comma (,)':d===';'?'semicolon (;)':d==='\t'?'tab':'pipe (|)';
  const chosenDelim=()=>{const v=$('jcDelim').value;return v==='tab'?'\t':v;};
+ const jcSig=mode=>JSON.stringify([mode,$('jcIn').value,$('jcDelim').value,$('jcTypes').checked,$('jcFlat').checked,$('jcSafe').checked]);
+ const jcSnap=()=>({input:$('jcIn').value,delim:$('jcDelim').value,types:$('jcTypes').checked,flat:$('jcFlat').checked,safe:$('jcSafe').checked,output:$('jcOut').value,stats:$('jcStats').textContent,ext:ext,lastIn:jcLastIn,lastMode:jcLastMode,ok:jcOk,lastSig:jcLastSig});
+ const jcTakeSnap=()=>{jcUndoSnap=jcSnap();$('jcUndo').disabled=false;};
+ const jcResetArms=()=>{jcArmClear=0;jcArmEx=0;$('jcClear').textContent='Saaf Karo';$('jcExample').textContent='Udaharan Bharo';};
+ const jcSetBtns=()=>{$('jcSwap').disabled=!jcOk;$('jcCopy').disabled=!jcOk;$('jcDl').disabled=!jcOk;$('jcUndo').disabled=!jcUndoSnap;};
+ const jcSave=()=>{try{sessionStorage.setItem('jcState',JSON.stringify({input:$('jcIn').value.length<=100000?$('jcIn').value:'',delim:$('jcDelim').value,types:$('jcTypes').checked,flat:$('jcFlat').checked,safe:$('jcSafe').checked,lastMode:jcLastMode}));}catch(e){}};
+ const jcFail=(msg,quiet)=>{jcOk=false;jcLastSig=null;$('jcOut').value='';$('jcStats').textContent=msg;jcSetBtns();if(!quiet)toast(msg);return false;};
  const csvCell=(v,delim)=>{
   const isStr=typeof v==='string';
   v=v===null||v===undefined?'':typeof v==='object'?JSON.stringify(v):String(v);
@@ -12080,45 +12233,45 @@ TOOL_FN.jsoncsv=function(el){
   }
   return out;
  };
- const jcToCsvFn=()=>{
+ const jcToCsvFn=quiet=>{
   const raw=$('jcIn').value;
-  if(!raw.trim()){toast('Input khaali hai — pehle JSON daalo');return false;}
-  if(raw.length>MAXC){toast('Input bahut bada hai — 5,00,000 akshar tak hi chalega');return false;}
+  if(!raw.trim())return jcFail('Input khaali hai — pehle JSON daalo',quiet);
+  if(raw.length>MAXC)return jcFail('Input bahut bada hai — 5,00,000 akshar tak hi chalega',quiet);
   let data;
   try{data=JSON.parse(raw);}catch(e){
    let hint='';
    if(/,\s*[\]}]/.test(raw))hint=' — aakhri item ke baad wala extra comma (trailing comma) hatao';
    else if(/'/.test(raw))hint=' — JSON mein single quote nahi, double quote " lagta hai';
    else if(/\/\/|\/\*/.test(raw))hint=' — JSON mein comment (//) nahi chalta';
-   toast('Invalid JSON: '+e.message+hint);return false;
+   return jcFail('Invalid JSON: '+e.message+hint,quiet);
   }
   let arr,wrapNote='';
   if(Array.isArray(data))arr=data;
   else if(data&&typeof data==='object'){arr=[data];wrapNote='Ek hi object mila, use ek row bana diya. ';}
-  else{toast('JSON ek array of objects ya ek object hona chahiye — sirf number/text se CSV nahi banta');return false;}
-  if(!arr.length){toast('JSON array khaali hai — kam se kam ek object chahiye');return false;}
-  if(arr.length>MAXR){toast('Bahut zyada rows hain — 20,000 tak hi chalega');return false;}
+  else return jcFail('JSON ek array of objects ya ek object hona chahiye — sirf number/text se CSV nahi banta',quiet);
+  if(!arr.length)return jcFail('JSON array khaali hai — kam se kam ek object chahiye',quiet);
+  if(arr.length>MAXR)return jcFail('Bahut zyada rows hain — 20,000 tak hi chalega',quiet);
   const prim=arr.map(o=>o===null||typeof o!=='object');
-  if(prim.some(Boolean)&&!prim.every(Boolean)){toast('JSON array mein object aur number/text mile hue hain — sab ek jaise rakho');return false;}
+  if(prim.some(Boolean)&&!prim.every(Boolean))return jcFail('JSON array mein object aur number/text mile hue hain — sab ek jaise rakho',quiet);
   let rows;
   try{
    if(prim.every(Boolean))rows=arr.map(v=>({value:v}));
    else if($('jcFlat').checked)rows=arr.map(o=>{if(Array.isArray(o))throw new Error('Array ke andar array hai — CSV ki row object honi chahiye');return flatten(o,'',Object.create(null));});
    else{
-    if(arr.some(o=>Array.isArray(o))){toast('Array ke andar array hai — CSV ki row object honi chahiye');return false;}
+    if(arr.some(o=>Array.isArray(o)))return jcFail('Array ke andar array hai — CSV ki row object honi chahiye',quiet);
     rows=arr;
    }
-  }catch(e){toast(e.message);return false;}
+  }catch(e){return jcFail(e.message,quiet);}
   const keys=[...new Set(rows.flatMap(o=>Object.keys(o)))];
-  if(!keys.length){toast('Objects mein kam se kam ek field chahiye');return false;}
-  if(keys.length>MAXCOL){toast('Bahut zyada columns ban rahe hain — 200 tak hi chalega');return false;}
+  if(!keys.length)return jcFail('Objects mein kam se kam ek field chahiye',quiet);
+  if(keys.length>MAXCOL)return jcFail('Bahut zyada columns ban rahe hain — 200 tak hi chalega',quiet);
   const delim=chosenDelim()==='auto'?',':chosenDelim();
   $('jcOut').value=keys.map(k=>csvCell(k,delim)).join(delim)+'\n'+rows.map(o=>keys.map(k=>csvCell(o[k],delim)).join(delim)).join('\n');
-  ext='csv';jcLastIn=raw;jcLastMode='csv';
+  ext='csv';jcLastIn=raw;jcLastMode='csv';jcOk=true;jcLastSig=jcSig('csv');
   $('jcStats').textContent=wrapNote+rows.length+' rows × '+keys.length+' columns bane, delimiter '+delimName(delim)+'. Jo field kisi row mein nahi tha, woh cell khaali raha.';
+  jcSetBtns();jcSave();
   return true;
  };
- $('jcToCsv').onclick=jcToCsvFn;
  const detectDelim=text=>{
   /* Pehli line mein quote ke bahar wale nishaan gino — quote ke andar wala
      comma/semicolon column nahi todta, isliye woh ginti mein nahi aata. */
@@ -12173,49 +12326,157 @@ TOOL_FN.jsoncsv=function(el){
   }
   return v;
  };
- const jcToJsonFn=()=>{
+ const jcToJsonFn=quiet=>{
   const raw=$('jcIn').value;
-  if(!raw.trim()){toast('Input khaali hai — pehle CSV daalo');return false;}
-  if(raw.length>MAXC){toast('Input bahut bada hai — 5,00,000 akshar tak hi chalega');return false;}
+  if(!raw.trim())return jcFail('Input khaali hai — pehle CSV daalo',quiet);
+  if(raw.length>MAXC)return jcFail('Input bahut bada hai — 5,00,000 akshar tak hi chalega',quiet);
   const delim=chosenDelim()==='auto'?detectDelim(raw):chosenDelim();
   let rows;
-  try{rows=parseCsv(raw,delim);}catch(e){toast(e.message);return false;}
-  if(rows.length<2){toast('CSV mein header + kam se kam ek row chahiye'+(delim!==','?'':' — agar Excel se paste kiya hai to delimiter Auto/Tab par rakho'));return false;}
-  if(rows.length-1>MAXR){toast('Bahut zyada rows hain — 20,000 tak hi chalega');return false;}
+  try{rows=parseCsv(raw,delim);}catch(e){return jcFail(e.message,quiet);}
+  if(rows.length<2)return jcFail('CSV mein header + kam se kam ek row chahiye'+(delim!==','?'':' — agar Excel se paste kiya hai to delimiter Auto/Tab par rakho'),quiet);
+  if(rows.length-1>MAXR)return jcFail('Bahut zyada rows hain — 20,000 tak hi chalega',quiet);
   const head=rows[0].map(h=>h.trim());
-  if(head.length>MAXCOL){toast('Bahut zyada columns hain — 200 tak hi chalega');return false;}
-  if(head.some(h=>!h)){toast('CSV header mein khaali column naam hai');return false;}
-  if(new Set(head).size!==head.length){toast('CSV header mein duplicate column naam hai');return false;}
+  if(head.length>MAXCOL)return jcFail('Bahut zyada columns hain — 200 tak hi chalega',quiet);
+  if(head.some(h=>!h))return jcFail('CSV header mein khaali column naam hai',quiet);
+  if(new Set(head).size!==head.length)return jcFail('CSV header mein duplicate column naam hai',quiet);
   for(let r=1;r<rows.length;r++){
-   if(rows[r].length!==head.length){toast('CSV row '+(r+1)+' mein '+rows[r].length+' cells hain, header mein '+head.length);return false;}
+   if(rows[r].length!==head.length)return jcFail('CSV row '+(r+1)+' mein '+rows[r].length+' cells hain, header mein '+head.length,quiet);
   }
   /* Object.create(null): header '__proto__' ho to aam {} par o[h]=value
      prototype badal deta tha aur woh column JSON se chup-chaap gayab ho
      jata tha. Null-prototype object mein woh aam field ki tarah bachta hai. */
   const types=$('jcTypes').checked;
   const arr=rows.slice(1).map(cells=>{const o=Object.create(null);head.forEach((h,i)=>o[h]=types?infer(cells[i]):cells[i]);return o;});
-  $('jcOut').value=JSON.stringify(arr,null,2);ext='json';jcLastIn=raw;jcLastMode='json';
+  $('jcOut').value=JSON.stringify(arr,null,2);ext='json';jcLastIn=raw;jcLastMode='json';jcOk=true;jcLastSig=jcSig('json');
   $('jcStats').textContent=arr.length+' rows × '+head.length+' columns bane, delimiter '+delimName(delim)+' mila'+(types?', number/true/false/null pehchane gaye.':', saari values text hain.');
+  jcSetBtns();jcSave();
   return true;
  };
- $('jcToJson').onclick=jcToJsonFn;
+ const jcConvert=(mode,quiet)=>{
+  if(!quiet&&jcOk&&jcLastSig===jcSig(mode)){toast('Wahi result pehle se bana hai — input ya setting badlo to naya banega');return true;}
+  return mode==='csv'?jcToCsvFn(quiet):jcToJsonFn(quiet);
+ };
+ $('jcToCsv').onclick=()=>jcConvert('csv',false);
+ $('jcToJson').onclick=()=>jcConvert('json',false);
  /* Copy/download hamesha current input+setting se fresh convert karta hai
     (aakhri mode yaad rehta hai) — purana output copy/download nahi hoga. */
- const jcFresh=()=>{if(jcLastMode===null){toast('Pehle convert karo — copy karne ko kuch nahi hai');return false;}
-  if($('jcIn').value!==jcLastIn)return jcLastMode==='csv'?jcToCsvFn():jcToJsonFn();
-  return true;};
- $('jcCopy').onclick=()=>{if(jcFresh())copyText($('jcOut').value,'Output copy ho gaya ✓');};
- $('jcDl').onclick=()=>{if(jcFresh())download('converted.'+ext,(ext==='csv'?'\uFEFF':'')+$('jcOut').value);};
- $('jcSwap').onclick=()=>{
-  if(!$('jcOut').value){toast('Output khaali hai — pehle convert karo, phir ulta karo');return;}
-  $('jcIn').value=$('jcOut').value;$('jcOut').value='';jcLastIn=null;jcLastMode=null;
-  $('jcStats').textContent='Output input mein aa gaya — ab doosri disha wala button dabao.';
+ const jcFresh=()=>{
+  if(jcLastMode===null){toast('Pehle convert karo — copy karne ko kuch nahi hai');return false;}
+  return jcConvert(jcLastMode,false);
  };
- const stale=()=>{$('jcOut').value='';jcLastIn=null;jcLastMode=null;$('jcOut').placeholder=$('jcIn').value.trim()?'Input/setting badal gayi hai — purana output hata diya, convert wala button dobara dabao.':'Result yaha aayega…';$('jcStats').textContent='Convert karne par rows/columns ki ginti yaha dikhegi.';};
- $('jcIn').addEventListener('input',stale);
- ['jcDelim','jcTypes','jcFlat','jcSafe'].forEach(id=>$(id).addEventListener('change',stale));
- $('jcToCsv').click();
+ $('jcCopy').onclick=()=>{if(jcFresh())copyText($('jcOut').value,'Output copy ho gaya ✓');};
+ $('jcDl').onclick=()=>{if(jcFresh()){download('converted.'+ext,(ext==='csv'?'\uFEFF':'')+$('jcOut').value);toast('Download ho gaya ✓');}};
+ $('jcSwap').onclick=()=>{
+  if(!jcFresh())return;
+  const out=$('jcOut').value,nextMode=jcLastMode==='csv'?'json':'csv';
+  jcResetArms();jcTakeSnap();jcFocusSnap=null;
+  $('jcIn').value=out;
+  if(jcConvert(nextMode,true))toast('Output ab input hai — ulta badlaav dikh raha hai (Undo se purana wapas)');
+  else toast('Output input mein aa gaya, par ulta badlaav nahi bana: '+$('jcStats').textContent+' (Undo se purana wapas)');
+  jcSave();
+ };
+ $('jcExample').onclick=()=>{
+  if($('jcIn').value===JC_EX&&jcLastMode==='csv'&&jcOk){toast('Wahi udaharan pehle se laga hai');return;}
+  if($('jcIn').value.trim()&&$('jcIn').value!==JC_EX&&Date.now()-jcArmEx>4000){
+   jcArmEx=Date.now();$('jcExample').textContent='Pakka? Likha hua hatega — dobara dabao';
+   setTimeout(()=>{if(Date.now()-jcArmEx>=4000)$('jcExample').textContent='Udaharan Bharo';},4100);
+   toast('Ek baar aur dabao — udaharan bhar jayega (Undo se purana wapas)');return;
+  }
+  jcResetArms();jcTakeSnap();jcFocusSnap=null;
+  $('jcIn').value=JC_EX;jcConvert('csv',true);jcSave();
+  toast('Udaharan bhar diya — ye sirf namuna hai (Undo se purana wapas)');
+ };
+ $('jcClear').onclick=()=>{
+  if(!$('jcIn').value&&!$('jcOut').value){toast('Pehle se saaf hai');return;}
+  if(Date.now()-jcArmClear>4000){
+   jcArmClear=Date.now();$('jcClear').textContent='Pakka saaf? Dobara dabao';
+   setTimeout(()=>{if(Date.now()-jcArmClear>=4000)$('jcClear').textContent='Saaf Karo';},4100);
+   toast('Ek baar aur dabao — input aur output saaf ho jayenge, setting waisi rahegi (Undo se wapas milega)');return;
+  }
+  jcResetArms();jcTakeSnap();jcFocusSnap=null;
+  $('jcIn').value='';$('jcOut').value='';jcOk=false;jcLastIn=null;jcLastMode=null;jcLastSig=null;
+  $('jcStats').textContent='Saaf kar diya — JSON ya CSV daal kar disha wala button dabao.';
+  jcSetBtns();jcSave();$('jcIn').focus();
+  toast('Saaf kar diya (Undo se purana wapas)');
+ };
+ $('jcUndo').onclick=()=>{
+  if(!jcUndoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=jcUndoSnap;jcUndoSnap=null;jcFocusSnap=null;jcResetArms();
+  $('jcIn').value=u.input;$('jcDelim').value=u.delim;$('jcTypes').checked=u.types;$('jcFlat').checked=u.flat;$('jcSafe').checked=u.safe;
+  $('jcOut').value=u.output;$('jcStats').textContent=u.stats;
+  ext=u.ext;jcLastIn=u.lastIn;jcLastMode=u.lastMode;jcOk=u.ok;jcLastSig=u.lastSig;
+  jcSetBtns();jcSave();
+  toast('Purana input/setting/output wapas aa gaya');
+ };
+ const jcLoadFile=f=>{
+  if(!f)return;
+  const name=f.name||'';
+  if(!/\.(json|csv|tsv|txt)$/i.test(name)&&!/^(application\/json|text\/(csv|tab-separated-values|plain))/.test(f.type||'')){toast('Sirf .json, .csv, .tsv ya .txt file chalegi — PDF/Excel (.xlsx) file yaha nahi khulegi, purana input surakshit hai');return;}
+  if(f.size===0){toast('File khaali hai — usme kuch nahi mila, purana input surakshit hai');return;}
+  if(f.size>1024*1024){toast('File 1 MB se badi hai — is tool mein 5,00,000 akshar tak chalega, purana input surakshit hai');return;}
+  const done=txt=>{
+   if(txt.includes('\u0000')){toast('Ye file text nahi lagti (binary data hai) — .json/.csv file chuno, purana input surakshit hai');return;}
+   if(!txt.trim()){toast('File mein sirf khaali jagah hai — purana input surakshit hai');return;}
+   if(txt.length>MAXC){toast('File mein 5,00,000 se zyada akshar hain — chhoti file chuno, purana input surakshit hai');return;}
+   jcResetArms();jcTakeSnap();jcFocusSnap=null;
+   $('jcIn').value=txt;
+   let mode;
+   if(/\.json$/i.test(name))mode='csv';
+   else if(/\.(csv|tsv)$/i.test(name))mode='json';
+   else mode=/^\s*[\[{]/.test(txt)?'csv':'json';
+   if(/\.tsv$/i.test(name))$('jcDelim').value='tab';
+   const ok=jcConvert(mode,true);jcSave();
+   toast(ok?'File khul gayi: '+name+' ✓ (Undo se purana wapas)':'File khul gayi: '+name+' — '+$('jcStats').textContent+' (Undo se purana wapas)');
+  };
+  if(f.text)f.text().then(done).catch(()=>toast('File padhi nahi gayi — dobara try karo, purana input surakshit hai'));
+  else{const r=new FileReader();r.onload=()=>done(String(r.result||''));r.onerror=()=>toast('File padhi nahi gayi — dobara try karo, purana input surakshit hai');r.readAsText(f);}
+ };
+ $('jcFileBtn').onclick=()=>$('jcFile').click();
+ $('jcFile').addEventListener('change',e=>{jcLoadFile(e.target.files&&e.target.files[0]);e.target.value='';});
+ $('jcIn').addEventListener('dragover',e=>e.preventDefault());
+ $('jcIn').addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)jcLoadFile(f);});
+ const jcManual=()=>{
+  jcResetArms();
+  if(jcFocusSnap){
+   const c=jcSnap();
+   if(c.input!==jcFocusSnap.input||c.delim!==jcFocusSnap.delim||c.types!==jcFocusSnap.types||c.flat!==jcFocusSnap.flat||c.safe!==jcFocusSnap.safe){
+    jcUndoSnap=jcFocusSnap;$('jcUndo').disabled=false;
+   }
+   jcFocusSnap=null;
+  }
+  if(jcLastMode!==null)jcConvert(jcLastMode,true);
+  else{
+   jcOk=false;$('jcOut').value='';
+   $('jcStats').textContent=$('jcIn').value.trim()?'Input taiyaar hai — JSON → CSV ya CSV → JSON button dabao.':'JSON ya CSV daal kar disha wala button dabao.';
+   jcSetBtns();
+  }
+  jcSave();
+ };
+ ['jcIn','jcDelim','jcTypes','jcFlat','jcSafe'].forEach(id=>$(id).addEventListener('focus',()=>{jcFocusSnap=jcSnap();}));
+ $('jcIn').addEventListener('input',jcManual);
+ ['jcDelim','jcTypes','jcFlat','jcSafe'].forEach(id=>$(id).addEventListener('change',jcManual));
+ /* Session restore: kharab/anjaan data surakshit roop se ignore hota hai. */
+ let jcRestored=false;
+ try{
+  const sv=JSON.parse(sessionStorage.getItem('jcState')||'null');
+  if(sv&&typeof sv.input==='string'){
+   jcRestored=true;
+   $('jcIn').value=sv.input;
+   if(['auto',',',';','tab','|'].includes(sv.delim))$('jcDelim').value=sv.delim;
+   if(typeof sv.types==='boolean')$('jcTypes').checked=sv.types;
+   if(typeof sv.flat==='boolean')$('jcFlat').checked=sv.flat;
+   if(typeof sv.safe==='boolean')$('jcSafe').checked=sv.safe;
+   if(sv.lastMode==='csv'||sv.lastMode==='json')jcLastMode=sv.lastMode;
+  }
+ }catch(e){}
+ if(jcLastMode!==null)jcConvert(jcLastMode,true);
+ else if(jcRestored){
+  jcOk=false;
+  $('jcStats').textContent=$('jcIn').value.trim()?'Pichhla input session se wapas aaya — disha wala button dabao.':'JSON ya CSV daal kar disha wala button dabao.';
+  jcSetBtns();
+ }else jcConvert('csv',true);
 };
+
 
 /* ---- PASSWORD STRENGTH ---- */
 TOOL_FN.pwdstrength=function(el){
@@ -12231,10 +12492,11 @@ TOOL_FN.pwdstrength=function(el){
  <div style="height:12px;background:var(--surface2);border-radius:99px;margin-top:14px;overflow:hidden"><div id="psBar" role="progressbar" aria-label="Password strength" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:100%;width:0%;background:var(--danger);transition:width .3s,background .3s"></div></div>
  <div class="result" id="psOut" aria-live="polite" style="display:block">Password likhte hi strength, entropy aur teen haalaton mein andaz se crack-time yaha dikhega.</div>
  <div class="btnrow">
-  <button class="btn btn-ghost" id="psCopy" type="button">Report Copy Karo (password ke bina)</button>
-  <button class="btn btn-ghost" id="psClear" type="button">Saaf Karo</button>
+  <button class="btn btn-ghost" id="psCopy" type="button" disabled>Report Copy Karo (password ke bina)</button>
+  <button class="btn btn-ghost" id="psDl" type="button" disabled>Report Download Karo (.txt)</button>
+  <button class="btn btn-ghost" id="psClear" type="button" disabled>Saaf Karo</button>
  </div>
- <p class="note">Suraksha ki baat: apna asal password kisi bhi site par mat daalo — yahan bhi usi pattern ka milta-julta namuna daal kar andaz le lo. Upar wale namune public hain, unhe asal account mein bilkul mat use karo. Check tumhare browser ke andar hi hota hai, password kahin bheja ya save nahi hota; kaam ho jaye to "Saaf Karo" dabaa do taaki screen par na rahe.</p>`;
+ <p class="note">Suraksha ki baat: apna asal password kisi bhi site par mat daalo — yahan bhi usi pattern ka milta-julta namuna daal kar andaz le lo. Upar wale namune public hain, unhe asal account mein bilkul mat use karo. Check tumhare browser ke andar hi hota hai, password kahin bheja ya save nahi hota; kaam ho jaye to "Saaf Karo" dabaa do taaki screen par na rahe — Saaf dabate hi password turant mit-ta hai aur dikhna bhi band ho jata hai, aur jaanboojh kar Undo nahi diya gaya hai taaki mita hua password wapas na aaye. "Dikhao" dabane par password 20 second baad apne aap chhup jata hai. Report copy/download mein password ya uska koi hissa kabhi shamil nahi hota.</p>`;
  const COMMON=['password','123456','123456789','12345678','12345','123123','111111','000000','qwerty','abc123','password123','admin','letmein','welcome','monkey','dragon','football','iloveyou','sunshine','princess','superman','michael','shadow','master','killer','hunter','charlie','aa123456','donald','freedom','whatever','qazwsx','trustno1','starwars','computer','internet','samsung','naruto','lol123','india','india123','rahul','rohit','ankit','student','college','aktu','cricket','sachin','virat','mahadev','krishna','ganesh','love','baby','jaan','sharma','kumar','singh','gupta','yadav','verma','passw0rd','p@ssw0rd','changeme','secret','login','guest','default','abcd1234','zxcvbnm','1q2w3e4r','qwerty123','123qwe','654321','7777777','123321','666666','888888','112233','121212','12344321','11223344'];
  const psAnalyze=p=>{
   const chars=[...p],len=chars.length;let pool=0;const have=[],missing=[];
@@ -12254,12 +12516,12 @@ TOOL_FN.pwdstrength=function(el){
   else{
    let chunk='';
    for(let k=3;k<=len/2&&!chunk;k++){const head=p.slice(0,k);if(p.indexOf(head,k)>=0)chunk=head;}
-   if(chunk){ent-=8;warn.push('ek hi hissa ("'+chunk+'") dohraaya gaya hai — dohraaya hissa guess karna aasan hota hai');}
+   if(chunk){ent-=8;warn.push('ek hi hissa dohraaya gaya hai — dohraaya hissa guess karna aasan hota hai');}
   }
   const codes=chars.map(c=>c.toLowerCase().codePointAt(0));
   const seq=len>=4&&codes.every((c,i)=>i===0||c-codes[i-1]===1);
   const rseq=len>=4&&codes.every((c,i)=>i===0||c-codes[i-1]===-1);
-  const rows=['qwertyuiop','asdfghjkl','zxcvbnm','1234567890'];
+  const rows=['qwertyuiop','asdfghjkl','zxcvbnm','1234567890','!@#$%^&*()'];
   const low=p.toLowerCase();
   const kb=len>=4&&rows.some(r=>r.includes(low)||[...r].reverse().join('').includes(low));
   if(seq||rseq||kb){ent=Math.min(ent,20);warn.push('ye seedha sequence/keyboard pattern hai (jaise abc, 123 ya qwerty) — aasani se guess ho jata hai');}
@@ -12318,11 +12580,14 @@ TOOL_FN.pwdstrength=function(el){
   lines.push('Ye andaz hai — asal suraksha is par bhi hai ki password leak/common list mein hai ya nahi, aur har site par alag hai ya nahi.');
   return{ent,score,len,have,warn,good,salah,tOnline,tSlow,tFast,text:lines.join('\n')};
  };
+ const psSetBtns=()=>{const khaali=!$('psIn').value;$('psCopy').disabled=khaali;$('psDl').disabled=khaali;$('psClear').disabled=khaali;};
+ let psHideTimer=null;
+ const psHide=()=>{if(psHideTimer){clearTimeout(psHideTimer);psHideTimer=null;}$('psIn').type='password';$('psShow').textContent='Dikhao';$('psShow').setAttribute('aria-pressed','false');};
  const check=()=>{
-  const p=$('psIn').value;
-  if(!p){$('psBar').style.width='0%';$('psBar').setAttribute('aria-valuenow','0');$('psOut').innerHTML='Password likhte hi strength, entropy aur teen haalaton mein andaz se crack-time yaha dikhega.';return;}
+  const p=$('psIn').value;psSetBtns();
+  if(!p){$('psBar').style.width='0%';$('psBar').style.background='var(--danger)';$('psBar').setAttribute('aria-valuenow','0');$('psBar').setAttribute('aria-valuetext','Abhi koi password nahi likha');$('psOut').innerHTML='Password likhte hi strength, entropy aur teen haalaton mein andaz se crack-time yaha dikhega.';return;}
   const r=buildReport(p);
-  $('psBar').style.width=(r.score*20)+'%';$('psBar').style.background=cols[r.score];$('psBar').setAttribute('aria-valuenow',String(r.score*20));
+  $('psBar').style.width=(r.score*20)+'%';$('psBar').style.background=cols[r.score];$('psBar').setAttribute('aria-valuenow',String(r.score*20));$('psBar').setAttribute('aria-valuetext',labels[r.score]+', '+r.ent+' bits entropy');
   $('psOut').innerHTML=`Strength: <b style="color:${cols[r.score]};font-size:1.15rem">${labels[r.score]}</b> · Entropy: <b>${r.ent} bits</b> · Length: <b>${r.len}</b><br/>
   Crack-time andaz (aadha search-space):<br/>
   · Online hamla, site 100 try/ganta roke to: <b>${r.tOnline}</b><br/>
@@ -12331,11 +12596,15 @@ TOOL_FN.pwdstrength=function(el){
   ${r.warn.length?'<span style="color:var(--danger)">Dhyaan do: '+r.warn.join('; ')+'.</span><br/>':''}${r.good.length?'<span style="color:var(--teal)">Acchi baat: '+r.good.join('; ')+'.</span><br/>':''}<span style="color:var(--muted);font-size:.88rem">Checklist: ${r.have.join(' · ')}${r.salah?'<br/>Salah: '+r.salah:''}<br/>Ye andaz hai — asal suraksha is par bhi hai ki password kahin leak/common list mein hai ya nahi, aur har site par alag hai ya nahi. Tip: 14+ characters ka pass-phrase (jaise 3 random shabd + number) chhote complex password se zyada strong hota hai — hub ka Password Generator use karo.</span>`;
  };
  $('psIn').addEventListener('input',check);
- $('psShow').addEventListener('click',()=>{const i=$('psIn'),show=i.type==='password';i.type=show?'text':'password';$('psShow').textContent=show?'Chhupao':'Dikhao';$('psShow').setAttribute('aria-pressed',String(show));});
- el.querySelectorAll('.psChip').forEach(b=>b.addEventListener('click',()=>{$('psIn').value=b.getAttribute('data-pw');check();}));
- $('psClear').addEventListener('click',()=>{$('psIn').value='';check();$('psIn').focus();});
- /* Report hamesha current password ki banti hai aur usmein password khud kabhi shamil nahi hota. */
+ /* Dikhao sirf 20 second ke liye — screen par password khula na reh jaye. */
+ $('psShow').addEventListener('click',()=>{const i=$('psIn'),show=i.type==='password';if(!show){psHide();return;}i.type='text';$('psShow').textContent='Chhupao';$('psShow').setAttribute('aria-pressed','true');if(psHideTimer)clearTimeout(psHideTimer);psHideTimer=setTimeout(()=>{psHide();toast('Password apne aap chhupa diya gaya');},20000);});
+ el.querySelectorAll('.psChip').forEach(b=>b.addEventListener('click',()=>{const pw=b.getAttribute('data-pw');if($('psIn').value===pw){toast('Ye namuna pehle se bhara hai');return;}psHide();$('psIn').value=pw;check();}));
+ /* Saaf turant hota hai (do-tap nahi) aur dikhna bhi band — mita password Undo se wapas nahi aata. */
+ $('psClear').addEventListener('click',()=>{if(!$('psIn').value){toast('Pehle se saaf hai');return;}psHide();$('psIn').value='';check();$('psIn').focus();toast('Password saaf kar diya gaya');});
+ /* Report hamesha current password ki banti hai aur usmein password ya uska koi hissa kabhi shamil nahi hota. */
  $('psCopy').addEventListener('click',()=>{const p=$('psIn').value;if(!p){toast('Pehle password likho — khaali report copy nahi hogi');return;}copyText(buildReport(p).text,'Report copy ho gayi ✓ (password shamil nahi)');});
+ $('psDl').addEventListener('click',()=>{const p=$('psIn').value;if(!p){toast('Pehle password likho — khaali report download nahi hogi');return;}download('password-strength-report.txt',buildReport(p).text);toast('Report download ho gayi ✓ (password shamil nahi)');});
+ check();
 };
 
 /* ---- RANDOM PICKER & GROUPS ---- */
@@ -14269,9 +14538,9 @@ TOOL_FN.period=function(el){
   <div class="field"><label for="pdVari">Cycle kitna badalta hai?</label><select class="ti" id="pdVari"><option value="pakka" ${st.vari==='pakka'?'selected':''}>Lagbhag pakka (±2 din)</option><option value="aam" ${st.vari==='aam'?'selected':''}>Aam taur par (±4 din)</option><option value="aniyamit" ${st.vari==='aniyamit'?'selected':''}>Aniyamit (±7 din ya zyada)</option></select></div>
   <div class="field"><label for="pdTarget">Khaas date — exam/trip (optional)</label><input class="ti" id="pdTarget" type="date" value="${esc(st.target)}"/></div>
  </div>
- <div class="btnrow"><button class="btn btn-brand" id="pdGo" type="button">Dates Nikalo</button><button class="btn btn-ghost" id="pdCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="pdClear" type="button">Saaf Karo</button></div>
+ <div class="btnrow"><button class="btn btn-brand" id="pdGo" type="button">Dates Nikalo</button><button class="btn btn-ghost" id="pdCopy" type="button" disabled>Result Copy Karo</button><button class="btn btn-ghost" id="pdDl" type="button" disabled>Result .txt Download</button><button class="btn btn-ghost" id="pdClear" type="button">Saaf Karo</button><button class="btn btn-ghost" id="pdUndo" type="button" disabled>Undo — purana wapas</button></div>
  <div class="result" id="pdOut" aria-live="polite" style="display:block"></div>
- <p class="note">Ye planner <b>estimate</b> hai, medical salah nahi. Calendar hisaab mein ovulation agli period se lagbhag <b>14 din pehle</b> maana gaya hai aur fertile window usse <b>5 din pehle se 1 din baad tak</b> dikhti hai — asal ovulation har cycle mein thoda aage-peeche ho sakta hai, isliye ye window pregnancy rokne ya pane ka pakka tarika nahi hai. Asal dates stress, yatra, bimari ya neend badalne par <b>2–4 din ya zyada</b> idhar-udhar ho sakti hain. Cycle lagatar bahut aniyamit ho, period bahut zyada din chale, khoon bahut zyada aaye, tez dard ho ya period lambe samay tak na aaye to doctor ko dikhao.</p>`;
+ <p class="note">Ye planner <b>estimate</b> hai, medical salah nahi. Calendar hisaab mein ovulation agli period se lagbhag <b>14 din pehle</b> maana gaya hai aur fertile window usse <b>5 din pehle se 1 din baad tak</b> dikhti hai — asal ovulation har cycle mein thoda aage-peeche ho sakta hai, isliye ye window pregnancy rokne ya pane ka pakka tarika nahi hai. Asal dates stress, yatra, bimari ya neend badalne par <b>2–4 din ya zyada</b> idhar-udhar ho sakti hain. Cycle lagatar bahut aniyamit ho, period bahut zyada din chale, khoon bahut zyada aaye, tez dard ho ya period lambe samay tak na aaye to doctor ko dikhao. Tumhari dates <b>kahin save nahi hoti</b> — sirf is page ke session mein rehti hain, server par kuch nahi jata; page band/refresh karne par default date wapas aa jayegi.</p>`;
  const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
  function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim();}
  function parsePlain(s,label,ex){
@@ -14293,7 +14562,11 @@ TOOL_FN.period=function(el){
  const diffDays=(a,b)=>Math.round((a-b)/864e5);
  const VARI={pakka:{days:2,label:'lagbhag pakka'},aam:{days:4,label:'aam badlav'},aniyamit:{days:7,label:'aniyamit'}};
  let lastText='';
- function fail(html){lastText='';$('pdOut').innerHTML=html;return false;}
+ let undoSnap=null,focusSnap=null,focusUsed=false;
+ const snap=()=>({last:$('pdLast').value,cyc:$('pdCycle').value,len:$('pdLen').value,vari:$('pdVari').value,target:$('pdTarget').value,out:$('pdOut').innerHTML,lastText:lastText});
+ const takeSnap=()=>{undoSnap=snap();$('pdUndo').disabled=false;};
+ const disarm=()=>{const c=$('pdClear');delete c.dataset.arm;c.textContent='Saaf Karo';};
+ function fail(html){lastText='';$('pdOut').innerHTML=html;$('pdCopy').disabled=true;$('pdDl').disabled=true;return false;}
  const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
  const danger=t=>'<span style="color:var(--danger)">'+t+'</span>';
  function calc(){
@@ -14335,16 +14608,19 @@ TOOL_FN.period=function(el){
   while(addD(ov,1)<today){ov=addD(ov,cyc);ovNextCycle=true;}
   const f1=addD(ov,-5),f2=addD(ov,1);
   const starts=[next,addD(next,cyc),addD(next,2*cyc),addD(next,3*cyc)];
-  const rows=starts.map((s,i)=>'<tr'+(i===0?' style="font-weight:700"':'')+'><td>'+(i===0?'Agli':'Uske baad '+(i+1))+'</td><td>'+dstr(s)+'</td><td>'+dstr(addD(s,len-1))+'</td><td>'+dstr(addD(s,-14))+'</td></tr>').join('');
+  const rows=starts.map((s,i)=>'<tr'+(i===0?' style="font-weight:700"':'')+'><td>'+(i===0?(ongoing?'Chal raha':'Agli'):'Uske baad '+(i+1))+'</td><td>'+dstr(s)+'</td><td>'+dstr(addD(s,len-1))+'</td><td>'+dstr(addD(s,-14))+(addD(s,-14)<today?' (beet gaya)':'')+'</td></tr>').join('');
   const lines=[];
   if(ongoing)lines.push('Aaj cycle ka <b>'+cycleDay+' din</b> hai aur period (estimate) <b>'+dstr(next)+' se '+dstr(addD(next,len-1))+'</b> tak chal raha ho sakta hai — aaj iska din '+cycleDay+' hai. Agli period ka andaz uske baad aayega: <b>'+dstr(addD(next,cyc))+'</b>.');
   else lines.push('Aaj cycle ka <b>'+cycleDay+' din</b> hai — agli period (estimate) <b>'+dstr(next)+' se '+dstr(addD(next,len-1))+'</b> tak, matlab aaj se lagbhag <b>'+daysLeft+' din baad</b> shuru ho sakti hai. Cycle '+vari.label+' maana hai, isliye asal shuruaat <b>'+dstr(early)+' – '+dstr(late)+'</b> ke beech pad sakti hai.');
   lines.push((ovNextCycle?'Agli ovulation ka andaz (agle cycle ki, is cycle ki beet gayi): <b>'+dstr(ov)+'</b>':'Ovulation ka andaz: <b>'+dstr(ov)+'</b>')+' — agli period se lagbhag 14 din pehle maana hai. Fertile window ka andaz: <b>'+dstr(f1)+' – '+dstr(f2)+'</b> (ovulation se 5 din pehle se 1 din baad tak). Ye calendar andaz hai, pakki date nahi.');
-  if(!ongoing)lines.push('Period se lagbhag 5 din pehle se PMS wale din (mood/thakaan/cramps ka andaz) aa sakte hain — matlab <b>'+dstr(addD(next,-5))+'</b> ke aas-paas se taiyaari rakhna madad kar sakta hai. Har kisi mein ye alag hota hai.');
+  if(!ongoing){const pms=addD(next,-5);
+   if(pms>today)lines.push('Period se lagbhag 5 din pehle se PMS wale din (mood/thakaan/cramps ka andaz) aa sakte hain — matlab <b>'+dstr(pms)+'</b> ke aas-paas se taiyaari rakhna madad kar sakta hai. Har kisi mein ye alag hota hai.');
+   else lines.push('PMS wale din (mood/thakaan/cramps ka andaz) <b>'+dstr(pms)+'</b> ke aas-paas se shuru ho chuke ho sakte hain — period nazdeek hai. Har kisi mein ye alag hota hai.');}
   if(skipped>0)lines.push('Tumhari di hui date purani hai — beech ke '+skipped+' cycle beet chuke maankar hisaab aage badhaya gaya hai. Asal pichli date daalo to estimate zyada sahi hoga.');
   if(cyc<24||cyc>38)lines.push('<b>Dhyaan do:</b> cycle '+fmtNum(cyc,0)+' din aam dayre (lagbhag 24–38 din) se bahar lag raha hai — kabhi-kabhi aisa ho sakta hai, lekin lagatar aisa ho to doctor se baat karna aam salah hai.');
   if(len>8)lines.push('<b>Dhyaan do:</b> period '+fmtNum(len,0)+' din chal raha hai — lagatar 8 din se zyada chale to doctor ko dikhana aam salah hai.');
   if(st.vari==='aniyamit')lines.push('<b>Dhyaan do:</b> aniyamit cycle mein dates zyada idhar-udhar hoti hain — upar wali range wali dates dekho, ek din par bharosa mat karo.');
+  if(cyc-13<=len)lines.push('<b>Dhyaan do:</b> chhote cycle ('+fmtNum(cyc,0)+' din) mein calendar hisaab se ovulation period ke dinon ke aas-paas padta hai — is haalat mein ovulation/fertile andaz par bilkul bharosa mat karo, ye sirf ganit hai.');
   let targetLine='';
   if(target){
    let base=last;
@@ -14352,7 +14628,7 @@ TOOL_FN.period=function(el){
    while(base>target)base=addD(base,-cyc);
    const dayOn=diffDays(target,base)+1;
    const inPeriod=dayOn<=len;
-   const rangeHit=target>=early&&target<=addD(late,len-1);
+   const rangeHit=[base,addD(base,cyc)].some(s0=>target>=addD(s0,-vari.days)&&target<=addD(s0,vari.days+len-1));
    const toNext=diffDays(addD(base,cyc),target);
    targetLine='Khaas date <b>'+dstr(target)+'</b> par cycle ka lagbhag <b>'+dayOn+' din</b> hoga'+(inPeriod?' — matlab period wale dinon mein pad sakta hai (estimate)':' — us cycle ki agli period lagbhag '+toNext+' din baad expected hai')+(rangeHit&&!inPeriod?' Range ke hisaab se is din period chal raha ho sakta hai — exam/trip ka plan banate samay ye dhyaan rakho.':rangeHit?' Range ke hisaab se bhi is din period pad sakta hai.':'');
    lines.push(targetLine.replace(/<[^>]+>/g,''));
@@ -14364,21 +14640,54 @@ TOOL_FN.period=function(el){
    <div class="outbox"><span>Ovulation andaz</span><b>${dstr(ov)}</b></div></div>`
    +'<table class="mini"><tr><th>Cycle</th><th>Period shuru (andaz)</th><th>Period aakhri din</th><th>Ovulation andaz</th></tr>'+rows+'</table>'
    +lines.map(t=>note(t)).join('');
-  lastText='Period estimate: agli period '+dstr(next)+' se '+dstr(addD(next,len-1))+' (range '+dstr(early)+' – '+dstr(late)+', cycle '+fmtNum(cyc,0)+' din '+vari.label+', period '+fmtNum(len,0)+' din). Aaj cycle ka din '+cycleDay+(ongoing?', period chal raha ho sakta hai':', '+daysLeft+' din baaki')+'. Ovulation andaz '+(ovNextCycle?'(agle cycle ki) ':'')+dstr(ov)+', fertile window '+dstr(f1)+' – '+dstr(f2)+'. Aane wale cycles: '+starts.map(s=>dstr(s)).join(', ')+'.'+(target?' Khaas date '+dstr(target)+' par cycle ka lagbhag din '+((()=>{let b=last;while(addD(b,cyc)<=target)b=addD(b,cyc);while(b>target)b=addD(b,-cyc);return diffDays(target,b)+1;})())+'.':'')+' Ye estimate hai, medical salah nahi.';
+  const plainLines=lines.map(t=>t.replace(/<[^>]+>/g,''));
+  lastText='Period estimate — AKTU Student Hub\n'
+   +'Pichli period ki pehli date: '+dstr(last)+' · Cycle '+fmtNum(cyc,0)+' din ('+vari.label+', ±'+vari.days+' din) · Period '+fmtNum(len,0)+' din\n'
+   +(ongoing?'Period chal raha ho sakta hai (estimate): '+dstr(next)+' se '+dstr(addD(next,len-1))+' tak. Agli period ka andaz: '+dstr(addD(next,cyc))+'.'
+            :'Agli period (estimate): '+dstr(next)+' se '+dstr(addD(next,len-1))+' tak (range '+dstr(early)+' – '+dstr(late)+'), aaj se lagbhag '+daysLeft+' din baad.')+'\n'
+   +'Aaj cycle ka din: '+cycleDay+'\n'
+   +'Ovulation andaz'+(ovNextCycle?' (agle cycle ki, is cycle ki beet gayi)':'')+': '+dstr(ov)+' · Fertile window andaz: '+dstr(f1)+' – '+dstr(f2)+'\n'
+   +'Aane wale cycles:\n'+starts.map((s0,i)=>(i+1)+'. '+dstr(s0)+' se '+dstr(addD(s0,len-1))+' tak · Ovulation andaz '+dstr(addD(s0,-14))+(addD(s0,-14)<today?' (beet gaya)':'')).join('\n')+'\n'
+   +plainLines.join('\n')+'\n'
+   +'Ye estimate hai, medical salah nahi. Dates kahin save nahi hoti.';
+  $('pdCopy').disabled=false;$('pdDl').disabled=false;
   return true;
  }
  el.querySelectorAll('[data-periodpreset]').forEach(b=>b.onclick=()=>{
   const p=b.dataset.periodpreset.split('|');
-  st.cyc=p[0];st.len=p[1]||'5';st.vari=p[2]||'aam';
+  const nc=p[0],nl=p[1]||'5',nv=p[2]||'aam';
+  if($('pdCycle').value===nc&&$('pdLen').value===nl&&$('pdVari').value===nv){toast('Ye preset pehle se laga hai');return;}
+  disarm();takeSnap();
+  st.cyc=nc;st.len=nl;st.vari=nv;
   $('pdCycle').value=st.cyc;$('pdLen').value=st.len;$('pdVari').value=st.vari;
   calc();
+  toast('Preset lag gaya — galti ho to Undo dabao');
  });
- ['pdLast','pdCycle','pdLen','pdVari','pdTarget'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ ['pdLast','pdCycle','pdLen','pdVari','pdTarget'].forEach(id=>{const node=$(id);
+  node.addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});
+  const onEdit=()=>{disarm();
+   if(focusSnap&&!focusUsed&&JSON.stringify(snap())!==JSON.stringify(focusSnap)){undoSnap=focusSnap;$('pdUndo').disabled=false;focusUsed=true;}
+   calc();};
+  node.addEventListener('input',onEdit);node.addEventListener('change',onEdit);});
  $('pdGo').onclick=calc;
  $('pdCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi date aur cycle daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
- $('pdClear').onclick=()=>{st.last='';st.cyc='28';st.len='5';st.vari='aam';st.target='';
-  $('pdLast').value='';$('pdCycle').value='28';$('pdLen').value='5';$('pdVari').value='aam';$('pdTarget').value='';lastText='';
-  $('pdOut').innerHTML='Saaf kar diya — pichli period ki pehli date chuno, cycle aur period ke din daalo; dates turant ban jayengi.';};
+ $('pdDl').onclick=()=>{calc();if(!lastText){toast('Pehle sahi date aur cycle daalo — galat hisaab download nahi hoga');return;}download('period-estimate.txt',lastText+'\n');toast('Result .txt download ho gaya ✓');};
+ $('pdUndo').onclick=()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=undoSnap;undoSnap=null;$('pdUndo').disabled=true;disarm();
+  st.last=u.last;st.cyc=u.cyc;st.len=u.len;st.vari=u.vari;st.target=u.target;
+  $('pdLast').value=u.last;$('pdCycle').value=u.cyc;$('pdLen').value=u.len;$('pdVari').value=u.vari;$('pdTarget').value=u.target;
+  $('pdOut').innerHTML=u.out;lastText=u.lastText;
+  $('pdCopy').disabled=!lastText;$('pdDl').disabled=!lastText;
+  toast('Purani dates aur result wapas aa gaye ✓');};
+ $('pdClear').onclick=()=>{const b=$('pdClear');
+  if(!$('pdLast').value&&!$('pdTarget').value&&$('pdCycle').value==='28'&&$('pdLen').value==='5'&&$('pdVari').value==='aam'&&!lastText){toast('Pehle se saaf hai');return;}
+  if(b.dataset.arm&&Date.now()-+b.dataset.arm<3000){disarm();takeSnap();
+   st.last='';st.cyc='28';st.len='5';st.vari='aam';st.target='';
+   $('pdLast').value='';$('pdCycle').value='28';$('pdLen').value='5';$('pdVari').value='aam';$('pdTarget').value='';lastText='';
+   $('pdCopy').disabled=true;$('pdDl').disabled=true;
+   $('pdOut').innerHTML='Saaf kar diya — pichli period ki pehli date chuno, cycle aur period ke din daalo; dates turant ban jayengi. Galti ho to Undo dabao.';
+   toast('Saaf ho gaya — galti ho to Undo dabao');}
+  else{b.dataset.arm=Date.now();b.textContent='Pakka saaf karun?';setTimeout(()=>{if(b.dataset.arm&&Date.now()-+b.dataset.arm>=3000)disarm();},3100);}};
  calc();
 };
 
@@ -15009,6 +15318,7 @@ TOOL_FN.slug=function(el){
   <button class="btn btn-ghost" id="slDl" type="button">.txt Download</button>
   <button class="btn btn-ghost" id="slExample" type="button">Udaharan Bharo</button>
   <button class="btn btn-ghost" id="slClear" type="button">Saaf Karo</button>
+  <button class="btn btn-ghost" id="slUndo" type="button" disabled>Undo — purana wapas</button>
  </div>
  <label class="lbl" for="slugOut">URL Slug (har line mein ek)</label>
  <textarea class="ta mono" id="slugOut" readonly placeholder="Result yaha aayega…"></textarea>
@@ -15050,11 +15360,14 @@ TOOL_FN.slug=function(el){
   let p=$('slPrefix').value.trim();
   if(!p)return{prefix:''};
   if(/\s/.test(p))return{error:'Site ke pate mein khaali jagah (space) nahi hoti — jaise meriblog.in ya meriblog.in/blog likho.'};
+  if(/[?#]/.test(p))return{error:'Site ke pate mein ? ya # wala hissa mat rakho — sirf site/blog ka pata likho, jaise meriblog.in/blog. Slug uske aage apne aap judega.'};
   p=p.replace(/\/+$/,'');
   if(!/^https?:\/\//i.test(p))p='https://'+p;
   if(!/^https?:\/\/[^\s\/]+\.[^\s\/]+/.test(p))return{error:'Site ka pata sahi nahi lagta — jaise meriblog.in ya meriblog.in/blog likho.'};
+  p=p.replace(/^(https?:\/\/[^/]+)\/+(.*)$/i,(m,h,rest)=>h+'/'+rest.replace(/\/{2,}/g,'/'));
   return{prefix:p};}
  function fail(msg){lastOut='';lastUrls='';lastSig=null;$('slugOut').value='';$('slUrlOut').value='';$('slUrlWrap').style.display='none';
+  $('slCopy').disabled=true;$('slCopyUrl').disabled=true;$('slDl').disabled=true;
   $('slugInfo').innerHTML='<span style="color:var(--danger)">'+esc(msg)+'</span>';}
  function go(){
   save();
@@ -15074,8 +15387,13 @@ TOOL_FN.slug=function(el){
    if(!s){badLines.push(x.n);return;}
    const c=cutSlug(s,sep,pm.max);s=c.s;if(c.cut)cutCount++;if(c.hard)hardCut++;
    if(seen.has(s)){
-    if(dedup){let k=seen.get(s)+1,cand=s+sep+k;
-     while(seen.has(cand)){k++;cand=s+sep+k;}
+    if(dedup){let k=seen.get(s)+1;
+     const mk=kk=>{const suf=sep+kk;if(!pm.max||s.length+suf.length<=pm.max)return s+suf;
+      const room=Math.max(1,pm.max-suf.length);let base=s.slice(0,room);
+      const cutAt=base.lastIndexOf(sep);if(cutAt>0)base=base.slice(0,cutAt);
+      return base.replace(new RegExp(sep==='-'?'\\-+$':'_+$'),'')+suf;};
+     let cand=mk(k);
+     while(seen.has(cand)){k++;cand=mk(k);}
      seen.set(s,k);seen.set(cand,1);s=cand;dupFixed++;}
     else dupLeft++;}
    else seen.set(s,1);
@@ -15088,6 +15406,7 @@ TOOL_FN.slug=function(el){
   $('slugOut').value=lastOut;
   $('slUrlOut').value=lastUrls;
   $('slUrlWrap').style.display=pp.prefix?'block':'none';
+  $('slCopy').disabled=false;$('slDl').disabled=false;$('slCopyUrl').disabled=!pp.prefix;
   const longest=Math.max.apply(null,slugs.map(s=>s.length));
   let info=slugs.length+' slug bane · sabse lamba '+longest+' akshar'+(slugs.length===1?' · '+slugs[0].split(sep).length+' shabd':'')+'.';
   if(longest>100)info+=' 100 akshar se lamba slug share/SEO ke liye kharab rehta hai — upar lambai ki hadd (jaise 60) lagakar chhota karo.';
@@ -15107,15 +15426,28 @@ TOOL_FN.slug=function(el){
  $('slDl').onclick=()=>{if(!need())return;
   download('slugs.txt',lastUrls?lastOut+'\n\nPoore URL:\n'+lastUrls+'\n':lastOut+'\n');
   toast('Slug ki .txt file download ho gayi ✓');};
- let exArm=false,clArm=false;
+ let exArm=false,clArm=false,undoSnap=null,focusSnap=null,focusUsed=false;
+ const snap=()=>({text:$('slIn').value,sep:$('slSep').value,max:$('slMax').value,stop:$('slStop').checked,dedup:$('slDedup').checked,prefix:$('slPrefix').value});
+ const takeSnap=()=>{undoSnap=snap();$('slUndo').disabled=false;};
+ const disarm=()=>{exArm=false;clArm=false;$('slExample').textContent='Udaharan Bharo';$('slClear').textContent='Saaf Karo';};
+ $('slUndo').onclick=()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=undoSnap;undoSnap=null;$('slUndo').disabled=true;disarm();
+  $('slIn').value=u.text;$('slSep').value=u.sep;$('slMax').value=u.max;$('slStop').checked=u.stop;$('slDedup').checked=u.dedup;$('slPrefix').value=u.prefix;
+  go();toast('Purane title aur setting wapas aa gaye ✓');};
  $('slExample').onclick=function(){const cur=$('slIn').value.trim();
-  if(cur&&cur!==EXAMPLE.trim()&&!exArm){exArm=true;this.textContent='Pakka? Likha title hatega — phir dabao';setTimeout(()=>{exArm=false;this.textContent='Udaharan Bharo';},4000);return;}
-  exArm=false;this.textContent='Udaharan Bharo';$('slIn').value=EXAMPLE;go();toast('Udaharan bhar diya — ye nakli title hain, apne title se badal lo');};
+  if(cur===EXAMPLE.trim()){toast('Udaharan pehle se bhara hai');return;}
+  if(cur&&!exArm){exArm=true;this.textContent='Pakka? Likha title hatega — phir dabao';setTimeout(()=>{if(exArm)disarm();},4000);return;}
+  disarm();takeSnap();$('slIn').value=EXAMPLE;go();toast('Udaharan bhar diya — ye nakli title hain, apne title se badal lo (Undo se purana wapas)');};
  $('slClear').onclick=function(){if(!$('slIn').value.trim()){toast('Pehle se khaali hai');return;}
-  if(!clArm){clArm=true;this.textContent='Pakka saaf karun? Phir dabao';setTimeout(()=>{clArm=false;this.textContent='Saaf Karo';},4000);return;}
-  clArm=false;this.textContent='Saaf Karo';$('slIn').value='';go();$('slIn').focus();};
+  if(!clArm){clArm=true;this.textContent='Pakka saaf karun? Phir dabao';setTimeout(()=>{if(clArm)disarm();},4000);return;}
+  disarm();takeSnap();$('slIn').value='';go();$('slIn').focus();toast('Saaf kar diya — galti ho to Undo dabao');};
  ['slIn','slSep','slMax','slStop','slDedup','slPrefix'].forEach(id=>{
-  $(id).addEventListener('input',go);$(id).addEventListener('change',go);});
+  const node=$(id);
+  node.addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});
+  const onEdit=()=>{disarm();
+   if(focusSnap&&!focusUsed&&JSON.stringify(snap())!==JSON.stringify(focusSnap)){undoSnap=focusSnap;$('slUndo').disabled=false;focusUsed=true;}
+   go();};
+  node.addEventListener('input',onEdit);node.addEventListener('change',onEdit);});
  go();
 };
 
@@ -15296,23 +15628,32 @@ TOOL_FN.binarytext=function(el){
  </div>
  <div class="btnrow">
   <button class="btn btn-brand" onclick="bnGo()">Badlo</button>
-  <button class="btn btn-ghost" onclick="bnSwap()">Output Ko Input Banao</button>
-  <button class="btn btn-ghost" onclick="bnCopy()">Output Copy Karo</button>
-  <button class="btn btn-ghost" onclick="bnDownload()">.txt Download</button>
+  <button class="btn btn-ghost" id="bnSwapBtn" onclick="bnSwap()">Output Ko Input Banao</button>
+  <button class="btn btn-ghost" id="bnCopyBtn" onclick="bnCopy()">Output Copy Karo</button>
+  <button class="btn btn-ghost" id="bnDlBtn" onclick="bnDownload()">.txt Download</button>
+  <button class="btn btn-ghost" id="bnFileBtn" onclick="document.getElementById('bnFile').click()">.txt File Kholo</button>
+  <input type="file" id="bnFile" accept=".txt,.md,.text,text/plain,text/markdown" style="display:none"/>
   <button class="btn btn-ghost" id="bnExample" onclick="bnExample()">Udaharan Bharo</button>
   <button class="btn btn-ghost" id="bnClear" onclick="bnClear()">Saaf Karo</button>
+  <button class="btn btn-ghost" id="bnUndo" onclick="bnUndoFn()" disabled>Undo</button>
  </div>
  <label class="lbl" for="bnOut">Output</label>
  <textarea class="ta mono" id="bnOut" readonly style="font-size:.85rem" placeholder="Result yaha aayega…"></textarea>
  <p class="note" id="bnInfo"></p>
  <label class="lbl" for="bnTable">Byte table (pehle 100 byte)</label>
  <pre class="ta mono" id="bnTable" style="font-size:.8rem;white-space:pre;overflow-x:auto"></pre>
- <div class="btnrow"><button class="btn btn-ghost" onclick="bnCopyTable()">Byte Table Copy Karo</button></div>
- <p class="note">Har akshar uske byte(s) ke 8-bit binary mein badalta hai — DSA aur Computer Organization ke number-system sawalon ke liye perfect practice. Binary dete waqt space, comma, nayi line, underscore (0100_0001), Hindi ank (०/१) ya 0b prefix chalega, aur 7-bit ASCII group (jaise A = 1000001) bhi chalega. Auto mode mein sirf 0-1 wala lamba input binary maana jata hai — chhota 0-1 number (jaise 1010) text bhi ho sakta hai, pakka karne ko mode khud chuno. Binary koi gupt code (encryption) nahi hai, jo chahe padh sakta hai. Input isi browser session mein bachta hai, server par kuch nahi jata.</p>`;
- let bnOk=false,bnTableText='',bnArmClear=0,bnArmEx=0;
- const bnSave=function(){try{sessionStorage.setItem('bnState',JSON.stringify({input:$('bnIn').value.length<=20000?$('bnIn').value:'',mode:$('bnMode').value,sep:$('bnSep').value}));}catch(e){}};
+ <div class="btnrow"><button class="btn btn-ghost" id="bnTableCopyBtn" onclick="bnCopyTable()">Byte Table Copy Karo</button><button class="btn btn-ghost" id="bnTableDlBtn" onclick="bnDownloadTable()">Byte Table .txt Download</button></div>
+ <p class="note">Har akshar uske byte(s) ke 8-bit binary mein badalta hai — DSA aur Computer Organization ke number-system sawalon ke liye perfect practice. Binary dete waqt space, comma, nayi line, underscore (0100_0001), Hindi ank (०/१) ya 0b prefix chalega, aur 7-bit ASCII group (jaise A = 1000001) bhi chalega. Auto mode mein sirf 0-1 wala lamba input binary maana jata hai — chhota 0-1 number (jaise 1010) text bhi ho sakta hai, pakka karne ko mode khud chuno. .txt/.md file kholo ya box par kheench kar chhodo — file auto pehchan se padhi jayegi. Udaharan, Saaf, Output-ko-Input, file kholne ya haath se badalne par purana input/mode/roop Undo se wapas mil jayega; Saaf do-tap hai. Copy/download hamesha abhi ke sahi badlaav ka hota hai — input galat ya khaali ho to button band rehte hain, aur output mein sirf space/line ho to copy ki jagah download karo. Binary koi gupt code (encryption) nahi hai, jo chahe padh sakta hai. Input aur setting sirf isi browser session mein bachte hain, server par kuch nahi jata.</p>`;
+ let bnOk=false,bnTableText='',bnArmClear=0,bnArmEx=0,bnUndoSnap=null,bnFocusSnap=null,bnLastEnc=null,bnLastInfo='';
+ const bnSnap=()=>({input:$('bnIn').value,mode:$('bnMode').value,sep:$('bnSep').value});
+ const bnTakeSnap=()=>{bnUndoSnap=bnSnap();$('bnUndo').disabled=false;};
+ const bnResetArms=()=>{bnArmClear=0;bnArmEx=0;$('bnClear').textContent='Saaf Karo';$('bnExample').textContent='Udaharan Bharo';};
+ const bnSetBtns=function(){const ok=bnOk;$('bnSwapBtn').disabled=!ok;$('bnDlBtn').disabled=!ok;
+  $('bnCopyBtn').disabled=!ok||!$('bnOut').value.trim();
+  $('bnTableCopyBtn').disabled=!ok||!bnTableText;$('bnTableDlBtn').disabled=!ok||!bnTableText;};
+ const bnSave=function(){try{sessionStorage.setItem('bnState',JSON.stringify({input:$('bnIn').value.length<=200000?$('bnIn').value:'',mode:$('bnMode').value,sep:$('bnSep').value}));}catch(e){}};
  try{const sv=JSON.parse(sessionStorage.getItem('bnState')||'null');if(sv){if(typeof sv.input==='string'&&sv.input)$('bnIn').value=sv.input;if(['auto','enc','dec'].includes(sv.mode))$('bnMode').value=sv.mode;if(['space','none','newline','comma','prefix'].includes(sv.sep))$('bnSep').value=sv.sep;}}catch(e){}
- const bnFail=function(msg,quiet){bnOk=false;$('bnOut').value='';$('bnTable').textContent='';bnTableText='';$('bnInfo').textContent=msg;if(!quiet)toast(msg);return false;};
+ const bnFail=function(msg,quiet){bnOk=false;bnLastEnc=null;bnLastInfo='';$('bnOut').value='';$('bnTable').textContent='';bnTableText='';$('bnInfo').textContent=msg;bnSetBtns();if(!quiet)toast(msg);return false;};
  const bnTableBuild=function(bytes){
   const rows=['Byte  Akshar  Decimal  Hex  Octal  Binary'];
   const show=Math.min(bytes.length,100);
@@ -15340,10 +15681,12 @@ TOOL_FN.binarytext=function(el){
    $('bnOut').value=sep==='none'?groups.join(''):sep==='newline'?groups.join('\n'):sep==='comma'?groups.join(', '):sep==='prefix'?groups.map(g=>'0b'+g).join(' '):groups.join(' ');
    bnTableBuild(bytes);bnOk=true;
    const chars=[...v].length;
+   bnLastEnc=true;
    $('bnInfo').textContent=autoNote+chars.toLocaleString('en-IN')+' akshar · '+bytes.length.toLocaleString('en-IN')+' byte · '+(bytes.length*8).toLocaleString('en-IN')+' bit · '+bnStats(bytes)
     +(bytes.length!==chars?' (Hindi/emoji jaise akshar UTF-8 mein 1 se zyada byte lete hain)':'')
     +(sep==='none'?' · bina-space roop wapas padhne par 8-8 bit mein baantna padta hai':'')
     +(lone?' · dhyaan do: '+lone+' adhoora akshar (lone surrogate) badli (�) ban gaya hai':'');
+   bnLastInfo=$('bnInfo').textContent;bnSetBtns();
    return true;
   }
   const t=v.trim().replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
@@ -15371,10 +15714,12 @@ TOOL_FN.binarytext=function(el){
   try{const out=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
    $('bnOut').value=out;bnTableBuild(bytes);bnOk=true;
    const ctrl=[...out].filter(c=>{const cp=c.codePointAt(0);return (cp<32&&cp!==10&&cp!==13&&cp!==9)||cp===127;}).length;
+   bnLastEnc=false;
    $('bnInfo').textContent=autoNote+bytes.length.toLocaleString('en-IN')+' byte · '+[...out].length.toLocaleString('en-IN')+' akshar · '+bnStats(bytes)
     +(shortGroup?' (chhote group ko aage 0 jodkar poora byte maana gaya)':'')
     +(ctrl?' · dhyaan do: '+ctrl+' control akshar (jaise NUL) output mein dikhai nahi denge':'')
     +(!out.trim()?' · output mein sirf space/line hai, isliye copy ki jagah download karo':'');
+   bnLastInfo=$('bnInfo').textContent;bnSetBtns();
    return true;}
   catch(e){
    let pos=0;
@@ -15392,25 +15737,55 @@ TOOL_FN.binarytext=function(el){
  };
  window.bnGo=function(){bnConvert(false);bnSave();};
  window.bnSwap=function(){if(!bnConvert(true)){toast($('bnInfo').textContent);return;}
-  const out=$('bnOut').value;$('bnIn').value=out;
+  const out=$('bnOut').value;bnResetArms();bnTakeSnap();$('bnIn').value=out;
   $('bnMode').value=/^[01\s,;_]+$/.test(out.trim())||/^0b/.test(out.trim())?'dec':'enc';
-  bnConvert(true);bnSave();toast('Output ab input hai — ulta badlaav dikh raha hai');};
+  bnConvert(true);bnSave();toast('Output ab input hai — ulta badlaav dikh raha hai (Undo se purana wapas)');};
  window.bnCopy=function(){if(!bnConvert(true)){toast($('bnInfo').textContent);return;}
   if(!$('bnOut').value.trim()){toast('Output mein sirf space/line hai — copy ki jagah .txt download karo');return;}
   copyText($('bnOut').value,'Copy ho gaya ✓');};
  window.bnDownload=function(){if(!bnConvert(true)){toast($('bnInfo').textContent);return;}
-  download($('bnMode').value==='dec'?'text-from-binary.txt':'binary-text.txt',$('bnOut').value);toast('Download ho gaya ✓');};
+  download(bnLastEnc===false?'text-from-binary.txt':'binary-text.txt',$('bnOut').value);toast('Download ho gaya ✓');};
  window.bnCopyTable=function(){if(!bnConvert(true)||!bnTableText){toast($('bnInfo').textContent||'Pehle kuch badlo — table khaali hai');return;}
   copyText(bnTableText,'Byte table copy ho gayi ✓');};
+ window.bnDownloadTable=function(){if(!bnConvert(true)||!bnTableText){toast($('bnInfo').textContent||'Pehle kuch badlo — table khaali hai');return;}
+  download('byte-table.txt',(bnLastInfo?bnLastInfo+'\n\n':'')+bnTableText+'\n');toast('Byte table download ho gayi ✓');};
  window.bnExample=function(){const cur=$('bnIn').value;
+  if(cur==='AKTU 2026'&&$('bnMode').value==='enc'){toast('Wahi udaharan pehle se laga hai');return;}
   if(cur&&cur!=='AKTU 2026'&&Date.now()-bnArmEx>4000){bnArmEx=Date.now();$('bnExample').textContent='Pakka? Likha hua hatega — dobara dabao';setTimeout(()=>{$('bnExample').textContent='Udaharan Bharo';},4000);return;}
-  bnArmEx=0;$('bnExample').textContent='Udaharan Bharo';$('bnIn').value='AKTU 2026';$('bnMode').value='enc';bnConvert(true);bnSave();toast('Udaharan bhar diya — ye sirf namuna hai');};
- window.bnClear=function(){if($('bnIn').value&&Date.now()-bnArmClear>4000){bnArmClear=Date.now();$('bnClear').textContent='Pakka saaf? Dobara dabao';setTimeout(()=>{$('bnClear').textContent='Saaf Karo';},4000);return;}
-  bnArmClear=0;$('bnClear').textContent='Saaf Karo';$('bnIn').value='';bnConvert(true);bnSave();};
+  bnResetArms();bnTakeSnap();$('bnIn').value='AKTU 2026';$('bnMode').value='enc';bnConvert(true);bnSave();toast('Udaharan bhar diya — ye sirf namuna hai (Undo se purana wapas)');};
+ window.bnClear=function(){
+  if(!$('bnIn').value){toast('Pehle se saaf hai');return;}
+  if(Date.now()-bnArmClear>4000){bnArmClear=Date.now();$('bnClear').textContent='Pakka saaf? Dobara dabao';setTimeout(()=>{$('bnClear').textContent='Saaf Karo';},4000);toast('Ek baar aur dabao — input saaf ho jayega (Undo se wapas milega)');return;}
+  bnResetArms();bnTakeSnap();$('bnIn').value='';bnConvert(true);bnSave();$('bnIn').focus();bnFocusSnap=null;};
+ window.bnUndoFn=function(){if(!bnUndoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=bnUndoSnap;bnUndoSnap=null;bnResetArms();$('bnUndo').disabled=true;
+  $('bnIn').value=u.input;$('bnMode').value=u.mode;$('bnSep').value=u.sep;
+  bnConvert(true);bnSave();toast('Purana input wapas aa gaya');};
+ const bnLoadFile=function(f){
+  if(!f)return;
+  if(f.size>200*1024){toast('File 200 KB se badi hai — is tool ki hadd 20,000 byte/akshar hai, chhoti .txt file chuno');return;}
+  if(f.size===0){toast('File khaali hai — usme kuch nahi mila');return;}
+  if(!/\.(txt|md|text)$/i.test(f.name||'')&&!/^text\//.test(f.type||'')){toast('Sirf .txt ya .md file chalegi — PDF/Word file yaha nahi khulegi');return;}
+  const done=txt=>{
+   if(txt.includes('\u0000')){toast('Ye file text nahi lagti (binary data hai) — .txt/.md file chuno, purana input surakshit hai');return;}
+   bnResetArms();bnTakeSnap();$('bnIn').value=txt;$('bnMode').value='auto';
+   bnConvert(true);bnSave();
+   toast(bnOk?'File khul gayi: '+f.name+' ✓ (Undo se purana wapas)':'File khul gayi: '+f.name+' — '+$('bnInfo').textContent);};
+  if(f.text)f.text().then(done).catch(()=>toast('File padhi nahi gayi — dobara try karo'));
+  else{const r=new FileReader();r.onload=()=>done(String(r.result||''));r.onerror=()=>toast('File padhi nahi gayi — dobara try karo');r.readAsText(f);}};
+ $('bnFile').addEventListener('change',e=>{bnLoadFile(e.target.files&&e.target.files[0]);e.target.value='';});
+ $('bnIn').addEventListener('dragover',e=>e.preventDefault());
+ $('bnIn').addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)bnLoadFile(f);});
  const bnLive=function(){bnConvert(true);bnSave();};
- $('bnIn').addEventListener('input',bnLive);
- $('bnMode').addEventListener('change',bnLive);
- $('bnSep').addEventListener('change',bnLive);
+ const bnManual=function(){bnResetArms();
+  if(bnFocusSnap){const c=bnSnap();
+   if(c.input!==bnFocusSnap.input||c.mode!==bnFocusSnap.mode||c.sep!==bnFocusSnap.sep){bnUndoSnap=bnFocusSnap;$('bnUndo').disabled=false;}
+   bnFocusSnap=null;}
+  bnLive();};
+ ['bnIn','bnMode','bnSep'].forEach(id=>$(id).addEventListener('focus',()=>{bnFocusSnap=bnSnap();}));
+ $('bnIn').addEventListener('input',bnManual);
+ $('bnMode').addEventListener('change',bnManual);
+ $('bnSep').addEventListener('change',bnManual);
  bnConvert(true);
 };
 
@@ -16784,9 +17159,9 @@ TOOL_FN.electricity=function(el){
   <div class="field"><label for="elHours">Roz kitne ghante chalta hai (optional)</label><input class="ti" id="elHours" value="${esc(st.hours)}" autocomplete="off" inputmode="decimal" placeholder="jaise 8"/></div>
   <div class="field"><label for="elQty">Kitne appliance (optional)</label><input class="ti" id="elQty" value="${esc(st.qty)}" autocomplete="off" inputmode="numeric" placeholder="jaise 1"/></div>
  </div>
- <div class="btnrow"><button class="btn btn-brand" id="elGo" type="button">Bill Estimate Karo</button><button class="btn btn-ghost" id="elCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="elClear" type="button">Saaf Karo</button></div>
+ <div class="btnrow"><button class="btn btn-brand" id="elGo" type="button">Bill Estimate Karo</button><button class="btn btn-ghost" id="elCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="elDl" type="button">.txt Download</button><button class="btn btn-ghost" id="elClear" type="button">Saaf Karo</button><button class="btn btn-ghost" id="elUndo" type="button" disabled>Undo</button></div>
  <div class="result" id="elOut" aria-live="polite" style="display:block"></div>
- <p class="note">1 unit = 1 kWh. Rate har state, category (ghar/dukaan) aur slab mein alag hota hai — apne pichhle bill par chhapa rate, fixed charge aur duty hi yaha daalo, yaha ke preset rate bharosa mat karo. Duty yaha energy + fixed charge par mani gayi hai; asal bill mein duty ka aadhaar aur surcharge/arrears alag ho sakte hain, isliye ye estimate hai, asal bill nahi. Meter reading se unit nikaalna ho to nayi reading − purani reading = unit. Appliance wala khana bharo to uski unit alag se niklegi (watt × ghante × din ÷ 1000); unit khana khaali chhodo to bill usi appliance unit par banega.</p>`;
+ <p class="note">1 unit = 1 kWh. Rate har state, category (ghar/dukaan) aur slab mein alag hota hai — apne pichhle bill par chhapa rate, fixed charge aur duty hi yaha daalo, yaha ke preset rate bharosa mat karo. Duty yaha energy + fixed charge par mani gayi hai; asal bill mein duty ka aadhaar aur surcharge/arrears alag ho sakte hain, isliye ye estimate hai, asal bill nahi. Meter reading se unit nikaalna ho to nayi reading − purani reading = unit. Appliance wala khana bharo to uski unit alag se niklegi (watt × ghante × din ÷ 1000); unit khana khaali chhodo to bill usi appliance unit par banega. Preset ya Saaf se purana hisaab badle to Undo se wapas mil jayega; Saaf do-tap hai. Copy/download hamesha abhi dikh rahe hisaab ka hota hai — unit/rate galat ya khaali ho to dono button band rehte hain. Values kahin save nahi hoti — page refresh karte hi shuruaati namuna wapas aa jata hai.</p>`;
  const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
  function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim().replace(/^["“”]+|["“”]+$/g,'').trim();}
  function parsePlain(s,label){
@@ -16809,8 +17184,14 @@ TOOL_FN.electricity=function(el){
   if(opts.max&&a.v>opts.max)return{error:label+' bahut bada hai — sahi value check karo.'};
   return{v:a.v};
  }
- let lastText='';
- function fail(html){lastText='';$('elOut').innerHTML=html;return false;}
+ let lastText='',undoSnap=null,clearArm=false,focusSnap=null;
+ const ELIDS=['elU','elR','elF','elSlab','elR2','elDuty','elOther','elDays','elPeople','elWatt','elHours','elQty'];
+ const CLEARVALS=['','','','','','','','30','','','',''];
+ const snap=()=>ELIDS.map(id=>$(id).value);
+ const takeSnap=()=>{undoSnap=snap();$('elUndo').disabled=false;};
+ const resetArm=()=>{clearArm=false;$('elClear').textContent='Saaf Karo';};
+ const setCopyDl=on=>{$('elCopy').disabled=!on;$('elDl').disabled=!on;};
+ function fail(html){lastText='';setCopyDl(false);$('elOut').innerHTML=html;return false;}
  const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
  const paise=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
  function calc(){
@@ -16865,32 +17246,75 @@ TOOL_FN.electricity=function(el){
   if(units>5000)lines.push('Unit '+fmtNum(units,2)+' bahut zyada hai — aam ghar mahine mein 100–600 unit khata hai; meter reading ki kul sankhya galti se to nahi daal di (unit = nayi − purani reading).');
   if(rp.v===0)lines.push('Rate ₹0 rakha hai, isliye energy charge ₹0 aaya hai — asal rate daalte hi bill ban jayega.');
   if(units===0)lines.push('Unit 0 hai — bill mein sirf fixed/baaki charge aaya hai; ghar band raha ho to aisa ho sakta hai, warna reading check karo.');
+  if(dp.v===null)lines.push('Bill ke din khaali the, isliye 30 din maana gaya hai — bill kam/zyada din ka hai to din bhar do, roz ka hisaab badal jayega.');
+  if(fp.v===null)lines.push('Fixed charge khaali tha, isliye ₹0 maana gaya hai — bill par fixed charge chhapa ho to woh bhar do.');
+  if(qp.v!==null&&wp.v===null&&hp.v===null)lines.push('Sirf appliance ki sankhya bhari hai — watt aur roz ke ghante bina woh gini nahi gayi; appliance hisaab chahiye to teeno bharo.');
+  if(appUnits!==null&&!unitFromApp&&units>0&&appUnits>units)lines.push('Appliance ki unit ('+fmtNum(appUnits,2)+') kul unit ('+fmtNum(units,2)+') se zyada ban rahi hai — dono ek saath sahi nahi ho sakte; watt, ghante, din ya kul unit mein se kuch galat hai, check karo.');
   let html='Energy Charge ('+fmtNum(units,2)+' unit): <b>'+paise(energy)+'</b>'
    +'<br/>Fixed Charge: <b>'+paise(fixed)+'</b>'
    +(dutyPct?'<br/>Duty '+fmtNum(dutyPct,2)+'% (energy + fixed par): <b>'+paise(duty)+'</b>':'')
    +(other?'<br/>Baaki Charge: <b>'+paise(other)+'</b>':'')
    +'<br/>Andaz Kul Bill: <b style="font-size:1.35rem">'+paise(total)+'</b>'
-   +note('Roz ka andaz kharcha: '+paise(total/days)+' ('+days+' din)'+(units>0?' · har unit par kul asar '+paise(total/units)+'/unit (fixed/duty samet)':'')+' · roz ki unit '+fmtNum(units/days,2)+'.');
-  if(appUnits!==null&&!unitFromApp){
-   html+=note('Appliance alag se: '+fmtNum(wp.v,0)+' watt × '+(qp.v||1)+' × '+fmtNum(hp.v,2)+' ghante × '+days+' din = '+fmtNum(appUnits,2)+' unit, rate '+paise(rp.v)+' par lagbhag '+paise(appUnits*rp.v)+' — slab wale bill mein asal asar slab rate se badal sakta hai. Ye kul unit ka '+fmtNum(units>0?appUnits/units*100:0,1)+'% hai.');
+   +note('Roz ka andaz kharcha: '+paise(total/days)+' ('+days+' din)'+(units>0?' · har unit par kul asar '+paise(total/units)+'/unit (fixed/duty samet)':'')+' · roz ki unit '+fmtNum(units/days,2)+'.')
+   +(days!==30?note('30 din ke hisaab se andaz: '+paise(total/days*30)+' (roz ke kharche ko 30 se guna karke; asal 30-din bill slab/fixed se thoda alag ho sakta hai).'):'');
+  let appLine='';
+  if(appUnits!==null){
+   appLine='Appliance: '+fmtNum(wp.v,0)+' watt × '+(qp.v||1)+' × '+fmtNum(hp.v,2)+' ghante × '+days+' din = '+fmtNum(appUnits,2)+' unit, rate '+paise(rp.v)+' par lagbhag '+paise(appUnits*rp.v)+' — slab wale bill mein asal asar slab rate se badal sakta hai.'+(unitFromApp?' Bill isi appliance unit par bana hai.':' Ye kul unit ka '+fmtNum(units>0?appUnits/units*100:0,1)+'% hai.');
+   html+=note(appLine);
   }
+  let shareLine='';
   if(pep.v&&pep.v>1){
    const sharePaise=Math.round(total*100),base=Math.floor(sharePaise/pep.v),extra=sharePaise-base*pep.v;
-   html+='<br/>'+pep.v+' logon mein baanto to '+(extra?'<b>'+extra+' log '+paise((base+1)/100)+'</b> aur <b>'+(pep.v-extra)+' log '+paise(base/100)+'</b> dein':'har ek ko <b>'+paise(base/100)+'</b>')+' — kul jod bilkul '+paise(total)+' hoga.';
+   shareLine=pep.v+' logon mein baanto to '+(extra?extra+' log '+paise((base+1)/100)+' aur '+(pep.v-extra)+' log '+paise(base/100)+' dein':'har ek ko '+paise(base/100))+' — kul jod bilkul '+paise(total)+' hoga.';
+   html+='<br/>'+esc(shareLine).replace(/₹[\d,]+\.\d{2}/g,m=>'<b>'+m+'</b>');
   }
-  lastText='Bijli bill estimate: '+fmtNum(units,2)+' unit, rate '+paise(rp.v)+'/unit'+(sp.v!==null?', slab '+fmtNum(sp.v,2)+' unit ke baad '+paise(r2p.v)+'/unit':'')+', fixed '+paise(fixed)+(dutyPct?', duty '+fmtNum(dutyPct,2)+'%':'')+(other?', baaki '+paise(other):'')+' — kul andaz '+paise(total)+' ('+days+' din, roz '+paise(total/days)+'). Ye estimate hai, asal bill rate/slab/duty se badal sakta hai.'
-   +(pep.v&&pep.v>1?' '+pep.v+' logon mein har ek ka hissa lagbhag '+paise(total/pep.v)+'.':'');
+  lastText='Bijli bill estimate: '+fmtNum(units,2)+' unit, rate '+paise(rp.v)+'/unit'+(sp.v!==null?', slab '+fmtNum(sp.v,2)+' unit ke baad '+paise(r2p.v)+'/unit':'')+', fixed '+paise(fixed)+(dutyPct?', duty '+fmtNum(dutyPct,2)+'%':'')+(other?', baaki '+paise(other):'')+' ('+days+' din)\n'
+   +'Energy Charge: '+paise(energy)+'\nFixed Charge: '+paise(fixed)
+   +(dutyPct?'\nDuty '+fmtNum(dutyPct,2)+'% (energy + fixed par): '+paise(duty):'')
+   +(other?'\nBaaki Charge: '+paise(other):'')
+   +'\nAndaz Kul Bill: '+paise(total)+'\nRoz ka andaz kharcha: '+paise(total/days)+(units>0?' · har unit par kul asar '+paise(total/units)+'/unit (fixed/duty samet)':'')+' · roz ki unit '+fmtNum(units/days,2)
+   +(days!==30?'\n30 din ke hisaab se andaz: '+paise(total/days*30):'')
+   +(appLine?'\n'+appLine:'')+(shareLine?'\n'+shareLine:'')
+   +(lines.length?'\n'+lines.join('\n'):'')
+   +'\nYe estimate hai, asal bill rate/slab/duty se badal sakta hai.';
+  setCopyDl(true);
   $('elOut').innerHTML=html+lines.map(note).join('');
   return true;
  }
+ const applyVals=v=>{ELIDS.forEach((id,i)=>$(id).value=v[i]);
+  st.u=v[0];st.r=v[1];st.f=v[2];st.slab=v[3];st.r2=v[4];st.duty=v[5];st.other=v[6];st.days=v[7];st.people=v[8];st.watt=v[9];st.hours=v[10];st.qty=v[11];};
  el.querySelectorAll('[data-elpreset]').forEach(b=>b.onclick=()=>{
-  const p=b.dataset.elpreset.split('|');st.u=p[0];st.r=p[1];st.f=p[2];st.slab='';st.r2='';st.duty='';st.other='';st.days='30';st.people='';st.watt='';st.hours='';st.qty='';
-  $('elU').value=st.u;$('elR').value=st.r;$('elF').value=st.f;$('elSlab').value='';$('elR2').value='';$('elDuty').value='';$('elOther').value='';$('elDays').value='30';$('elPeople').value='';$('elWatt').value='';$('elHours').value='';$('elQty').value='';calc();
+  const p=b.dataset.elpreset.split('|');
+  const vals=[p[0],p[1],p[2],'','','','','30','','','',''];
+  if(snap().join('|')===vals.join('|')){toast('Wahi hisaab pehle se laga hai');return;}
+  resetArm();takeSnap();applyVals(vals);calc();
+  toast('Preset lag gaya (Undo se purana hisaab wapas)');
  });
- ['elU','elR','elF','elSlab','elR2','elDuty','elOther','elDays','elPeople','elWatt','elHours','elQty'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ ELIDS.forEach(id=>{
+  $(id).addEventListener('focus',()=>{focusSnap=snap();});
+  $(id).addEventListener('input',()=>{resetArm();
+   if(focusSnap){const c=snap();
+    if(c.join('|')!==focusSnap.join('|')){undoSnap=focusSnap;$('elUndo').disabled=false;}
+    focusSnap=null;}
+   calc();});
+  $(id).addEventListener('change',calc);});
  $('elGo').onclick=calc;
  $('elCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi unit/rate daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
- $('elClear').onclick=()=>{st.u='';st.r='';st.f='';st.slab='';st.r2='';st.duty='';st.other='';st.days='30';st.people='';st.watt='';st.hours='';st.qty='';['elU','elR','elF','elSlab','elR2','elDuty','elOther','elPeople','elWatt','elHours','elQty'].forEach(id=>$(id).value='');$('elDays').value='30';lastText='';$('elOut').innerHTML='Saaf kar diya — unit aur rate daalo; bill turant banta jayega.';};
+ $('elDl').onclick=()=>{calc();if(!lastText){toast('Download karne ko kuch nahi hai — pehle sahi unit/rate daalo');return;}
+  download('bijli-bill-hisaab.txt',lastText+'\n');toast('Bijli bill hisaab ki .txt file download ho gayi ✓');};
+ $('elUndo').onclick=()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=undoSnap;undoSnap=null;resetArm();$('elUndo').disabled=true;applyVals(u);
+  if(u.join('|')===CLEARVALS.join('|')){lastText='';setCopyDl(false);
+   $('elOut').innerHTML='Saaf haal wapas aa gaya — unit aur rate daalo; bill turant banta jayega.';}
+  else calc();
+  toast('Purana hisaab wapas aa gaya');};
+ $('elClear').onclick=()=>{
+  if(snap().join('|')===CLEARVALS.join('|')){toast('Pehle se saaf hai');return;}
+  if(!clearArm){clearArm=true;$('elClear').textContent='Pakka Saaf Karo?';
+   toast('Ek baar aur dabao — hisaab saaf ho jayega (Undo se wapas milega)');return;}
+  resetArm();takeSnap();applyVals(CLEARVALS.slice());lastText='';setCopyDl(false);
+  $('elOut').innerHTML='Saaf kar diya — unit aur rate daalo; bill turant banta jayega.';
+  $('elU').focus();focusSnap=null;};
  $('elU').value=st.u;$('elR').value=st.r;$('elF').value=st.f;$('elSlab').value=st.slab;$('elR2').value=st.r2;$('elDuty').value=st.duty;$('elOther').value=st.other;$('elDays').value=st.days;$('elPeople').value=st.people;$('elWatt').value=st.watt;$('elHours').value=st.hours;$('elQty').value=st.qty;calc();
 };
 
@@ -22513,7 +22937,7 @@ TOOL_FN.weekday=function(el){
   <button class="btn btn-ghost wdChip" type="button" data-wd="1002">2 Oct</button>
   <button class="btn btn-ghost wdChip" type="button" data-wd="1231">31 Dec</button>
  </div>
- <div class="btnrow"><button class="btn btn-brand" id="wdGoBtn" type="button">Date Ki Details Nikalo</button><button class="btn btn-ghost" id="wdCopy" type="button">Details Copy Karo</button><button class="btn btn-ghost" id="wdClear" type="button">Saaf Karo</button></div>
+ <div class="btnrow"><button class="btn btn-brand" id="wdGoBtn" type="button">Date Ki Details Nikalo</button><button class="btn btn-ghost" id="wdCopy" type="button">Details Copy Karo</button><button class="btn btn-ghost" id="wdDl" type="button">.txt Download</button><button class="btn btn-ghost" id="wdUndo" type="button" disabled>Undo</button><button class="btn btn-ghost" id="wdClear" type="button">Saaf Karo</button></div>
  <div class="result" id="wdOut" aria-live="polite" style="display:block"></div>
  <p class="note">Zodiac sign yahan pashchimi (Western/tropical) tareeke se hai — Vedic jyotish ki rashi isse alag ho sakti hai, aur seema (cusp) ke aas-paas wali date par chinh parampara ke hisaab se badal bhi sakta hai. Upar wale 26 Jan / 15 Aug / 2 Oct chips sirf woh date chun-te hain; us saal chhutti hogi ya nahi, ye tool nahi batata. Week number ISO 8601 wala hai (hafta Somvar se shuru), isliye saal ke pehle/aakhiri dinon mein week-year calendar saal se alag ho sakta hai.</p>`;
  const HIN=['Ravivar','Somvar','Mangalvar','Budhvar','Guruvar','Shukravar','Shanivar'];
@@ -22525,7 +22949,11 @@ TOOL_FN.weekday=function(el){
  const dim=(y,m)=>[31,leapY(y)?29:28,31,30,31,30,31,31,30,31,30,31][m-1];
  const utcD=(y,m,d)=>{const t=new Date(Date.UTC(2000,m-1,d));t.setUTCFullYear(y);return t;};
  const dayDiff=(a,b)=>Math.round((utcD(b[0],b[1],b[2])-utcD(a[0],a[1],a[2]))/864e5);
- let lastCopy='';
+ let lastCopy='',undoSnap=null,focusSnap=null,focusUsed=false,clearArm=0;
+ const snap=()=>({date:$('wdDate').value,text:$('wdText').value});
+ const syncBtns=()=>{$('wdCopy').disabled=!lastCopy;$('wdDl').disabled=!lastCopy;$('wdUndo').disabled=!undoSnap;};
+ const takeSnap=()=>{undoSnap=snap();syncBtns();};
+ const disarm=()=>{clearArm=0;const b=$('wdClear');if(b)b.textContent='Saaf Karo';};
  const fmtIN=(y,m,d)=>d+' '+MONH[m-1]+' '+y;
  function validate(y,m,d){
   if(!Number.isInteger(y)||y<1||y>9999)return{err:'Saal 1 se 9999 ke beech ka poora saal likho — jaise 2026.'};
@@ -22563,33 +22991,40 @@ TOOL_FN.weekday=function(el){
   const diff=dayDiff(today,[y,m,d]);
   const rel=diff===0?'Ye aaj ki date hai':diff>0?'Aaj se '+diff.toLocaleString('en-IN')+' din baad ('+Math.floor(diff/7)+' hafte'+(diff%7?' + '+(diff%7)+' din':'')+')':'Aaj se '+Math.abs(diff).toLocaleString('en-IN')+' din pehle ('+Math.floor(Math.abs(diff)/7)+' hafte'+(Math.abs(diff)%7?' + '+(Math.abs(diff)%7)+' din':'')+')';
   const occ=Math.ceil(d/7),occTxt=['pehla','dusra','teesra','chautha','paanchva'][occ-1];
-  const lines=[];
+  const lines=[],plain=[];
   lines.push('Din: <b style="font-size:1.35rem">'+ENG[dow]+' ('+HIN[dow]+')</b>'+(dow===0||dow===6?' · hafta-ant (weekend)':' · kaam-kaaj wala din (Som–Shukra)'));
+  plain.push(fmtIN(y,m,d)+', '+ENG[dow]+' ('+HIN[dow]+')'+(dow===0||dow===6?' · hafta-ant (weekend)':' · kaam-kaaj wala din (Som–Shukra)'));
   lines.push('<b>'+fmtIN(y,m,d)+'</b> · '+pad(d)+'/'+pad(m)+'/'+y+' · <span class="mono">'+isoOf(y,m,d)+'</span> · '+esc(rel));
+  plain.push(pad(d)+'/'+pad(m)+'/'+y+' · '+isoOf(y,m,d)+' · '+rel);
   lines.push('Saal ka <b>'+doy+'</b>va din ('+total+' mein se) · is din ke baad saal mein <b>'+(total-doy)+'</b> din bache · saal ka lagbhag <b>'+(doy/total*100).toFixed(1)+'%</b> hissa beet gaya');
+  plain.push('Saal ka '+doy+'va din ('+total+' mein se) · is din ke baad saal mein '+(total-doy)+' din bache · saal ka lagbhag '+(doy/total*100).toFixed(1)+'% hissa beet gaya');
   lines.push('ISO week: <b>'+week+'</b>'+(isoYear!==y?' (week-year '+isoYear+', calendar saal '+y+' se alag)':'')+' · Quarter: <b>Q'+(Math.floor((m-1)/3)+1)+'</b> · '+MONH[m-1]+' mein <b>'+dim(y,m)+'</b> din · mahine ka <b>'+occTxt+' '+HIN[dow]+'</b>');
-  lines.push(y+(leapY(y)?' leap year hai (366 din)':' leap year nahi hai (365 din)')+(y%100===0?(leapY(y)?' — 400 se katne wala shatabdi saal leap hota hai':' — shatabdi saal 400 se na kate to leap nahi hota, isliye is saal 29 February nahi hai'):''));
-  lines.push('Zodiac sign (pashchimi): <b>'+zod+'</b>');
+  plain.push('ISO week: '+week+(isoYear!==y?' (week-year '+isoYear+', calendar saal '+y+' se alag)':'')+' · Quarter: Q'+(Math.floor((m-1)/3)+1)+' · '+MONH[m-1]+' mein '+dim(y,m)+' din · mahine ka '+occTxt+' '+HIN[dow]);
+  const leapTxt=y+(leapY(y)?' leap year hai (366 din)':' leap year nahi hai (365 din)')+(y%100===0?(leapY(y)?' — 400 se katne wala shatabdi saal leap hota hai':' — shatabdi saal 400 se na kate to leap nahi hota, isliye is saal 29 February nahi hai'):'');
+  lines.push(leapTxt);plain.push(leapTxt);
+  lines.push('Zodiac sign (pashchimi): <b>'+zod+'</b>');plain.push('Zodiac sign (pashchimi): '+zod);
   if(diff<0){
    const age=ymdDiff([y,m,d],today);
    let nb=[today[0],m,d];if(m===2&&d===29&&!leapY(today[0]))nb=[today[0],3,1];
    if(dayDiff(today,nb)<0){nb=[today[0]+1,m,d];if(m===2&&d===29&&!leapY(today[0]+1))nb=[today[0]+1,3,1];}
    const nbDow=utcD(nb[0],nb[1],nb[2]).getUTCDay(),nbIn=dayDiff(today,nb);
    lines.push('Agar ye janm tithi hai to aaj umar: <b>'+age[0]+' saal, '+age[1]+' mahine, '+age[2]+' din</b> · agla janmdin: <b>'+fmtIN(nb[0],nb[1],nb[2])+' ('+HIN[nbDow]+')</b>'+(nbIn===0?' — aaj hi hai! 🎂':' — '+nbIn+' din baad')+(m===2&&d===29?' · 29 February wala janmdin aam saal mein 28 Feb ya 1 March manaya jata hai (parampara alag-alag hai), yahan 1 March mana hai':''));
+   plain.push('Agar ye janm tithi hai to aaj umar: '+age[0]+' saal, '+age[1]+' mahine, '+age[2]+' din · agla janmdin: '+fmtIN(nb[0],nb[1],nb[2])+' ('+HIN[nbDow]+')'+(nbIn===0?' — aaj hi hai!':' — '+nbIn+' din baad')+(m===2&&d===29?' · 29 February wala janmdin aam saal mein 28 Feb ya 1 March manaya jata hai (parampara alag-alag hai), yahan 1 March mana hai':''));
   }else if(diff>0){
    const gap=ymdDiff(today,[y,m,d]);
    lines.push('Aaj se is date tak: <b>'+gap[0]+' saal, '+gap[1]+' mahine, '+gap[2]+' din</b> ka faasla hai');
+   plain.push('Aaj se is date tak: '+gap[0]+' saal, '+gap[1]+' mahine, '+gap[2]+' din ka faasla hai');
   }
   const prevY=validate(y-1,m,d),nextY=validate(y+1,m,d);
   const shift=[];
   if(!prevY.err)shift.push('pichhle saal yahi date '+HIN[utcD(y-1,m,d).getUTCDay()]+' thi');
   if(!nextY.err)shift.push('agle saal yahi date '+HIN[utcD(y+1,m,d).getUTCDay()]+' hogi');
-  if(m===2&&d===29)shift.push('29 February har saal nahi aati — agla 29 February '+(leapY(y+4)?(y+4):'kuch saal baad')+' mein aayega');
-  if(shift.length)lines.push(shift.join(' · '));
+  if(m===2&&d===29){let ny=y+1;while(ny<=9999&&!leapY(ny))ny++;shift.push('29 February har saal nahi aati'+(ny<=9999?' — agla 29 February '+ny+' mein aayega':''));}
+  if(shift.length){lines.push(shift.join(' · '));plain.push(shift.join(' · '));}
   $('wdOut').innerHTML=lines.join('<br/>');
-  lastCopy=fmtIN(y,m,d)+', '+ENG[dow]+' ('+HIN[dow]+')\n'+pad(d)+'/'+pad(m)+'/'+y+' · '+isoOf(y,m,d)+' · '+rel+'\nSaal ka '+doy+'va din ('+total+' mein se), iske baad '+(total-doy)+' din bache · ISO week '+week+(isoYear!==y?' (week-year '+isoYear+')':'')+' · Q'+(Math.floor((m-1)/3)+1)+'\n'+y+(leapY(y)?' leap year hai':' leap year nahi hai')+' · Zodiac (pashchimi): '+zod;
+  lastCopy=plain.join('\n');syncBtns();
  }
- function fail(msg){lastCopy='';$('wdOut').innerHTML=esc(msg);}
+ function fail(msg){lastCopy='';$('wdOut').innerHTML=esc(msg);syncBtns();}
  function fromPicker(){
   const v=$('wdDate').value;
   if(!v){fail('Date chuno — upar calendar se ya likh kar, jaise 16/12/2026.');return;}
@@ -22605,6 +23040,10 @@ TOOL_FN.weekday=function(el){
  }
  window.wdGo=function(){if($('wdText').value.trim()&&document.activeElement===$('wdText'))fromText();else fromPicker();};
  $('wdGoBtn').onclick=()=>window.wdGo();
+ const focusUndo=id=>{$(id).addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});
+  const onEdit=()=>{disarm();if(focusSnap&&!focusUsed&&JSON.stringify(snap())!==JSON.stringify(focusSnap)){undoSnap=focusSnap;focusUsed=true;syncBtns();}};
+  $(id).addEventListener('input',onEdit);$(id).addEventListener('change',onEdit);};
+ focusUndo('wdDate');focusUndo('wdText');
  $('wdDate').addEventListener('input',fromPicker);
  $('wdDate').addEventListener('change',fromPicker);
  $('wdText').addEventListener('input',()=>{if($('wdText').value.trim())fromText();else fail('Date likho — jaise 16/12/2026, 2026-12-16, ya 16 Dec 2026. Hindi ank (१६/१२/२०२६) bhi chalte hain.');});
@@ -22614,10 +23053,22 @@ TOOL_FN.weekday=function(el){
   const k=b.dataset.wd;
   if(k==='tomorrow'){const t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);y=t.getFullYear();m=t.getMonth()+1;d=t.getDate();}
   else if(k!=='today'){m=+k.slice(0,2);d=+k.slice(2);}
+  if($('wdDate').value===isoOf(y,m,d)&&$('wdText').value===pad(d)+'/'+pad(m)+'/'+y&&lastCopy){toast('Yahi date pehle se chuni hui hai');return;}
+  disarm();takeSnap();
   $('wdDate').value=isoOf(y,m,d);$('wdText').value=pad(d)+'/'+pad(m)+'/'+y;show(y,m,d);
  });
  $('wdCopy').onclick=()=>{if(!lastCopy){toast('Copy karne ko kuch nahi hai — pehle sahi date daalo');return;}copyText(lastCopy,'Date ki details copy ho gayi ✓');};
- $('wdClear').onclick=()=>{$('wdDate').value='';$('wdText').value='';fail('Saaf kar diya — nayi date chuno ya likho.');};
+ $('wdDl').onclick=()=>{if(!lastCopy){toast('Download karne ko kuch nahi hai — pehle sahi date daalo');return;}download('weekday-date-facts.txt',lastCopy+'\n');toast('Date ki details .txt mein download ho gayi ✓');};
+ $('wdUndo').onclick=()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}const u=undoSnap;undoSnap=null;disarm();
+  $('wdDate').value=u.date;$('wdText').value=u.text;
+  if(u.text.trim()){const r=parseText(u.text);if(r.err||r.empty)fail(r.err||'Date likho — jaise 16/12/2026.');else show(r.y,r.m,r.d);}
+  else if(u.date){const p=u.date.split('-').map(Number),r=validate(p[0],p[1],p[2]);if(r.err)fail(r.err);else show(r.y,r.m,r.d);}
+  else fail('Saaf kar diya — nayi date chuno ya likho.');
+  syncBtns();toast('Undo ho gaya — purani date wapas aa gayi');};
+ $('wdClear').onclick=()=>{
+  if(!$('wdDate').value&&!$('wdText').value.trim()){toast('Pehle se saaf hai — kuch mitana nahi hai');return;}
+  if(Date.now()-clearArm>3000){clearArm=Date.now();$('wdClear').textContent='Pakka Saaf Karo?';setTimeout(()=>{if(Date.now()-clearArm>=3000)disarm();},3100);toast('Ek baar phir dabao to date saaf ho jayegi (Undo se wapas milegi)');return;}
+  disarm();takeSnap();$('wdDate').value='';$('wdText').value='';fail('Saaf kar diya — nayi date chuno ya likho. Galti ho to Undo dabao.');};
  fromPicker();
 };
 
