@@ -1341,13 +1341,13 @@ const TOOLS=[
  {id:'imgcompress',name:'Image Compressor',desc:'Form photo 50 KB / signature 20 KB target tak — preset, JPG/WebP/PNG, pehle-baad preview aur size hisaab; photo browser mein hi rehti hai',cat:'media',color:'c-teal',icon:P.img,kw:'image compress resize photo size reduce kb target 50kb 20kb form signature passport jpg png webp'},
  {id:'stopwatch',name:'Stopwatch + Laps',desc:'Lakshya samay (60 minute/90s/1:30) + progress, lap pace, median, sabse tez/dheere, laps copy/.txt/CSV',cat:'study',color:'c-navy',icon:P.clock,kw:'stopwatch timer laps split average median target lakshya pace mock test time practice ghadi'},
  {id:'resume',name:'Resume Builder',desc:'Fresher resume live preview ke saath — LinkedIn/GitHub link, projects, experience, achievements, kitna poora hai checklist, ek-page chetaavni, print/PDF aur ATS plain-text copy',cat:'career',color:'c-blue',icon:P.doc,kw:'resume builder cv fresher ats placement linkedin github portfolio project experience achievement print pdf plain text ek page'},
- {id:'keyword',name:'Resume Keyword Match',desc:'JD vs resume — vajan wala match score, missing keywords zaroori-kram mein, category-wise hisaab aur stuffing chetaavni; score andaz hai, asal ATS alag hota hai',cat:'career',color:'c-teal',icon:P.search,kw:'ats keyword match job description resume checker missing skills score category stuffing jd'},
+ {id:'keyword',name:'Resume Keyword Match',desc:'JD vs resume — vajan wala match score, missing keywords zaroori-kram mein, category-wise hisaab, stuffing chetaavni, Undo aur report download; score andaz hai, asal ATS alag hota hai',cat:'career',color:'c-teal',icon:P.search,kw:'ats keyword match job description resume checker missing skills score category stuffing jd undo download report'},
  {id:'hrqa',name:'HR Interview Q&A',desc:'18 HR sawal category-wise — bolkar practice timer, jawab framework, kya-na-karein aur Taiyaar/Dobara nishan ke saath',cat:'career',color:'c-org',icon:P.chat,kw:'hr interview questions answers placement tell me about yourself salary backlog weakness strength relocate bond gap practice timer'},
  {id:'notepad',name:'Quick Notepad',desc:'Title ke saath notes, template, find-replace, shabd lakshya, .txt/.md download — session mein bachta hai',cat:'study',color:'c-blue',icon:P.doc,kw:'notepad notes likho quick scratch pad template find replace download txt md'},
- {id:'examcount',name:'Exam Countdown',desc:'Exam ka naam, date (likh kar bhi) aur asal samay ke saath live countdown — padhai ke din, Shanivar/Ravivar, padav dates aur subject-wise ghante plan',cat:'study',color:'c-org',icon:P.cal,kw:'exam countdown days left date timer semester kitne din bache padhai plan subject ghante admit card kal exam'},
- {id:'gradechart',name:'AKTU Grade Chart',desc:'O se Ab tak grade points — credits daal kar subject ka SGPA asar, ek grade upar-neeche ka farq, CGPA se division aur chart khoj ke saath',cat:'study',color:'c-gold',icon:P.chart,kw:'grade chart aktu o e a b c d f ab absent points division honours credit points backlog sgpa asar'},
+ {id:'examcount',name:'Exam Countdown',desc:'Exam ka naam, date (likh kar bhi) aur asal samay ke saath live countdown — padhai ke din, Shanivar/Ravivar, padav dates, subject-wise ghante plan, Undo aur result download',cat:'study',color:'c-org',icon:P.cal,kw:'exam countdown days left date timer semester kitne din bache padhai plan subject ghante admit card kal exam undo download'},
+ {id:'gradechart',name:'AKTU Grade Chart',desc:'O se Ab tak grade points — credits daal kar subject ka SGPA asar, ek grade upar-neeche ka farq, CGPA se division, chart khoj, Undo aur result download',cat:'study',color:'c-gold',icon:P.chart,kw:'grade chart aktu o e a b c d f ab absent points division honours credit points backlog sgpa asar undo download'},
  {id:'calculator',name:'Calculator',desc:'Roz ka hisaab — poora expression BODMAS se (bracket, power, π/e, Ans), keypad, Indian comma, history tape, memory (M+/MR), x²/√/1/x, percent aur keyboard',cat:'calc',color:'c-navy',icon:P.calc,kw:'calculator hisaab maths bodmas expression bracket power pi add subtract multiply divide percent square root memory history ans indian comma keyboard'},
- {id:'numwords',name:'Number → Words',desc:'Number ko English/Hindi shabdon mein — lakh/crore, cheque line aur paise ke saath',cat:'calc',color:'c-teal',icon:P.text,kw:'number to words lakh crore rupees cheque paise hindi shabdon mein amount in words'},
+ {id:'numwords',name:'Number → Words',desc:'Number ko English/Hindi shabdon mein — lakh/crore, international, ordinal, cheque line, paise, Undo aur result download',cat:'calc',color:'c-teal',icon:P.text,kw:'number to words lakh crore rupees cheque paise hindi shabdon mein amount in words ordinal international undo download'},
  {id:'datediff',name:'Date Difference',desc:'Do dates ke beech din/mahine/saal, kaam ke din, weekday ginti, aur pehli date mein calendar ya kaam ke din jod-ghata kar nayi date',cat:'calc',color:'c-blue',icon:P.cal,kw:'date difference days between calculator gap working days business days add days subtract date deadline weekday undo saaf'},
  {id:'linetools',name:'Line Tools',desc:'Lines sort (Hindi/English, lambai, number value), duplicates hatao ya sirf duplicate dekho, shuffle, number/bullet hatao ya lagao, aage-peeche jodo, shabd se filter, .txt file lao/download',cat:'dev',color:'c-teal',icon:P.check,kw:'sort lines remove duplicates text list reverse shuffle number length download filter prefix suffix bullet hindi file'},
  {id:'numconv',name:'Number Base Converter',desc:'Decimal ↔ Binary ↔ Octal ↔ Hex + dashamlav, apna base 2–36, two\'s complement aur exam steps — DSA ke liye',cat:'dev',color:'c-gold',icon:P.swap,kw:'binary decimal hex octal base converter number system fraction twos complement 0x 0b ascii bits'},
@@ -1361,7 +1361,7 @@ const TOOLS=[
  {id:'jobguide',name:'Jobs & Placement Guide',desc:'Year-wise roadmap checklist + TCS/Infosys/Wipro/Accenture aam pattern, target company ke hisaab se hafte ka plan aur eligibility aam salah (pakki eligibility official notification mein)',cat:'career',color:'c-teal',icon:P.brief,kw:'jobs placement guide roadmap checklist tcs infosys wipro accenture pattern internship weekly plan target company eligibility backlog cgpa'},
  {id:'aptitude',name:'Aptitude Practice Test',desc:'Quant, Reasoning, Verbal ke 30 sawal — category/samay/negative marking chunav, har jawab ki wajah, category-wise result aur review',cat:'study',color:'c-org',icon:P.target,kw:'aptitude test quant reasoning verbal logic placement practice mcq negative marking explanation review'},
  {id:'planner',name:'Study Planner Generator',desc:'Din ya exam date se timetable — weak subject ko zyada session, Sunday off/halka, revision din, shuru samay aur progress nishan ke saath',cat:'study',color:'c-blue',icon:P.cal,kw:'study planner timetable schedule plan revision exam date weak subject sunday off session break progress padhai'},
- {id:'targetcgpa',name:'Target CGPA Planner',desc:'Target CGPA ke liye baaki har sem kitna SGPA chahiye — course (8/6/4 sem), credits-weighted hisaab, scenario table aur agla-semester plan',cat:'calc',color:'c-gold',icon:P.target,kw:'target cgpa planner goal sgpa needed semester honours 7.5 first division credits weighted mba mca bca kitna chahiye mumkin'},
+ {id:'targetcgpa',name:'Target CGPA Planner',desc:'Target CGPA ke liye baaki har sem kitna SGPA chahiye — course (8/6/4 sem), credits-weighted hisaab, scenario table, agla-semester plan, Undo aur result download',cat:'calc',color:'c-gold',icon:P.target,kw:'target cgpa planner goal sgpa needed semester honours 7.5 first division credits weighted mba mca bca kitna chahiye mumkin undo download'},
  {id:'tts',name:'Notes Reader (Sun Kar Padho)',desc:'Notes vakya-dar-vakya suno — Hindi/Hinglish/English, device ki awaaz chunav, speed/pitch, pichhla-agla vakya, progress aur sunne ke samay ka andaz (recording nahi banti)',cat:'study',color:'c-teal',icon:P.volume,kw:'text to speech notes reader suno audio bolkar padho hindi hinglish awaaz voice speed pitch vakya revision sun kar'},
  {id:'markdown',name:'Markdown Editor',desc:'Markdown likho ya .md file kholo — table/task-list ke saath live preview, heading-naam se HTML/.md download, Saaf par Undo',cat:'dev',color:'c-navy',icon:P.doc,kw:'markdown editor preview readme html notes table task list file kholo drag drop undo download'},
  {id:'diff',name:'Text Diff Checker',desc:'Do text/file ka antar — badli line ke andar badle shabd, jagah-badli line, chhupa antar (CRLF/zero-width) aur asal unified .diff',cat:'dev',color:'c-gold',icon:P.swap,kw:'diff compare text difference checker lines unified git file moved crlf'},
@@ -1395,8 +1395,8 @@ const TOOLS=[
  {id:'randnum',name:'Random Number Generator',desc:'Range mein random numbers — roke jaane wale number, kram, stats aur history ke saath',cat:'daily',color:'c-navy',icon:P.hashI,kw:'random number generator range lucky draw lottery'},
  {id:'roman',name:'Roman Numeral Converter',desc:'Number ↔ Roman (2026 = MMXXVI, 5000 = V̅ upar line wala) — 1-20 list/range, jagah-wise breakdown, galti ki asal wajah (IL/ghadi wala IIII kyun alag), Hindi ank bhi',cat:'daily',color:'c-teal',icon:P.text,kw:'roman numeral converter number xiv mmxxvi vinculum 5000 range list chapter history ank saal year ad bc'},
  {id:'viva',name:'Viva Question Bank',desc:'DBMS, OS, CN, DSA, OOP ke 46 viva sawal — Sab Mix, Aata Hai/Dobara nishan, Baaki filter, shuffle, khoj aur progress ke saath',cat:'study',color:'c-blue',icon:P.viva,kw:'viva questions lab practical exam dbms os cn dsa oop oral jawab mix shuffle baaki dobara'},
- {id:'markscgpa',name:'Marks → CGPA Estimator',desc:'Kul ya subject-wise marks se percentage, dono formula se andaz CGPA, division tak kitne marks baaki, target CGPA plan aur kamzor subject',cat:'calc',color:'c-gold',icon:P.chart,kw:'marks percentage cgpa estimate result division total obtained subject wise target honours kitne marks chahiye kamzor'},
- {id:'revision',name:'Last-Day Revision Planner',desc:'Weak subject ko zyada samay ke saath aaj ka block-wise revision plan — break aur final revision samet',cat:'study',color:'c-org',icon:P.cal,kw:'revision planner last day exam kal time table blocks ghante weak subject break final quick revision padhai plan'},
+ {id:'markscgpa',name:'Marks → CGPA Estimator',desc:'Kul ya subject-wise marks se percentage, dono formula se andaz CGPA, division tak kitne marks baaki, target CGPA plan, kamzor subject, Undo aur result download',cat:'calc',color:'c-gold',icon:P.chart,kw:'marks percentage cgpa estimate result division total obtained subject wise target honours kitne marks chahiye kamzor undo download'},
+ {id:'revision',name:'Last-Day Revision Planner',desc:'Weak subject ko zyada samay ke saath aaj ka block-wise revision plan — break, final revision, Undo aur poora plan download samet',cat:'study',color:'c-org',icon:P.cal,kw:'revision planner last day exam kal time table blocks ghante weak subject break final quick revision padhai plan undo download'},
  {id:'citation',name:'Citation Formatter',desc:'Book, journal, conference, website ya video ka reference — APA, MLA aur IEEE mein, in-text citation aur poori bibliography list ke saath',cat:'study',color:'c-teal',icon:P.book,kw:'citation reference bibliography apa mla ieee project report source doi in-text et al'},
  {id:'wordfreq',name:'Word Frequency Analyzer',desc:'Sabse zyada use hue shabd density % ke saath, keyword/phrase density jaanch, apne shabd hatao, 2-3 shabd ki dohraayi jodiyan, unique %, CSV poori list — .txt file se bhi',cat:'study',color:'c-blue',icon:P.text,kw:'word frequency analyzer top words essay analysis vocabulary count density bigram trigram keyword density phrase repeated words csv shabd ginti file'},
  {id:'summarizer',name:'Text Summarizer',desc:'Lamba text chhota karo — 1–10 lines ya 10–50% lambai, paragraph/bullet/numbered roop, keywords, har-paragraph coverage, .txt/.md file aur Undo ke saath; extractive hai, asal lines hi chunti hai, AI nahi',cat:'smart',color:'c-teal',icon:P.doc,kw:'summarizer summary chhota karo notes extractive text short bullet keywords paragraph hindi file undo'},
@@ -1423,10 +1423,10 @@ const TOOLS=[
  {id:'signature',name:'Signature Pad',desc:'Sign banao — undo/redo, kata hua ya poora, transparent/safed PNG, form size mein download',cat:'media',color:'c-org',icon:P.pen,kw:'signature pad sign hastakshar draw doodle png form upload transparent safed background undo size 300 600'},
  {id:'weekday',name:'Weekday & Date Facts',desc:'Kisi bhi date ka din, saal ka kaun sa din, ISO week, umar/agla janmdin aur zodiac — copy/.txt download aur Undo ke saath',cat:'daily',color:'c-blue',icon:P.cal,kw:'weekday finder date din kya tha birthday zodiac din konsa undo download copy janmdin umar'},
  {id:'countdown',name:'Countdown Timer',desc:'Ghante-minute set karo ya 1h 30m likho — badi ghadi, progress, beep, Undo/Saaf aur summary copy/download ke saath exam-style timer',cat:'daily',color:'c-org',icon:P.timer,kw:'countdown timer ghadi minutes exam alarm beep samay mock test undo summary'},
- {id:'bestdeal',name:'Best Deal Comparator',desc:'Do packs ki per-100g/per-100ml/per-piece price, badi quantity par bachat aur kitna chahiye uske hisaab se pack-ginti — sasta kaunsa padega?',cat:'daily',color:'c-teal',icon:P.pct,kw:'best deal comparator per unit price per kg per 100g per ml sasta compare pack shopping bachat kitna chahiye pack ginti expiry kirana tel pieces quantity'},
+ {id:'bestdeal',name:'Best Deal Comparator',desc:'Do packs ki per-100g/per-100ml/per-piece price, badi quantity par bachat, kitna chahiye uske hisaab se pack-ginti, Undo aur result download — sasta kaunsa padega?',cat:'daily',color:'c-teal',icon:P.pct,kw:'best deal comparator per unit price per kg per 100g per ml sasta compare pack shopping bachat kitna chahiye pack ginti expiry kirana tel pieces quantity undo download'},
  {id:'worldclock',name:'World Clock',desc:'Delhi, Dubai, London, New York — live samay + meeting ka samay sab shehron mein milao',cat:'daily',color:'c-navy',icon:P.globe,kw:'world clock samay time zones london new york dubai tokyo live meeting converter interview time'},
  {id:'coverletter',name:'Cover Letter Generator',desc:'Internship, fresher, campus ya experienced — 3 lambai, hiring manager, company-kyun line, subject alag copy, live preview',cat:'career',color:'c-blue',icon:P.mail,kw:'cover letter generator application job internship fresher campus placement professional letter hiring manager'},
- {id:'offercompare',name:'Job Offer Comparator',desc:'Do offers ki CTC, variable %, bonus aur in-hand ki poori tulna — fixed hissa, pehle saal aur 3 saal ka cash saath',cat:'career',color:'c-teal',icon:P.brief,kw:'job offer compare comparator ctc bonus in hand variable pay fixed dono offer package tulna 3 saal cash lakh'},
+ {id:'offercompare',name:'Job Offer Comparator',desc:'Do offers ki CTC, variable %, bonus aur in-hand ki poori tulna — fixed hissa, pehle saal aur 3 saal ka cash, Undo aur result download saath',cat:'career',color:'c-teal',icon:P.brief,kw:'job offer compare comparator ctc bonus in hand variable pay fixed dono offer package tulna 3 saal cash lakh undo download'},
  {id:'emailwriter',name:'Professional Email Writer',desc:'Leave, bimari, internship, professor, extension, certificate, follow-up, dhanyavaad — 8 template, live preview, subject/body alag copy, mail app mein kholo',cat:'career',color:'c-org',icon:P.mail,kw:'email writer professional mail leave application sick leave internship professor extension certificate follow up thank you template subject'}
 ];
 const CATS=[['all','Saare Tools'],['study','Study'],['calc','Calculators'],['finance','Finance'],['health','Health'],['dev','Developer'],['media','PDF & Media'],['career','Career'],['smart','Smart Tools'],['daily','Daily Use']];
@@ -7626,9 +7626,9 @@ TOOL_FN.keyword=function(el){
  <textarea class="ta" id="kwRs" style="min-height:110px" placeholder="Apne resume ka text yaha paste karo…">${esc(st.rs)}</textarea>
  <p class="note" id="kwRsMeta" style="margin-top:4px"></p>
  <div class="field" style="margin-top:10px"><label for="kwQ">Keywords mein khojo</label><input class="ti" id="kwQ" value="${esc(st.q)}" autocomplete="off" placeholder="jaise react, sql, missing"/></div>
- <div class="btnrow"><button class="btn btn-brand" type="button" id="kwGoBtn">Match Check Karo</button><button class="btn btn-ghost" type="button" id="kwCopyMiss">Missing Copy Karo</button><button class="btn btn-ghost" type="button" id="kwCopyReport">Poori Report Copy Karo</button><button class="btn btn-ghost" type="button" id="kwClearBtn">Saaf Karo</button></div>
+ <div class="btnrow" style="flex-wrap:wrap"><button class="btn btn-brand" type="button" id="kwGoBtn">Match Check Karo</button><button class="btn btn-ghost" type="button" id="kwCopyMiss" disabled>Missing Copy Karo</button><button class="btn btn-ghost" type="button" id="kwCopyReport" disabled>Poori Report Copy Karo</button><button class="btn btn-ghost" type="button" id="kwDlBtn" disabled>Report .txt Download</button><button class="btn btn-ghost" type="button" id="kwUndoBtn" disabled>Undo — purana wapas</button><button class="btn btn-ghost" type="button" id="kwClearBtn">Saaf Karo</button></div>
  <div class="result" id="kwOut" aria-live="polite" style="display:block"></div>
- <p class="note">Ek hi skill ke alag naam ek maane jate hain — JS = JavaScript, React.js = React, Node.js = Node = NodeJS, ML = Machine Learning, DSA = Data Structures. Isliye resume mein skill kisi bhi aam naam se likhi ho, match pakda jayega. Score sirf <b>andaz</b> hai — har company ka asal ATS alag hota hai aur selection ki guarantee koi score nahi deta. Missing keyword wahi jodo jo sach mein aata ho; jhoothi skill ya baar-baar keyword bharna (stuffing) interview mein pakda jata hai. Paste kiya text sirf isi browser session ki memory mein rehta hai, kisi server par nahi jata — page band karte hi hat jayega.</p>
+ <p class="note">Ek hi skill ke alag naam ek maane jate hain — JS = JavaScript, React.js = React, Node.js = Node = NodeJS, ML = Machine Learning, DSA = Data Structures. Isliye resume mein skill kisi bhi aam naam se likhi ho, match pakda jayega. Score sirf <b>andaz</b> hai — har company ka asal ATS alag hota hai aur selection ki guarantee koi score nahi deta. Missing keyword wahi jodo jo sach mein aata ho; jhoothi skill ya baar-baar keyword bharna (stuffing) interview mein pakda jata hai. Udaharan, Saaf ya haath se badlaav ke baad purana JD/resume Undo se wapas mil jayega; Saaf do-tap hai. Report copy/download hamesha abhi ke JD/resume ka hota hai — dono mein se kuch khaali ya keyword bina ho to copy/download button band rehte hain, aur kuch missing na ho to Missing wala button bhi band rehta hai. Paste kiya text sirf isi browser session ki memory mein rehta hai, kisi server par nahi jata — page band karte hi hat jayega.</p>
  <div class="btnrow"><button class="btn btn-ghost" type="button" onclick="openTool('resume')">Resume Banao / Sudharo</button><button class="btn btn-ghost" type="button" onclick="openTool('hrqa')">HR Interview Practice</button></div>`;
  const STOP=new Set('the and for with you your are will have has our their this that from can all any per job work team role skills experience year years required requirements including etc ability strong good excellent knowledge using use used develop development build join help support day new one two who what when where how into over more most other about should would across within plus must nice want looking candidate responsibilities qualifications preferred bachelor degree relevant field proven track record environment fast paced dynamic opportunity grow growth company business solutions products services customers clients stakeholders cross functional collaborate collaboration drive deliver ensure maintain create design implement test code software systems applications tools technologies platform platforms data technical engineering engineer engineers developer developers members projects project quality best practices standards processes documentation specifications skill requirement system application technology platform service product customer client member tool standard specification qualification responsibility solution'.split(' '));
  const SHORT=new Set('c r go ai ml ui ux qa hr js ts c# f#'.split(' '));
@@ -7650,7 +7650,14 @@ TOOL_FN.keyword=function(el){
  const tok=t=>{let s=String(t).toLowerCase();PHRASE.forEach(([re,r])=>s=s.replace(re,r));return s.replace(/[^a-z0-9+#. ]/g,' ').split(/\s+/).map(w=>w.replace(/^\.+|\.+$/g,'')).map(w=>ALIAS[w]||w).map(w=>w.includes(' ')||w.includes('/')||w.includes('.')||w.includes('+')||w.includes('#')?w:stem(w)).map(w=>ALIAS[w]||w).filter(w=>(w.length>2||SHORT.has(w))&&!STOP.has(w)&&!/^\d+$/.test(w));};
  const words=t=>{const m=String(t).trim().match(/\S+/g);return m?m.length:0;};
  const CAP=30000;
- let last=null,armClear=0,armEx=0;
+ let last=null,armClear=0,armEx=0,undoSnap=null;
+ const EX_JD='Software Developer Intern — We are looking for a developer with strong JavaScript and React skills. You will build web applications using React, Node.js and REST APIs. Experience with SQL and MySQL databases is required. Knowledge of Git, HTML, CSS and JavaScript is a must. Familiarity with Docker, AWS and unit testing is preferred. React and JavaScript will be used every day.';
+ const EX_RS='Aarav Kumar — Final-year B.Tech CSE student. Skills: Java, Python, SQL, HTML, CSS, JS, Git. Projects: Student Portal with login and dashboard (Java + MySQL), Library App for book search (HTML, CSS, JavaScript). Strong in DSA and DBMS. Smart India Hackathon finalist 2025.';
+ const snap=()=>({jd:$('kwJd').value,rs:$('kwRs').value,q:$('kwQ').value});
+ const takeSnap=()=>{undoSnap=snap();const u=$('kwUndoBtn');if(u)u.disabled=false;};
+ const disarm=()=>{armClear=0;armEx=0;const c=$('kwClearBtn');if(c)c.textContent='Saaf Karo';const e=$('kwExBtn');if(e)e.textContent='Udaharan Bharo';};
+ const syncBtns=()=>{const ok=!!last;['kwCopyReport','kwDlBtn'].forEach(id=>{const b=$(id);if(b)b.disabled=!ok;});
+  const m=$('kwCopyMiss');if(m)m.disabled=!ok||!last.miss.length;};
  function meta(){
   const jd=$('kwJd').value,rs=$('kwRs').value;
   $('kwJdMeta').textContent=jd.trim()?'JD: '+words(jd)+' shabd · '+jd.length+' akshar'+(jd.length>CAP?' — hisaab pehle '+CAP+' aksharon par hoga':''):'';
@@ -7660,13 +7667,13 @@ TOOL_FN.keyword=function(el){
   st.jd=$('kwJd').value;st.rs=$('kwRs').value;st.q=$('kwQ').value;meta();
   const jdRaw=st.jd.trim(),rsRaw=st.rs.trim();
   last=null;
-  if(!jdRaw&&!rsRaw){$('kwOut').innerHTML='Pehle JD aur resume dono paste karo — ya upar <b>Udaharan Bharo</b> dabakar dekh lo ki hisaab kaisa dikhta hai.';return null;}
-  if(!jdRaw){$('kwOut').innerHTML='<span style="color:var(--danger)">Pehle JD paste karo</span> — bina JD ke pata nahi chalega ki company kya dhoondh rahi hai.';return null;}
+  if(!jdRaw&&!rsRaw){syncBtns();$('kwOut').innerHTML='Pehle JD aur resume dono paste karo — ya upar <b>Udaharan Bharo</b> dabakar dekh lo ki hisaab kaisa dikhta hai.';return null;}
+  if(!jdRaw){syncBtns();$('kwOut').innerHTML='<span style="color:var(--danger)">Pehle JD paste karo</span> — bina JD ke pata nahi chalega ki company kya dhoondh rahi hai.';return null;}
   const jdMap=new Map();tok(jdRaw.slice(0,CAP)).forEach(w=>jdMap.set(w,(jdMap.get(w)||0)+1));
-  if(!jdMap.size){$('kwOut').innerHTML='<span style="color:var(--danger)">JD mein koi keyword nahi mila</span> — ye sirf aam shabd lag rahe hain. Poora job description paste karo, khaaskar skills/requirements wala hissa.';return null;}
-  if(!rsRaw){$('kwOut').innerHTML='<span style="color:var(--danger)">Apna resume text bhi paste karo</span> — bina resume ke match nahi niklega. JD mein '+jdMap.size+' alag keywords mile hain.';return null;}
+  if(!jdMap.size){syncBtns();$('kwOut').innerHTML='<span style="color:var(--danger)">JD mein koi keyword nahi mila</span> — ye sirf aam shabd lag rahe hain. Poora job description paste karo, khaaskar skills/requirements wala hissa.';return null;}
+  if(!rsRaw){syncBtns();$('kwOut').innerHTML='<span style="color:var(--danger)">Apna resume text bhi paste karo</span> — bina resume ke match nahi niklega. JD mein '+jdMap.size+' alag keywords mile hain.';return null;}
   const rsMap=new Map();tok(rsRaw.slice(0,CAP)).forEach(w=>rsMap.set(w,(rsMap.get(w)||0)+1));
-  if(!rsMap.size){$('kwOut').innerHTML='<span style="color:var(--danger)">Resume mein koi keyword nahi mila</span> — ye sirf aam shabd lag rahe hain. Resume ka poora text paste karo, skills aur projects samet.';return null;}
+  if(!rsMap.size){syncBtns();$('kwOut').innerHTML='<span style="color:var(--danger)">Resume mein koi keyword nahi mila</span> — ye sirf aam shabd lag rahe hain. Resume ka poora text paste karo, skills aur projects samet.';return null;}
   const top=[...jdMap.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,40).map(([w,c])=>({w,c,hit:rsMap.has(w),rc:rsMap.get(w)||0,cat:catOf(w)}));
   const hit=top.filter(x=>x.hit),miss=top.filter(x=>!x.hit);
   const pct=Math.round(hit.length/top.length*100);
@@ -7691,7 +7698,7 @@ TOOL_FN.keyword=function(el){
   const topSet=new Set(top.map(x=>x.w));
   const extra=[...rsMap.entries()].filter(([w,c])=>c>=2&&!topSet.has(w)&&CATMAP[w]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,12).map(([w,c])=>({w,c}));
   last={top,hit,miss,pct,wPct,band,warns,cats,extra,jdWords:words(jdRaw),rsWords:words(rsRaw)};
-  render();
+  syncBtns();render();
   return last;
  }
  function chip(x,kind){
@@ -7735,24 +7742,34 @@ TOOL_FN.keyword=function(el){
   lines.push('','Note: Score sirf andaz hai — asal ATS har company ka alag hota hai, selection ki guarantee nahi. Jhoothi skill mat jodo.');
   return lines.join('\n');
  }
- let deb=null;
+ let deb=null,focusSnap=null,focusUsed=false;
+ ['kwJd','kwRs','kwQ'].forEach(id=>{const n=$(id);
+  n.addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});
+  n.addEventListener('input',()=>{disarm();
+   if(focusSnap&&!focusUsed&&JSON.stringify(snap())!==JSON.stringify(focusSnap)){undoSnap=focusSnap;$('kwUndoBtn').disabled=false;focusUsed=true;}});});
  ['kwJd','kwRs'].forEach(id=>$(id).addEventListener('input',()=>{st.jd=$('kwJd').value;st.rs=$('kwRs').value;meta();clearTimeout(deb);deb=setTimeout(analyze,400);}));
  $('kwQ').addEventListener('input',()=>{st.q=$('kwQ').value;if(last)render();});
  $('kwGoBtn').onclick=()=>analyze();
- $('kwCopyMiss').onclick=()=>{const r=analyze();if(!r){toast('Pehle JD aur resume dono paste karo — missing list tabhi banegi');return;}if(!r.miss.length){toast('Kuch missing nahi hai — copy karne ko kuch nahi 🎉');return;}copyText('Missing keywords (jo sach mein aate hain wahi add karo):\n'+r.miss.map(x=>'- '+pretty(x.w)+' (JD mein '+x.c+' baar)').join('\n'),'Missing keywords copy ho gaye ✓');};
+ $('kwCopyMiss').onclick=()=>{const r=analyze();if(!r){toast('Pehle JD aur resume dono paste karo — missing list tabhi banegi');return;}if(!r.miss.length){toast('Kuch missing nahi hai — copy karne ko kuch nahi 🎉');return;}copyText('Missing keywords (jo sach mein aate hain wahi add karo):\n'+r.miss.map(x=>'- '+pretty(x.w)+' (JD mein '+x.c+' baar, '+x.cat+')').join('\n'),'Missing keywords copy ho gaye ✓');};
  $('kwCopyReport').onclick=()=>{const t=reportText();if(!t){toast('Pehle JD aur resume dono paste karo — report tabhi banegi');return;}copyText(t,'Poori report copy ho gayi ✓');};
+ $('kwDlBtn').onclick=()=>{const t=reportText();if(!t){toast('Pehle JD aur resume dono paste karo — report tabhi banegi');return;}download('resume-keyword-match.txt',t+'\n');toast('Report .txt download ho gayi ✓');};
+ $('kwUndoBtn').onclick=()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=undoSnap;undoSnap=null;$('kwUndoBtn').disabled=true;disarm();
+  $('kwJd').value=u.jd;$('kwRs').value=u.rs;$('kwQ').value=u.q;analyze();
+  toast('Purana JD/resume aur result wapas aa gaye ✓');};
  $('kwClearBtn').onclick=()=>{
+  if(!$('kwJd').value&&!$('kwRs').value&&!$('kwQ').value){toast('Pehle se saaf hai — teeno khaane khaali hain');return;}
   if(($('kwJd').value.trim()||$('kwRs').value.trim())&&Date.now()-armClear>3500){armClear=Date.now();$('kwClearBtn').textContent='JD + resume hat jayega — pakka? Phir dabao';
-   setTimeout(()=>{const b=$('kwClearBtn');if(b)b.textContent='Saaf Karo';},3600);return;}
-  armClear=0;$('kwClearBtn').textContent='Saaf Karo';
-  $('kwJd').value='';$('kwRs').value='';$('kwQ').value='';st.jd='';st.rs='';st.q='';analyze();toast('JD aur resume saaf ho gaya');};
+   setTimeout(()=>{if(Date.now()-armClear>=3500)disarm();},3600);return;}
+  disarm();takeSnap();
+  $('kwJd').value='';$('kwRs').value='';$('kwQ').value='';st.jd='';st.rs='';st.q='';analyze();toast('JD aur resume saaf ho gaya — galti ho to Undo dabao');};
  $('kwExBtn').onclick=()=>{
+  if($('kwJd').value===EX_JD&&$('kwRs').value===EX_RS){toast('Ye udaharan pehle se laga hai');return;}
   if(($('kwJd').value.trim()||$('kwRs').value.trim())&&Date.now()-armEx>3500){armEx=Date.now();$('kwExBtn').textContent='Tumhara text hat jayega — pakka? Phir dabao';
-   setTimeout(()=>{const b=$('kwExBtn');if(b)b.textContent='Udaharan Bharo';},3600);return;}
-  armEx=0;$('kwExBtn').textContent='Udaharan Bharo';
-  $('kwJd').value='Software Developer Intern — We are looking for a developer with strong JavaScript and React skills. You will build web applications using React, Node.js and REST APIs. Experience with SQL and MySQL databases is required. Knowledge of Git, HTML, CSS and JavaScript is a must. Familiarity with Docker, AWS and unit testing is preferred. React and JavaScript will be used every day.';
-  $('kwRs').value='Aarav Kumar — Final-year B.Tech CSE student. Skills: Java, Python, SQL, HTML, CSS, JS, Git. Projects: Student Portal with login and dashboard (Java + MySQL), Library App for book search (HTML, CSS, JavaScript). Strong in DSA and DBMS. Smart India Hackathon finalist 2025.';
-  analyze();toast('Udaharan bhar diya — ye nakli JD/resume hai, apna asal text paste karke dekho');};
+   setTimeout(()=>{if(Date.now()-armEx>=3500)disarm();},3600);return;}
+  disarm();takeSnap();
+  $('kwJd').value=EX_JD;$('kwRs').value=EX_RS;
+  analyze();toast('Udaharan bhar diya — ye nakli JD/resume hai, apna asal text paste karke dekho; galti ho to Undo dabao');};
  analyze();
 };
 
@@ -8182,9 +8199,9 @@ TOOL_FN.examcount=function(el){
   <div class="outbox"><span>Minutes</span><b class="gr" id="ecM">—</b></div>
   <div class="outbox"><span>Seconds</span><b id="ecS">—</b></div>
  </div>
- <div class="btnrow"><button class="btn btn-brand" id="ecGo" type="button">Countdown Dekho</button><button class="btn btn-ghost" id="ecCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="ecClear" type="button">Saaf Karo</button><button class="btn btn-ghost" type="button" onclick="openTool('planner')">Study Planner Banao</button><button class="btn btn-ghost" type="button" onclick="openTool('revision')">Last-Day Revision Plan</button></div>
+ <div class="btnrow" style="flex-wrap:wrap"><button class="btn btn-brand" id="ecGo" type="button">Countdown Dekho</button><button class="btn btn-ghost" id="ecCopy" type="button" disabled>Result Copy Karo</button><button class="btn btn-ghost" id="ecDl" type="button" disabled>Result .txt Download</button><button class="btn btn-ghost" id="ecUndo" type="button" disabled>Undo — purana wapas</button><button class="btn btn-ghost" id="ecClear" type="button">Saaf Karo</button><button class="btn btn-ghost" type="button" onclick="openTool('planner')">Study Planner Banao</button><button class="btn btn-ghost" type="button" onclick="openTool('revision')">Last-Day Revision Plan</button></div>
  <div class="result" id="ecOut" style="display:block"></div>
- <p class="note">Exam ki asal date aur samay <b>admit card / official datesheet</b> se confirm karo — ye tool official date nahi batata, tumhari daali date tak ka countdown aur padhai ka andaz deta hai. Padhai wale dinon mein <b>aaj shamil hai, exam wala din nahi</b> (exam kal hai to padhai ka 1 din = aaj); aaj ke bache ghante kam ho sakte hain, isliye kul ghante andaz hain. Samay khaali chhodo to subah 9 baje mana jayega.</p>`;
+ <p class="note">Exam ki asal date aur samay <b>admit card / official datesheet</b> se confirm karo — ye tool official date nahi batata, tumhari daali date tak ka countdown aur padhai ka andaz deta hai. Padhai wale dinon mein <b>aaj shamil hai, exam wala din nahi</b> (exam kal hai to padhai ka 1 din = aaj); aaj ke bache ghante kam ho sakte hain, isliye kul ghante andaz hain. Samay khaali chhodo to subah 9 baje mana jayega. Values kahin save nahi hoti — tool dobara kholne par is session mein bachi rahegi, page refresh par 30 din baad wali date aa jayegi.</p>`;
  const HIN=['Ravivar','Somvar','Mangalvar','Budhvar','Guruvar','Shukravar','Shanivar'];
  const MONH=['Janvari','Farvari','March','April','Mai','June','July','August','September','October','November','December'];
  const leapY=y=>(y%4===0&&y%100!==0)||y%400===0;
@@ -8197,6 +8214,11 @@ TOOL_FN.examcount=function(el){
  const fmtH=v=>{const r=Math.round(v*10)/10;return (Number.isInteger(r)?num(r):r.toLocaleString('en-IN',{minimumFractionDigits:1,maximumFractionDigits:1}));};
  const hindiDigits=s=>String(s==null?'':s).replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
  let lastText='';
+ let undoSnap=null,focusSnap=null,focusUsed=false;
+ const snap=()=>({name:$('ecName').value,date:$('ecDate').value,text:$('ecText').value,time:$('ecTime').value,subj:$('ecSubj').value,hrs:$('ecHrs').value,out:$('ecOut').innerHTML,lastText:lastText});
+ const takeSnap=()=>{undoSnap=snap();$('ecUndo').disabled=false;};
+ const disarm=()=>{const c=$('ecClear');delete c.dataset.arm;c.textContent='Saaf Karo';};
+ const setBtns=()=>{$('ecCopy').disabled=!lastText;$('ecDl').disabled=!lastText;};
  const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
  const danger=t=>'<span style="color:var(--danger)">'+esc(t)+'</span>';
  function validate(y,m,d){
@@ -8227,7 +8249,7 @@ TOOL_FN.examcount=function(el){
   return{v:Number(t)};
  }
  function setBoxes(d,h,m,s){$('ecD').textContent=d;$('ecH').textContent=h;$('ecM').textContent=m;$('ecS').textContent=s;}
- function fail(msg){lastText='';setBoxes('—','—','—','—');$('ecOut').innerHTML=danger(msg);return false;}
+ function fail(msg){lastText='';setBoxes('—','—','—','—');$('ecOut').innerHTML=danger(msg);setBtns();return false;}
  function calc(){
   if(!$('ecDate'))return false;
   st.name=$('ecName').value;st.date=$('ecDate').value;st.text=$('ecText').value;st.time=$('ecTime').value;st.subj=$('ecSubj').value;st.hrs=$('ecHrs').value;
@@ -8279,8 +8301,9 @@ TOOL_FN.examcount=function(el){
    let msg;
    if(calDays===0)msg='<b>'+title+' aaj hi hai</b> — '+fmtW(exam)+', samay '+timeTxt+' nikal chuka hai. Exam chal raha ho ya ho gaya ho, all the best!';
    else msg='<b>'+title+' ki date nikal chuki hai</b> — '+fmtW(exam)+' ko thi, <b>'+num(-calDays)+' din pehle</b>. Aane wale exam ki date chuno to countdown chalega.';
-   $('ecOut').innerHTML=msg+(planErr?note(danger(planErr)):'');
-   lastText=planErr?'':(name?name+'\n':'')+'Exam date: '+fmtW(exam)+', '+timeTxt+' — '+(calDays===0?'aaj hi hai, samay nikal chuka.':num(-calDays)+' din pehle nikal chuki.');
+   $('ecOut').innerHTML=msg+(planErr?note(danger(planErr)):'')+(timeAssumed?note('Exam ka samay khaali tha, isliye subah 9:00 baje mana gaya hai — asal samay admit card se daal do.'):'');
+   lastText=planErr?'':'Exam Countdown — AKTU Student Hub\n'+(name?name+'\n':'')+'Exam date: '+fmtW(exam)+', '+timeTxt+' — '+(calDays===0?'aaj hi hai, samay nikal chuka.':num(-calDays)+' din pehle nikal chuki.')+(timeAssumed?'\nExam ka samay khaali tha, isliye subah 9:00 baje mana gaya hai.':'')+'\nDate/samay admit card / official datesheet se confirm karo. Values kahin save nahi hoti.';
+   setBtns();
    return !planErr;
   }
   const d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
@@ -8312,11 +8335,12 @@ TOOL_FN.examcount=function(el){
     const tot=studyDays*r;
     return '<tr><td>Roz '+r+' ghante</td><td>'+num(tot)+' ghante</td><td>'+(subj?fmtH(tot/subj)+' ghante':'—')+'</td></tr>';
    }).join('');
+   planText='\nRoz ki padhai se kul ghante ('+num(studyDays)+' din): '+[2,4,6,8].map(r=>'roz '+r+' ghante = '+num(studyDays*r)+' ghante'+(subj?' (har subject ko '+fmtH(studyDays*r/subj)+' ghante)':'')).join(' · ')+'.';
    planHtml='<table class="mini"><tr><th>Roz ki padhai</th><th>Kul ghante ('+num(studyDays)+' din)</th><th>Har subject ko'+(subj?' ('+subj+' subject)':'')+'</th></tr>'+scen+'</table>';
    if(subj!==null&&hrs!==null){
     const tot=studyDays*hrs,per=tot/subj;
     planHtml+='<br/>Tumhare plan se: roz <b>'+fmtH(hrs)+' ghante</b> × '+num(studyDays)+' din = kul <b>'+fmtH(tot)+' ghante</b> — har subject ko lagbhag <b>'+fmtH(per)+' ghante</b>'+(studyDays>=subj?' (har subject ko lagbhag '+fmtH(studyDays/subj)+' din ka rotation)':'')+'.';
-    planText='\nPadhai plan: roz '+fmtH(hrs)+' ghante x '+num(studyDays)+' din = '+fmtH(tot)+' ghante, har subject ('+subj+') ko lagbhag '+fmtH(per)+' ghante.';
+    planText+='\nPadhai plan: roz '+fmtH(hrs)+' ghante x '+num(studyDays)+' din = '+fmtH(tot)+' ghante, har subject ('+subj+') ko lagbhag '+fmtH(per)+' ghante.';
    }
   }
   $('ecOut').innerHTML='<b>'+title+':</b> '+fmtW(exam)+', samay '+timeTxt+'<br/>'
@@ -8329,24 +8353,49 @@ TOOL_FN.examcount=function(el){
    +planHtml
    +(planErr?note(danger(planErr)):'')
    +lines.map(t=>note(esc(t))).join('');
-  lastText=planErr?'':(name?name+'\n':'')+'Exam: '+fmtW(exam)+', samay '+timeTxt+'\n'+(calDays===0?'Aaj hi exam hai.':num(calDays)+' din baaki')+' Kul lagbhag '+num(Math.floor(diff/36e5))+' ghante bache hain.'+(studyDays>0?'\nPadhai ke din: '+num(studyDays)+' (aaj samet, exam wala din chhod kar), inmein '+num(weekends)+' Shanivar/Ravivar.':'')+planText+'\nDate/samay admit card se confirm karo.';
+  const mileText=[30,15,7,3,1].filter(n=>calDays>=n).map(n=>n+' din baaki: '+fmtW(addDays(exam,-n))+(n===calDays?' (aaj)':'')).join(' · ');
+  lastText=planErr?'':'Exam Countdown — AKTU Student Hub\n'+(name?name+'\n':'')+'Exam: '+fmtW(exam)+', samay '+timeTxt+'\n'+(calDays===0?'Aaj hi exam hai.':calDays===1?'Kal exam hai — 1 din baaki.':num(calDays)+' din baaki'+(calDays>=7?' ('+num(weeks)+' hafte'+(wRem?' + '+wRem+' din':'')+')':''))+' Kul lagbhag '+num(Math.floor(diff/36e5))+' ghante · '+num(Math.floor(diff/6e4))+' minute bache hain.'+(studyDays>0?'\nPadhai ke din: '+num(studyDays)+' (aaj samet, exam wala din chhod kar), inmein '+num(weekends)+' Shanivar/Ravivar.':'')+'\n'+phase+(mileText?'\nPadav dates: '+mileText+'.':'')+planText+(lines.length?'\n'+lines.join('\n'):'')+'\nDate/samay admit card / official datesheet se confirm karo — ye tool official date nahi batata. Values kahin save nahi hoti.';
+  setBtns();
   return !planErr;
  }
  $('ecGo').addEventListener('click',calc);
- $('ecCopy').addEventListener('click',()=>{if(calc()&&lastText)copyText(lastText,'Countdown copy ho gaya ✓');else toast('Pehle sahi date/plan daalo — galat result copy nahi hoga');});
- $('ecClear').addEventListener('click',()=>{
-  st.name='';st.date='';st.text='';st.time='09:00';st.subj='';st.hrs='';
-  $('ecName').value='';$('ecDate').value='';$('ecText').value='';$('ecTime').value='09:00';$('ecSubj').value='';$('ecHrs').value='';
-  calc();$('ecDate').focus();
- });
- ['ecName','ecText','ecTime','ecSubj','ecHrs'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
- $('ecDate').addEventListener('input',()=>{$('ecText').value='';calc();});
- $('ecDate').addEventListener('change',calc);
+ $('ecCopy').addEventListener('click',()=>{calc();if(!lastText){toast('Pehle sahi date/plan daalo — galat result copy nahi hoga');return;}copyText(lastText,'Countdown copy ho gaya ✓');});
+ $('ecDl').addEventListener('click',()=>{calc();if(!lastText){toast('Pehle sahi date/plan daalo — galat result download nahi hoga');return;}download('exam-countdown.txt',lastText+'\n');toast('Result .txt download ho gaya ✓');});
+ $('ecUndo').addEventListener('click',()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=undoSnap;undoSnap=null;$('ecUndo').disabled=true;disarm();
+  Object.assign(st,{name:u.name,date:u.date,text:u.text,time:u.time,subj:u.subj,hrs:u.hrs});
+  $('ecName').value=u.name;$('ecDate').value=u.date;$('ecText').value=u.text;$('ecTime').value=u.time;$('ecSubj').value=u.subj;$('ecHrs').value=u.hrs;
+  $('ecOut').innerHTML=u.out;lastText=u.lastText;setBtns();calc();
+  toast('Purani values aur result wapas aa gaye ✓');});
+ $('ecClear').addEventListener('click',()=>{const b=$('ecClear');
+  if(!$('ecName').value&&!$('ecDate').value&&!$('ecText').value&&$('ecTime').value==='09:00'&&!$('ecSubj').value&&!$('ecHrs').value&&!lastText){toast('Pehle se saaf hai');return;}
+  if(b.dataset.arm&&Date.now()-+b.dataset.arm<3000){disarm();takeSnap();
+   st.name='';st.date='';st.text='';st.time='09:00';st.subj='';st.hrs='';
+   $('ecName').value='';$('ecDate').value='';$('ecText').value='';$('ecTime').value='09:00';$('ecSubj').value='';$('ecHrs').value='';
+   calc();toast('Saaf ho gaya — galti ho to Undo dabao');}
+  else{b.dataset.arm=Date.now();b.textContent='Pakka saaf karun?';setTimeout(()=>{if(b.dataset.arm&&Date.now()-+b.dataset.arm>=3000)disarm();},3100);}});
+ const onEdit=()=>{disarm();
+  if(focusSnap&&!focusUsed){const a=snap(),f=focusSnap;
+   if(a.name!==f.name||a.date!==f.date||a.text!==f.text||a.time!==f.time||a.subj!==f.subj||a.hrs!==f.hrs){undoSnap=focusSnap;$('ecUndo').disabled=false;focusUsed=true;}}
+  calc();};
+ ['ecName','ecDate','ecText','ecTime','ecSubj','ecHrs'].forEach(id=>{const node=$(id);
+  node.addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});});
+ ['ecName','ecText','ecTime','ecSubj','ecHrs'].forEach(id=>{$(id).addEventListener('input',onEdit);$(id).addEventListener('change',onEdit);});
+ $('ecDate').addEventListener('input',()=>{$('ecText').value='';onEdit();});
+ $('ecDate').addEventListener('change',onEdit);
  el.querySelectorAll('[data-ecdays]').forEach(b=>b.addEventListener('click',()=>{
   const now=new Date(),t=addDays([now.getFullYear(),now.getMonth()+1,now.getDate()],+b.getAttribute('data-ecdays'));
-  $('ecDate').value=isoOf(t[0],t[1],t[2]);$('ecText').value='';calc();
+  const iso=isoOf(t[0],t[1],t[2]);
+  if($('ecDate').value===iso&&!$('ecText').value){toast('Ye date pehle se lagi hai');return;}
+  disarm();takeSnap();
+  $('ecDate').value=iso;$('ecText').value='';calc();
+  toast('Date lag gayi — galti ho to Undo dabao');
  }));
- el.querySelectorAll('[data-ectime]').forEach(b=>b.addEventListener('click',()=>{$('ecTime').value=b.getAttribute('data-ectime');calc();}));
+ el.querySelectorAll('[data-ectime]').forEach(b=>b.addEventListener('click',()=>{
+  if($('ecTime').value===b.getAttribute('data-ectime')){toast('Ye samay pehle se laga hai');return;}
+  disarm();takeSnap();$('ecTime').value=b.getAttribute('data-ectime');calc();
+  toast('Samay lag gaya — galti ho to Undo dabao');
+ }));
  calc();
  const iv=setInterval(()=>{if(!document.body.contains($('ecDate'))){clearInterval(iv);return;}calc();},1000);
 };
@@ -8377,7 +8426,7 @@ TOOL_FN.gradechart=function(el){
   <div class="field"><label for="gcCgpa">Apna CGPA (division jaanch, khaali bhi chalega)</label><input class="ti" id="gcCgpa" value="${esc(st.cgpa)}" autocomplete="off" inputmode="decimal" placeholder="jaise 7.2"/></div>
   <div class="field"><label for="gcQ">Chart mein khojo</label><input class="ti" id="gcQ" value="${esc(st.q)}" autocomplete="off" placeholder="jaise excellent, 9, absent"/></div>
  </div>
- <div class="btnrow"><button class="btn btn-brand" id="gcCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="gcCopyChart" type="button">Poora Chart Copy Karo</button><button class="btn btn-ghost" id="gcClear" type="button">Saaf Karo</button></div>
+ <div class="btnrow" style="flex-wrap:wrap"><button class="btn btn-brand" id="gcCopy" type="button" disabled>Result Copy Karo</button><button class="btn btn-ghost" id="gcDl" type="button" disabled>Result .txt Download</button><button class="btn btn-ghost" id="gcCopyChart" type="button">Poora Chart Copy Karo</button><button class="btn btn-ghost" id="gcUndo" type="button" disabled>Undo — purana wapas</button><button class="btn btn-ghost" id="gcClear" type="button">Saaf Karo</button></div>
  <div class="result" id="gcOut" aria-live="polite" style="display:block"></div>
  <div id="gcTableWrap"></div>
  <div class="result" style="display:block">
@@ -8388,12 +8437,17 @@ TOOL_FN.gradechart=function(el){
   <b>Division:</b> 7.50+ First with Honours · 6.50+ First · 5.00+ Second
  </div>
  <div class="btnrow"><button class="btn btn-ghost" onclick="openTool('sgpa')">Apna SGPA Nikalo</button><button class="btn btn-ghost" onclick="openTool('cgpa')">CGPA Convert Karo</button></div>
- <p class="note">Ye chart sirf <b>grade → points</b> ka hisaab hai. Kitne marks par kaun sa grade milega, iska marks-band yaha <b>nahi</b> bataya gaya — wo university/college ke niyam aur result sheet se hi pakka hoga. F/Ab par backlog, repeat ya carry-over ka niyam bhi college se confirm karo; ye tool uska pakka niyam nahi batata. Percentage ke dono formula mein se wahi use karo jo form ya company maangta hai.</p>`;
+ <p class="note">Ye chart sirf <b>grade → points</b> ka hisaab hai. Kitne marks par kaun sa grade milega, iska marks-band yaha <b>nahi</b> bataya gaya — wo university/college ke niyam aur result sheet se hi pakka hoga. F/Ab par backlog, repeat ya carry-over ka niyam bhi college se confirm karo; ye tool uska pakka niyam nahi batata. Percentage ke dono formula mein se wahi use karo jo form ya company maangta hai. Values kahin save nahi hoti — tool dobara kholne par is session mein bachi rahegi, page refresh par A grade · 4/20 credits · CGPA 7.2 wala udaharan aa jayega.</p>`;
  const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
  const clean=raw=>hindiDigits(String(raw==null?'':raw)).trim();
  const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
  const danger=t=>'<span style="color:var(--danger)">'+t+'</span>';
  let lastText='';
+ let undoSnap=null,focusSnap=null,focusUsed=false;
+ const snap=()=>({grade:st.grade,cr:$('gcCr').value,total:$('gcTotal').value,cgpa:$('gcCgpa').value,q:$('gcQ').value,out:$('gcOut').innerHTML,lastText:lastText});
+ const takeSnap=()=>{undoSnap=snap();$('gcUndo').disabled=false;};
+ const disarm=()=>{const c=$('gcClear');delete c.dataset.arm;c.textContent='Saaf Karo';};
+ const setBtns=()=>{$('gcCopy').disabled=!lastText;$('gcDl').disabled=!lastText;};
  function parseNum(s,label,ex){
   let t=s.replace(/\s+/g,'');
   if(!t)return{error:label+' khaali hai — sahi value daalo, jaise '+ex+'.'};
@@ -8419,7 +8473,7 @@ TOOL_FN.gradechart=function(el){
    +rows.map(x=>'<tr'+(x.g===st.grade?' style="font-weight:700"':'')+'><td><b>'+x.g+'</b>'+(x.g===st.grade?' ← chuna':'')+'</td><td>'+x.m+'</td><td>'+x.p+'</td><td>'+fmtNum(x.p,2)+'</td><td>'+divOf(x.p)+'</td></tr>').join('')
    +'</table>'+note('Aakhri do column sirf samjhane ke liye hain — asal SGPA har subject ke grade aur credits ka mila-jula hisaab hota hai.');
  }
- function fail(html){lastText='';$('gcOut').innerHTML=html;renderTable();return false;}
+ function fail(html){lastText='';$('gcOut').innerHTML=html;setBtns();renderTable();return false;}
  function calc(){
   st.cr=$('gcCr').value;st.total=$('gcTotal').value;st.cgpa=$('gcCgpa').value;st.q=$('gcQ').value;
   markChips();
@@ -8468,26 +8522,50 @@ TOOL_FN.gradechart=function(el){
    if(next&&next-cgpa<=0.05)divLine+=' <b>Boundary ke bahut paas ho</b> — asal result sheet ki rounding university ke niyam se hogi, is andaz ko pakka mat maano.';
   }else divLine='CGPA wala khaana khaali hai — CGPA daalo to division aur agle band tak ki doori bhi dikhegi.';
   $('gcOut').innerHTML=boxes+lines.map(note).join('')+note(divLine);
-  lastText='AKTU Grade Chart — '+cur.g+' ('+cur.m+') = '+cur.p+' points · '+fmtNum(cr,2)+' credits ka subject = '+fmtNum(creditPoints,2)+' credit points (semester kul '+fmtNum(total,2)+' credits, subject ka hissa '+fmtNum(cr/total*100,1)+'%)'
-   +(up?' · ek grade upar '+up.g+' ho to SGPA +'+fmtNum((up.p-cur.p)*perPoint,3):'')
-   +(cgpa!==null?' · CGPA '+cgpa.toFixed(2)+' = '+divOf(cgpa)+', '+fmtNum(cgpa*9.5,2)+'% (×9.5) / '+fmtNum(Math.max(0,cgpa*10-7.5),2)+'% (×10−7.5)':'')
-   +'. Marks-band is chart mein nahi hai — grade result sheet se pakka karo.';
+  const plain=t=>t.replace(/<[^>]+>/g,'');
+  lastText='AKTU Grade Chart — AKTU Student Hub\n'
+   +cur.g+' ('+cur.m+') = '+cur.p+' points · '+fmtNum(cr,2)+' credits ka subject = '+fmtNum(creditPoints,2)+' credit points (semester kul '+fmtNum(total,2)+' credits, subject ka hissa '+fmtNum(cr/total*100,1)+'%).\n'
+   +'1 point badhne par SGPA +'+fmtNum(perPoint,3)+' badhega.\n'
+   +lines.map(plain).join('\n')+'\n'+plain(divLine)+'\n'
+   +'Poora chart: '+GRADES.map(x=>x.g+' '+x.m+' '+x.p+' points').join(' · ')+'\n'
+   +'SGPA = Σ (Credit × Grade Point) ÷ Σ Credits · Division: 7.50+ First with Honours · 6.50+ First · 5.00+ Second\n'
+   +'Marks-band is chart mein nahi hai — grade result sheet se pakka karo. F/Ab backlog/repeat ka pakka niyam college se confirm karo. Values kahin save nahi hoti.';
+  setBtns();
   renderTable();
   return true;
  }
- el.querySelectorAll('[data-gcgrade]').forEach(b=>b.onclick=()=>{st.grade=b.dataset.gcgrade;calc();});
+ el.querySelectorAll('[data-gcgrade]').forEach(b=>b.onclick=()=>{
+  if(st.grade===b.dataset.gcgrade){toast('Ye grade pehle se chuna hai');return;}
+  disarm();takeSnap();st.grade=b.dataset.gcgrade;calc();toast('Grade lag gaya — galti ho to Undo dabao');});
  el.querySelectorAll('[data-gcpreset]').forEach(b=>b.onclick=()=>{
-  const p=b.dataset.gcpreset.split('|');st.grade=p[0];
-  $('gcCr').value=p[1];$('gcTotal').value=p[2];$('gcCgpa').value=p[3];calc();
+  const p=b.dataset.gcpreset.split('|');
+  if(st.grade===p[0]&&$('gcCr').value===p[1]&&$('gcTotal').value===p[2]&&$('gcCgpa').value===p[3]){toast('Ye udaharan pehle se laga hai');return;}
+  disarm();takeSnap();st.grade=p[0];
+  $('gcCr').value=p[1];$('gcTotal').value=p[2];$('gcCgpa').value=p[3];calc();toast('Udaharan lag gaya — galti ho to Undo dabao');
  });
- ['gcCr','gcTotal','gcCgpa','gcQ'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ const onEdit=()=>{disarm();
+  if(focusSnap&&!focusUsed){const a=snap(),f=focusSnap;
+   if(a.cr!==f.cr||a.total!==f.total||a.cgpa!==f.cgpa||a.q!==f.q){undoSnap=focusSnap;$('gcUndo').disabled=false;focusUsed=true;}}
+  calc();};
+ ['gcCr','gcTotal','gcCgpa','gcQ'].forEach(id=>{const node=$(id);
+  node.addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});
+  node.addEventListener('input',onEdit);node.addEventListener('change',onEdit);});
  $('gcCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi credits/CGPA daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
+ $('gcDl').onclick=()=>{calc();if(!lastText){toast('Pehle sahi credits/CGPA daalo — galat hisaab download nahi hoga');return;}download('aktu-grade-chart.txt',lastText+'\n');toast('Result .txt download ho gaya ✓');};
+ $('gcUndo').onclick=()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=undoSnap;undoSnap=null;$('gcUndo').disabled=true;disarm();
+  Object.assign(st,{grade:u.grade,cr:u.cr,total:u.total,cgpa:u.cgpa,q:u.q});
+  $('gcCr').value=u.cr;$('gcTotal').value=u.total;$('gcCgpa').value=u.cgpa;$('gcQ').value=u.q;
+  $('gcOut').innerHTML=u.out;lastText=u.lastText;setBtns();calc();
+  toast('Purani values aur result wapas aa gaye ✓');};
  $('gcCopyChart').onclick=()=>copyText('AKTU Grade Chart\n'+GRADES.map(x=>x.g+' — '+x.m+' — '+x.p+' points').join('\n')+'\nSGPA = Σ (Credit × Grade Point) ÷ Σ Credits\nDivision: 7.50+ First with Honours · 6.50+ First · 5.00+ Second\nMarks-band is chart mein nahi hai — grade result sheet se pakka karo.','Poora chart copy ho gaya ✓');
- $('gcClear').onclick=()=>{
-  st.grade='A';st.q='';
-  $('gcCr').value='4';$('gcTotal').value='20';$('gcCgpa').value='';$('gcQ').value='';
-  calc();toast('Saaf kar diya — A grade, 4 credits ka udaharan taiyaar hai; CGPA daalo to division bhi dikhega');
- };
+ $('gcClear').onclick=()=>{const b=$('gcClear');
+  if(st.grade==='A'&&$('gcCr').value==='4'&&$('gcTotal').value==='20'&&!$('gcCgpa').value&&!$('gcQ').value){toast('Pehle se saaf hai — A grade, 4/20 credits ka udaharan laga hai');return;}
+  if(b.dataset.arm&&Date.now()-+b.dataset.arm<3000){disarm();takeSnap();
+   st.grade='A';st.q='';
+   $('gcCr').value='4';$('gcTotal').value='20';$('gcCgpa').value='';$('gcQ').value='';
+   calc();toast('Saaf ho gaya — A grade, 4 credits ka udaharan taiyaar hai; galti ho to Undo dabao');}
+  else{b.dataset.arm=Date.now();b.textContent='Pakka saaf karun?';setTimeout(()=>{if(b.dataset.arm&&Date.now()-+b.dataset.arm>=3000)disarm();},3100);}};
  calc();
 };
 
@@ -8691,12 +8769,16 @@ TOOL_FN.numwords=function(el){
   <button type="button" class="btn btn-ghost" onclick="nwPreset('1250.50')">₹1,250.50</button>
  </div>
  <div class="result" id="nwOut" aria-live="polite"></div>
- <div class="btnrow">
-  <button type="button" class="btn btn-ghost" onclick="nwCopy('en')">English Words Copy</button>
-  <button type="button" class="btn btn-ghost" onclick="nwCopy('hi')">Hindi Words Copy</button>
-  <button type="button" class="btn btn-ghost" onclick="nwCopy('cheque')">Cheque Line Copy</button>
+ <div class="btnrow" style="flex-wrap:wrap">
+  <button type="button" class="btn btn-brand" id="nwCopyFull" onclick="nwCopyFull()" disabled>Poora Result Copy</button>
+  <button type="button" class="btn btn-ghost" id="nwDl" onclick="nwDownload()" disabled>Result .txt Download</button>
+  <button type="button" class="btn btn-ghost" id="nwCopyEn" onclick="nwCopy('en')" disabled>English Words Copy</button>
+  <button type="button" class="btn btn-ghost" id="nwCopyHi" onclick="nwCopy('hi')" disabled>Hindi Words Copy</button>
+  <button type="button" class="btn btn-ghost" id="nwCopyCheque" onclick="nwCopy('cheque')" disabled>Cheque Line Copy</button>
+  <button type="button" class="btn btn-ghost" id="nwUndo" onclick="nwUndo()" disabled>Undo — purana wapas</button>
+  <button type="button" class="btn btn-ghost" id="nwClear" onclick="nwClear()">Saaf Karo</button>
  </div>
- <p class="note">Indian style mein lakh/crore/arab/kharab aur saath mein international (million/billion) roop bhi dikhta hai — form/cheque par aam taur par Indian style chalta hai. Cheque line mein paise 2 ank tak hote hain; teesra decimal ank ho to paise round karke saaf bataya jata hai. Number likhte waqt comma ki jagah galat ho to bhi ank padh liye jate hain, par upar sahi Indian comma wala roop dikhaya jata hai taaki galti pakdi ja sake. Sab kuch browser ke andar hota hai.</p>`;
+ <p class="note">Indian style mein lakh/crore/arab/kharab aur saath mein international (million/billion) roop bhi dikhta hai — form/cheque par aam taur par Indian style chalta hai. Cheque line mein paise 2 ank tak hote hain; teesra decimal ank ho to paise round karke saaf bataya jata hai. Number likhte waqt comma ki jagah galat ho to bhi ank padh liye jate hain, par upar sahi Indian comma wala roop dikhaya jata hai taaki galti pakdi ja sake. Preset, Saaf ya haath se badlaav ke baad purana number Undo se wapas mil jayega; Saaf do-tap hai. Poora result copy/download hamesha abhi dikh rahe number ka hota hai — number galat ya khaali ho to copy/download button band rehte hain, aur negative rakam par cheque wala button bhi band rehta hai. Number kahin save nahi hota — page refresh par 125000 wala udaharan aa jayega. Sab kuch browser ke andar hota hai.</p>`;
  const ones=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
  const tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
  const hindi=['','Ek','Do','Teen','Char','Paanch','Chhah','Saat','Aath','Nau','Das','Gyarah','Barah','Terah','Chaudah','Pandrah','Solah','Satrah','Atharah','Unnees','Bees','Ikkees','Baaees','Teis','Chaubees','Pachchees','Chhabbees','Sattaees','Athaaees','Untees','Tees','Ikattees','Battees','Taintees','Chauntees','Paintees','Chhattees','Saintees','Adtees','Untaalees','Chaalees','Iktaalees','Bayaalees','Taintaalees','Chavaalees','Paintaalees','Chhiyaalees','Saintaalees','Adtaalees','Unchaas','Pachaas','Ikyaavan','Baavan','Tirpan','Chauvan','Pachpan','Chhappan','Sattaavan','Athaavan','Unsath','Saath','Iksath','Baasath','Tirsath','Chaunsath','Painsath','Chhiyaasath','Sadsath','Adsath','Unhattar','Sattar','Ikhattar','Bahattar','Tihattar','Chauhattar','Pachhattar','Chhihattar','Satattar','Athhattar','Unaasi','Assi','Ikyaasi','Bayaasi','Tiraasi','Chauraasi','Pachaasi','Chhiyaasi','Sattaasi','Athaasi','Navaasi','Nabbe','Ikyaanve','Baanve','Tiraanve','Chauraanve','Pachaanve','Chhiyaanve','Sattaanve','Athaanve','Ninyaanve'];
@@ -8797,16 +8879,39 @@ TOOL_FN.numwords=function(el){
   return{neg,intPart,decPart,paise,rounded,en,hi,intl,cheque,fmt,
    ord:(!neg&&!decPart&&intPart!=='0')?ordinal(enBase,intPart):''};
  }
- window.nwPreset=function(v){$('nwIn').value=v;nwGo();};
- window.nwCopy=function(kind){
+ let lastText='',undoSnap=null,focusSnap=null,focusUsed=false;
+ const snap=()=>({v:$('nwIn').value,out:$('nwOut').innerHTML,lastText:lastText});
+ const takeSnap=()=>{undoSnap=snap();const u=$('nwUndo');if(u)u.disabled=false;};
+ const disarm=()=>{const c=$('nwClear');if(c){delete c.dataset.arm;c.textContent='Saaf Karo';}};
+ const setBtns=chequeOk=>{['nwCopyFull','nwDl','nwCopyEn','nwCopyHi'].forEach(id=>{const b=$(id);if(b)b.disabled=!lastText;});
+  const cq=$('nwCopyCheque');if(cq)cq.disabled=!lastText||!chequeOk;};
+ window.nwPreset=function(v){
+  if($('nwIn').value===v){toast('Ye udaharan pehle se laga hai');return;}
+  disarm();takeSnap();$('nwIn').value=v;nwGo();toast('Udaharan lag gaya — galti ho to Undo dabao');};
+ window.nwCopy=function(kind){nwGo();
   const r=parse();
-  if(r.err){toast('Pehle sahi number daalo');return;}
+  if(r.err){toast('Pehle sahi number daalo — galat number copy nahi hoga');return;}
   if(kind==='cheque'&&!r.cheque){toast('Negative rakam ki cheque line nahi banti');return;}
   copyText(kind==='en'?r.en:kind==='hi'?r.hi:r.cheque,'Copy ho gaya ✓');
  };
+ window.nwCopyFull=function(){nwGo();
+  if(!lastText){toast('Pehle sahi number daalo — galat number copy nahi hoga');return;}
+  copyText(lastText,'Poora result copy ho gaya ✓');};
+ window.nwDownload=function(){nwGo();
+  if(!lastText){toast('Pehle sahi number daalo — galat number download nahi hoga');return;}
+  download('number-words.txt',lastText+'\n');toast('Result .txt download ho gaya ✓');};
+ window.nwUndo=function(){if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=undoSnap;undoSnap=null;$('nwUndo').disabled=true;disarm();
+  $('nwIn').value=u.v;$('nwOut').innerHTML=u.out;lastText=u.lastText;nwGo();
+  toast('Purana number aur result wapas aa gaye ✓');};
+ window.nwClear=function(){const b=$('nwClear');
+  if(!$('nwIn').value){toast('Pehle se saaf hai — number wala khaana khaali hai');return;}
+  if(b.dataset.arm&&Date.now()-+b.dataset.arm<3000){disarm();takeSnap();
+   $('nwIn').value='';nwGo();toast('Saaf ho gaya — galti ho to Undo dabao');}
+  else{b.dataset.arm=Date.now();b.textContent='Pakka saaf karun?';setTimeout(()=>{if(b.dataset.arm&&Date.now()-+b.dataset.arm>=3000)disarm();},3100);}};
  window.nwGo=function(){
   const r=parse();
-  if(r.err){$('nwOut').innerHTML=esc(r.err);return;}
+  if(r.err){lastText='';$('nwOut').innerHTML=esc(r.err);setBtns(false);return;}
   let html='<div style="color:var(--muted);font-size:.87rem">Number: <b>'+esc(r.fmt)+'</b></div>'
    +'<div style="margin-top:6px"><b style="font-size:1.15rem">'+esc(r.en)+'</b></div>'
    +'<div style="margin-top:6px">Hindi mein: <b>'+esc(r.hi)+'</b></div>'
@@ -8816,8 +8921,21 @@ TOOL_FN.numwords=function(el){
   else html+='<div style="margin-top:8px">Negative rakam hai — cheque line nahi banti.</div>';
   if(r.rounded)html+='<div style="margin-top:6px;color:var(--muted)">Paise 2 ank tak round kiye gaye hain (teesra decimal ank dekh kar) — cheque par wahi round rakam jayegi.</div>';
   $('nwOut').innerHTML=html;
+  lastText='Number → Words — AKTU Student Hub\n'
+   +'Number: '+r.fmt+'\n'
+   +'English (Indian style): '+r.en+'\n'
+   +'Hindi: '+r.hi+'\n'
+   +'International: '+r.intl+'\n'
+   +(r.ord?'Kram (ordinal): '+r.ord+'\n':'')
+   +(r.cheque?'Cheque par: '+r.cheque+'\n':'Negative rakam hai — cheque line nahi banti.\n')
+   +(r.rounded?'Paise 2 ank tak round kiye gaye hain (teesra decimal ank dekh kar) — cheque par wahi round rakam jayegi.\n':'')
+   +'Form/cheque par aam taur par Indian style (lakh/crore) chalta hai. Number kahin save nahi hota.';
+  setBtns(!!r.cheque);
  };
- $('nwIn').addEventListener('input',nwGo);
+ $('nwIn').addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});
+ $('nwIn').addEventListener('input',()=>{disarm();
+  if(focusSnap&&!focusUsed&&$('nwIn').value!==focusSnap.v){undoSnap=focusSnap;$('nwUndo').disabled=false;focusUsed=true;}
+  nwGo();});
  nwGo();
 };
 
@@ -11458,9 +11576,9 @@ TOOL_FN.targetcgpa=function(el){
   <div class="field"><label for="tgCrRem">Baaki credits (optional)</label><input class="ti" id="tgCrRem" value="${esc(st.crRem)}" autocomplete="off" inputmode="decimal" placeholder="jaise 92"/></div>
   <div class="field"><label for="tgNext">Agla semester SGPA andaz (optional)</label><input class="ti" id="tgNext" value="${esc(st.next)}" autocomplete="off" inputmode="decimal" placeholder="jaise 8.6"/></div>
  </div>
- <div class="btnrow"><button class="btn btn-brand" id="tgGo" type="button">Hisaab Karo</button><button class="btn btn-ghost" id="tgCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="tgClear" type="button">Saaf Karo</button></div>
+ <div class="btnrow" style="flex-wrap:wrap"><button class="btn btn-brand" id="tgGo" type="button">Hisaab Karo</button><button class="btn btn-ghost" id="tgCopy" type="button" disabled>Result Copy Karo</button><button class="btn btn-ghost" id="tgDl" type="button" disabled>Result .txt Download</button><button class="btn btn-ghost" id="tgUndo" type="button" disabled>Undo — purana wapas</button><button class="btn btn-ghost" id="tgClear" type="button">Saaf Karo</button></div>
  <div class="result" id="tgOut" aria-live="polite" style="display:block"></div>
- <p class="note">CGPA asal mein <b>credits-weighted average</b> hota hai (Σ SGPA × credits ÷ kul credits) — credits bharne par wahi hisaab lagta hai. Credits khaali hon to har semester barabar maana jata hai, isliye wo sirf majboot andaz hai. Backlog, repeat ya carry-over semester ho, ya result sheet ki rounding alag ho, to asal CGPA result sheet se hi confirm karo — ye tool result sheet ka badal nahi hai.</p>`;
+ <p class="note">CGPA asal mein <b>credits-weighted average</b> hota hai (Σ SGPA × credits ÷ kul credits) — credits bharne par wahi hisaab lagta hai. Credits khaali hon to har semester barabar maana jata hai, isliye wo sirf majboot andaz hai. Backlog, repeat ya carry-over semester ho, ya result sheet ki rounding alag ho, to asal CGPA result sheet se hi confirm karo — ye tool result sheet ka badal nahi hai. Values kahin save nahi hoti — tool dobara kholne par is session mein bachi rahegi, page refresh par pehle wala udaharan aa jayega.</p>`;
  const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
  const clean=t=>hindiDigits(String(t==null?'':t)).trim();
  function parseCg(s,label,ex){
@@ -11493,7 +11611,11 @@ TOOL_FN.targetcgpa=function(el){
  function divOf(x){return x>=7.5?'First Division with Honours':x>=6.5?'First Division':x>=5?'Second Division':'Second Division se neeche';}
  const ceil2=x=>Math.ceil(x*100-1e-9)/100;
  let lastText='';
- function fail(html){lastText='';$('tgOut').innerHTML=html;return false;}
+ let undoSnap=null,focusSnap=null,focusUsed=false;
+ const snap=()=>({cur:$('tgCur').value,done:$('tgDone').value,total:$('tgTotal').value,goal:$('tgGoal').value,crDone:$('tgCrDone').value,crRem:$('tgCrRem').value,next:$('tgNext').value,out:$('tgOut').innerHTML,lastText:lastText});
+ const takeSnap=()=>{undoSnap=snap();$('tgUndo').disabled=false;};
+ const disarm=()=>{const c=$('tgClear');delete c.dataset.arm;c.textContent='Saaf Karo';};
+ function fail(html){lastText='';$('tgOut').innerHTML=html;$('tgCopy').disabled=true;$('tgDl').disabled=true;return false;}
  const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
  const danger=t=>'<span style="color:var(--danger)">'+t+'</span>';
  function calc(){
@@ -11553,18 +11675,19 @@ TOOL_FN.targetcgpa=function(el){
    <div class="outbox"><span>Zyada Se Zyada Mumkin</span><b class="or">${(Math.floor(maxAch*100+1e-9)/100).toFixed(2)}</b></div>
    <div class="outbox"><span>Halat</span><b class="${status.includes('✓')||status==='Aaram Se Milega'?'gr':'or'}" style="font-size:1.05rem">${status}</b></div>`;
   let html=`<div class="outrow" style="margin-top:0">${boxes}</div>`;
-  let copy='';
+  const lines=['Halat: '+status+' · Baaki semester: '+rem+' / '+total+' · Zyada se zyada mumkin final CGPA: '+(Math.floor(maxAch*100+1e-9)/100).toFixed(2)+(rem>0?' · Baaki mein 0 SGPA par bhi final CGPA: '+minGuar.toFixed(2):'')];
   if(rem===0){
    html+=note('Saare '+total+' semester ho chuke hain — final CGPA <b>'+curTxt+'</b> hai ('+divOf(curV)+'), target '+goalTxt+' tha. '+(curV>=goal?'Target mil gaya, badhaai ho ✓':'Target se '+fmtNum(goal-curV,2)+' CGPA kam raha.'));
-   copy='Final CGPA '+curTxt+' ('+divOf(curV)+'), target '+goalTxt+' — '+(curV>=goal?'target mil gaya.':'target nahi mila.');
+   lines.push('Saare '+total+' semester ho chuke hain — final CGPA '+curTxt+' hai ('+divOf(curV)+'), target '+goalTxt+' tha. '+(curV>=goal?'Target mil gaya ✓':'Target se '+fmtNum(goal-curV,2)+' CGPA kam raha.'));
   }else if(need>10){
    const sug=Math.floor(maxAch*10)/10;
    html+=note('Target <b>'+goalTxt+'</b> ke liye baaki '+rem+' semester mein average <b>'+needDisp.toFixed(2)+' SGPA</b> chahiye — ye 10 se upar hai, matlab ye target ab mathematically mumkin nahi. Har baaki semester mein poora 10 laao tab bhi final CGPA zyada se zyada <b>'+(Math.floor(maxAch*100+1e-9)/100).toFixed(2)+'</b> hoga. Ek kadam neeche ka target rakho (jaise <b>'+fmtNum(sug,1)+'</b>) aur use pakka karo.');
    if(need<=10.05)html+=note('<b>Bahut paas the:</b> chahiye wala average 10 se sirf '+fmtNum(need-10,2)+' zyada hai — asal credits ya result-sheet rounding se thoda farq pad sakta hai, par is par bharosa karke plan mat banao.');
-   copy='Target CGPA '+goalTxt+' ab mumkin nahi — baaki '+rem+' semester mein average '+needDisp.toFixed(2)+' SGPA chahiye (10 se zyada). Zyada se zyada final CGPA '+(Math.floor(maxAch*100+1e-9)/100).toFixed(2)+' ho sakta hai.';
+   lines.push('Target '+goalTxt+' ke liye baaki '+rem+' semester mein average '+needDisp.toFixed(2)+' SGPA chahiye — ye 10 se upar hai, matlab ye target ab mathematically mumkin nahi. Har baaki semester mein poora 10 laao tab bhi final CGPA zyada se zyada '+(Math.floor(maxAch*100+1e-9)/100).toFixed(2)+' hoga. Ek kadam neeche ka target rakho (jaise '+fmtNum(sug,1)+') aur use pakka karo.');
+   if(need<=10.05)lines.push('Bahut paas the: chahiye wala average 10 se sirf '+fmtNum(need-10,2)+' zyada hai — asal credits ya result-sheet rounding se thoda farq pad sakta hai, par is par bharosa karke plan mat banao.');
   }else if(need<=0){
    html+=note('Target <b>'+goalTxt+'</b> pehle se pakka hai — baaki '+rem+' semester mein 0 SGPA par bhi final CGPA <b>'+minGuar.toFixed(2)+'</b> rahega, jo target se neeche nahi jayega. Thoda bada target rakho!');
-   copy='Target CGPA '+goalTxt+' pakka hai — baaki '+rem+' semester mein 0 SGPA par bhi final CGPA '+fmtNum(minGuar,2)+' rahega.';
+   lines.push('Target '+goalTxt+' pehle se pakka hai — baaki '+rem+' semester mein 0 SGPA par bhi final CGPA '+minGuar.toFixed(2)+' rahega, jo target se neeche nahi jayega. Thoda bada target rakho!');
   }else{
    const jump=needDisp-curV;
    html+=note('Target <b>'+goalTxt+'</b> ('+divOf(goal)+') ke liye baaki <b>'+rem+' semester</b> mein har semester average <b>'+needDisp.toFixed(2)+' SGPA</b> laana hoga.'+(done>0?' Abhi ke CGPA '+curTxt+' se ye <b>'+(jump>=0?'+':'')+fmtNum(jump,2)+'</b> ka farq hai.':' Abhi koi semester hua nahi hai, isliye shuru se hi ye raftaar rakhni hogi.'));
@@ -11573,7 +11696,11 @@ TOOL_FN.targetcgpa=function(el){
    else if(need>9)html+=note('Ye mushkil hai par mumkin hai — har subject mein A se upar ka target rakho, aur SGPA Calculator se har semester ka subject-wise plan banao.');
    const floorDisp=Math.floor(need*100+1e-9)/100;
    if(needDisp-floorDisp>=0.009&&floorDisp>0)html+=note('Chahiye wala average upar round karke '+needDisp.toFixed(2)+' dikhaya hai — '+floorDisp.toFixed(2)+' average par final CGPA target se thoda sa kam pad jayega.');
-   copy='Target CGPA '+goalTxt+' ke liye baaki '+rem+' semester mein har semester average '+needDisp.toFixed(2)+' SGPA chahiye (abhi ka CGPA '+curTxt+', '+done+'/'+total+' semester ho chuke).';
+   lines.push('Target '+goalTxt+' ('+divOf(goal)+') ke liye baaki '+rem+' semester mein har semester average '+needDisp.toFixed(2)+' SGPA laana hoga.'+(done>0?' Abhi ke CGPA '+curTxt+' se ye '+(jump>=0?'+':'')+fmtNum(jump,2)+' ka farq hai.':' Abhi koi semester hua nahi hai, isliye shuru se hi ye raftaar rakhni hogi.'));
+   if(done>0&&need<=curV)lines.push('Apni abhi ki raftaar ('+curTxt+') banaye rakho to final CGPA lagbhag '+paceFinal.toFixed(2)+' rahega — target aaram se milega ✓');
+   else if(need>9.5)lines.push('Dhyaan do: '+needDisp.toFixed(2)+' average ka matlab hai lagbhag har subject mein O/E grade — ek bhi semester fisla to target haath se jayega. Saath mein ek surakshit doosra target bhi rakho.');
+   else if(need>9)lines.push('Ye mushkil hai par mumkin hai — har subject mein A se upar ka target rakho, aur SGPA Calculator se har semester ka subject-wise plan banao.');
+   if(needDisp-floorDisp>=0.009&&floorDisp>0)lines.push('Chahiye wala average upar round karke '+needDisp.toFixed(2)+' dikhaya hai — '+floorDisp.toFixed(2)+' average par final CGPA target se thoda sa kam pad jayega.');
   }
   if(rem>0){
    html+=note('Target '+goalTxt+' ka percentage andaz: <b>'+fmtNum(goal*9.5,2)+'%</b> (×9.5) ya <b>'+fmtNum(Math.max(0,goal*10-7.5),2)+'%</b> (×10−7.5) — form/company jo formula maange wahi use karo.');
@@ -11583,21 +11710,26 @@ TOOL_FN.targetcgpa=function(el){
    const rows=scen.map(r=>{const f=(curV*Wd+r[1]*Wr)/W;return '<tr><td>'+r[0]+'</td><td>'+fmtNum(f,2)+'</td><td>'+(f>=goal-1e-9?'Target milega ✓':'Target se '+fmtNum(goal-f,2)+' kam')+'</td></tr>';}).join('');
    html+='<table class="mini" style="margin-top:10px"><tr><th>Baaki Semester Mein Average</th><th>Final CGPA</th><th>Target '+goalTxt+'?</th></tr>'+rows+'</table>';
    html+=note(creditMode?'Hisaab tumhare diye credits par hai (ho chuke '+fmtNum(Wd,1)+', baaki '+fmtNum(Wr,1)+') — credits-weighted asal tareeka.':'Credits khaali hain, isliye har semester ke credits barabar maane gaye hain — asal credits alag hon to result thoda idhar-udhar hoga. Pakke hisaab ke liye credits bharo.');
+   lines.push('Target '+goalTxt+' ka percentage andaz: '+fmtNum(goal*9.5,2)+'% (×9.5) ya '+fmtNum(Math.max(0,goal*10-7.5),2)+'% (×10−7.5) — form/company jo formula maange wahi use karo.');
+   lines.push('Baaki semester mein average → final CGPA:');
+   scen.forEach(r=>{const f=(curV*Wd+r[1]*Wr)/W;lines.push(' '+r[0]+': '+fmtNum(f,2)+' — '+(f>=goal-1e-9?'target milega ✓':'target se '+fmtNum(goal-f,2)+' kam'));});
+   lines.push(creditMode?'Hisaab tumhare diye credits par hai (ho chuke '+fmtNum(Wd,1)+', baaki '+fmtNum(Wr,1)+') — credits-weighted asal tareeka.':'Credits khaali hain, isliye har semester ke credits barabar maane gaye hain — asal credits alag hon to result thoda idhar-udhar hoga. Pakke hisaab ke liye credits bharo.');
   }
   if(next!==null&&rem>0){
    const Wn=creditMode?Wr/rem:1;
    const after=(curV*Wd+next*Wn)/(Wd+Wn);
    if(rem===1){
     html+=note('Agla (aakhri) semester <b>'+next.toFixed(2)+' SGPA</b> aaya to final CGPA <b>'+after.toFixed(2)+'</b> hoga — target '+goalTxt+' '+(after>=goal-1e-9?'mil jayega ✓':'se '+fmtNum(goal-after,2)+' kam rahega')+'.');
-    copy+=' Agla semester '+next.toFixed(2)+' SGPA aaya to final CGPA '+after.toFixed(2)+' hoga.';
+    lines.push('Agla (aakhri) semester '+next.toFixed(2)+' SGPA aaya to final CGPA '+after.toFixed(2)+' hoga — target '+goalTxt+' '+(after>=goal-1e-9?'mil jayega ✓':'se '+fmtNum(goal-after,2)+' kam rahega')+'.');
    }else{
     const needAfter=(goal*W-curV*Wd-next*Wn)/(Wr-Wn);
     html+=note('Agla semester <b>'+next.toFixed(2)+' SGPA</b> aaya to CGPA <b>'+after.toFixed(2)+'</b> ho jayega, phir baaki '+(rem-1)+' semester mein average <b>'+(needAfter>10?ceil2(needAfter).toFixed(2)+' (10 se zyada — target phir mumkin nahi)':needAfter<=0?'0.00 (target pakka ho jayega ✓)':ceil2(needAfter).toFixed(2))+'</b> chahiye hoga.'+(creditMode?' (Agla semester ke credits baaki credits ka average maane gaye hain.)':''));
-    copy+=' Agla semester '+next.toFixed(2)+' SGPA aaya to CGPA '+after.toFixed(2)+' hoga, phir baaki '+(rem-1)+' semester mein average '+(needAfter>10?ceil2(needAfter).toFixed(2)+' chahiye (mumkin nahi)':needAfter<=0?'0.00 chahiye (pakka)':ceil2(needAfter).toFixed(2)+' chahiye')+'.';
+    lines.push('Agla semester '+next.toFixed(2)+' SGPA aaya to CGPA '+after.toFixed(2)+' ho jayega, phir baaki '+(rem-1)+' semester mein average '+(needAfter>10?ceil2(needAfter).toFixed(2)+' (10 se zyada — target phir mumkin nahi)':needAfter<=0?'0.00 (target pakka ho jayega ✓)':ceil2(needAfter).toFixed(2))+' chahiye hoga.'+(creditMode?' (Agla semester ke credits baaki credits ka average maane gaye hain.)':''));
    }
   }
   $('tgOut').innerHTML=html;
-  lastText=copy;
+  lastText='Target CGPA Planner — AKTU Student Hub\nAbhi ka CGPA: '+curTxt+' · Ho chuke semester: '+done+' / '+total+' · Target CGPA: '+goalTxt+' ('+divOf(goal)+')'+(creditMode?'\nCredits: ho chuke '+fmtNum(Wd,1)+', baaki '+fmtNum(Wr,1):'')+'\n'+lines.join('\n')+'\nCGPA asal mein credits-weighted average hota hai — backlog/repeat/rounding ho to asal CGPA result sheet se hi confirm karo. Values kahin save nahi hoti.';
+  $('tgCopy').disabled=false;$('tgDl').disabled=false;
   return true;
  }
  const presets={
@@ -11608,22 +11740,46 @@ TOOL_FN.targetcgpa=function(el){
   pakka:{cur:'9.2',done:'7',total:'8',goal:'7.5',crDone:'',crRem:'',next:''}
  };
  el.querySelectorAll('[data-tgpreset]').forEach(b=>b.onclick=()=>{
-  Object.assign(st,presets[b.dataset.tgpreset]);
+  const t=presets[b.dataset.tgpreset];
+  if($('tgCur').value===t.cur&&$('tgDone').value===t.done&&$('tgTotal').value===t.total&&$('tgGoal').value===t.goal&&$('tgCrDone').value===t.crDone&&$('tgCrRem').value===t.crRem&&$('tgNext').value===t.next){toast('Ye preset pehle se laga hai');return;}
+  disarm();takeSnap();
+  Object.assign(st,t);
   $('tgCur').value=st.cur;$('tgDone').value=st.done;$('tgTotal').value=st.total;$('tgGoal').value=st.goal;
   $('tgCrDone').value=st.crDone;$('tgCrRem').value=st.crRem;$('tgNext').value=st.next;calc();
+  toast('Preset lag gaya — galti ho to Undo dabao');
  });
- el.querySelectorAll('[data-tggoal]').forEach(b=>b.onclick=()=>{st.goal=b.dataset.tggoal;$('tgGoal').value=st.goal;calc();});
- ['tgCur','tgDone','tgTotal','tgGoal','tgCrDone','tgCrRem','tgNext'].forEach(id=>{
-  $(id).addEventListener('input',calc);$(id).addEventListener('change',calc);
+ el.querySelectorAll('[data-tggoal]').forEach(b=>b.onclick=()=>{
+  if($('tgGoal').value===b.dataset.tggoal){toast('Ye target pehle se laga hai');return;}
+  disarm();takeSnap();st.goal=b.dataset.tggoal;$('tgGoal').value=st.goal;calc();
+  toast('Target '+Number(st.goal).toFixed(2)+' lag gaya — galti ho to Undo dabao');
  });
+ const onEdit=()=>{disarm();
+  if(focusSnap&&!focusUsed&&JSON.stringify(snap())!==JSON.stringify(focusSnap)){undoSnap=focusSnap;$('tgUndo').disabled=false;focusUsed=true;}
+  calc();};
+ ['tgCur','tgDone','tgTotal','tgGoal','tgCrDone','tgCrRem','tgNext'].forEach(id=>{const node=$(id);
+  node.addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});
+  node.addEventListener('input',onEdit);node.addEventListener('change',onEdit);});
  $('tgGo').onclick=calc;
  $('tgCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi values daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
- $('tgClear').onclick=()=>{
-  Object.assign(st,{cur:'',done:'',total:'8',goal:'',crDone:'',crRem:'',next:''});
-  $('tgCur').value='';$('tgDone').value='';$('tgTotal').value='8';$('tgGoal').value='';
-  $('tgCrDone').value='';$('tgCrRem').value='';$('tgNext').value='';lastText='';
-  $('tgOut').innerHTML='Saaf kar diya — ho chuke semester, abhi ka CGPA aur target CGPA daalo, hisaab turant ban jayega.';
- };
+ $('tgDl').onclick=()=>{calc();if(!lastText){toast('Pehle sahi values daalo — galat hisaab download nahi hoga');return;}download('target-cgpa-plan.txt',lastText+'\n');toast('Result .txt download ho gaya ✓');};
+ $('tgUndo').onclick=()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=undoSnap;undoSnap=null;$('tgUndo').disabled=true;disarm();
+  Object.assign(st,{cur:u.cur,done:u.done,total:u.total,goal:u.goal,crDone:u.crDone,crRem:u.crRem,next:u.next});
+  $('tgCur').value=u.cur;$('tgDone').value=u.done;$('tgTotal').value=u.total;$('tgGoal').value=u.goal;
+  $('tgCrDone').value=u.crDone;$('tgCrRem').value=u.crRem;$('tgNext').value=u.next;
+  $('tgOut').innerHTML=u.out;lastText=u.lastText;
+  $('tgCopy').disabled=!lastText;$('tgDl').disabled=!lastText;
+  toast('Purani values aur result wapas aa gaye ✓');};
+ $('tgClear').onclick=()=>{const b=$('tgClear');
+  if(!$('tgCur').value&&!$('tgDone').value&&$('tgTotal').value==='8'&&!$('tgGoal').value&&!$('tgCrDone').value&&!$('tgCrRem').value&&!$('tgNext').value&&!lastText){toast('Pehle se saaf hai');return;}
+  if(b.dataset.arm&&Date.now()-+b.dataset.arm<3000){disarm();takeSnap();
+   Object.assign(st,{cur:'',done:'',total:'8',goal:'',crDone:'',crRem:'',next:''});
+   $('tgCur').value='';$('tgDone').value='';$('tgTotal').value='8';$('tgGoal').value='';
+   $('tgCrDone').value='';$('tgCrRem').value='';$('tgNext').value='';lastText='';
+   $('tgCopy').disabled=true;$('tgDl').disabled=true;
+   $('tgOut').innerHTML='Saaf kar diya — ho chuke semester, abhi ka CGPA aur target CGPA daalo, hisaab turant ban jayega. Galti ho to Undo dabao.';
+   toast('Saaf ho gaya — galti ho to Undo dabao');}
+  else{b.dataset.arm=Date.now();b.textContent='Pakka saaf karun?';setTimeout(()=>{if(b.dataset.arm&&Date.now()-+b.dataset.arm>=3000)disarm();},3100);}};
  calc();
 };
 
@@ -18565,9 +18721,9 @@ TOOL_FN.markscgpa=function(el){
  <p style="color:var(--ink2);font-size:.9rem;margin:14px 0 0"><b>Subject-wise marks (optional):</b> har subject ke mile/max marks daalo — kul total, sabse kamzor/mazboot subject aur table banegi. Upar kul marks khaali chhodo to subject total se hi hisaab hoga; dono bhare hon aur mel na khaye to saaf note aayega.</p>
  <div id="mcRows"></div>
  <div class="btnrow"><button class="btn btn-ghost" id="mcAdd" type="button">+ Subject Add Karo</button></div>
- <div class="btnrow"><button class="btn btn-brand" id="mcGo" type="button">Estimate Nikalo</button><button class="btn btn-ghost" id="mcCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="mcClear" type="button">Saaf Karo</button><button class="btn btn-ghost" type="button" onclick="openTool('sgpa')">SGPA Calculator</button><button class="btn btn-ghost" type="button" onclick="openTool('cgpa')">CGPA → Percentage</button></div>
+ <div class="btnrow" style="flex-wrap:wrap"><button class="btn btn-brand" id="mcGo" type="button">Estimate Nikalo</button><button class="btn btn-ghost" id="mcCopy" type="button" disabled>Result Copy Karo</button><button class="btn btn-ghost" id="mcDl" type="button" disabled>Result .txt Download</button><button class="btn btn-ghost" id="mcUndo" type="button" disabled>Undo — purana wapas</button><button class="btn btn-ghost" id="mcClear" type="button">Saaf Karo</button><button class="btn btn-ghost" type="button" onclick="openTool('sgpa')">SGPA Calculator</button><button class="btn btn-ghost" type="button" onclick="openTool('cgpa')">CGPA → Percentage</button></div>
  <div class="result" id="mcOut" aria-live="polite" style="display:block"></div>
- <p class="note">Ye ek <b>andaz</b> hai: percentage ko 9.5 se divide karke estimated CGPA nikala gaya hai, dusra chalan wala ulta formula ((%+7.5)÷10) bhi saath dikhta hai. Asli SGPA/CGPA har subject ke grade points aur credits se banta hai — do students ke kul marks barabar hone par bhi credits ki wajah se CGPA alag ho sakta hai. Sahi hisaab ke liye SGPA Calculator use karo, aur final number hamesha result sheet se confirm karo.</p>`;
+ <p class="note">Ye ek <b>andaz</b> hai: percentage ko 9.5 se divide karke estimated CGPA nikala gaya hai, dusra chalan wala ulta formula ((%+7.5)÷10) bhi saath dikhta hai. Asli SGPA/CGPA har subject ke grade points aur credits se banta hai — do students ke kul marks barabar hone par bhi credits ki wajah se CGPA alag ho sakta hai. Sahi hisaab ke liye SGPA Calculator use karo, aur final number hamesha result sheet se confirm karo. Values kahin save nahi hoti — tool dobara kholne par is session mein bachi rahegi, page refresh par pehle wala udaharan aa jayega.</p>`;
  const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
  function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim();}
  function parseMarks(s,label,ex){
@@ -18593,9 +18749,13 @@ TOOL_FN.markscgpa=function(el){
    </div>`).join('');
  }
  function syncRows(){st.rows=[...$('mcRows').querySelectorAll('.mc-row')].map(r=>({n:r.querySelector('.mc-n').value,o:r.querySelector('.mc-o').value,m:r.querySelector('.mc-m').value}));}
- window.mcRowDel=function(i){syncRows();if(st.rows.length<=1)st.rows=[{n:'',o:'',m:''}];else st.rows.splice(i,1);renderRows();calc();};
  let lastText='';
- function fail(html){lastText='';$('mcOut').innerHTML=html;return false;}
+ let undoSnap=null,focusSnap=null,focusUsed=false;
+ const snap=()=>{syncRows();return{ob:$('mcOb').value,mx:$('mcMx').value,tg:$('mcTg').value,rows:st.rows.map(r=>({n:r.n,o:r.o,m:r.m})),out:$('mcOut').innerHTML,lastText:lastText};};
+ const takeSnap=()=>{undoSnap=snap();$('mcUndo').disabled=false;};
+ const disarm=()=>{const c=$('mcClear');delete c.dataset.arm;c.textContent='Saaf Karo';};
+ window.mcRowDel=function(i){disarm();takeSnap();syncRows();if(st.rows.length<=1)st.rows=[{n:'',o:'',m:''}];else st.rows.splice(i,1);renderRows();calc();};
+ function fail(html){lastText='';$('mcOut').innerHTML=html;$('mcCopy').disabled=true;$('mcDl').disabled=true;return false;}
  const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
  const danger=t=>'<span style="color:var(--danger)">'+t+'</span>';
  function calc(){
@@ -18682,10 +18842,11 @@ TOOL_FN.markscgpa=function(el){
    }
   }
   /* scenario */
-  let scenHtml='';
+  let scenHtml='',scenPlain=[];
   if(ob<mx){
    const rows=[10,25,50].filter(d=>ob+d<=mx||d===10).map(d=>{
     const no=Math.min(mx,ob+d),np=no/mx*100,nc=Math.min(10,np/9.5);
+    scenPlain.push('+'+fmtNum(no-ob,0)+' marks ('+fmtNum(no,2)+'): '+fmtNum(np,2)+'% · andaz CGPA '+f2(Math.round(nc*100)/100)+' · '+divOf(Math.round(nc*100)/100));
     return '<tr><td>+'+fmtNum(no-ob,0)+' marks ('+fmtNum(no,2)+')</td><td>'+fmtNum(np,2)+'%</td><td>'+f2(Math.round(nc*100)/100)+'</td><td>'+divOf(Math.round(nc*100)/100)+'</td></tr>';
    }).join('');
    scenHtml='<table class="mini" style="margin-top:10px"><tr><th>Agar itne marks aur hote</th><th>Percentage</th><th>Andaz CGPA</th><th>Division (andaz)</th></tr>'+rows+'</table>';
@@ -18701,32 +18862,64 @@ TOOL_FN.markscgpa=function(el){
    const low=subs.filter(s=>s.p<40);
    if(low.length)subHtml+=note('<b>Dhyaan do:</b> '+low.map(s=>esc(s.n)+' ('+fmtNum(s.p,2)+'%)').join(', ')+' 40% se neeche hai — passing ke asal niyam (internal/external alag) result sheet aur college se confirm karo, ye tool pass/fail nahi batata.');
    if(!fromSubs&&(Math.abs(subOb-ob)>1e-9||Math.abs(subMx-mx)>1e-9))subHtml+=note('<b>Dhyaan do:</b> subject-wise total ('+fmtNum(subOb,2)+' / '+fmtNum(subMx,2)+') upar wale kul marks ('+fmtNum(ob,2)+' / '+fmtNum(mx,2)+') se mel nahi khata — upar wala hisaab kul marks par hai. Koi subject chhoota ya galat bhara ho to theek karo.');
-   copySub=' Subject-wise kul '+fmtNum(subOb,2)+'/'+fmtNum(subMx,2)+' ('+fmtNum(subOb/subMx*100,2)+'%).';
+   copySub='Subject-wise marks:\n'+subs.map(s=>' '+s.n+': '+fmtNum(s.o,2)+'/'+fmtNum(s.m,2)+' ('+fmtNum(s.p,2)+'%)').join('\n')+'\n Kul: '+fmtNum(subOb,2)+'/'+fmtNum(subMx,2)+' ('+fmtNum(subOb/subMx*100,2)+'%)'
+    +(subs.length>1?'\nSabse kamzor: '+weak.n+' ('+fmtNum(weak.p,2)+'%) · sabse mazboot: '+strong.n+' ('+fmtNum(strong.p,2)+'%).':'')
+    +(low.length?'\nDhyaan do: '+low.map(s=>s.n+' ('+fmtNum(s.p,2)+'%)').join(', ')+' 40% se neeche hai — passing ke asal niyam result sheet aur college se confirm karo, ye tool pass/fail nahi batata.':'')
+    +(!fromSubs&&(Math.abs(subOb-ob)>1e-9||Math.abs(subMx-mx)>1e-9)?'\nDhyaan do: subject-wise total ('+fmtNum(subOb,2)+' / '+fmtNum(subMx,2)+') upar wale kul marks ('+fmtNum(ob,2)+' / '+fmtNum(mx,2)+') se mel nahi khata — upar wala hisaab kul marks par hai.':'');
   }
   $('mcOut').innerHTML=`<div class="outrow" style="margin-top:0">${boxes}</div>`+lines.map(note).join('')+scenHtml+subHtml;
-  lastText='Marks '+fmtNum(ob,2)+'/'+fmtNum(mx,2)+' → '+pctTxt+'% → andaz CGPA '+f2(cgR)+' (%/9.5) / '+f2(Math.round(alt*100)/100)+' ((%+7.5)/10) · Division (andaz): '+div+'.'+copyTg+copySub+' Asal CGPA grade points aur credits se banta hai.';
+  const plain=s=>s.replace(/<[^>]*>/g,'');
+  lastText='Marks → CGPA andaz — AKTU Student Hub\n'
+   +lines.map(plain).join('\n')
+   +(scenPlain.length?'\nAgar itne marks aur hote:\n'+scenPlain.join('\n'):'')
+   +(copySub?'\n'+copySub:'')
+   +'\nYe andaz hai — asal CGPA har subject ke grade points aur credits se banta hai, final number result sheet se confirm karo. Values kahin save nahi hoti.';
+  $('mcCopy').disabled=false;$('mcDl').disabled=false;
   return true;
  }
  el.querySelectorAll('[data-mcpreset]').forEach(b=>b.onclick=()=>{
-  const k=b.dataset.mcpreset;
-  if(k==='aam'){st.ob='612';st.mx='800';st.tg='8.5';st.rows=[{n:'',o:'',m:''},{n:'',o:'',m:''},{n:'',o:'',m:''}];}
-  else if(k==='honours'){st.ob='570';st.mx='800';st.tg='7.5';st.rows=[{n:'',o:'',m:''},{n:'',o:'',m:''},{n:'',o:'',m:''}];}
-  else if(k==='topper'){st.ob='760';st.mx='800';st.tg='9.5';st.rows=[{n:'',o:'',m:''},{n:'',o:'',m:''},{n:'',o:'',m:''}];}
-  else if(k==='kam'){st.ob='380';st.mx='800';st.tg='6.5';st.rows=[{n:'',o:'',m:''},{n:'',o:'',m:''},{n:'',o:'',m:''}];}
-  else{st.ob='';st.mx='';st.tg='8';st.rows=[{n:'DBMS',o:'68',m:'100'},{n:'OS',o:'74',m:'100'},{n:'DSA',o:'59',m:'100'},{n:'CN',o:'81',m:'100'},{n:'Maths-IV',o:'45',m:'100'}];}
+  const k=b.dataset.mcpreset,empty3=()=>[{n:'',o:'',m:''},{n:'',o:'',m:''},{n:'',o:'',m:''}];
+  const t=k==='aam'?{ob:'612',mx:'800',tg:'8.5',rows:empty3()}
+   :k==='honours'?{ob:'570',mx:'800',tg:'7.5',rows:empty3()}
+   :k==='topper'?{ob:'760',mx:'800',tg:'9.5',rows:empty3()}
+   :k==='kam'?{ob:'380',mx:'800',tg:'6.5',rows:empty3()}
+   :{ob:'',mx:'',tg:'8',rows:[{n:'DBMS',o:'68',m:'100'},{n:'OS',o:'74',m:'100'},{n:'DSA',o:'59',m:'100'},{n:'CN',o:'81',m:'100'},{n:'Maths-IV',o:'45',m:'100'}]};
+  syncRows();
+  if($('mcOb').value===t.ob&&$('mcMx').value===t.mx&&$('mcTg').value===t.tg&&JSON.stringify(st.rows)===JSON.stringify(t.rows)){toast('Ye preset pehle se laga hai');return;}
+  disarm();takeSnap();
+  st.ob=t.ob;st.mx=t.mx;st.tg=t.tg;st.rows=t.rows;
   $('mcOb').value=st.ob;$('mcMx').value=st.mx;$('mcTg').value=st.tg;renderRows();calc();
+  toast('Preset lag gaya — galti ho to Undo dabao');
  });
- $('mcAdd').onclick=()=>{syncRows();if(st.rows.length>=10){toast('10 subject tak hi jod sakte ho — kul marks upar bhar do');return;}st.rows.push({n:'',o:'',m:''});renderRows();calc();};
- ['mcOb','mcMx','mcTg'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
- $('mcRows').addEventListener('input',calc);
- $('mcRows').addEventListener('change',calc);
+ $('mcAdd').onclick=()=>{syncRows();if(st.rows.length>=10){toast('10 subject tak hi jod sakte ho — kul marks upar bhar do');return;}disarm();takeSnap();st.rows.push({n:'',o:'',m:''});renderRows();calc();};
+ const onEdit=()=>{disarm();
+  if(focusSnap&&!focusUsed&&JSON.stringify(snap())!==JSON.stringify(focusSnap)){undoSnap=focusSnap;$('mcUndo').disabled=false;focusUsed=true;}
+  calc();};
+ ['mcOb','mcMx','mcTg'].forEach(id=>{const node=$(id);
+  node.addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});
+  node.addEventListener('input',onEdit);node.addEventListener('change',onEdit);});
+ $('mcRows').addEventListener('focusin',()=>{focusSnap=snap();focusUsed=false;});
+ $('mcRows').addEventListener('input',onEdit);
+ $('mcRows').addEventListener('change',onEdit);
  $('mcGo').onclick=calc;
  $('mcCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi marks daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
- $('mcClear').onclick=()=>{
-  st.ob='';st.mx='';st.tg='';st.rows=[{n:'',o:'',m:''},{n:'',o:'',m:''},{n:'',o:'',m:''}];
-  $('mcOb').value='';$('mcMx').value='';$('mcTg').value='';renderRows();lastText='';
-  $('mcOut').innerHTML='Saaf kar diya — kul obtained aur max marks daalo (jaise 612 / 800), ya sirf subject-wise marks bhar do; hisaab turant ban jayega.';
- };
+ $('mcDl').onclick=()=>{calc();if(!lastText){toast('Pehle sahi marks daalo — galat hisaab download nahi hoga');return;}download('marks-cgpa-andaz.txt',lastText+'\n');toast('Result .txt download ho gaya ✓');};
+ $('mcUndo').onclick=()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=undoSnap;undoSnap=null;$('mcUndo').disabled=true;disarm();
+  st.ob=u.ob;st.mx=u.mx;st.tg=u.tg;st.rows=u.rows.map(r=>({n:r.n,o:r.o,m:r.m}));
+  $('mcOb').value=u.ob;$('mcMx').value=u.mx;$('mcTg').value=u.tg;renderRows();
+  $('mcOut').innerHTML=u.out;lastText=u.lastText;
+  $('mcCopy').disabled=!lastText;$('mcDl').disabled=!lastText;
+  toast('Purane marks aur result wapas aa gaye ✓');};
+ $('mcClear').onclick=()=>{const b=$('mcClear');syncRows();
+  if(!$('mcOb').value&&!$('mcMx').value&&!$('mcTg').value&&st.rows.every(r=>!r.n&&!r.o&&!r.m)&&!lastText){toast('Pehle se saaf hai');return;}
+  if(b.dataset.arm&&Date.now()-+b.dataset.arm<3000){disarm();takeSnap();
+   st.ob='';st.mx='';st.tg='';st.rows=[{n:'',o:'',m:''},{n:'',o:'',m:''},{n:'',o:'',m:''}];
+   $('mcOb').value='';$('mcMx').value='';$('mcTg').value='';renderRows();lastText='';
+   $('mcCopy').disabled=true;$('mcDl').disabled=true;
+   $('mcOut').innerHTML='Saaf kar diya — kul obtained aur max marks daalo (jaise 612 / 800), ya sirf subject-wise marks bhar do; hisaab turant ban jayega. Galti ho to Undo dabao.';
+   toast('Saaf ho gaya — galti ho to Undo dabao');}
+  else{b.dataset.arm=Date.now();b.textContent='Pakka saaf karun?';setTimeout(()=>{if(b.dataset.arm&&Date.now()-+b.dataset.arm>=3000)disarm();},3100);}};
  renderRows();calc();
 };
 
@@ -18748,9 +18941,9 @@ TOOL_FN.revision=function(el){
  <label class="lbl" for="rvSubs">Subjects (ek line mein ek — weak ke aakhir mein * aur mazboot ke aakhir mein # lagao, weak ko zyada aur mazboot ko kam samay milega)</label>
  <textarea class="ta" id="rvSubs" style="min-height:96px" placeholder="DBMS *&#10;Operating Systems&#10;DSA #">${esc(st.subs)}</textarea>
  <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700"><input type="checkbox" id="rvFinal" ${st.final?'checked':''}/> Aakhir mein Final Quick Revision rakho (kul samay ka lagbhag 10%, 10–30 minute)</label>
- <div class="btnrow"><button class="btn btn-brand" id="rvGo" type="button">Aaj Ka Plan Banao</button><button class="btn btn-ghost" id="rvCopy" type="button">Plan Copy Karo</button><button class="btn btn-ghost" id="rvDl" type="button">Plan Download Karo (.txt)</button><button class="btn btn-ghost" id="rvClear" type="button">Saaf Karo</button></div>
+ <div class="btnrow" style="flex-wrap:wrap"><button class="btn btn-brand" id="rvGo" type="button">Aaj Ka Plan Banao</button><button class="btn btn-ghost" id="rvCopy" type="button" disabled>Plan Copy Karo</button><button class="btn btn-ghost" id="rvDl" type="button" disabled>Plan Download Karo (.txt)</button><button class="btn btn-ghost" id="rvUndo" type="button" disabled>Undo — purana plan wapas</button><button class="btn btn-ghost" id="rvClear" type="button">Saaf Karo</button></div>
  <div id="rvOut" aria-live="polite"></div>
- <p class="note">Ye plan samay baantne ka andaz hai — asal padhai mein koi topic zyada samay le to agle block se adjust kar lo. Raat bhar jaagne se yaad kam hota hai; exam se pehle neend bhi revision ka hissa hai.</p>`;
+ <p class="note">Ye plan samay baantne ka andaz hai — asal padhai mein koi topic zyada samay le to agle block se adjust kar lo. Raat bhar jaagne se yaad kam hota hai; exam se pehle neend bhi revision ka hissa hai. Preset, Saaf ya haath se badlaav ke baad purana plan Undo se wapas mil jayega; Saaf do-tap hai. Copy/download hamesha abhi ke plan ka hota hai — galat ya khaali hisaab par copy/download button band rehte hain. Values save nahi hoti — page refresh par plan hat jayega, isliye chahiye to .txt download kar lo.</p>`;
  $('rvBrk').value=st.brk;
  const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
  const fmtT=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');};
@@ -18790,8 +18983,14 @@ TOOL_FN.revision=function(el){
   });
   return{subs,dup};
  }
- let lastText='';
- function fail(msg){lastText='';$('rvOut').innerHTML='<div class="result" style="display:block"><span style="color:var(--danger)">'+esc(msg)+'</span></div>';return false;}
+ let lastText='',undoSnap=null,armClear=0,focusSnap=null,focusUsed=false;
+ const snap=()=>({start:$('rvStart').value,hrs:$('rvHrs').value,subs:$('rvSubs').value,brk:$('rvBrk').value,final:!!$('rvFinal').checked});
+ const applySnap=u=>{$('rvStart').value=u.start;$('rvHrs').value=u.hrs;$('rvSubs').value=u.subs;$('rvBrk').value=u.brk;$('rvFinal').checked=u.final;};
+ const syncBtns=()=>{const ok=!!lastText;['rvCopy','rvDl'].forEach(id=>{const b=$(id);if(b)b.disabled=!ok;});
+  const u=$('rvUndo');if(u)u.disabled=!undoSnap;};
+ const takeSnap=()=>{undoSnap=snap();syncBtns();};
+ const disarm=()=>{armClear=0;const c=$('rvClear');if(c)c.textContent='Saaf Karo';};
+ function fail(msg){lastText='';syncBtns();$('rvOut').innerHTML='<div class="result" style="display:block"><span style="color:var(--danger)">'+esc(msg)+'</span></div>';return false;}
  function calc(){
   st.start=$('rvStart').value;st.hrs=$('rvHrs').value;st.subs=$('rvSubs').value;st.brk=$('rvBrk').value;st.final=!!$('rvFinal').checked;
   const ps=parseSamay(st.hrs);if(ps.error)return fail(ps.error);
@@ -18852,6 +19051,7 @@ TOOL_FN.revision=function(el){
   if(buffer>0)notes.push('Aakhir mein '+buffer+' minute buffer bacha hai — paani/aram ke liye rakho.');
   if(st.final&&!finalMin)notes.push('Kul samay 90 minute se kam hai, isliye alag Final Quick Revision block nahi rakha — saara samay subjects ko diya hai.');
   if(!brk&&subs.length>1)notes.push('Break band rakha hai — lagatar padhai mein dhyaan girta hai, 5 minute ka break bhi madad karta hai.');
+  if(notes.length){lines.push('Dhyaan do:');notes.forEach(n=>lines.push('- '+n.replace(/<[^>]+>/g,'')));}
   lines.push('Kul: padhai '+fmtDur(studyTotal+finalMin)+', break '+fmtDur(breakTotal)+', plan khatam '+endTxt+'.');
   $('rvOut').innerHTML='<div class="outrow" style="margin-top:12px">'
    +'<div class="outbox"><span>Kul Samay</span><b class="bl">'+fmtDur(totalMin)+'</b></div>'
@@ -18860,27 +19060,40 @@ TOOL_FN.revision=function(el){
    +'<div class="outbox"><span>Plan Khatam</span><b>'+endTxt+'</b></div></div>'
    +'<table class="mini" style="margin-top:10px"><tr><th>Samay</th><th>Subject</th><th>Kitna</th><th>Focus</th></tr>'+rows+'</table>'
    +notes.map(n=>'<br/><span style="color:var(--muted);font-size:.87rem">'+n+'</span>').join('');
-  lastText=lines.join('\n');
+  lastText=lines.join('\n');syncBtns();
   return true;
  }
  window.rvGo=calc;
+ const PRESETS={kal:{start:'09:00',hrs:'6',subs:'DBMS *\nOperating Systems\nComputer Networks\nDSA #',brk:'10',final:true},
+  do:{start:'19:00',hrs:'2',subs:'DBMS *\nOperating Systems',brk:'5',final:true},
+  poora:{start:'08:00',hrs:'8',subs:'DBMS *\nOperating Systems *\nComputer Networks\nDSA\nMaths-IV #',brk:'15',final:true},
+  ek:{start:'10:00',hrs:'90 minute',subs:'DBMS *',brk:'10',final:true}};
  el.querySelectorAll('[data-rvpreset]').forEach(b=>b.onclick=()=>{
-  const k=b.dataset.rvpreset;
-  if(k==='kal'){st.start='09:00';st.hrs='6';st.subs='DBMS *\nOperating Systems\nComputer Networks\nDSA #';st.brk='10';st.final=true;}
-  else if(k==='do'){st.start='19:00';st.hrs='2';st.subs='DBMS *\nOperating Systems';st.brk='5';st.final=true;}
-  else if(k==='poora'){st.start='08:00';st.hrs='8';st.subs='DBMS *\nOperating Systems *\nComputer Networks\nDSA\nMaths-IV #';st.brk='15';st.final=true;}
-  else{st.start='10:00';st.hrs='90 minute';st.subs='DBMS *';st.brk='10';st.final=true;}
-  $('rvStart').value=st.start;$('rvHrs').value=st.hrs;$('rvSubs').value=st.subs;$('rvBrk').value=st.brk;$('rvFinal').checked=st.final;calc();
- });
- ['rvStart','rvHrs','rvSubs','rvBrk','rvFinal'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+  const p=PRESETS[b.dataset.rvpreset];if(!p)return;
+  if(JSON.stringify(snap())===JSON.stringify(p)){toast('Ye plan pehle se laga hai');return;}
+  disarm();takeSnap();applySnap(p);calc();
+  toast('Taiyaar plan lag gaya — galti ho to Undo dabao');});
+ ['rvStart','rvHrs','rvSubs','rvBrk','rvFinal'].forEach(id=>{const n=$(id);
+  n.addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});
+  const on=()=>{disarm();
+   if(focusSnap&&!focusUsed&&JSON.stringify(snap())!==JSON.stringify(focusSnap)){undoSnap=focusSnap;focusUsed=true;syncBtns();}
+   calc();};
+  n.addEventListener('input',on);n.addEventListener('change',on);});
  $('rvGo').onclick=calc;
  $('rvCopy').onclick=()=>{calc();if(!lastText){toast('Pehle sahi plan banao — galat plan copy nahi hoga');return;}copyText(lastText,'Plan copy ho gaya ✓');};
- $('rvDl').onclick=()=>{calc();if(!lastText){toast('Pehle sahi plan banao — galat plan download nahi hoga');return;}download('revision-plan.txt',lastText);};
+ $('rvDl').onclick=()=>{calc();if(!lastText){toast('Pehle sahi plan banao — galat plan download nahi hoga');return;}download('revision-plan.txt',lastText+'\n');toast('Plan ki .txt file download ho gayi ✓');};
+ $('rvUndo').onclick=()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=undoSnap;undoSnap=null;disarm();applySnap(u);calc();syncBtns();
+  toast('Purana plan aur result wapas aa gaye ✓');};
  $('rvClear').onclick=()=>{
-  st.start='09:00';st.hrs='';st.subs='';st.brk='10';st.final=true;
-  $('rvStart').value=st.start;$('rvHrs').value='';$('rvSubs').value='';$('rvBrk').value=st.brk;$('rvFinal').checked=true;lastText='';
-  $('rvOut').innerHTML='<div class="result" style="display:block">Saaf kar diya — shuru ka time, kul samay (jaise 6 ghante) aur subjects likho (weak par *); plan turant ban jayega.</div>';
- };
+  const cleared={start:'09:00',hrs:'',subs:'',brk:'10',final:true};
+  if(JSON.stringify(snap())===JSON.stringify(cleared)){toast('Pehle se saaf hai — samay aur subjects khaali hain');return;}
+  if(Date.now()-armClear>3500){armClear=Date.now();$('rvClear').textContent='Plan hat jayega — pakka? Phir dabao';
+   setTimeout(()=>{if(Date.now()-armClear>=3500)disarm();},3600);return;}
+  disarm();takeSnap();applySnap(cleared);
+  st.start='09:00';st.hrs='';st.subs='';st.brk='10';st.final=true;lastText='';syncBtns();
+  $('rvOut').innerHTML='<div class="result" style="display:block">Saaf kar diya — shuru ka time, kul samay (jaise 6 ghante) aur subjects likho (weak par *); plan turant ban jayega. Galti ho to Undo dabao.</div>';
+  toast('Plan saaf ho gaya — galti ho to Undo dabao');};
  calc();
 };
 
@@ -24081,9 +24294,9 @@ TOOL_FN.bestdeal=function(el){
  <div class="frow" style="margin-top:8px">
   <div class="field"><label for="bdNeed">Kitna chahiye kul? (optional — 2kg, 500ml, 12pc; unit saath likho)</label><input class="ti" id="bdNeed" value="${esc(st.need)}" autocomplete="off" inputmode="decimal" placeholder="jaise 2kg"/></div>
  </div>
- <div class="btnrow"><button class="btn btn-brand" id="bdGoBtn" type="button">Sasta Kaunsa Hai?</button><button class="btn btn-ghost" id="bdCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="bdClear" type="button">Saaf Karo</button></div>
+ <div class="btnrow"><button class="btn btn-brand" id="bdGoBtn" type="button">Sasta Kaunsa Hai?</button><button class="btn btn-ghost" id="bdCopy" type="button" disabled>Result Copy Karo</button><button class="btn btn-ghost" id="bdDl" type="button" disabled>Result .txt Download</button><button class="btn btn-ghost" id="bdClear" type="button">Saaf Karo</button><button class="btn btn-ghost" id="bdUndo" type="button" disabled>Undo — purana wapas</button></div>
  <div class="result" id="bdOut" aria-live="polite" style="display:block"></div>
- <p class="note">Bada pack hamesha sasta nahi hota — per-unit price hi asli sach hai. Quantity mein unit saath likho (jaise 400g, 1kg, 500ml, 12pc) to upar chuni unit ki zarurat nahi padegi; bina unit ke sirf number likha ho to upar wali unit chalegi. "Kitna chahiye" bharo to dono pack se kitne pack lagenge, kul kitna lagega aur kitna zyada milega — ye bhi dikhega. Per-unit sasta pack tabhi asal bachat hai jab cheez use bhi ho jaye — expiry aur storage dekh lena. Kirana aur online shopping dono mein ye hisaab kaam aata hai.</p>`;
+ <p class="note">Bada pack hamesha sasta nahi hota — per-unit price hi asli sach hai. Quantity mein unit saath likho (jaise 400g, 1kg, 500ml, 12pc) to upar chuni unit ki zarurat nahi padegi; bina unit ke sirf number likha ho to upar wali unit chalegi. "Kitna chahiye" bharo to dono pack se kitne pack lagenge, kul kitna lagega aur kitna zyada milega — ye bhi dikhega. Per-unit sasta pack tabhi asal bachat hai jab cheez use bhi ho jaye — expiry aur storage dekh lena. Kirana aur online shopping dono mein ye hisaab kaam aata hai. Tumhari values <b>kahin save nahi hoti</b> — sirf is page ke session mein rehti hain, server par kuch nahi jata; page band/refresh karne par default wapas aa jayega.</p>`;
  const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
  function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim().replace(/^["“”]+|["“”]+$/g,'').trim();}
  function parsePlain(s,label){
@@ -24144,7 +24357,11 @@ TOOL_FN.bestdeal=function(el){
   return{v:a.v,baseQ,fam,canon,suffixUsed,rawUnit:m[2]||''};
  }
  let lastText='';
- function fail(html){lastText='';$('bdOut').innerHTML=html;return false;}
+ let undoSnap=null,focusSnap=null,focusUsed=false;
+ const snap=()=>({pa:$('bdPa').value,qa:$('bdQa').value,ua:$('bdUa').value,pb:$('bdPb').value,qb:$('bdQb').value,ub:$('bdUb').value,need:$('bdNeed').value,out:$('bdOut').innerHTML,lastText:lastText});
+ const takeSnap=()=>{undoSnap=snap();$('bdUndo').disabled=false;};
+ const disarm=()=>{const c=$('bdClear');delete c.dataset.arm;c.textContent='Saaf Karo';};
+ function fail(html){lastText='';$('bdOut').innerHTML=html;$('bdCopy').disabled=true;$('bdDl').disabled=true;return false;}
  const note=t=>'<br/><span style="color:var(--muted);font-size:.87rem">'+t+'</span>';
  function calc(){
   st.pa=$('bdPa').value;st.qa=$('bdQa').value;st.ua=$('bdUa').value;st.pb=$('bdPb').value;st.qb=$('bdQb').value;st.ub=$('bdUb').value;st.need=$('bdNeed').value;
@@ -24206,20 +24423,49 @@ TOOL_FN.bestdeal=function(el){
   $('bdOut').innerHTML=`Pack A (${money(paP.v)}, ${qtyTxt(qaP)}): <b>${fmt(dispA)}</b> per ${base}<br/>Pack B (${money(pbP.v)}, ${qtyTxt(qbP)}): <b>${fmt(dispB)}</b> per ${base}<br/>`+
    (win?`<b style="font-size:1.25rem">Pack ${win} sasta hai — per unit ${fmtNum(save,sDec)}% ki bachat!</b>`:'<b style="font-size:1.2rem">Dono ki per-unit price barabar hai.</b>')
    +lines.map(note).join('');
-  lastText='Best deal: Pack A '+money(paP.v)+' / '+qtyTxt(qaP)+' = '+fmt(dispA)+' per '+base+', Pack B '+money(pbP.v)+' / '+qtyTxt(qbP)+' = '+fmt(dispB)+' per '+base+(win?' — Pack '+win+' sasta hai, per unit '+fmtNum(save,sDec)+'% bachat.':' — dono barabar hain.')+needTxt+' Ye hisaab per-unit price ka hai; asal bachat quality, expiry aur use hone par nirbhar hai.';
+  lastText='Best deal hisaab — AKTU Student Hub\n'
+   +'Pack A '+money(paP.v)+' / '+qtyTxt(qaP)+' = '+fmt(dispA)+' per '+base+'\n'
+   +'Pack B '+money(pbP.v)+' / '+qtyTxt(qbP)+' = '+fmt(dispB)+' per '+base+'\n'
+   +(win?'Pack '+win+' sasta hai — per unit '+fmtNum(save,sDec)+'% bachat.':'Dono ki per-unit price barabar hai.')
+   +(lines.length?'\n'+lines.map(t=>t.replace(/<[^>]+>/g,'')).join('\n'):'')
+   +'\nYe hisaab per-unit price ka hai; asal bachat quality, expiry aur use hone par nirbhar hai. Values kahin save nahi hoti.';
+  $('bdCopy').disabled=false;$('bdDl').disabled=false;
   return true;
  }
  window.bdGo=calc;
  el.querySelectorAll('[data-bdpreset]').forEach(b=>b.onclick=()=>{
-  const p=b.dataset.bdpreset.split('|');st.pa=p[0];st.qa=p[1];st.ua=p[2];st.pb=p[3];st.qb=p[4];st.ub=p[5];st.need=p[6]||'';
+  const p=b.dataset.bdpreset.split('|');
+  if($('bdPa').value===p[0]&&$('bdQa').value===p[1]&&$('bdUa').value===p[2]&&$('bdPb').value===p[3]&&$('bdQb').value===p[4]&&$('bdUb').value===p[5]&&$('bdNeed').value===(p[6]||'')){toast('Ye preset pehle se laga hai');return;}
+  disarm();takeSnap();
+  st.pa=p[0];st.qa=p[1];st.ua=p[2];st.pb=p[3];st.qb=p[4];st.ub=p[5];st.need=p[6]||'';
   $('bdPa').value=st.pa;$('bdQa').value=st.qa;$('bdUa').value=st.ua;$('bdPb').value=st.pb;$('bdQb').value=st.qb;$('bdUb').value=st.ub;$('bdNeed').value=st.need;calc();
+  toast('Preset lag gaya — galti ho to Undo dabao');
  });
- ['bdPa','bdQa','bdUa','bdPb','bdQb','bdUb','bdNeed'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ ['bdPa','bdQa','bdUa','bdPb','bdQb','bdUb','bdNeed'].forEach(id=>{const node=$(id);
+  node.addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});
+  const onEdit=()=>{disarm();
+   if(focusSnap&&!focusUsed&&JSON.stringify(snap())!==JSON.stringify(focusSnap)){undoSnap=focusSnap;$('bdUndo').disabled=false;focusUsed=true;}
+   calc();};
+  node.addEventListener('input',onEdit);node.addEventListener('change',onEdit);});
  $('bdGoBtn').onclick=calc;
  $('bdCopy').onclick=()=>{calc();if(!lastText){toast('Pehle dono pack ki sahi price/quantity daalo — galat hisaab copy nahi hoga');return;}copyText(lastText,'Result copy ho gaya ✓');};
- $('bdClear').onclick=()=>{st.pa='';st.qa='';st.ua='g';st.pb='';st.qb='';st.ub='kg';st.need='';
-  $('bdPa').value='';$('bdQa').value='';$('bdUa').value='g';$('bdPb').value='';$('bdQb').value='';$('bdUb').value='kg';$('bdNeed').value='';lastText='';
-  $('bdOut').innerHTML='Saaf kar diya — dono pack ki price aur quantity daalo, jaise ₹99 aur 400g; hisaab turant banta jayega.';};
+ $('bdDl').onclick=()=>{calc();if(!lastText){toast('Pehle dono pack ki sahi price/quantity daalo — galat hisaab download nahi hoga');return;}download('best-deal-hisaab.txt',lastText+'\n');toast('Result .txt download ho gaya ✓');};
+ $('bdUndo').onclick=()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=undoSnap;undoSnap=null;$('bdUndo').disabled=true;disarm();
+  st.pa=u.pa;st.qa=u.qa;st.ua=u.ua;st.pb=u.pb;st.qb=u.qb;st.ub=u.ub;st.need=u.need;
+  $('bdPa').value=u.pa;$('bdQa').value=u.qa;$('bdUa').value=u.ua;$('bdPb').value=u.pb;$('bdQb').value=u.qb;$('bdUb').value=u.ub;$('bdNeed').value=u.need;
+  $('bdOut').innerHTML=u.out;lastText=u.lastText;
+  $('bdCopy').disabled=!lastText;$('bdDl').disabled=!lastText;
+  toast('Purana hisaab aur result wapas aa gaye ✓');};
+ $('bdClear').onclick=()=>{const b=$('bdClear');
+  if(!$('bdPa').value&&!$('bdQa').value&&$('bdUa').value==='g'&&!$('bdPb').value&&!$('bdQb').value&&$('bdUb').value==='kg'&&!$('bdNeed').value&&!lastText){toast('Pehle se saaf hai');return;}
+  if(b.dataset.arm&&Date.now()-+b.dataset.arm<3000){disarm();takeSnap();
+   st.pa='';st.qa='';st.ua='g';st.pb='';st.qb='';st.ub='kg';st.need='';
+   $('bdPa').value='';$('bdQa').value='';$('bdUa').value='g';$('bdPb').value='';$('bdQb').value='';$('bdUb').value='kg';$('bdNeed').value='';lastText='';
+   $('bdCopy').disabled=true;$('bdDl').disabled=true;
+   $('bdOut').innerHTML='Saaf kar diya — dono pack ki price aur quantity daalo, jaise ₹99 aur 400g; hisaab turant banta jayega. Galti ho to Undo dabao.';
+   toast('Saaf ho gaya — galti ho to Undo dabao');}
+  else{b.dataset.arm=Date.now();b.textContent='Pakka saaf karun?';setTimeout(()=>{if(b.dataset.arm&&Date.now()-+b.dataset.arm>=3000)disarm();},3100);}};
  $('bdPa').value=st.pa;$('bdQa').value=st.qa;$('bdUa').value=st.ua;$('bdPb').value=st.pb;$('bdQb').value=st.qb;$('bdUb').value=st.ub;$('bdNeed').value=st.need;calc();
 };
 
@@ -24654,9 +24900,9 @@ TOOL_FN.offercompare=function(el){
   <div class="field"><label for="ofIa">A ki Est. In-Hand / Mahina (₹ — 46k, 46000 sab chalega)</label><input class="ti" id="ofIa" value="${esc(st.ia)}" autocomplete="off" inputmode="decimal"/></div>
   <div class="field"><label for="ofIb">B ki Est. In-Hand / Mahina (₹)</label><input class="ti" id="ofIb" value="${esc(st.ib)}" autocomplete="off" inputmode="decimal"/></div>
  </div>
- <div class="btnrow"><button class="btn btn-brand" id="ofGoBtn" type="button">Compare Karo</button><button class="btn btn-ghost" id="ofCopy" type="button">Result Copy Karo</button><button class="btn btn-ghost" id="ofClear" type="button">Saaf Karo</button><button class="btn btn-ghost" type="button" onclick="openTool('salary')">In-Hand Estimate Nikalo</button></div>
+ <div class="btnrow" style="flex-wrap:wrap"><button class="btn btn-brand" id="ofGoBtn" type="button">Compare Karo</button><button class="btn btn-ghost" id="ofCopy" type="button" disabled>Result Copy Karo</button><button class="btn btn-ghost" id="ofDl" type="button" disabled>Result .txt Download</button><button class="btn btn-ghost" id="ofUndo" type="button" disabled>Undo — purana wapas</button><button class="btn btn-ghost" id="ofClear" type="button">Saaf Karo</button><button class="btn btn-ghost" type="button" onclick="openTool('salary')">In-Hand Estimate Nikalo</button></div>
  <div class="result" id="ofOut" aria-live="polite" style="display:block"></div>
- <p class="note">Paisa hi sab kuch nahi — role, seekhne ka mauka, location aur company ki stability bhi dekho. Ye tool sirf numbers ki seedhi tulna karta hai; variable pay ka asal milna company aur tumhare performance par nirbhar hai, isliye "fixed" hissa alag dikhaya hai. Joining bonus agar CTC ke andar hi shamil hai to bonus 0 rakho, warna kul value do baar gin jayegi. CTC khaali chhodo to uski tulna nahi hogi — sirf di hui values compare hongi.</p>`;
+ <p class="note">Paisa hi sab kuch nahi — role, seekhne ka mauka, location aur company ki stability bhi dekho. Ye tool sirf numbers ki seedhi tulna karta hai; variable pay ka asal milna company aur tumhare performance par nirbhar hai, isliye "fixed" hissa alag dikhaya hai. Joining bonus agar CTC ke andar hi shamil hai to bonus 0 rakho, warna kul value do baar gin jayegi. CTC khaali chhodo to uski tulna nahi hogi — sirf di hui values compare hongi. Values kahin save nahi hoti — tool dobara kholne par is session mein bachi rahegi, page refresh par pehle wale udaharan aa jayenge.</p>`;
  const hindiDigits=s=>s.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
  function clean(raw){return hindiDigits(String(raw==null?'':raw)).trim().replace(/^[\"“”]+|[\"“”]+$/g,'').trim();}
  function parsePlain(s,label){
@@ -24696,7 +24942,11 @@ TOOL_FN.offercompare=function(el){
   return{v:a.v};
  }
  let lastText='';
- function fail(html){lastText='';$('ofOut').innerHTML=html;return false;}
+ let undoSnap=null,focusSnap=null,focusUsed=false;
+ const snap=()=>({na:$('ofNa').value,nb:$('ofNb').value,ca:$('ofCa').value,cb:$('ofCb').value,ba:$('ofBa').value,bb:$('ofBb').value,ia:$('ofIa').value,ib:$('ofIb').value,va:$('ofVa').value,vb:$('ofVb').value,out:$('ofOut').innerHTML,lastText:lastText});
+ const takeSnap=()=>{undoSnap=snap();$('ofUndo').disabled=false;};
+ const disarm=()=>{const c=$('ofClear');delete c.dataset.arm;c.textContent='Saaf Karo';};
+ function fail(html){lastText='';$('ofOut').innerHTML=html;$('ofCopy').disabled=true;$('ofDl').disabled=true;return false;}
  const money=n=>Number.isInteger(n)?inr(n):'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
  function calc(){
   st.na=$('ofNa').value;st.nb=$('ofNb').value;st.ca=$('ofCa').value;st.cb=$('ofCb').value;st.ba=$('ofBa').value;st.bb=$('ofBb').value;st.ia=$('ofIa').value;st.ib=$('ofIb').value;st.va=$('ofVa').value;st.vb=$('ofVb').value;
@@ -24757,20 +25007,55 @@ TOOL_FN.offercompare=function(el){
   ${winC3?'<br/>3 saal ke haath ke cash mein aage: <b>'+winC3+'</b>.':''}
   ${notes.map(n=>'<br/><span style="color:var(--muted);font-size:.87rem">'+esc(n)+'</span>').join('')}`;
   const plain=s=>s.replace(/<[^>]*>/g,'');
-  lastText='Offer tulna: '+plain(na)+' CTC '+(ca>0?money(ca):'nahi diya')+', bonus '+money(ba)+(anyVar?', variable '+fmtNum(va,1)+'%, fixed '+(fixedA!==null?money(fixedA):'—'):'')+', in-hand '+(ia>0?money(ia)+'/mahina':'nahi diya')+' | '+plain(nb)+' CTC '+(cb>0?money(cb):'nahi diya')+', bonus '+money(bb)+(anyVar?', variable '+fmtNum(vb,1)+'%, fixed '+(fixedB!==null?money(fixedB):'—'):'')+', in-hand '+(ib>0?money(ib)+'/mahina':'nahi diya')+'. '+(winY?'Pehle saal aage: '+plain(winY)+'. ':'Pehle saal ki tulna nahi ho sakti. ')+(winM?'Mahine ke cash mein aage: '+plain(winM)+'.':'')+' Ye sirf numbers ki tulna hai — role, seekhne ka mauka aur stability bhi dekho.';
+  const rawNa=st.na.trim()||'Offer A',rawNb=st.nb.trim()||'Offer B';
+  const offerLine=(nm,ctc,bonus,variable,fixed,inhand,total,cash1,cash3)=>nm+'\n CTC: '+(ctc>0?money(ctc):'nahi diya')+(anyVar?'\n Variable pay: '+fmtNum(variable,1)+'% · Fixed (pakka) CTC: '+(fixed!==null?money(fixed):'—'):'')+'\n Joining bonus: '+money(bonus)+'\n Pehle saal ki kul value (CTC + bonus): '+(total!==null?money(total):'—')+'\n Est. in-hand: '+(inhand>0?money(inhand)+'/mahina':'nahi diya')+'\n Pehle saal kul cash (in-hand×12 + bonus): '+(cash1!==null?money(cash1):'—')+'\n 3 saal kul cash (in-hand×36 + bonus): '+(cash3!==null?money(cash3):'—');
+  lastText='Offer tulna — AKTU Student Hub\n'
+   +offerLine(rawNa,ca,ba,va,fixedA,ia,fa,cash1A,cash3A)+'\n'
+   +offerLine(rawNb,cb,bb,vb,fixedB,ib,fb,cash1B,cash3B)+'\n'
+   +(winY?'Pehle saal mein aage: '+plain(winY)+'.':'Pehle saal ki tulna nahi ho sakti — '+missY+'.')+'\n'
+   +(winM?'Mahine ke cash mein aage: '+plain(winM)+'.':'Mahine ke cash ki tulna nahi ho sakti — '+missM+'.')
+   +(winF?'\nFixed (pakke) hisse mein aage: '+plain(winF)+'.':'')
+   +(winC1?'\nPehle saal ke haath ke cash mein aage: '+plain(winC1)+'.':'')
+   +(winC3?'\n3 saal ke haath ke cash mein aage: '+plain(winC3)+'.':'')
+   +(notes.length?'\n'+notes.join('\n'):'')
+   +'\nYe sirf numbers ki tulna hai — role, seekhne ka mauka, location aur stability bhi dekho. Variable pay pakka nahi hota; joining bonus CTC ke andar ho to use 0 rakho. Values kahin save nahi hoti.';
+  $('ofCopy').disabled=false;$('ofDl').disabled=false;
   return true;
  }
  window.ofGo=calc;
  el.querySelectorAll('[data-ofpreset]').forEach(b=>b.onclick=()=>{
-  const p=b.dataset.ofpreset.split('|');st.na=p[0];st.nb=p[1];st.ca=p[2];st.cb=p[3];st.ba=p[4];st.bb=p[5];st.ia=p[6];st.ib=p[7];st.va=p[8];st.vb=p[9];
+  const p=b.dataset.ofpreset.split('|');
+  if($('ofNa').value===p[0]&&$('ofNb').value===p[1]&&$('ofCa').value===p[2]&&$('ofCb').value===p[3]&&$('ofBa').value===p[4]&&$('ofBb').value===p[5]&&$('ofIa').value===p[6]&&$('ofIb').value===p[7]&&$('ofVa').value===p[8]&&$('ofVb').value===p[9]){toast('Ye preset pehle se laga hai');return;}
+  disarm();takeSnap();
+  st.na=p[0];st.nb=p[1];st.ca=p[2];st.cb=p[3];st.ba=p[4];st.bb=p[5];st.ia=p[6];st.ib=p[7];st.va=p[8];st.vb=p[9];
   $('ofNa').value=st.na;$('ofNb').value=st.nb;$('ofCa').value=st.ca;$('ofCb').value=st.cb;$('ofBa').value=st.ba;$('ofBb').value=st.bb;$('ofIa').value=st.ia;$('ofIb').value=st.ib;$('ofVa').value=st.va;$('ofVb').value=st.vb;calc();
+  toast('Preset lag gaya — galti ho to Undo dabao');
  });
- ['ofNa','ofNb','ofCa','ofCb','ofBa','ofBb','ofIa','ofIb','ofVa','ofVb'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+ ['ofNa','ofNb','ofCa','ofCb','ofBa','ofBb','ofIa','ofIb','ofVa','ofVb'].forEach(id=>{const node=$(id);
+  node.addEventListener('focus',()=>{focusSnap=snap();focusUsed=false;});
+  const onEdit=()=>{disarm();
+   if(focusSnap&&!focusUsed&&JSON.stringify(snap())!==JSON.stringify(focusSnap)){undoSnap=focusSnap;$('ofUndo').disabled=false;focusUsed=true;}
+   calc();};
+  node.addEventListener('input',onEdit);node.addEventListener('change',onEdit);});
  $('ofGoBtn').onclick=calc;
  $('ofCopy').onclick=()=>{calc();if(!lastText){toast('Pehle dono offers ki sahi CTC/in-hand daalo — galat tulna copy nahi hogi');return;}copyText(lastText,'Result copy ho gaya ✓');};
- $('ofClear').onclick=()=>{st.na='';st.nb='';st.ca='';st.cb='';st.ba='';st.bb='';st.ia='';st.ib='';st.va='';st.vb='';
-  $('ofNa').value='';$('ofNb').value='';$('ofCa').value='';$('ofCb').value='';$('ofBa').value='';$('ofBb').value='';$('ofIa').value='';$('ofIb').value='';$('ofVa').value='';$('ofVb').value='';lastText='';
-  $('ofOut').innerHTML='Saaf kar diya — dono offers ki CTC, bonus aur in-hand daalo, jaise 7 lakh; tulna turant banti jayegi.';};
+ $('ofDl').onclick=()=>{calc();if(!lastText){toast('Pehle dono offers ki sahi CTC/in-hand daalo — galat tulna download nahi hogi');return;}download('offer-tulna.txt',lastText+'\n');toast('Result .txt download ho gaya ✓');};
+ $('ofUndo').onclick=()=>{if(!undoSnap){toast('Undo karne ko kuch nahi hai');return;}
+  const u=undoSnap;undoSnap=null;$('ofUndo').disabled=true;disarm();
+  st.na=u.na;st.nb=u.nb;st.ca=u.ca;st.cb=u.cb;st.ba=u.ba;st.bb=u.bb;st.ia=u.ia;st.ib=u.ib;st.va=u.va;st.vb=u.vb;
+  $('ofNa').value=u.na;$('ofNb').value=u.nb;$('ofCa').value=u.ca;$('ofCb').value=u.cb;$('ofBa').value=u.ba;$('ofBb').value=u.bb;$('ofIa').value=u.ia;$('ofIb').value=u.ib;$('ofVa').value=u.va;$('ofVb').value=u.vb;
+  $('ofOut').innerHTML=u.out;lastText=u.lastText;
+  $('ofCopy').disabled=!lastText;$('ofDl').disabled=!lastText;
+  toast('Purani tulna aur result wapas aa gaye ✓');};
+ $('ofClear').onclick=()=>{const b=$('ofClear');
+  if(!$('ofNa').value&&!$('ofNb').value&&!$('ofCa').value&&!$('ofCb').value&&!$('ofBa').value&&!$('ofBb').value&&!$('ofIa').value&&!$('ofIb').value&&!$('ofVa').value&&!$('ofVb').value&&!lastText){toast('Pehle se saaf hai');return;}
+  if(b.dataset.arm&&Date.now()-+b.dataset.arm<3000){disarm();takeSnap();
+   st.na='';st.nb='';st.ca='';st.cb='';st.ba='';st.bb='';st.ia='';st.ib='';st.va='';st.vb='';
+   $('ofNa').value='';$('ofNb').value='';$('ofCa').value='';$('ofCb').value='';$('ofBa').value='';$('ofBb').value='';$('ofIa').value='';$('ofIb').value='';$('ofVa').value='';$('ofVb').value='';lastText='';
+   $('ofCopy').disabled=true;$('ofDl').disabled=true;
+   $('ofOut').innerHTML='Saaf kar diya — dono offers ki CTC, bonus aur in-hand daalo, jaise 7 lakh; tulna turant banti jayegi. Galti ho to Undo dabao.';
+   toast('Saaf ho gaya — galti ho to Undo dabao');}
+  else{b.dataset.arm=Date.now();b.textContent='Pakka saaf karun?';setTimeout(()=>{if(b.dataset.arm&&Date.now()-+b.dataset.arm>=3000)disarm();},3100);}};
  $('ofNa').value=st.na;$('ofNb').value=st.nb;$('ofCa').value=st.ca;$('ofCb').value=st.cb;$('ofBa').value=st.ba;$('ofBb').value=st.bb;$('ofIa').value=st.ia;$('ofIb').value=st.ib;$('ofVa').value=st.va;$('ofVb').value=st.vb;calc();
 };
 
